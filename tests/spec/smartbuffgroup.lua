@@ -152,3 +152,40 @@ local targets = {
 for _, case in ipairs(targets) do
     eq(buffsTarget(case[1], case[2]), case[3], "buffs target: " .. case[4])
 end
+
+-- The macro's /cast line, and your buff that drops in a fight cast in combat ---------------------
+
+local castLine = internal.CastLine
+local you = { unit = "player", cast = "Power Word: Fortitude(Rank 6)" }
+local raid3 = { unit = "raid3", cast = "Arcane Intellect(Rank 5)" }
+local shout = "Battle Shout(Rank 7)"
+eq(castLine(nil, nil, nil), nil, "cast line: nothing")
+eq(castLine("Mark of the Wild", nil, nil), "/cast [@target,help,nodead] Mark of the Wild",
+    "cast line: target only")
+eq(castLine("Mark of the Wild", you, nil),
+    "/cast [@target,help,nodead] Mark of the Wild; [@player] Power Word: Fortitude(Rank 6)",
+    "cast line: target, then you")
+eq(castLine(nil, raid3, nil), "/cast [@raid3] Arcane Intellect(Rank 5)", "cast line: the group's")
+eq(castLine(nil, nil, shout), "/cast [combat,@player] Battle Shout(Rank 7)",
+    "cast line: nothing for you out of combat: your fight buff in combat")
+eq(castLine("Power Word: Fortitude", nil, "Inner Fire(Rank 6)"),
+    "/cast [@target,help,nodead] Power Word: Fortitude; [combat,@player] Inner Fire(Rank 6)",
+    "cast line: a friendly target first, your fight buff in combat without one")
+eq(castLine(nil, you, shout), "/cast [@player] Power Word: Fortitude(Rank 6)",
+    "cast line: a fallback wins over the fight buff")
+
+-- Data/Buffs.lua: a buff cast in combat is your own
+ns.Data = nil
+T.load("Data/Buffs", ns)
+local fightBuffs = {}
+for class, list in pairs(ns.Data.smartBuffs) do
+    for _, entry in ipairs(list) do
+        if entry.combat then
+            eq(entry.who, "self", "fight buff is yours: " .. entry.name)
+            fightBuffs[class] = entry.name
+        end
+    end
+end
+eq(fightBuffs.WARRIOR, "Battle Shout", "fight buff: Battle Shout")
+eq(fightBuffs.SHAMAN, "Lightning Shield", "fight buff: Lightning Shield")
+eq(fightBuffs.PRIEST, "Inner Fire", "fight buff: Inner Fire")

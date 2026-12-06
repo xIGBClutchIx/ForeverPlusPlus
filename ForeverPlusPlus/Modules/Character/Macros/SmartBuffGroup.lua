@@ -1,12 +1,12 @@
 -- Macros' Smart Buff with Buff Your Group on: whom in the group the macro buffs next, and whether
 -- with a buff's group version (Prayer of Fortitude, Gift of the Wild, a Greater Blessing). And,
--- with or without the group, who a buff only worth casting on a tank (Thorns) goes on, and whether
--- a targeted NPC or pet is buffed at all. Only the
+-- with or without the group, who a buff only worth casting on a tank (Thorns) goes on, whether
+-- a targeted NPC or pet is buffed at all, and the macro's /cast line. Only the
 -- rules, with no frames and no calls to the game, so the offline tests run them; SmartBuff.lua
 -- reads the group and hands them here.
 local _, ns = ...
 
-local ipairs = ipairs
+local ipairs, format, concat = ipairs, string.format, table.concat
 
 local internal = ns.modules.Macros.internal
 
@@ -44,6 +44,27 @@ end
 
 -- The members a group version of `entry` reaches from `member`: everyone, or those of their class.
 -- Nil when it can't be told (a class that couldn't be read).
+---The macro's /cast line: the target's buff on a friendly target, else the fallback's on its unit.
+---With no fallback, your buff that drops in a fight (Data/Buffs.lua's `combat`) is cast on you in
+---combat: the macro can't be rewritten there and auras can't be read, so a press in combat recasts
+---it whether it's still up or not. Out of combat it's left out, since you have it. Nil with nothing.
+---@param target string|nil the target's cast
+---@param fallback table|nil { unit, cast }
+---@param combat string|nil your buff that drops in a fight, its cast
+---@return string|nil
+function internal.CastLine(target, fallback, combat)
+    local clauses = {}
+    if target then
+        clauses[#clauses + 1] = "[@target,help,nodead] " .. target
+    end
+    if fallback then
+        clauses[#clauses + 1] = format("[@%s] %s", fallback.unit, fallback.cast)
+    elseif combat then
+        clauses[#clauses + 1] = "[combat,@player] " .. combat
+    end
+    return #clauses > 0 and "/cast " .. concat(clauses, "; ") or nil
+end
+
 local function reachKey(entry, member)
     if entry.reach == "class" then
         return member.class

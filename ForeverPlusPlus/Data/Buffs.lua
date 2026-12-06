@@ -22,6 +22,11 @@ ns.Data = ns.Data or {}
 --     or you with none. A friendly target you chose gets it either way. Only Thorns, which
 --     does nothing unless its wearer is struck in melee. The other buffs here help everyone of
 --     their `who`.
+--   combat: yours, and it runs out in a fight, so the macro casts it on you in combat when it has
+--     nothing else for you (it can't be rewritten there, nor auras read). From the client's tables
+--     (wago.tools, build 1.60.1.71139: SpellMisc's duration, SpellAuraOptions' charges): Battle
+--     Shout lasts 3 minutes, and Lightning Shield (3 charges) and Inner Fire (20) are used up by
+--     hits. The armors and Trueshot Aura last 30 minutes, and Omen of Clarity has no end.
 ns.Data.smartBuffs = {
     PALADIN = {
         -- Kings first: 10% of every stat beats Might or Wisdom once it's learned.
@@ -35,7 +40,7 @@ ns.Data.smartBuffs = {
     PRIEST = {
         { id = 1243, name = "Power Word: Fortitude", who = "any", stronger = { 21562 }, reach = "all" },
         { id = 14752, name = "Divine Spirit", who = "mana", stronger = { 27681 }, reach = "all" },
-        { id = 588, name = "Inner Fire", who = "self" },
+        { id = 588, name = "Inner Fire", who = "self", combat = true },
     },
     MAGE = {
         { id = 1459, name = "Arcane Intellect", who = "mana", stronger = { 23028 }, reach = "all" },
@@ -51,8 +56,8 @@ ns.Data.smartBuffs = {
         { id = 706, name = "Demon Armor", who = "self", group = "armor" },
         { id = 687, name = "Demon Skin", who = "self", group = "armor" },
     },
-    SHAMAN = { { id = 324, name = "Lightning Shield", who = "self" } },
-    WARRIOR = { { id = 6673, name = "Battle Shout", who = "self" } },
+    SHAMAN = { { id = 324, name = "Lightning Shield", who = "self", combat = true } },
+    WARRIOR = { { id = 6673, name = "Battle Shout", who = "self", combat = true } },
     HUNTER = { { id = 19506, name = "Trueshot Aura", who = "self" } },
 }
 

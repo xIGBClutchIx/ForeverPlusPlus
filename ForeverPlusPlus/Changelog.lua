@@ -492,6 +492,11 @@ ns.changelog = {
                     .. "with the game's own key, its checkbox, or the Friendly NPC Nameplates toggle "
                     .. "stays that way after a reload or the next login. They were turned back on at "
                     .. "every login. Turning a part off puts back your latest choice." },
+                { L.SMARTMACROS_TITLE, "Smart Buff recasts Battle Shout, Lightning Shield, or Inner "
+                    .. "Fire when it runs out in combat. With it up as the fight began, the macro held "
+                    .. "nothing for you and a press did nothing until combat ended; now a press in "
+                    .. "combat casts it on you whenever the macro has nothing else for you, still up or "
+                    .. "not, since no macro can tell." },
             } },
         },
     },

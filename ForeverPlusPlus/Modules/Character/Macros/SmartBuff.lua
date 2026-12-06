@@ -19,6 +19,11 @@
 -- macro last held, and when that's the wrong buff for them, the buttons show a warning and the
 -- game's red error text says so. The same for an NPC targeted there while the macro holds a buff
 -- for your last target: no macro condition tells a player from an NPC, so it gets that buff.
+-- A buff of yours that drops in a fight (Battle Shout, Lightning Shield, Inner Fire: Data/Buffs.lua's
+-- `combat`) would otherwise be lost there whenever you had it as the fight began, since the macro
+-- then held nothing for you. So with nothing else for you, the macro casts it on you in combat
+-- (`[combat,@player]`): a press there recasts it, still up or not, since no macro condition reads
+-- an aura.
 --
 -- With Buff Your Group on, the macro's fallback isn't only you: it's whoever in your party or raid
 -- SmartBuffGroup.lua picks, you first, among those alive, in sight, and in range of the buff, whose
@@ -264,7 +269,8 @@ local playerClass
 local ranks -- spell name -> its known ranks (Lib/Spellbook.lua), or nil until read
 local incomplete = false
 -- What the macro holds: { target = the target's single cast or false, self = the fallback's cast
--- or false, selfUnit = whom the fallback buffs }.
+-- or false, selfUnit = whom the fallback buffs, combat = your buff cast in combat with no fallback,
+-- or false }.
 local written
 local lastBody -- the text refresh last wrote, so our own edit's UPDATE_MACROS is let pass
 local checkTimer = Frames.Timer(module)
@@ -802,20 +808,32 @@ local function iconSpell()
     return nil
 end
 
+-- Your buff that drops in a fight (Data/Buffs.lua's `combat`), for the macro to cast in combat:
+-- its cast and its name, or nil when you don't know it.
+local function combatBuff()
+    for _, entry in ipairs(BUFFS[playerClass] or {}) do
+        local name = entry.combat and spellName(entry)
+        local cast = name and castText(name, "player")
+        if cast then
+            return cast, name
+        end
+    end
+    return nil
+end
+
 -- The macro: the target's buff on a friendly target that can get one, else the fallback's (yours
--- on you, or with Buff Your Group one of the group's). Each press clicks our button first, which
--- says on screen why it can't buff them.
-local function body(target, fallback)
+-- on you, or with Buff Your Group one of the group's), else in combat your buff that drops in a
+-- fight (`combat`, with `combatName` its icon). Each press clicks our button first, which says on
+-- screen why it can't buff them.
+local function body(target, fallback, combat, combatName)
     local click = "\n/click " .. BUTTON_NAME
-    if target then
-        return format("#showtooltip%s\n/cast [@target,help,nodead] %s%s", click, target,
-            fallback and format("; [@%s] %s", fallback.unit, fallback.cast) or "")
+    local line = internal.CastLine(target, fallback, combat)
+    if target or fallback then
+        return format("#showtooltip%s\n%s", click, line)
     end
-    if fallback then
-        return format("#showtooltip%s\n/cast [@%s] %s", click, fallback.unit, fallback.cast)
-    end
-    local icon = iconSpell()
+    local icon = combatName or iconSpell()
     return (icon and format("#showtooltip %s", icon) or "#showtooltip") .. click
+        .. (line and "\n" .. line or "")
 end
 
 -- Says on screen why the macro can't buff your target (or you), when it's pressed.
@@ -823,9 +841,10 @@ local function explain()
     if not module.enabled then
         return
     end
-    local own = written and written.self
+    -- In combat with nothing else for you, the macro casts your buff that drops in a fight.
+    local own = written and (written.self or InCombatLockdown() and written.combat)
     -- The fallback buffs someone in your group, not you: the messages say so.
-    local group = own and written.selfUnit ~= "player"
+    local group = written and written.self and written.selfUnit ~= "player"
     -- Only a friendly, living target is someone to buff. An enemy, a dead one, or none: the macro
     -- buffs you, so it says something only when you have everything.
     if givesOthers() and friendlyTarget() then
@@ -1152,7 +1171,7 @@ local function checkInCombat()
         state = "stale"
         Frames.ErrorMessage(L.MACROS_SMARTBUFF_STALE)
     end
-    if not state and not written.target and not written.self then
+    if not state and not written.target and not written.self and not written.combat then
         state = "none"
     end
     internal.Mark(NAME, state)
@@ -1207,11 +1226,15 @@ function refresh(targetChanged)
     else
         rangeTimer:Cancel()
     end
-    local text = body(targetChoice and targetChoice.cast, fallback)
+    local combat, combatName
+    if not fallback then
+        combat, combatName = combatBuff()
+    end
+    local text = body(targetChoice and targetChoice.cast, fallback, combat, combatName)
     if internal.Write(NAME, text) then
         lastBody = text
         written = { target = target or false, self = fallback and fallback.cast or false,
-            selfUnit = fallback and fallback.unit }
+            selfUnit = fallback and fallback.unit, combat = combat or false }
         internal.Mark(NAME, not (target or fallback) and "none" or nil)
     end
     -- The Reminder Button: the same, unless a right click hid that buff. Then the next one the
@@ -1288,6 +1311,14 @@ local function onTarget()
         refresh(true) -- the warning has to come with the target, not after a wait
     else
         queue()
+    end
+end
+
+-- A fight begins: a macro with nothing for you out of combat casts your buff that drops in a fight
+-- now, so its buttons lose the red X until combat ends and the macro is written again.
+local function onCombat()
+    if written and written.combat then
+        internal.Mark(NAME, nil)
     end
 end
 
@@ -1463,6 +1494,7 @@ function module:OnEnable()
     self:On("PLAYER_LEVEL_UP", onSpells)
     self:On("SPELL_DATA_LOAD_RESULT", onLoaded)
     self:On("PLAYER_REGEN_ENABLED", queue)
+    self:On("PLAYER_REGEN_DISABLED", onCombat)
     self:On("UPDATE_MACROS", onMacros)
     -- The key on the Reminder Button: rebound, or the macro moved to another action button.
     self:On("UPDATE_BINDINGS", keyChanged)
