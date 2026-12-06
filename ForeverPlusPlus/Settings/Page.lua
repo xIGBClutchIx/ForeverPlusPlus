@@ -980,7 +980,8 @@ function S.NewPage(frame, formName)
             end)
         end
         -- The page's previews: its own, then each part's that is on another stage (a stage is one
-        -- frame, so the page shows each once). They share the one place, the page's own, with a
+        -- frame, so the page shows each once; a `frame` stage's sample is each part's own:
+        -- Previews.SampleOf). They share the one place, the page's own, with a
         -- tab each over it where there's more than one, and the one picked shows (for the
         -- session). Under each part's band they made a page of boxes.
         local previews, shelves = {}, {}
@@ -996,10 +997,10 @@ function S.NewPage(frame, formName)
             -- its title comes from the model's parts).
             previews[1] = { label = ns.Previews.TabOf(module)
                 or (owner ~= module and names[owner.key] or module.title or name),
-                stage = ns.Previews.StageOf(module) }
+                stage = ns.Previews.SampleOf(module) }
             local staged = { [previews[1].stage] = true }
             for _, key in ipairs(ns.Previews.Parts(module)) do
-                local stage = ns.Previews.StageOf(module, key)
+                local stage = ns.Previews.SampleOf(module, key)
                 if stage and not staged[stage] then
                     staged[stage] = true
                     previews[#previews + 1] = { part = key, stage = stage,
@@ -1033,7 +1034,7 @@ function S.NewPage(frame, formName)
         ---Shows the preview a part draws on, where the page has more than one: its own, or the
         ---one on the stage it paints.
         function view.ShowPreview(partKey)
-            local stage = ns.Previews.Has(module, partKey) and ns.Previews.StageOf(module, partKey)
+            local stage = ns.Previews.SampleOf(module, partKey)
             for at, each in ipairs(previews) do
                 if each.part == partKey or (stage and each.stage == stage) then
                     showPreview(at)

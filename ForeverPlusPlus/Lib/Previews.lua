@@ -142,6 +142,24 @@ function Previews.StageOf(module, part)
     return declared and declared.stage or nil
 end
 
+---What a page shows once for a module's preview (or its part's), or nil with none: its stage's
+---name, since a stage is one frame that every module and part on it paints, but for a stage whose
+---sample is its owner's alone (`def.own`: the `frame` stage, a frame each module or part builds
+---itself), that owner's, so two parts' frames each get a place (Loot Log's and Loot Rolls').
+---@param module table
+---@param part? string a part's key
+---@return string?
+function Previews.SampleOf(module, part)
+    local owner, declared = Previews.Of(module, part)
+    if not declared then
+        return nil
+    end
+    if not stages[declared.stage].def.own then
+        return declared.stage
+    end
+    return declared.stage .. ":" .. (owner ~= module and owner.key or "")
+end
+
 ---The name of a module's preview (or its part's), for its tab on a page with more than one: what
 ---the sample is, never the part that draws on it, since others do too. The preview's own
 ---(`preview.tab`: a quest giver's list on the `window` stage), else its stage's (`def.tab`: the

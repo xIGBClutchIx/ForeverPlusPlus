@@ -517,3 +517,21 @@ do
     end
     eq(table.concat(on, ", "), "", "crossings: no arrow stands on another icon of its map")
 end
+
+-- A page lists each preview it can show once (Previews.SampleOf): a stage the modules share is
+-- one, but each `frame` stage sample is its own part's, so Loot Log's doesn't hide Loot Rolls',
+-- nor Bag Slot Counter's Delete Junk for Loot's.
+do
+    local P, ok = ns.Previews, T.ok
+    for _, case in ipairs({ { "Loot", "lootLog", "lootRolls" }, { "Bags", "bagSlotCounter", "junkDelete" } }) do
+        local module, first, second = ns.modules[case[1]], case[2], case[3]
+        eq(P.StageOf(module, second), "frame", "previews: " .. second .. " is on the frame stage")
+        eq(P.SampleOf(module), P.SampleOf(module, first), "previews: " .. case[1] .. "'s page shows " .. first .. "'s first")
+        ok(P.SampleOf(module, first) ~= P.SampleOf(module, second),
+            "previews: " .. case[1] .. "'s page has a place for " .. second .. "'s preview too")
+    end
+    local plates = ns.modules.Nameplates
+    eq(P.SampleOf(plates, "colors"), "nameplate", "previews: a shared stage is its name")
+    eq(P.SampleOf(plates, "colors"), P.SampleOf(plates, "highlight"), "previews: two parts on a shared stage are one")
+    eq(P.SampleOf(plates, "nosuchpart"), nil, "previews: a part with no preview has none")
+end
