@@ -271,6 +271,13 @@ L.ITEMCOUNT_SEPARATOR = "  " -- between the bag and bank counts
 L.ITEMCOUNT_ICON_COUNT = "%s %d" -- bag or bank icon, count
 L.ITEMCOUNT_IN_BAGS = "%d in bags" -- count
 L.ITEMCOUNT_IN_BANK = "%d in bank" -- count
+L.ITEMCOUNT_OTHERS = "Count Other Characters"
+L.ITEMCOUNT_OTHERS_DESC = "Add a line for each of your other characters on this realm that has the item, with "
+    .. "what's in their bags and bank."
+L.ITEMCOUNT_OTHERS_NOTICE = "A character shows once it has logged in with this on, and its bank once it opens the bank."
+L.ITEMCOUNT_OTHERS_NOTICE_DESC = "To forget a character you deleted, right-click it in the list of characters on "
+    .. "the Profiles page."
+L.ITEMCOUNT_MORE = { "%d more character", "%d more characters" } -- after the characters' lines, the ones not named
 
 -- EasyDelete
 L.EASYDELETE_TITLE = "Easy Delete"

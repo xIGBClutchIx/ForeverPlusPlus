@@ -272,6 +272,14 @@ L.ITEMCOUNT_SEPARATOR = "  " -- between the bag and bank counts
 L.ITEMCOUNT_ICON_COUNT = "%s %d" -- bag or bank icon, count
 L.ITEMCOUNT_IN_BAGS = "%d in Taschen" -- count
 L.ITEMCOUNT_IN_BANK = "%d in der Bank" -- count
+L.ITEMCOUNT_OTHERS = "Andere Charaktere mitzählen"
+L.ITEMCOUNT_OTHERS_DESC = "Fügt für jeden Eurer anderen Charaktere auf diesem Realm, der den Gegenstand hat, "
+    .. "eine Zeile mit dem Inhalt seiner Taschen und seiner Bank hinzu."
+L.ITEMCOUNT_OTHERS_NOTICE = "Ein Charakter erscheint, sobald er sich mit dieser Option eingeloggt hat, seine "
+    .. "Bank, sobald er sie öffnet."
+L.ITEMCOUNT_OTHERS_NOTICE_DESC = "Um einen gelöschten Charakter zu vergessen, klickt ihn in der Liste der "
+    .. "Charaktere auf der Seite Profile mit der rechten Maustaste an."
+L.ITEMCOUNT_MORE = { "%d weiterer Charakter", "%d weitere Charaktere" } -- after the characters' lines, the ones not named
 
 -- EasyDelete
 L.EASYDELETE_TITLE = "Einfaches Löschen"

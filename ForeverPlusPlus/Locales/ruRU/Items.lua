@@ -265,6 +265,14 @@ L.ITEMCOUNT_SEPARATOR = "  " -- between the bag and bank counts
 L.ITEMCOUNT_ICON_COUNT = "%s %d" -- bag or bank icon, count
 L.ITEMCOUNT_IN_BAGS = "в сумках: %d" -- count
 L.ITEMCOUNT_IN_BANK = "в банке: %d" -- count
+L.ITEMCOUNT_OTHERS = "Учитывать других персонажей"
+L.ITEMCOUNT_OTHERS_DESC = "Добавлять строку для каждого из ваших других персонажей в этом игровом мире, у "
+    .. "которого есть этот предмет, с тем, что лежит в его сумках и банке."
+L.ITEMCOUNT_OTHERS_NOTICE = "Персонаж появится, когда войдёт в игру с этим параметром, а его банк — когда "
+    .. "откроет банк."
+L.ITEMCOUNT_OTHERS_NOTICE_DESC = "Чтобы забыть удалённого персонажа, щелкните его правой кнопкой мыши в списке "
+    .. "персонажей на странице «Профили»."
+L.ITEMCOUNT_MORE = { "ещё %d персонаж", "ещё %d персонажа", "ещё %d персонажей" } -- after the characters' lines, the ones not named
 
 -- EasyDelete
 L.EASYDELETE_TITLE = "Быстрое удаление"

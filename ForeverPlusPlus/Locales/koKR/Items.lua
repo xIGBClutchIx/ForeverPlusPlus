@@ -250,6 +250,13 @@ L.ITEMCOUNT_SEPARATOR = "  " -- between the bag and bank counts
 L.ITEMCOUNT_ICON_COUNT = "%s %d" -- bag or bank icon, count
 L.ITEMCOUNT_IN_BAGS = "가방 %d" -- count
 L.ITEMCOUNT_IN_BANK = "은행 %d" -- count
+L.ITEMCOUNT_OTHERS = "다른 캐릭터 포함"
+L.ITEMCOUNT_OTHERS_DESC = "이 서버에서 아이템을 가진 다른 캐릭터마다 한 줄씩, 가방과 은행에 있는 개수를 "
+    .. "추가합니다."
+L.ITEMCOUNT_OTHERS_NOTICE = "캐릭터는 이 옵션을 켠 채로 한 번 접속해야 표시되고, 은행은 은행을 열어야 표시됩니다."
+L.ITEMCOUNT_OTHERS_NOTICE_DESC = "삭제한 캐릭터를 잊으려면 프로필 페이지의 캐릭터 목록에서 그 캐릭터를 오른쪽 "
+    .. "클릭하십시오."
+L.ITEMCOUNT_MORE = { "캐릭터 %d명 더" } -- after the characters' lines, the ones not named
 
 -- EasyDelete
 L.EASYDELETE_TITLE = "간편 삭제"

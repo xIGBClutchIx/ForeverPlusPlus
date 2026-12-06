@@ -278,6 +278,12 @@ ns.changelog = {
                     .. "Defaults, for players whose UI replacement such as ElvUI already does some "
                     .. "of the same things. Cancel keeps Recommended Defaults, and updating from an "
                     .. "older version asks nothing." },
+                { L.ITEMTOOLTIPS_TITLE, "Item Count's Count Other Characters, off by default, adds a "
+                    .. "line for each of your other characters on this realm that has the item, its "
+                    .. "name in its class's color, with what's in its bags and bank, as Syndicator's "
+                    .. "tooltip did. A character shows once it has logged in with the option on, and "
+                    .. "its bank once it has opened the bank. Mail and auctions aren't counted. Forget "
+                    .. "a deleted character by right-clicking it on the Profiles page." },
                 "For addon authors: the public API knows a module's parts. IsPartEnabled says "
                     .. "whether one is working, GetModuleInfo lists a module's parts and says which "
                     .. "part each option belongs to, and the PART_TOGGLED callback tells when one "

@@ -225,6 +225,11 @@ L.ITEMCOUNT_SEPARATOR = "  " -- between the bag and bank counts
 L.ITEMCOUNT_ICON_COUNT = "%s %d" -- bag or bank icon, count
 L.ITEMCOUNT_IN_BAGS = "背包%d" -- count
 L.ITEMCOUNT_IN_BANK = "銀行%d" -- count
+L.ITEMCOUNT_OTHERS = "計算其他角色"
+L.ITEMCOUNT_OTHERS_DESC = "為此伺服器上擁有該物品的每個其他角色各加一行，顯示其背包和銀行中的數量。"
+L.ITEMCOUNT_OTHERS_NOTICE = "角色開啟此項後登入一次才會顯示，其銀行在開啟銀行後顯示。"
+L.ITEMCOUNT_OTHERS_NOTICE_DESC = "要忘記已刪除的角色，請在設定檔頁面的角色清單中右鍵點擊它。"
+L.ITEMCOUNT_MORE = { "還有%d個角色" } -- after the characters' lines, the ones not named
 
 -- EasyDelete
 L.EASYDELETE_TITLE = "輕鬆刪除"
