@@ -63,6 +63,10 @@ ns.changelog = {
                     .. "the vendor's price to compare) and says what you receive after the auction "
                     .. "house's cut. The price's age sits beside the unit price. Auction House Cut and "
                     .. "Vendor Price are options, both on." },
+                { L.QUICKPOST_TITLE, "Shift click Post to post only some of an item: a popup like the "
+                    .. "game's stack split takes how many, with the total price and the deposit for that "
+                    .. "many, and Okay posts them. A plain click still posts all of a trade good, or one "
+                    .. "piece of gear." },
                 { L.CHATWINDOW_TITLE, "Chat Toggle, a new part, off by default, adds a button under the "
                     .. "chat buttons, and a key in Key Bindings, that hides the chat windows, their tabs, "
                     .. "and the buttons beside them, and shows them again. The chat shows while you type, "

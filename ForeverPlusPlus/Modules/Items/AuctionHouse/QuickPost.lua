@@ -26,6 +26,15 @@
 -- listed, one search each (Lib/AuctionSearch.lua). A checked price is used in either mode while
 -- it's fresh (CHECK_AGE). The panel is the one beside the auction house our modules share
 -- (Lib/AuctionPanel.lua), as one view of it.
+--
+-- A plain click on Post posts all of a commodity, or one of anything else. A Shift click (the
+-- game's split stack click, as on a stack in the bags) opens Post Some, to post only as many as
+-- are typed there, from one to what the game says can go up; its Okay posts them from that
+-- click. It remembers nothing: it opens at what a plain click would post. It's a frame of ours in
+-- the art of Blizzard's stack split, as Vendors' Bulk Buy's: setting the amount on Blizzard's own
+-- would taint its Okay, and none of Blizzard's popups is shown, which the controller interface's
+-- focus would take tainted (Lib/Confirm.lua). Its Shift click needs a keyboard, so with a
+-- controller it's limited, as hiding is. The amounts' rules are PostAmount.lua's.
 local _, ns = ...
 
 local L = ns.L
@@ -38,6 +47,8 @@ local GetMoney, GameTooltip = GetMoney, GameTooltip
 local Enum, GREEN_FONT_COLOR, RED_FONT_COLOR = Enum, GREEN_FONT_COLOR, RED_FONT_COLOR
 
 local Prices, AuctionPanel, AuctionSearch = ns.Prices, ns.AuctionPanel, ns.AuctionSearch
+local Amounts = ns.modules.AuctionHouse.internal.postAmount
+local CreateFrame, IsModifiedClick, OKAY, CANCEL, tostring = CreateFrame, IsModifiedClick, OKAY, CANCEL, tostring
 
 local ADDON = "Blizzard_AuctionHouseUI"
 local POPUP = "AUCTION_HOUSE_POST_WARNING" -- Blizzard's popup for a post the game wants confirmed
@@ -105,7 +116,7 @@ module.notice = {
         end,
     },
     { text = L.QUICKPOST_LIMITS, description = L.QUICKPOST_LIMITS_DESC },
-    ns.Gamepad.LimitedNotice(), -- hiding an item is a right click
+    ns.Gamepad.LimitedNotice(), -- hiding an item is a right click, posting some a Shift click
 }
 
 -- Checked prices -------------------------------------------------------------------------------
@@ -154,19 +165,23 @@ local function newLocation(bag, slot)
     return _G.ItemLocation:CreateFromBagAndSlot(bag, slot)
 end
 
--- How many a click on the row posts: every one of a commodity, which the house lists together, as
--- far as the game says can go up; one of anything else, one auction a click.
-local function postQuantity(entry)
-    if not entry.commodity then
-        return 1
-    end
+-- How many of the row's item the game says can go up from its slot, or nil when it doesn't say.
+local function availableCount(entry)
     local location = newLocation(entry.bag, entry.slot)
-    local available = location:IsValid() and C_AuctionHouse.GetAvailablePostCount
-        and C_AuctionHouse.GetAvailablePostCount(location)
-    if available and available > 0 then
-        return min(entry.count, available)
-    end
-    return entry.count
+    return location:IsValid() and C_AuctionHouse.GetAvailablePostCount
+        and C_AuctionHouse.GetAvailablePostCount(location) or nil
+end
+
+-- How many a plain click on Post posts: every one of a commodity, which the house lists together,
+-- as far as the game says can go up; one of anything else, one auction a click.
+local function postQuantity(entry)
+    return Amounts.PlainAmount(entry.commodity, entry.count, entry.commodity and availableCount(entry) or nil)
+end
+
+-- The most Post Some can post: as many as the game says can go up from the slot. Of anything but a
+-- commodity, each is an auction of its own.
+local function mostQuantity(entry)
+    return Amounts.Most(entry.commodity, entry.count, availableCount(entry))
 end
 
 local function deposit(entry, quantity)
@@ -305,8 +320,9 @@ local function sellTabPending()
 end
 
 -- Why a post can't go now, or nil when it can: one post at a time, only while the auction house's
--- message throttle is ready (Blizzard's own Post button waits the same way), and with the deposit.
-local function blocked(entry)
+-- message throttle is ready (Blizzard's own Post button waits the same way), and with the deposit
+-- for `quantity` (a plain click's by default).
+local function blocked(entry, quantity)
     local popupUp = _G.StaticPopup_FindVisible and _G.StaticPopup_FindVisible(POPUP)
     local multisell = _G.AuctionHouseMultisellProgressFrame
     if busy or pending or popupUp or (multisell and multisell:IsShown())
@@ -316,7 +332,7 @@ local function blocked(entry)
     if sellTabPending() then
         return L.QUICKPOST_SELL_TAB
     end
-    local cost = deposit(entry, postQuantity(entry))
+    local cost = deposit(entry, quantity or postQuantity(entry))
     if cost and GetMoney() < cost then
         return L.QUICKPOST_NO_DEPOSIT
     end
@@ -326,11 +342,20 @@ end
 local queueRefresh
 local queueCheck
 
--- Posts the row's item at the row's price, from the click on its Post button. The slot is read
--- again first: the bags can change between drawing the list and the click. With Check Price
--- First, a price that's no longer fresh is checked instead.
-local function post(entry)
-    if not (open and entry) or blocked(entry) then
+-- Posts the row's item at the row's price, from the click on its Post button, or Post Some's Okay
+-- with `amount`, held to what can go up now. The slot is read again first: the bags can change
+-- between drawing the list and the click. With Check Price First, a price that's no longer fresh
+-- is checked instead.
+---@param entry table
+---@param amount? number
+local function post(entry, amount)
+    if amount then
+        amount = Amounts.Amount(amount, entry and mostQuantity(entry) or 0)
+        if not amount then
+            return
+        end
+    end
+    if not (open and entry) or blocked(entry, amount) then
         return
     end
     if needsCheck(entry) then
@@ -346,7 +371,7 @@ local function post(entry)
     if not C_AuctionHouse.IsSellItemValid(location, true) then -- true: the game says why
         return
     end
-    local quantity = postQuantity(entry)
+    local quantity = amount or postQuantity(entry)
     local args, needsConfirm
     if entry.commodity then
         args = { location, duration(), quantity, entry.price }
@@ -505,21 +530,12 @@ local function addLine(label, value)
     GameTooltip:AddDoubleLine(label, value, 1, 1, 1, 1, 1, 1)
 end
 
--- The Post button's tooltip: everything the click will do, before it's clicked.
-local function showPostTooltip(button)
-    local entry = button:GetParent().entry
-    if not entry then
-        return
-    end
-    GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
-    if entry.hidden then
-        GameTooltip:SetText(L.QUICKPOST_UNHIDE_MENU)
-        GameTooltip:Show()
-        return
-    end
+-- Everything a post of `quantity` will do, before it's clicked: the Post button's tooltip (a
+-- plain click's quantity), and Post Some's Okay's (`some`, the popup's).
+local function postTooltip(owner, entry, quantity, some)
+    GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
     GameTooltip:SetText(entry.link or entry.name)
     local db = module.db
-    local quantity = postQuantity(entry)
     local total = entry.price * quantity
     local now = time()
     local check = freshCheck(entry.itemID, now)
@@ -566,16 +582,237 @@ local function showPostTooltip(button)
     local reason
     if needsCheck(entry) then
         reason = listingsShown() and L.QUICKPOST_CHECK_LISTINGS
-        if not (reason or queued(entry.itemID)) then
+        if not (reason or queued(entry.itemID) or some) then
             GameTooltip:AddLine(L.QUICKPOST_HINT_CHECK, GREEN_FONT_COLOR:GetRGB())
         end
     else
-        reason = blocked(entry)
+        reason = blocked(entry, quantity)
+        if not (reason or some) and mostQuantity(entry) > 1 then
+            GameTooltip:AddLine(L.QUICKPOST_HINT_SOME, GREEN_FONT_COLOR:GetRGB())
+        end
     end
     if reason then
         GameTooltip:AddLine(reason, RED_FONT_COLOR.r, RED_FONT_COLOR.g, RED_FONT_COLOR.b, true)
     end
     GameTooltip:Show()
+end
+
+local function showPostTooltip(button)
+    local entry = button:GetParent().entry
+    if not entry then
+        return
+    end
+    if entry.hidden then
+        GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+        GameTooltip:SetText(L.QUICKPOST_UNHIDE_MENU)
+        GameTooltip:Show()
+        return
+    end
+    postTooltip(button, entry, postQuantity(entry))
+end
+
+-- Post Some --------------------------------------------------------------------------------------
+
+local popup -- Post Some's frame, made the first time it opens
+local offer -- the entry Post Some is posting, while it's open
+local popupMost, popupAmount = 1, 1 -- the most it can post, and the amount it shows
+
+local function closePopup()
+    if popup then
+        popup:Hide()
+    end
+    offer = nil
+end
+
+-- What `amount` of the entry comes to on popup `p`: its total price, its deposit, the arrows, and
+-- whether Okay can post it.
+local function drawTotals(p, entry, amount)
+    popupAmount = amount
+    p.left:SetEnabled(amount > 1)
+    p.right:SetEnabled(amount < popupMost)
+    p.cost:SetText(ns.Money(entry.price * amount))
+    local cost = deposit(entry, amount)
+    p.deposit:SetText(cost and ns.Money(cost) or "")
+    p.depositLabel:SetShown(cost ~= nil)
+    p.okay:SetEnabled(not blocked(entry, amount))
+    if GameTooltip:IsOwned(p.okay) then
+        postTooltip(p.okay, entry, amount, true)
+    end
+end
+
+-- Shows `amount` in the box, held between one and the most, and what it comes to.
+local function setAmount(amount)
+    if not offer then
+        return
+    end
+    amount = Amounts.Amount(amount, popupMost) or 1
+    popup.box:SetText(tostring(amount))
+    popup.box:SetCursorPosition(#tostring(amount))
+    drawTotals(popup, offer, amount)
+end
+
+local function step(direction)
+    if offer then
+        setAmount(Amounts.Step(popupAmount, direction, popupMost))
+    end
+end
+
+-- Okay, or Enter in the box: posts what the box says, from that click or key press.
+local function acceptPopup()
+    if not offer then
+        return
+    end
+    local entry, amount = offer, Amounts.Amount(popup.box:GetText(), popupMost)
+    closePopup()
+    if amount then
+        post(entry, amount)
+    end
+end
+
+local function arrow(parent, side)
+    local button = CreateFrame("Button", nil, parent)
+    button:SetSize(16, 16)
+    local base = "Interface\\MoneyFrame\\Arrow-" .. side
+    button:SetNormalTexture(base .. "-Up")
+    button:SetPushedTexture(base .. "-Down")
+    button:SetDisabledTexture(base .. "-Disabled")
+    return button
+end
+
+local function popupButton(parent, text, onClick, tip)
+    local b = ns.Frames.Button(parent, text, 64, onClick)
+    b:SetHeight(24)
+    if tip then
+        b:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(tip, 1, 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        b:SetScript("OnLeave", GameTooltip_Hide)
+    end
+    return b
+end
+
+-- Blizzard's split popup, as Bulk Buy's (Blizzard_FrameXML/Camelot/StackSplitFrame.xml's art,
+-- stretched): the amount and its total price in the inset, the deposit under it, then Stack and
+-- Max, then Okay and Cancel.
+local wirePopup -- below: what the popup answers
+local function newPopup(parent)
+    local p = CreateFrame("Frame", nil, parent)
+    p:SetSize(172, 164)
+    p:SetFrameStrata("HIGH")
+    p:SetToplevel(true)
+    p:SetClampedToScreen(true)
+    p:EnableMouse(true)
+    p:EnableMouseWheel(true)
+    p:Hide()
+    local art = p:CreateTexture(nil, "BACKGROUND")
+    art:SetTexture("Interface\\MoneyFrame\\UI-MoneyFrame")
+    art:SetTexCoord(0, 0.671875, 0, 0.75)
+    art:SetAllPoints()
+
+    p.left = arrow(p, "Left")
+    p.left:SetPoint("RIGHT", p, "TOPLEFT", 27, -37)
+    p.right = arrow(p, "Right")
+    p.right:SetPoint("LEFT", p, "TOPLEFT", 150, -37)
+
+    local box = CreateFrame("EditBox", nil, p)
+    box:SetPoint("LEFT", p.left, "RIGHT", 4, 0)
+    box:SetPoint("RIGHT", p.right, "LEFT", -4, 0)
+    box:SetHeight(20)
+    box:SetFontObject("GameFontHighlight")
+    box:SetJustifyH("CENTER")
+    box:SetNumeric(true)
+    box:SetMaxLetters(5)
+    box:SetAutoFocus(false)
+    p.box = box
+
+    p.cost = p:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    p.cost:SetPoint("CENTER", p, "TOP", 0, -54)
+
+    -- The deposit, as a tooltip's label and value: the game's own words and its answer.
+    p.depositLabel = p:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+    p.depositLabel:SetPoint("LEFT", p, "TOPLEFT", 18, -82)
+    p.depositLabel:SetText(format(L.PRICE_INFO_LINE, L.QUICKPOST_DEPOSIT))
+    p.deposit = p:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    p.deposit:SetPoint("RIGHT", p, "TOPRIGHT", -18, -82)
+
+    local stackButton = popupButton(p, L.QUICKPOST_STACK, function()
+        if offer then
+            setAmount(Amounts.Stack(C_Item.GetItemMaxStackSizeByID and C_Item.GetItemMaxStackSizeByID(offer.itemID),
+                popupMost))
+        end
+    end, L.QUICKPOST_STACK_DESC)
+    stackButton:SetPoint("TOPRIGHT", p, "TOP", -3, -96)
+    local maxButton = popupButton(p, L.QUICKPOST_MAX, function()
+        setAmount(popupMost)
+    end, L.QUICKPOST_MAX_DESC)
+    maxButton:SetPoint("TOPLEFT", p, "TOP", 5, -96)
+    p.okay = popupButton(p, OKAY, acceptPopup)
+    p.okay:SetPoint("TOPRIGHT", p, "TOP", -3, -120)
+    local cancel = popupButton(p, CANCEL, closePopup)
+    cancel:SetPoint("TOPLEFT", p, "TOP", 5, -120)
+    wirePopup(p)
+    return p
+end
+
+-- What the popup answers: its arrows, the box, the wheel, Okay's tooltip, and closing.
+function wirePopup(p)
+    p.okay:SetMotionScriptsWhileDisabled(true) -- a greyed-out Okay still says why
+    p.okay:SetScript("OnEnter", function(self)
+        if offer then
+            postTooltip(self, offer, popupAmount, true)
+        end
+    end)
+    p.okay:SetScript("OnLeave", GameTooltip_Hide)
+    p.left:SetScript("OnClick", function()
+        step(-1)
+    end)
+    p.right:SetScript("OnClick", function()
+        step(1)
+    end)
+    local box = p.box
+    box:SetScript("OnEnterPressed", acceptPopup)
+    box:SetScript("OnEscapePressed", closePopup)
+    box:SetScript("OnEditFocusLost", function()
+        setAmount(box:GetText())
+    end)
+    box:SetScript("OnTextChanged", function(_, typed)
+        -- What the player types is held to the most as they type; an empty box waits for more.
+        local amount, held = Amounts.Amount(box:GetText(), popupMost)
+        if not (typed and offer) then
+            return
+        elseif amount and held then
+            setAmount(amount)
+        elseif amount then
+            drawTotals(p, offer, amount)
+        else
+            p.okay:SetEnabled(false)
+        end
+    end)
+    p:SetScript("OnMouseWheel", function(_, delta)
+        step(delta > 0 and 1 or -1)
+    end)
+    p:SetScript("OnHide", function()
+        offer = nil
+        box:ClearFocus()
+    end)
+end
+
+-- Opens Post Some over the row's Post button, at what a plain click would post, selected so
+-- typing replaces it.
+local function openPopup(button, entry, most)
+    if not popup then
+        popup = newPopup(panel)
+    end
+    offer = entry
+    popupMost = most
+    popup:ClearAllPoints()
+    popup:SetPoint("BOTTOMRIGHT", button, "TOPRIGHT", 0, 0)
+    popup:Show()
+    setAmount(postQuantity(entry))
+    popup.box:SetFocus()
+    popup.box:HighlightText()
 end
 
 local function onRowEnter(row)
@@ -625,10 +862,13 @@ local function onPostClick(button)
     if not entry then
         return
     end
+    closePopup()
     if entry.hidden then
         toggleHidden(entry)
     elseif needsCheck(entry) then
         queueCheck(entry, true)
+    elseif IsModifiedClick("SPLITSTACK") and not blocked(entry, 1) and mostQuantity(entry) > 1 then
+        openPopup(button, entry, mostQuantity(entry))
     else
         post(entry)
     end
@@ -702,6 +942,9 @@ function refreshButtons()
     if panel and open then
         parts.scrollBox:ForEachFrame(updatePostButton)
         updateRescan()
+        if offer then
+            setAmount(popupAmount)
+        end
     end
 end
 
@@ -883,6 +1126,7 @@ end
 
 -- Checks stop with the auction house; prices checked stay fresh for their two minutes.
 local function onClose()
+    closePopup()
     open, pending = false, nil
     stopChecks()
     AuctionSearch.Hold(OWNER, nil)

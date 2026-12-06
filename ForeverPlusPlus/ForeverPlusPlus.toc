@@ -228,6 +228,7 @@ Modules\Items\AuctionHouse\AuctionHouse.lua
 Modules\Items\AuctionHouse\AuctionPrices.lua
 Modules\Items\AuctionHouse\Scan.lua
 Modules\Items\AuctionHouse\AuctionTotals.lua
+Modules\Items\AuctionHouse\PostAmount.lua
 Modules\Items\AuctionHouse\QuickPost.lua
 Modules\Items\AuctionHouse\RecipeShopping.lua
 Modules\Items\AuctionHouse\Crates.lua
