@@ -250,8 +250,12 @@ ns.changelog = {
                     .. "after it in its chain give together. It's an estimate, and shows nothing at "
                     .. "the level cap. Thanks to xh43k for the idea." },
                 { L.WORLDMAP_TITLE, "Points of Interest's Gray Out Undiscovered, off by default, "
-                    .. "draws the flight masters you haven't discovered yet in gray. Thanks to xh43k "
-                    .. "for the idea." },
+                    .. "draws the flight masters you haven't discovered yet in gray. Which to Gray "
+                    .. "picks which: Undiscovered by the Game, the default, grays only the ones the "
+                    .. "game calls undiscovered, which on Forever is almost none, and All Not Yet "
+                    .. "Learned grays every one Forever++ hasn't seen you learn, so one you've learned "
+                    .. "stays gray until you open a flight master's map on its continent. Thanks to "
+                    .. "xh43k for the idea." },
                 { L.COMPATIBLEADDONS_TITLE, "A new module with everything Forever++ does with the "
                     .. "other addons you have in one place, a part for each addon, so you can turn "
                     .. "any of it off: the bag addons, DungeonJournal, OpenMap, Polestar, QuestieDB, "

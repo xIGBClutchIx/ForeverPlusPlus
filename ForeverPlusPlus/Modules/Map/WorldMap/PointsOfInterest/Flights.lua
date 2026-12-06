@@ -86,6 +86,20 @@ function internal.learned(point)
     end
 end
 
+-- Whether a flight master in this state (from learned) is drawn gray, with Gray Out Undiscovered.
+-- Which to Gray's "game", the default, grays only one the game calls undiscovered (asked for by
+-- xh43k, 2026-12-03), which on Forever is almost none, since its map list calls ones never visited
+-- discovered (docs/forever-api.md). "unlearned" grays every one not seen learned at a flight
+-- master too, so one learned before stays gray until a flight master's map on its continent is
+-- opened, which is what records the learned ones (rememberLearned).
+function internal.grayed(state)
+    local db = module.db
+    if not db.flightGray or state then
+        return false
+    end
+    return state == false or db.flightGrayWhich == "unlearned"
+end
+
 -- Flight points a flight master showed --------------------------------------------------------
 -- The data's flight points are the seed (build 70009). A flight master's map lists every flight
 -- point of the continent with its place, so each one seen is saved for the account by node ID:

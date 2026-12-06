@@ -1083,6 +1083,7 @@ option WorldMap.faction | dropdown "name" of off,name,line | part zoneInfo
 option WorldMap.fadeOpacity | slider 50 in 10..90 step 5
 option WorldMap.fishing | dropdown "known" of always,known,key,off | part zoneInfo
 option WorldMap.flightGray | checkbox false | part pointsOfInterest
+option WorldMap.flightGrayWhich | dropdown "game" of game,unlearned | part pointsOfInterest
 option WorldMap.flightMasters | checkbox true | part pointsOfInterest
 option WorldMap.flightMastersWorld | checkbox false | part pointsOfInterest
 option WorldMap.flightSize | slider 80 in 50..200 step 10 | part pointsOfInterest
