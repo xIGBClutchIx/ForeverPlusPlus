@@ -482,6 +482,11 @@ ns.changelog = {
                 { L.ERRORCATCHER_TITLE, "A blocked action blamed on Forever++ lists what Forever++ had "
                     .. "just called, such as Fast Loot taking loot, since the game gives no stack for "
                     .. "it." },
+                { L.MOVABLEWINDOWS_TITLE, "While the game opens the loot window at the mouse (Open "
+                    .. "Loot Window at Mouse, or the controller interface), it isn't dragged or put "
+                    .. "back where you left it, so it always opens at the cursor. A drag by accident "
+                    .. "kept it in that spot from then on. A spot saved before stays for when the "
+                    .. "window opens in its own place again." },
             } },
         },
     },

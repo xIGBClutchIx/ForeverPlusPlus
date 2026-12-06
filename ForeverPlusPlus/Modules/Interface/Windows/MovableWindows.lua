@@ -22,7 +22,7 @@ local InCombatLockdown, UIParent, GetMouseFoci = InCombatLockdown, UIParent, Get
 local GetCursorPosition, CreateFrame = GetCursorPosition, CreateFrame
 local GetPhysicalScreenSize, GameTooltip = GetPhysicalScreenSize, GameTooltip
 local TooltipDataProcessor, C_Timer, IsShiftKeyDown = TooltipDataProcessor, C_Timer, IsShiftKeyDown
-local tostring = tostring
+local tostring, C_CVar = tostring, C_CVar
 local _G = _G
 
 local L = ns.L
@@ -205,6 +205,22 @@ local function owned(name)
     local other = OWNED[name]
     return other and other() or false
 end
+
+-- Windows the game opens at the mouse, by name: while one does, it isn't dragged or put in a place
+-- of ours, so it opens at the cursor each time and a stray drag can't stick. A place saved here
+-- stays saved, for when it opens in its own place again. LootFrameMixin:Open puts the loot window
+-- under the mouse with Open Loot Window at Mouse (lootUnderMouse) or the controller interface
+-- (Blizzard_UIPanels_Game/Mainline/LootFrame.lua, `forever` branch, checked 2026-12-06).
+local AT_MOUSE = {
+    LootFrame = function()
+        return C_CVar and C_CVar.GetCVarBool("lootUnderMouse") or ns.Gamepad.On()
+    end,
+}
+
+local function atMouse(name)
+    local check = AT_MOUSE[name]
+    return check and check() and true or false
+end
 -- Windows that take turns in one place keep one place and size between them: window name -> the
 -- name it's kept under. Talking to an NPC, its greeting (GossipFrame) gives way to a quest's text
 -- (QuestFrame) and back as the player clicks through, in the panel manager's left slot, and both
@@ -322,7 +338,7 @@ local function place(frame)
         end
         frame:SetScale(baseScale[frame] * percent / 100)
     end
-    if p then
+    if p and not atMouse(nameOf[frame]) then
         if original[frame] == nil then
             original[frame] = ns.Frames.GetPoints(frame) -- Blizzard's, for a reset
         end
@@ -411,7 +427,7 @@ local function startDrag(frame, button)
         resetWindow(frame)
         return
     end
-    if button ~= "LeftButton" or not held(db.moveKey) then
+    if button ~= "LeftButton" or not held(db.moveKey) or atMouse(nameOf[frame]) then
         return
     end
     if db.area == "title" and not onTitle(frame) then
