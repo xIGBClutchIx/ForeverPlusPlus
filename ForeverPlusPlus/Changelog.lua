@@ -134,7 +134,7 @@ ns.changelog = {
                     .. "Warning, Flight Timer, Quest Item Button, Fishing, Smart Macros, Loot Log, "
                     .. "Loot Rolls, Minimap Button, Movable Framerate, Text Style, and Waypoints "
                     .. "show their own "
-                    .. "text, box, bar, arrow, or button, and Target Markers its ring, which follows your mouse. "
+                    .. "text, box, bar, arrow, marker, or button, and Target Markers its ring, which follows your mouse. "
                     .. "The preview stays at the top of the page while you scroll its options, "
                     .. "and a tall one (the quest tracker, a tooltip, the chat window, unit "
                     .. "frames, nameplates, the loot frames) sits beside the options in the "

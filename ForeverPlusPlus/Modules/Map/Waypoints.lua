@@ -539,9 +539,13 @@ local blizzardHidden = false
 local marker
 local markerAlpha, fadedAt, hiddenUntil = 0, nil, 0
 
-local function newMarker()
-    local f = CreateFrame("Frame", nil, UIParent)
-    f:SetFrameStrata("BACKGROUND") -- Blizzard's marker's: under every window, as a thing in the world
+-- The marker: the one over the spot, and a second on the module's page (`parent`), which keeps its
+-- page's strata.
+local function newMarker(parent)
+    local f = CreateFrame("Frame", nil, parent or UIParent)
+    if not parent then
+        f:SetFrameStrata("BACKGROUND") -- Blizzard's marker's: under every window, as a thing in the world
+    end
     f:SetSize(MARKER_SIZE, MARKER_SIZE)
     f.icon = f:CreateTexture(nil, "ARTWORK")
     f.icon:SetPoint("CENTER")
@@ -577,6 +581,12 @@ local function hideBlizzardMarker(hide)
             region:SetAlpha(hide and 0 or 1)
         end
     end
+end
+
+-- The marker's icon for what the game tracks (`kind`): SuperTrackedFrame's for it.
+local function setMarkerKind(f, kind)
+    f.kind = kind
+    f.icon:SetAtlas(kind and ICONS[kind] or DEFAULT_ICON, true)
 end
 
 local function hideMarker()
@@ -663,8 +673,7 @@ local function updateMarker(arrowShows)
         return true -- arrived: nothing shows, as the arrow shows nothing there
     end
     if kind ~= marker.kind then
-        marker.kind = kind
-        marker.icon:SetAtlas(kind and ICONS[kind] or DEFAULT_ICON, true)
+        setMarkerKind(marker, kind)
     end
     local clamped = ns.IsTrue(C_Navigation.WasClampedToScreen())
     if clamped then
@@ -1020,12 +1029,17 @@ end)
 -- The arrow on the module's page: a second one, made by the function that makes the real one,
 -- looking from side to side at a made-up quest that comes nearer, so the distance counts down,
 -- with Time to Arrive the time does too, and the quest's name is under it as the options say.
+-- Show As picks what shows, as on screen: the arrow, a second marker (made by newMarker, with
+-- the quest's icon) in its place with the distance under it, or the two side by side with the
+-- lines under the arrow alone. The real marker sits over the spot in the world; the page has no
+-- world, so its marker stands on the plain stage. A quest's marker has no note: that's a map pin's.
 local SAMPLE_FAR, SAMPLE_NEAR = 320, 20 -- yards it comes in from and starts again at
 local SAMPLE_SPEED = 7 -- yards a second: running
 local SAMPLE_TURN, SAMPLE_TURN_SECONDS = 0.8, 6 -- radians to each side, and seconds there and back
 local SAMPLE_BELOW = 34 -- room under the arrow for its two lines
+local SAMPLE_GAP = 16 -- between the arrow and the marker, with Arrow and Marker
 
-local sampleArrow
+local sampleArrow, sampleMarker
 local sampleYards, sampleSeconds -- what its distance line says now, so it's set only on a change
 
 local function drawSample()
@@ -1037,6 +1051,7 @@ local function drawSample()
     if rounded ~= sampleYards or seconds ~= sampleSeconds then
         sampleYards, sampleSeconds = rounded, seconds
         f.distance:SetText(distanceLine(yards, seconds))
+        sampleMarker.distance:SetText(distanceLine(yards, seconds))
     end
 end
 
@@ -1047,19 +1062,42 @@ module.preview = {
         local holder = CreateFrame("Frame", nil, parent)
         holder:SetSize(SIZE * 4, SIZE + SAMPLE_BELOW)
         sampleArrow = newFrame(holder)
-        sampleArrow:SetPoint("TOP")
         sampleArrow:EnableMouse(false) -- a click on the real one dismisses the waypoint
+        sampleMarker = newMarker(holder)
+        sampleMarker:SetAlpha(1)
+        setMarkerKind(sampleMarker, TRACKING.Quest)
         -- Ours, and only while the page shows it.
         holder:SetScript("OnUpdate", drawSample)
         return holder
     end,
     paint = function(stage)
-        local db, f = module.db, sampleArrow
-        stage.sample:SetScale(db.scale / 100)
-        f:SetShown(db.arrow)
-        ns.Fonts.Apply(f.distance, nil, nil, db.outline, db.smooth)
-        ns.Fonts.Apply(f.quest, nil, nil, db.outline, db.smooth)
+        local db, f, m = module.db, sampleArrow, sampleMarker
+        -- As update() shows them: the marker in the arrow's place, or with it; the arrow alone
+        -- where this client has no marker to give.
+        local world, both = worldStyle(), bothStyle()
+        local arrowScale, markerScale = db.scale / 100, db.markerScale / 100
+        f:SetShown(db.arrow and not world)
+        m:SetShown(world or both)
+        m.distance:SetShown(world) -- never twice: with the arrow, its lines are the arrow's
+        m.note:SetShown(false)
+        for _, text in ipairs({ f.distance, f.quest, m.distance, m.note }) do
+            ns.Fonts.Apply(text, nil, nil, db.outline, db.smooth)
+        end
         f.quest:SetText(db.quest and db.questName and L.WAYPOINTS_QUEST_NAME_SAMPLE or "")
+        -- Each at its own Scale, side by side with both; the holder as big as what shows.
+        f:SetScale(arrowScale)
+        m:SetScale(markerScale)
+        local arrowWidth = f:IsShown() and SIZE * 4 * arrowScale or 0
+        local markerWidth = m:IsShown() and MARKER_SIZE * markerScale or 0
+        local gap = (arrowWidth > 0 and markerWidth > 0) and SAMPLE_GAP or 0
+        local width = arrowWidth + gap + markerWidth
+        local height = math.max(f:IsShown() and (SIZE + SAMPLE_BELOW) * arrowScale or 0,
+            m:IsShown() and MARKER_SIZE * markerScale or 0)
+        stage.sample:SetSize(width > 0 and width or SIZE * 4, height > 0 and height or SIZE)
+        f:ClearAllPoints()
+        f:SetPoint("TOP", stage.sample, "TOPLEFT", arrowWidth / 2 / arrowScale, 0)
+        m:ClearAllPoints()
+        m:SetPoint("TOP", stage.sample, "TOPLEFT", (arrowWidth + gap + markerWidth / 2) / markerScale, 0)
         sampleYards, sampleSeconds = nil, nil
         drawSample()
     end,
