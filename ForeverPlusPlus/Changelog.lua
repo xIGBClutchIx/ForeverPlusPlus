@@ -302,6 +302,11 @@ ns.changelog = {
                 { L.CHANGELOG_SETTINGS, "A module with a page of its own has an arrow on its row in "
                     .. "the list while that page can open, so Console Variables, the CPU Profiler, and "
                     .. "Upgrade Arrows' stat weights (on Item Marks' row) are a click from their tab." },
+                { L.CHANGELOG_SETTINGS, "A preview follows the options in view. A part's preview sits "
+                    .. "under that part, so Vendors' Bulk Buy sample is with Bulk Buy and not over Auto "
+                    .. "Repair, and it stays at the top while you scroll only as long as its part is in "
+                    .. "view. In the window's side column, the preview of the part you're looking at "
+                    .. "shows, and none for a part without one." },
                 { L.VENDORS_TITLE, "Auto Repair, Auto Sell Junk, Bulk Buy, and Wide Vendor Window are "
                     .. "one module, Vendors, each a part of it with its own checkbox. What you had on "
                     .. "and how you had it set carries over." },

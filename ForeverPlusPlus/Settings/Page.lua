@@ -575,6 +575,9 @@ function S.NewPage(frame, formName)
         -- Not under a search's results: the module's page is hidden then, and placing its preview
         -- would show the preview's backing over them.
         local view = not searching and selected and views[selected]
+        if view and view.Follow then
+            view.Follow()
+        end
         if view and view.shelf then
             view.shelf.Place()
         end
@@ -985,8 +988,11 @@ function S.NewPage(frame, formName)
         -- tab each over it where there's more than one, and the one picked shows (for the
         -- session). Under each part's band they made a page of boxes.
         local previews, shelves = {}, {}
+        local own, anchor -- whether the first is the module's own; else the part it's of
         if preview then
             local owner = ns.Previews.Of(module)
+            own = owner == module
+            anchor = not own and owner.key or nil
             local names = {}
             for _, part in ipairs(Model.Parts(module)) do
                 names[part.key] = part.name
@@ -1013,6 +1019,9 @@ function S.NewPage(frame, formName)
             if views[selected] == view then
                 layoutStack(view)
                 content:SetHeight(view:GetHeight())
+                if view.Follow then
+                    view.Follow()
+                end
             end
         end
         local previewTabs
@@ -1084,17 +1093,31 @@ function S.NewPage(frame, formName)
             end
             view:HookScript("OnShow", function() holder:Show() end)
             view:HookScript("OnHide", function() holder:Hide() end)
-            view.updates[#view.updates + 1] = function()
-                holder:SetShown(view:IsVisible())
+            -- The column shows the preview of what's in view (view.Follow), and nothing while
+            -- nothing in view has one.
+            function view.PaintSide()
+                local hidden = view.followAt == false
                 for at, shelf in ipairs(shelves) do
-                    shelf:SetShown(at == view.previewAt)
+                    shelf:SetShown(at == view.previewAt and not hidden)
                 end
                 if previewTabs then
+                    previewTabs:SetShown(not hidden)
                     previewTabs.paint(view.previewAt)
                 end
+            end
+            view.updates[#view.updates + 1] = function()
+                holder:SetShown(view:IsVisible())
+                view.PaintSide()
                 shelves[view.previewAt].Refresh()
             end
-        elseif preview then
+        end
+        -- On top, the preview is in the page: at its top for the module's own, else under the
+        -- band of the part it's of (Bulk Buy's sample under Bulk Buy, not over Auto Repair). It
+        -- stays at the top of the page as the options scroll only while something it's for is in
+        -- view (view.Follow).
+        local shelved = side or not preview
+        local function addShelves()
+            shelved = true
             if previewTabs then
                 addEntry(view, previewTabs, nil, 8)
             end
@@ -1103,6 +1126,10 @@ function S.NewPage(frame, formName)
                 addEntry(view, shelf, function() return at == view.previewAt end, previewTabs and 2 or 10)
                 -- A live preview grows and shrinks to what it shows: the rows under it move with it.
                 shelf.OnResize = relayout
+                local holds = shelf.Holds
+                function shelf.Holds()
+                    return view.inView ~= false and holds()
+                end
                 shelves[at] = shelf
             end
             view.shelf = shelves[1]
@@ -1111,6 +1138,61 @@ function S.NewPage(frame, formName)
                     previewTabs.paint(view.previewAt)
                 end
                 shelves[view.previewAt].Refresh()
+            end
+        end
+        if not shelved and not anchor then
+            addShelves()
+        end
+        -- The page's sections, each the preview it's for: the module's own options, then a part's
+        -- band and its rows. A part with none is the module's own preview's, where it has one.
+        local function previewFor(partKey)
+            local sample = partKey and ns.Previews.SampleOf(module, partKey)
+            if sample then
+                for at, each in ipairs(previews) do
+                    if each.part == partKey or each.stage == sample then
+                        return at
+                    end
+                end
+            end
+            return own and 1 or nil
+        end
+        local sections = { { at = previewFor(nil) } }
+        ---Shows the preview of what's in view as the page scrolls: in the column, that one, or
+        ---none; on top, the preview stays held at the page's top only while it's the one. Run on
+        ---a scroll and after a layout, never every frame.
+        function view.Follow()
+            if #previews == 0 then
+                return
+            end
+            local base = content:GetTop()
+            if not base then
+                return
+            end
+            local list = {}
+            for i, section in ipairs(sections) do
+                local top = section.frame and section.frame:GetTop()
+                if section.frame and not top then
+                    return
+                end
+                list[i] = { top = top and base - top or 0, at = section.at }
+            end
+            for i, section in ipairs(list) do
+                section.bottom = list[i + 1] and list[i + 1].top or view:GetHeight()
+            end
+            local scroll = pane:GetVerticalScroll()
+            local at = Model.PreviewInView(list, scroll, scroll + pane:GetHeight())
+            if not side then
+                view.inView = at ~= nil and at == view.previewAt
+                return
+            end
+            if (at or false) == view.followAt then
+                return
+            end
+            view.followAt = at or false
+            if at and at ~= view.previewAt then
+                showPreview(at)
+            else
+                view.PaintSide()
             end
         end
         local function on()
@@ -1138,11 +1220,15 @@ function S.NewPage(frame, formName)
                     row.small and 8 or nil, indent)
             elseif kind == "band" then
                 addBand(view, module, row)
+                sections[#sections + 1] = { frame = view.entries[from + 1].frame, at = previewFor(row.part.key) }
                 addNotices(view, module, row.part.key)
                 if not chatRows[row.part.key] then
                     addExample(view, module, row.part.key, function()
                         return on() and ns.PartOn(module, row.part.key)
                     end)
+                end
+                if not shelved and row.part.key == anchor then
+                    addShelves()
                 end
             elseif kind == "option" then
                 S.addOptionRow(view, module, row.option, byKey, done, nil, indent)
@@ -1189,6 +1275,9 @@ function S.NewPage(frame, formName)
                     end
                 end
             end
+        end
+        if not shelved then
+            addShelves()
         end
         S.bind(name, view.Refresh)
         viewWidth = paneWidth
@@ -1692,6 +1781,7 @@ function S.NewPage(frame, formName)
         if view then
             layoutStack(view)
             content:SetHeight(view:GetHeight())
+            view.Follow()
             if view.shelf then
                 view.shelf.Place()
             end

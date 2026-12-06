@@ -187,6 +187,30 @@ function Model.OpenPages(module)
     return open
 end
 
+-- How much of a section must show for its preview to be the one in view: an option row, or all
+-- of a section shorter than that (a folded band).
+local SEEN = 30
+
+---Which of a page's previews is for what is in view as it scrolls: that of the first section
+---showing that has one, else nil, while none in view does (Bulk Buy's sample isn't for Auto
+---Repair's options). A section is the module's own options, or a part's band and its rows.
+---@param sections table[] in the page's order, each `{ top, bottom, at }`: where it starts and
+---ends, down from the page's top, and the index of the preview it's for (nil for none)
+---@param top number how far the page is scrolled
+---@param bottom number `top` and the height that shows
+---@return integer? at
+function Model.PreviewInView(sections, top, bottom)
+    for _, section in ipairs(sections) do
+        if section.at then
+            local seen = math.min(section.bottom, bottom) - math.max(section.top, top)
+            if seen > 0 and seen >= math.min(SEEN, section.bottom - section.top) then
+                return section.at
+            end
+        end
+    end
+    return nil
+end
+
 -- Rows ----------------------------------------------------------------------------------------------
 
 ---A module's notices as a list (ns.Start makes a lone one a list, but this is read before too).

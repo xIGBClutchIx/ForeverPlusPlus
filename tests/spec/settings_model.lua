@@ -111,6 +111,19 @@ eq(#Model.OpenPages(bags), 0, "open pages: none while the module is off")
 core.SetEnabled("Bags", true)
 eq(#Model.OpenPages(zed), 0, "open pages: none for a module without one")
 
+-- The preview in view: Vendors' sections, its own options and Auto Repair's and Auto Sell Junk's
+-- bands with no preview, then Bulk Buy's with the page's one, then Wide Window's with none.
+local vendors = { { top = 0, bottom = 40 }, { top = 40, bottom = 300 }, { top = 300, bottom = 500 },
+    { top = 500, bottom = 620, at = 1 }, { top = 620, bottom = 700 } }
+eq(Model.PreviewInView(vendors, 0, 400), nil, "in view: none while only parts without one show")
+eq(Model.PreviewInView(vendors, 100, 520), nil, "in view: not for a sliver of its band at the bottom")
+eq(Model.PreviewInView(vendors, 200, 560), 1, "in view: once an option row of its part shows")
+eq(Model.PreviewInView(vendors, 580, 900), 1, "in view: while a row of it shows over the next part")
+eq(Model.PreviewInView(vendors, 630, 900), nil, "in view: none once it has scrolled past")
+local folded = { { top = 0, bottom = 300, at = 1 }, { top = 300, bottom = 320, at = 2 } }
+eq(Model.PreviewInView(folded, 0, 500), 1, "in view: the first one showing that has one")
+eq(Model.PreviewInView(folded, 290, 500), 2, "in view: a folded band is in view once all of it shows")
+
 -- Rows.
 local function kinds(module)
     local list = {}
