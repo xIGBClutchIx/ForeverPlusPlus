@@ -167,6 +167,68 @@ local imported = ns.ProfileShare.Validate({ v = 1, name = "Old", s = copy(fixtur
 eq(type(imported) == "table" and type(imported.settings) == "table", true, "fixture: a 1.10.0 export imports")
 check({ version = Store.VERSION, settings = imported.settings, data = {} }, nil, "fixture, an import")
 
+-- A 1.10.0 file with nothing saved: every module reads its 1.10.0 default, which is what most of a
+-- player's modules are. The checks above save every value, so only this one sees a merge that
+-- declares the wrong default for an old module (its part would come out off for a player who never
+-- touched it). A module whose default changed on purpose is listed with what it reads now.
+local DEFAULT_CHANGED = {
+    -- Auto Screenshot is off by default now, so a player who never chose reads off.
+    AutoScreenshot = false,
+    -- Fishing Cast became Fishing's Double-Click Cast part, and the merged module is off in
+    -- 1.10.0 too (as both were): the part is on by the module's own default, under a module that
+    -- does nothing until it's turned on.
+    FishingCast = true,
+}
+
+-- Whether a 1.10.0 module's on/off reads on in an up-to-date file.
+local function nowOn(db, name)
+    local module, key, value = name, "enabled", nil
+    if not ns.modules[name] then
+        local to = Store.MovedModule(name)
+        local target = to and ns.modules[to.module]
+        if not target then
+            return nil
+        end
+        module, key = to.module, to.part or to.option or "enabled"
+        value = to.option and (to.value or true) or nil
+        if target.defaults[key] == nil then
+            return nil
+        end
+    end
+    local view = read(db, module)
+    if value ~= nil then
+        for _, each in ipairs(type(value) == "table" and value or { value }) do
+            if view[key] == each then
+                return true
+            end
+        end
+        return false
+    end
+    return view[key] ~= false and view[key] ~= nil
+end
+
+local DEFAULT_EXCEPTIONS = 0
+local empty = upgraded({ version = fixture.version, settings = {}, data = {} })
+for _, name in ipairs(fixture.modules) do
+    local saved = fixture.settings[name]
+    if saved and saved.enabled ~= nil then
+        local changed = DEFAULT_CHANGED[name]
+        if changed ~= nil then
+            DEFAULT_EXCEPTIONS = DEFAULT_EXCEPTIONS + 1
+        end
+        local want = changed
+        if want == nil then
+            want = not saved.enabled
+        end
+        eq(nowOn(empty, name), want, ("fixture, nothing saved: %s is on or off as it was in 1.10.0"):format(name))
+    end
+end
+local listed = 0
+for _ in pairs(DEFAULT_CHANGED) do
+    listed = listed + 1
+end
+eq(listed, DEFAULT_EXCEPTIONS, "fixture, nothing saved: every changed default is one that still differs")
+
 -- Every listed exception still applies.
 local stale = {}
 for _, list in ipairs({ DROPPED, CHANGED, SWITCHED }) do
