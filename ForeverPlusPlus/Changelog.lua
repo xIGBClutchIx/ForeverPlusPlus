@@ -130,7 +130,7 @@ ns.changelog = {
                     .. "Party Frame Text, and Druid Mana Bar sample player, target, and party frames, "
                     .. "with a player, an enemy, or a friendly NPC as the target. "
                     .. "Combat Alert, Compass Bar (which turns from side to "
-                    .. "side), Currency Bar, Low Ammo Warning, Durability "
+                    .. "side), Currency Bar, Delete Junk for Loot, Low Ammo Warning, Durability "
                     .. "Warning, Flight Timer, Quest Item Button, Fishing, Smart Macros, Loot Log, "
                     .. "Loot Rolls, Minimap Button, Movable Framerate, Text Style, and Waypoints "
                     .. "show their own "
