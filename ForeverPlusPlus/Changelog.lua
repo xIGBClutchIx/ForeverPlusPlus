@@ -372,6 +372,9 @@ ns.changelog = {
                     .. "Decline are one module, Invites, each a part of it with its own checkbox and "
                     .. "its own Chat Messages. Auto Decline's Party Invites is now Party Invites' "
                     .. "Decline Other Invites, so Party Invites can be on only to decline." },
+                { L.AUTOSCREENSHOT_TITLE, "Off by default now for a new install, so it no longer "
+                    .. "takes screenshots nobody asked for. A player who never turned it on or off "
+                    .. "keeps it on, as it was in 1.10.0." },
             } },
             { L.CHANGELOG_FIXED, {
                 { L.AUCTIONHOUSE_TITLE, "Recipe Shopping's buy box stays above a long list, where "

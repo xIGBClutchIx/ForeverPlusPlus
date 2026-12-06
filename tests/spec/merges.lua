@@ -1114,7 +1114,8 @@ do
         "auction house: each character's hidden items come along")
 
     same(import({ ItemTooltips = { auction = false, mode = "one" }, QuickPost = { enabled = true } }),
-        { ItemTooltips = { mode = "one" }, AuctionHouse = { auctionPrices = false, quickPost = true } },
+        { ItemTooltips = { mode = "one" }, AuctionHouse = { auctionPrices = false, quickPost = true },
+            AutoScreenshot = { enabled = true } },
         "auction house: an old export imports as it was")
 
     db = file({}, { preset = "developer", settings = { AuctionTotals = { enabled = false } } })
@@ -1488,4 +1489,32 @@ do
             end
         end
     end
+end
+
+-- Layout 46: Auto Screenshot, on by default up to 1.10.0 and off now ------------------------------
+-- It's off so a new install doesn't take shots nobody asked for. A player who never turned it on or
+-- off had it on, so the move keeps it on for them: what they saved wins, a profile the preset turns
+-- it off in stays off, and a fresh install runs no steps and gets the new default.
+do
+    local db = file({})
+    eq(read(db, "AutoScreenshot").enabled, true, "auto screenshot: on for a player who never chose")
+    eq(saved(db, "AutoScreenshot").enabled, true, "auto screenshot: and written, so nothing later moves it")
+
+    db = file({ AutoScreenshot = { enabled = false } })
+    eq(read(db, "AutoScreenshot").enabled, false, "auto screenshot: off stays off")
+    same(saved(db, "AutoScreenshot"), { enabled = false }, "auto screenshot: off writes nothing more")
+
+    db = file({}, { preset = "off" })
+    eq(read(db, "AutoScreenshot", "p").enabled, false, "auto screenshot: off in a profile based on All Modules Off")
+    eq(next(saved(db, "AutoScreenshot", "p") or {}), nil, "auto screenshot: and nothing saved against it")
+
+    db = file({}, { preset = "developer" })
+    eq(read(db, "AutoScreenshot", "p").enabled, true, "auto screenshot: on in a profile based on Developer's Defaults")
+
+    eq(read({ settings = import({}), data = {}, version = Store.VERSION }, "AutoScreenshot").enabled, true,
+        "auto screenshot: on for a 1.10.0 export that never had it saved")
+
+    local fresh = {}
+    Store.Upgrade(fresh, { version = Store.VERSION })
+    eq(read(fresh, "AutoScreenshot").enabled, false, "auto screenshot: off on a fresh install")
 end

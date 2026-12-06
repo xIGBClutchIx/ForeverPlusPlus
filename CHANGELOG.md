@@ -90,6 +90,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Item Marks**: Already Known, Unusable Items Tint, Appearance Icons, Upgrade Arrows, Disenchant Icons, and Item Levels are one module, Item Marks, each a part of it with its own checkbox and its own options. Upgrade Arrows' page of stat weights shows while Item Marks is on.
 - **Nameplates**: Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, and Dungeon Nameplates are one module, Nameplates, each a part of it with its own checkbox and its own options.
 - **Invites**: Auto Accept Invites (now Party Invites), Whisper Invite, and Auto Decline are one module, Invites, each a part of it with its own checkbox and its own Chat Messages. Auto Decline's Party Invites is now Party Invites' Decline Other Invites, so Party Invites can be on only to decline.
+- **Auto Screenshot**: Off by default now for a new install, so it no longer takes screenshots nobody asked for. A player who never turned it on or off keeps it on, as it was in 1.10.0.
 
 ### Fixed
 

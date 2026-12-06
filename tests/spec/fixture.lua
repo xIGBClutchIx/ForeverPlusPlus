@@ -172,8 +172,6 @@ check({ version = Store.VERSION, settings = imported.settings, data = {} }, nil,
 -- declares the wrong default for an old module (its part would come out off for a player who never
 -- touched it). A module whose default changed on purpose is listed with what it reads now.
 local DEFAULT_CHANGED = {
-    -- Auto Screenshot is off by default now, so a player who never chose reads off.
-    AutoScreenshot = false,
     -- Fishing Cast became Fishing's Double-Click Cast part, and the merged module is off in
     -- 1.10.0 too (as both were): the part is on by the module's own default, under a module that
     -- does nothing until it's turned on.

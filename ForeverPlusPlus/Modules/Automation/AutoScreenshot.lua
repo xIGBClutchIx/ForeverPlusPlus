@@ -15,10 +15,11 @@ local GetNumTitles, IsTitleKnown, GetTime = GetNumTitles, IsTitleKnown, GetTime
 local RequestTimePlayed = RequestTimePlayed
 
 local L = ns.L
+local Store = ns.Store
 local readable = ns.IsReadable
 
 local module = ns.NewModule("AutoScreenshot", L.AUTOSCREENSHOT_DESC, {
-    enabled = false, -- on by default up to 1.10.0; a player who chose it keeps their choice
+    enabled = false, -- off for a new install; layout 46 keeps it on for one that never chose
     levelUp = true,
     achievement = true,
     loot = false,
@@ -84,6 +85,16 @@ module.options = {
         section = EVENTS },
     ns.ChatOption({ description = L.AUTOSCREENSHOT_CHAT_DESC, section = L.SECTION_CHAT }),
 }
+
+-- Layout 46: on by default up to 1.10.0, and off now so a new install doesn't take shots nobody
+-- asked for. A player who never turned it on or off had it on, so it stays on for them: what they
+-- saved wins, and a profile a preset turns it off in stays off. A fresh install runs no steps and
+-- gets the new default.
+Store.Move(46, function(root)
+    if Store.Was(root, "AutoScreenshot", "enabled", true, { off = false }) then
+        Store.Put(root, "AutoScreenshot", "enabled", true)
+    end
+end)
 
 local DELAY = 1 -- seconds after the event, so its toast is on screen
 local HIDE_WAIT = 0.1 -- seconds between hiding the interface and the shot, so it's drawn without

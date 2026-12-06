@@ -100,7 +100,10 @@ ns.Store = Store
 -- Arrows, Disenchant Icons, and Item Levels.
 -- Version 44 makes Nameplates of Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate
 -- Colors, Nameplate Combo Points, and Dungeon Nameplates, every setting under its part's prefix.
-Store.VERSION = 45
+-- Version 45 takes World Map's OpenMap checkbox into Compatible Addons.
+-- Version 46 keeps Auto Screenshot on for a player who never turned it off, now that it's off by
+-- default.
+Store.VERSION = 46
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?
