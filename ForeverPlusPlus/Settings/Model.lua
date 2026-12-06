@@ -173,6 +173,20 @@ function Model.PageOpen(module, part)
     return part == nil or ns.PartOn(module, part)
 end
 
+---The tool pages of a module that can be opened now (Model.Pages, each Model.PageOpen), for the
+---Open Page button on its row in the list.
+---@param module table
+---@return table[] pages
+function Model.OpenPages(module)
+    local open = {}
+    for _, page in ipairs(Model.Pages(module)) do
+        if Model.PageOpen(module, page.part) then
+            open[#open + 1] = page
+        end
+    end
+    return open
+end
+
 -- Rows ----------------------------------------------------------------------------------------------
 
 ---A module's notices as a list (ns.Start makes a lone one a list, but this is read before too).

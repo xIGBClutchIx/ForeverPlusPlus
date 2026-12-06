@@ -35,6 +35,9 @@ local ART = {
     plus = "Interface\\Buttons\\UI-PlusButton-UP",
     plusDown = "Interface\\Buttons\\UI-PlusButton-DOWN",
     toggleHighlight = "Interface\\Buttons\\UI-PlusButton-Hilight",
+    nextPage = "Interface\\Buttons\\UI-SpellbookIcon-NextPage-Up", -- the spellbook's Next Page
+    nextPageDown = "Interface\\Buttons\\UI-SpellbookIcon-NextPage-Down",
+    nextPageHighlight = "Interface\\Buttons\\UI-Common-MouseHilight",
 }
 Kit.ART = ART
 
@@ -701,6 +704,27 @@ function Kit.NewListToggle(parent, size, onClick)
         onClick()
     end)
     return toggle
+end
+
+---A list row's way to a page of its own: Blizzard's Next Page button (the spellbook's and the
+---merchant's), `size` square, calling `onClick()`. Files, not atlases, as the plus and minus.
+---@param parent table
+---@param size number
+---@param onClick fun()
+---@return table button
+function Kit.NewListOpen(parent, size, onClick)
+    local button = CreateFrame("Button", nil, parent)
+    button:SetSize(size, size)
+    button:SetNormalTexture(ART.nextPage)
+    button:SetPushedTexture(ART.nextPageDown)
+    button:SetHighlightTexture(ART.nextPageHighlight, "ADD")
+    button:SetScript("OnClick", function()
+        if PlaySound and SOUNDKIT then
+            PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+        end
+        onClick()
+    end)
+    return button
 end
 
 ---Blizzard's expand bar (SettingsExpandableSectionTemplate's three slices, drawn with textures of

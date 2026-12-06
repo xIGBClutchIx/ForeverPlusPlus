@@ -210,7 +210,7 @@ Forever; each is probed, with a plain drawing in its place where the client lack
 | Piece | Blizzard's | Without the atlas |
 | --- | --- | --- |
 | Group header over the list | `SettingsCategoryListHeaderTemplate`'s size and font (30 tall, `GameFontHighlightMedium`) over `Options_HorizontalDivider`. Not its plate, `Options_CategoryHeader_1`: in the Forever client that is a thin dark bar over the label | the label over a faint gold line |
-| A module's row | `SettingsCategoryListButtonTemplate`: gold `GameFontNormal`, `Options_List_Active` picked, `Options_List_Hover` under the mouse, the `UI-MinusButton-UP` / `UI-PlusButton-UP` toggle | no highlight |
+| A module's row | `SettingsCategoryListButtonTemplate`: gold `GameFontNormal`, `Options_List_Active` picked, `Options_List_Hover` under the mouse, the `UI-MinusButton-UP` / `UI-PlusButton-UP` toggle, and `UI-SpellbookIcon-NextPage-Up` before the count while one of its tool pages can open | no highlight |
 | A part's row | `GameFontHighlightSmall`, white, as Blizzard's subcategories | the same |
 | Head | the title in `GameFontHighlightHuge`, `Options_HorizontalDivider` along the pane's top | a faint gold line |
 | A part's band | `SettingsExpandableSectionTemplate`'s bar: `Options_ListExpand_Left`, `_Options_ListExpand_Middle`, `Options_ListExpand_Right` (folded) or `_Right_Expanded` (open), the three again in ADD at 0.4 under the mouse | the old faint line, the title white and large, the plus or minus at the right |

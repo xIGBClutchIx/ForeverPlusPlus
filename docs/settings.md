@@ -33,7 +33,8 @@ Every rule and behavior of the Settings pages, in full. `AGENTS.md` has the shor
 ## Tool pages
 
 - A page a module draws itself is `module:BuildPage(frame)`, named by `module.pageTitle` or its title. A part can have one of its own the same way (`part:BuildPage`, `part.pageTitle`: Upgrade Arrows' stat weights).
-- It opens in the Settings page's place, under the tabs, with a Back button over its own title: from the Open Page button in its module's head, or the Open row under its part's band. It is drawn the first time it opens.
+- It opens in the Settings page's place, under the tabs, with a Back button over its own title: from the Open Page button in its module's head, the Open row under its part's band, or the Next Page button on its module's row in the list. It is drawn the first time it opens.
+- **The list's Next Page button** (`Kit.NewListOpen`, Blizzard's spellbook and merchant Next Page) is on a module's row while one of its pages can open (`Model.OpenPages`): its own, or a part's (Item Marks' row opens Upgrade Arrows' stat weights). It opens that page, or a menu of them where there's more than one, so a tool is one click from its group's tab. A page never gets a tab or a sidebar entry of its own: the tabs are the nine groups, and Blizzard's sidebar has four entries.
 - It opens only while its module, and its part, are on (`Model.PageOpen`); the button is greyed out otherwise, and a page that is open closes when either turns off.
 - `ns.OpenPage(name, partKey)` opens one from code (`/fpp cvar`, `/fpp profiler`, `/fpp weights`), and shows the module instead while the page can't open.
 

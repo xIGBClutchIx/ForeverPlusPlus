@@ -1221,6 +1221,30 @@ function S.NewPage(frame, formName)
     end
     local toggles = {} -- a module's list toggle -> its module, put right in arrange
 
+    -- Opens one of a module's tool pages from its row: the page where it has one open, else a
+    -- menu of them, each as its Open row and Open Page would.
+    local function openPages(name, owner)
+        local pages = Model.OpenPages(ns.modules[name])
+        local function open(entry)
+            if search and searching then
+                search:SetText("")
+            end
+            if selected ~= name then
+                choose(name)
+            end
+            page.OpenTool(name, entry.part)
+        end
+        if #pages == 1 then
+            open(pages[1])
+        elseif #pages > 1 then
+            ns.Menus.Open(owner, function(_, root)
+                for _, entry in ipairs(pages) do
+                    root:CreateButton(entry.title, function() open(entry) end)
+                end
+            end)
+        end
+    end
+
     -- A module's row, as Blizzard's category buttons: a plus or minus for a module with parts (the
     -- minus while its parts are listed under it, the plus otherwise; the same room left empty
     -- without), its checkbox, its name (gold while it's on, gray while off, red while it can't
@@ -1266,12 +1290,36 @@ function S.NewPage(frame, formName)
         local count = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
         count:SetPoint("RIGHT", -4, 0)
         local room = form.list - TOGGLE - 1 - form.row - 2 - 36 -- the count's
+        -- Its tool pages, its own or a part's (Item Marks' row opens Upgrade Arrows' weights), one
+        -- click from its group's tab while one can be opened, before the count.
+        local opener
+        if #Model.Pages(module) > 0 then
+            local size = form.row - 4
+            opener = Kit.NewListOpen(row, size, function() openPages(name, opener) end)
+            opener:SetPoint("RIGHT", #Model.Parts(module) > 0 and -40 or -4, 0)
+            opener:SetScript("OnEnter", function(self)
+                Kit.Hover(row, true)
+                local titles = {}
+                for _, entry in ipairs(Model.OpenPages(module)) do
+                    titles[#titles + 1] = entry.title
+                end
+                Kit.ShowTooltip(self, L.SETTINGS_OPEN_PAGE, concat(titles, "\n"))
+            end)
+            opener:SetScript("OnLeave", function(self)
+                Kit.Hover(row, false)
+                Kit.HideTooltip(self)
+            end)
+            room = room - size - 2
+        end
         local mark = S.newMark(row, text, room, function() return Model.IsNew(name) end)
         addCutTooltip(row, text, module.title or name)
         S.bind(name, function()
             text:SetTextColor(moduleColor(module, gold))
             local on, total = Model.PartCount(module)
             count:SetText(total and format("%d/%d", on, total) or "")
+            if opener then
+                opener:SetShown(#Model.OpenPages(module) > 0)
+            end
             mark()
         end)
         row:SetScript("OnClick", pick)

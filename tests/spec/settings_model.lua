@@ -102,7 +102,14 @@ eq(Model.Pages(old)[1].title .. tostring(Model.Pages(old)[1].part), "Oldnil", "p
 eq(Model.PageOpen(bags, "counter"), true, "pages: open while the part is on")
 core.SetOption("Bags", "counter", false)
 eq(Model.PageOpen(bags, "counter"), false, "pages: not while it's off")
+eq(#Model.OpenPages(bags), 0, "open pages: none while the only page's part is off")
 core.ResetOption("Bags", "counter")
+eq(Model.OpenPages(bags)[1].title, "Counts", "open pages: a part's, for its module's row in the list")
+eq(Model.OpenPages(old)[1].title, "Old", "open pages: a module's own")
+core.SetEnabled("Bags", false)
+eq(#Model.OpenPages(bags), 0, "open pages: none while the module is off")
+core.SetEnabled("Bags", true)
+eq(#Model.OpenPages(zed), 0, "open pages: none for a module without one")
 
 -- Rows.
 local function kinds(module)
