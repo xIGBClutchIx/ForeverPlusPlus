@@ -127,6 +127,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Auto Open Containers**: A container the game refuses to let an addon open is left for you to open, and no longer counted in the Opened message.
 - **Error Catcher**: A blocked action blamed on Forever++ lists what Forever++ had just called, such as Fast Loot taking loot, since the game gives no stack for it.
 - **Movable Windows**: While the game opens the loot window at the mouse (Open Loot Window at Mouse, or the controller interface), it isn't dragged or put back where you left it, so it always opens at the cursor. A drag by accident kept it in that spot from then on. A spot saved before stays for when the window opens in its own place again.
+- **Nameplates**: Player Nameplates and NPC Nameplates turn Blizzard's friendly plates on once, when you turn them on, and then leave them to you: hiding them with the game's own key, its checkbox, or the Friendly NPC Nameplates toggle stays that way after a reload or the next login. They were turned back on at every login. Turning a part off puts back your latest choice.
 
 ## 1.10.0 (2026-11-29)
 

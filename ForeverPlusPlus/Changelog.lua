@@ -487,6 +487,11 @@ ns.changelog = {
                     .. "back where you left it, so it always opens at the cursor. A drag by accident "
                     .. "kept it in that spot from then on. A spot saved before stays for when the "
                     .. "window opens in its own place again." },
+                { L.NAMEPLATES_TITLE, "Player Nameplates and NPC Nameplates turn Blizzard's friendly "
+                    .. "plates on once, when you turn them on, and then leave them to you: hiding them "
+                    .. "with the game's own key, its checkbox, or the Friendly NPC Nameplates toggle "
+                    .. "stays that way after a reload or the next login. They were turned back on at "
+                    .. "every login. Turning a part off puts back your latest choice." },
             } },
         },
     },

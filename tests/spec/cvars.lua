@@ -239,6 +239,46 @@ CVars.Choose("showNpcs", "0")
 eq(next(shared.npcSaved), nil, "track: the player's own choice is forgotten in the part's table")
 eq(cvars.showNpcs, "0", "track: and set")
 
+-- Claim: friendly plates are turned on the first time a part holds them, and from then on are the
+-- player's: a /reload or the next login leaves them as the game's own key left them, and turning
+-- the part off puts back the player's latest choice.
+local plates = { enabled = true, db = { saved = {} } }
+CVars.Track(plates)
+cvars.showFriends = "0"
+log()
+local plainSet = C_CVar.SetCVar
+C_CVar.SetCVar = function(name, value) -- CVAR_UPDATE comes at once, inside the claim's own set
+    plainSet(name, value)
+    CVars.Changed(plates.db.saved, name)
+end
+CVars.Claim(plates.db.saved, { "newShowFriends", "showFriends" }, "1")
+C_CVar.SetCVar = plainSet
+eq(log() .. "|" .. plates.db.saved.showFriends, "showFriends=1|0",
+    "claim: turned on, keeping the player's value, its own change not taken for the player's")
+cvars.showFriends = "0" -- the game's key hides them
+CVars.Changed(plates.db.saved, "SHOWFRIENDS")
+eq(plates.db.saved.showFriends, "0", "claim: the player's change is the value put back")
+CVars.Claim(plates.db.saved, "showFriends", "1") -- the next login
+eq(log() .. "|" .. cvars.showFriends, "|0", "claim: a CVar already claimed is left as the player has it")
+cvars.showFriends = "1"
+CVars.Changed(plates.db.saved, "showFriends")
+CVars.RestoreAll(plates.db.saved)
+eq(log() .. "|" .. tostring(next(plates.db.saved)), "showFriends=1|nil",
+    "claim: turning off puts back the player's latest choice")
+cvars.showFriends = "1"
+CVars.Claim(plates.db.saved, "showFriends", "1")
+eq(log() .. "|" .. plates.db.saved.showFriends, "|1", "claim: already on, it's still kept as claimed")
+CVars.Choose("showFriends", "0")
+eq(log() .. "|" .. plates.db.saved.showFriends, "showFriends=0|0",
+    "claim: a quick toggle's choice is kept, so it stays claimed")
+CVars.Claim(plates.db.saved, "showFriends", "1")
+eq(log() .. "|" .. cvars.showFriends, "|0", "claim: and isn't turned on again at the next login")
+cvars.unclaimed = "0"
+CVars.Changed(plates.db.saved, "unclaimed")
+eq(plates.db.saved.unclaimed, nil, "claim: a change to a CVar it doesn't hold is ignored")
+CVars.RestoreAll(plates.db.saved)
+log()
+
 -- Snapshots: only values off their default are kept, by lowercase name, and the changes since are
 -- what isn't the saved value, or the default for one that was at it.
 local snap = CVars.Snapshot({

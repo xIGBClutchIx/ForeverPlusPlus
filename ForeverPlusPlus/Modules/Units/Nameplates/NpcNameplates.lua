@@ -139,7 +139,9 @@ local plates = ns.FriendlyPlates.New(module, {
     players = false,
     prefix = PREFIX,
     cvars = {
-        { names = SHOW_NPCS, value = "1" },
+        -- Turned on once: the quick toggle below and Blizzard's checkbox are the player's from
+        -- then on, and stay as they left them after a /reload.
+        { names = SHOW_NPCS, value = "1", once = true },
     },
     style = style,
     -- A player's pet or summon has the player's name in its title ("Thrall's Minion"), which

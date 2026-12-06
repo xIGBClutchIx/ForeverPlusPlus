@@ -1,13 +1,14 @@
 -- Changing game settings (CVars) from a module, putting the player's own values back, keeping
--- one at a value the player chose (Hold), the player's own choice while a module holds one
--- (Own, Choose, SetOwn), and snapshots of many CVars to put back later (Snapshot, Changes).
+-- one at a value the player chose (Hold), turning one on once and leaving it to the player from
+-- then on (Claim, Changed), the player's own choice while a module holds one (Own, Choose,
+-- SetOwn), and snapshots of many CVars to put back later (Snapshot, Changes).
 -- Each module keeps the originals in its own saved table (usually a field of module.db), so they
 -- survive a reload and two modules don't lose each other's. Many CVars (nameplates among them)
 -- can't change in combat, so changes made then wait for it to end, in order (ns.AfterCombat).
 local _, ns = ...
 
 local type, pairs, ipairs, next, tonumber, C_CVar = type, pairs, ipairs, next, tonumber, C_CVar
-local strlower, sort = string.lower, table.sort
+local strlower, sort, setmetatable = string.lower, table.sort, setmetatable
 
 local CVars = {}
 ns.CVars = CVars
@@ -249,6 +250,60 @@ local function heldKey(saved, name)
     end
 end
 
+-- Claims: a CVar a module turns on once, as it's first turned on, and leaves as the player sets it
+-- from then on (Blizzard's checkbox, a key binding), at every login too: Player Nameplates' and NPC
+-- Nameplates' Blizzard plates, which a player switches with the game's keys. The player's value
+-- stays in `saved` to put back when the module turns off, and a change the player makes meanwhile
+-- becomes that value (Changed, Choose). That `saved` keeps the CVar says it's claimed, so it keeps
+-- one even when the CVar was already on.
+local claimed = setmetatable({}, { __mode = "k" }) -- saved -> lowercase name -> true, this session
+local claiming = false -- while Claim sets a CVar itself, so Changed doesn't take it for the player's
+
+---Turns a CVar to `value` the first time a module holds it, keeping the player's value in `saved`
+---to put back. One `saved` keeps already is the player's to change: it's left as it is now.
+---@param saved table the owner's saved originals (CVar -> value)
+---@param names string|string[] the CVar, or its names newest first
+---@param value string
+function CVars.Claim(saved, names, value)
+    ns.AfterCombat(function()
+        local name = find(names)
+        if not name then
+            return
+        end
+        local own = claimed[saved] or {}
+        claimed[saved] = own
+        own[strlower(name)] = true
+        if heldKey(saved, name) then
+            return
+        end
+        local current = C_CVar.GetCVar(name)
+        saved[name] = current
+        if not CVars.Same(current, value) then
+            claiming = true
+            C_CVar.SetCVar(name, value)
+            claiming = false
+        end
+    end)
+end
+
+---For CVAR_UPDATE while a module holds what it claimed: a change it didn't make is the player's,
+---so its value now is the one put back when the module turns off.
+---@param saved table
+---@param name string the CVar the event names
+function CVars.Changed(saved, name)
+    if claiming or type(name) ~= "string" then
+        return
+    end
+    local own = claimed[saved]
+    local key = own and own[strlower(name)] and heldKey(saved, name)
+    if key then
+        local now = C_CVar.GetCVar(key)
+        if now ~= nil then
+            saved[key] = now
+        end
+    end
+end
+
 ---The player's own value of a CVar: the one a tracked module kept while it holds the CVar at a
 ---value of its own, else the CVar's value now. Nil on a client without it.
 ---@param name string
@@ -285,7 +340,8 @@ end
 
 ---Sets a CVar to a value the player chose themselves, as Apply does (after combat, if the player
 ---is in combat), and makes every tracked module that holds it forget the value it kept, so its
----Restore leaves the player's choice alone.
+---Restore leaves the player's choice alone. One that claimed it (Claim) keeps the choice as the
+---value to put back instead, so it stays claimed and isn't turned on again at the next login.
 ---@param name string
 ---@param value string
 ---@param done? fun(ok: boolean)
@@ -295,7 +351,12 @@ function CVars.Choose(name, value, done)
             local saved = savedOf(module)
             local key = heldKey(saved, name)
             if key then
-                saved[key] = nil
+                local own = claimed[saved]
+                if own and own[strlower(key)] then
+                    saved[key] = value
+                else
+                    saved[key] = nil
+                end
             end
         end
         CVars.Apply(name, value, done)

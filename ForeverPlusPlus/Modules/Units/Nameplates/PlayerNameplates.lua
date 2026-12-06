@@ -781,7 +781,9 @@ plates = ns.FriendlyPlates.New(module, {
     cvars = {
         -- Each entry lists the names the setting has had, newest first; the first one this client
         -- knows is used.
-        { names = SHOW_FRIENDLY, value = "1" },
+        -- Turned on once: the game's key for friendly player plates (FRIENDNAMEPLATES) is the
+        -- player's from then on, and stays as they left it after a /reload.
+        { names = SHOW_FRIENDLY, value = "1", once = true },
         { names = { "nameplateShowOnlyNameForFriendlyPlayerUnits", "nameplateShowOnlyNames" }, value = namesOnly },
         -- Blizzard's own name, shown while the bar is up, stays plain white; class color is for ours.
         { names = { "nameplateUseClassColorForFriendlyPlayerUnitNames" }, value = "0" },

@@ -6,7 +6,8 @@
 --
 --   local plates = ns.FriendlyPlates.New(module, {
 --       players = true,             -- friendly players, or false for friendly NPCs
---       cvars = { { names = { "cvarName", "olderName" }, value = "1" }, ... }, -- value may be fn(db)
+--       cvars = { { names = { "cvarName", "olderName" }, value = "1" }, ... }, -- value may be fn(db);
+--                                       -- once = true turns it on once and leaves it to the player
 --       style = { NameColor = fn, Subtitle = fn, SubtitleColor = fn, icons = bool },
 --       -- and optionally style.Name, style.RoleplayIcon and style.OwnsRoleplayIcon (see
 --       -- ns.PlateLabel)
@@ -525,6 +526,10 @@ function FriendlyPlates.New(module, spec)
             self:Fade(unit)
         end
     end
+    -- The player switching plates it turned on (`once`) makes that their value to put back.
+    self.onCVar = function(_, name)
+        ns.CVars.Changed(self.db.saved, name)
+    end
     -- A unit turned hostile (a duel, a quest NPC) or friendly without its plate being added again:
     -- give the plate back to Blizzard, or take it over. Unknown (secret) changes nothing. One
     -- that stays ours is laid out again, for a name colored by its reaction.
@@ -878,7 +883,9 @@ end
 ---Sets the module's CVars (the player's own values kept in `db.saved`). A CVar whose `value` is a
 ---function, of the module's settings, depends on them or on where the player is: `changing` sets
 ---only those again, after a setting changed or the player moved, and leaves the fixed ones as the
----player may have set them since (Blizzard's own checkbox, a keybind).
+---player may have set them since (Blizzard's own checkbox, a keybind). One with `once` (the plates
+---shown at all) is turned on only the first time (ns.CVars.Claim), so the game's own key that hides
+---them still has them hidden after a /reload or the next login.
 ---@param changing? boolean
 function Plates:ApplyCVars(changing)
     local db = self.db
@@ -886,6 +893,10 @@ function Plates:ApplyCVars(changing)
         local value = entry.value
         if type(value) == "function" then
             ns.CVars.Set(db.saved, entry.names, value(db))
+        elseif entry.once then
+            if not changing then
+                ns.CVars.Claim(db.saved, entry.names, value)
+            end
         elseif not changing then
             ns.CVars.Set(db.saved, entry.names, value)
         end
@@ -919,6 +930,7 @@ function Plates:Enable()
         end
     end
     module:On("UNIT_FACTION", self.onFaction)
+    module:On("CVAR_UPDATE", self.onCVar)
     -- UNIT_FLAGS covers other units' combat; these cover the fallback to our own.
     module:On("PLAYER_REGEN_DISABLED", self.onPlayerCombat)
     module:On("PLAYER_REGEN_ENABLED", self.onPlayerCombat)
