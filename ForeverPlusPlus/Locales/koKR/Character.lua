@@ -205,7 +205,8 @@ L.TALENTPLANNER_DELETE_CONFIRM = "이 특성 계획을 삭제하시겠습니까?
 
 -- Macros
 L.SMARTMACROS_TITLE = "스마트 매크로"
-L.MACROS_DESC = "알맞은 강화 효과, 물약, 음식, 음료를 대신 골라 주는 매크로를 일반 매크로에 둡니다."
+L.MACROS_DESC = "스마트 강화 효과, 생명력과 마나 매크로 또는 대상 주시 및 징표 설정 매크로를 선택하세요. 스마트 강화 효과는 매크로 없이 단축키로 사용할 수 "
+    .. "있습니다."
 L.MACROS_NOTICE = "매크로는 전투 후 갱신됩니다. 꺼도 단축바에 남습니다."
 L.MACROS_NOTICE_DESC = "게임은 전투 중에 애드온이 매크로를 만들거나 바꾸지 못하게 합니다. 전투가 끝날 때까지 "
     .. "매크로는 마지막 내용을 유지하며, 새 대상에 맞지 않게 되면 버튼에 경고가 표시됩니다."
@@ -231,8 +232,8 @@ L.MACROS_SMARTBUFF_RECAST_DESC = "남은 시간이 이보다 적은 강화 효�
     .. "50%이면 30분짜리 효과는 마지막 15분에 다시 시전합니다."
 L.MACROS_SMARTBUFF_RECAST_FORMAT = "%d%%"
 L.MACROS_SMARTBUFF_MOUSEOVER = "마우스오버 강화"
-L.MACROS_SMARTBUFF_MOUSEOVER_DESC = "전투 중이 아닐 때 매크로 단축키를 누르면 현재 대상보다 마우스 아래의 아군에게 먼저 강화 효과를 겁니다. "
-    .. "게임에서 마우스오버 시전을 켜고 해당 설정의 보조 키를 사용하세요."
+L.MACROS_SMARTBUFF_MOUSEOVER_DESC = "전투 중이 아닐 때 스마트 강화 효과는 마우스 아래의 아군을 우선합니다. 매크로와 단축키 모두 게임의 마우스오버 시전 설정과 보조 키를 "
+    .. "사용합니다."
 L.MACROS_SMARTBUFF_NPCS = "NPC와 소환수 강화"
 L.MACROS_SMARTBUFF_NPCS_DESC = "대상으로 잡은 아군 NPC나 소환수에게 플레이어처럼 강화 효과를 겁니다. "
     .. "끄면 대상이 없는 것으로 봅니다."

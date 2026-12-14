@@ -190,7 +190,7 @@ L.TALENTPLANNER_DELETE_CONFIRM = "要刪除這個天賦規劃嗎？"
 
 -- Macros
 L.SMARTMACROS_TITLE = "智慧巨集"
-L.MACROS_DESC = "在你的通用巨集中保留會替你挑選合適增益、藥水、食物或飲料的巨集。"
+L.MACROS_DESC = "選擇智慧增益、生命力與法力巨集，或將目標設為專注目標並標記的巨集。智慧增益可以直接設定按鍵，無需建立巨集。"
 L.MACROS_NOTICE = "巨集會在戰鬥後更新。關閉後仍會留在快捷列上。"
 L.MACROS_NOTICE_DESC = "遊戲不允許插件在戰鬥中建立或變更巨集。戰鬥結束前，巨集會維持上一次的內容，"
     .. "若內容不符合你的新目標，它的按鈕會顯示警告。"
@@ -216,8 +216,7 @@ L.MACROS_SMARTBUFF_RECAST_DESC = "剩餘時間少於這個比例的增益會被�
     .. "設為50%時，30分鐘的增益會在最後15分鐘內重新施放。"
 L.MACROS_SMARTBUFF_RECAST_FORMAT = "%d%%"
 L.MACROS_SMARTBUFF_MOUSEOVER = "滑鼠指向增益"
-L.MACROS_SMARTBUFF_MOUSEOVER_DESC = "非戰鬥狀態下按巨集快捷鍵，優先為滑鼠指向的友方單位施放增益，再為目前目標施放。"
-    .. "需要在遊戲中開啟滑鼠指向施法，並使用對應的組合鍵。"
+L.MACROS_SMARTBUFF_MOUSEOVER_DESC = "非戰鬥狀態下，智慧增益優先為滑鼠指向的友方單位施放增益。巨集和綁定的按鍵都使用遊戲的滑鼠指向施法設定與組合鍵。"
 L.MACROS_SMARTBUFF_NPCS = "增益NPC和寵物"
 L.MACROS_SMARTBUFF_NPCS_DESC = "像對玩家一樣為選取的友方NPC或寵物施放增益。關閉時，它們不算作目標。"
 L.MACROS_SMARTBUFF_TANKS = "坦克增益"

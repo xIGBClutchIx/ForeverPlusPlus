@@ -100,10 +100,13 @@ eq(calls, 0, "damage: no post-call by default")
 eq(macroPost, nil, "damage: macro hook also off by default")
 eq(clear, nil, "damage: no scripts by default")
 build = "71347"
+local warning = ns.modules.DamageEstimates.notice[1]
+eq(warning.shown(), true, "damage: explain why estimates cannot run on this build")
 toggle()
 eq(calls, 0, "damage: no hook for an unreviewed build")
 toggle()
 build = "71346"
+eq(warning.shown(), false, "damage: no build warning on supported clients")
 toggle()
 eq(calls, 1, "damage: registered after opt-in")
 

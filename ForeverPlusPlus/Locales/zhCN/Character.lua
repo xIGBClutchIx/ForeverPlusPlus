@@ -190,7 +190,7 @@ L.TALENTPLANNER_DELETE_CONFIRM = "删除这个天赋规划？"
 
 -- Macros
 L.SMARTMACROS_TITLE = "智能宏"
-L.MACROS_DESC = "在你的通用宏中保留会替你选择合适增益、药水、食物或饮料的宏。"
+L.MACROS_DESC = "选择智能增益、生命值和法力值宏，或将目标设为焦点并标记的宏。智能增益可以直接绑定按键，无需创建宏。"
 L.MACROS_NOTICE = "宏在战斗结束后更新。关闭后仍会保留在动作条上。"
 L.MACROS_NOTICE_DESC = "游戏不允许插件在战斗中创建或更改宏。在战斗结束前，宏保持最后的内容；当它对你的新目标"
     .. "已过时，其按钮会显示警告。"
@@ -216,8 +216,7 @@ L.MACROS_SMARTBUFF_RECAST_DESC = "剩余时间少于此比例的增益视为缺�
     .. "15分钟内重新施放。"
 L.MACROS_SMARTBUFF_RECAST_FORMAT = "%d%%"
 L.MACROS_SMARTBUFF_MOUSEOVER = "鼠标指向增益"
-L.MACROS_SMARTBUFF_MOUSEOVER_DESC = "非战斗状态下按宏快捷键，优先为鼠标指向的友方单位施加增益，然后再为当前目标施加。"
-    .. "需要在游戏中开启鼠标指向施法，并使用相应的修饰键。"
+L.MACROS_SMARTBUFF_MOUSEOVER_DESC = "非战斗状态下，智能增益优先为鼠标指向的友方单位施加增益。宏和绑定的按键都使用游戏的鼠标指向施法设置和修饰键。"
 L.MACROS_SMARTBUFF_NPCS = "增益NPC和宠物"
 L.MACROS_SMARTBUFF_NPCS_DESC = "像对玩家一样为选中的友方NPC或宠物施放增益。关闭时，它们不算作目标。"
 L.MACROS_SMARTBUFF_TANKS = "坦克增益"

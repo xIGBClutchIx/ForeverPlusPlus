@@ -412,6 +412,7 @@ L.TARGETMARKERS_SHIFT_HINT = "按住Shift放置世界标记" -- under the ring, 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "伤害估算"
 L.DAMAGEESTIMATES_DESC = "显示对单个目标的减伤前基础伤害估算。按完整持续时间计算，不计暴击和部分取决于目标的加成。"
+L.DAMAGEESTIMATES_BUILD = "当前游戏版本不支持伤害估算。法术数据需要 Forever 版本 %s。"
 L.DAMAGEESTIMATES_LEARN = "记录实际伤害"
 L.DAMAGEESTIMATES_LEARN_DESC = "在野外单人战斗中，从伤害统计中记录可单独确认的命中。无法估算时，显示上次命中的实际伤害（计入暴击和减伤）及样本数。关闭功能或重载界面后清空。"
 L.DAMAGEESTIMATES_CLEAR = "清除命中记录"

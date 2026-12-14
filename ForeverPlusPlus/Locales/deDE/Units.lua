@@ -504,6 +504,7 @@ L.TARGETMARKERS_SHIFT_HINT = "Umschalt halten, um eine Weltmarkierung zu setzen"
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "Schadensschätzung"
 L.DAMAGEESTIMATES_DESC = "Zeigt den geschätzten Grundschaden vor Schadensminderung für ein Ziel bei voller Dauer und ohne kritische Treffer. Einige zielabhängige Boni sind ausgenommen."
+L.DAMAGEESTIMATES_BUILD = "Die Schadensschätzung ist in dieser Spielversion inaktiv. Die Zauberdaten erfordern Forever-Build %s."
 L.DAMAGEESTIMATES_LEARN = "Beobachteten Schaden lernen"
 L.DAMAGEESTIMATES_LEARN_DESC = "Merkt sich einzelne Treffer aus der Schadensanzeige bei Solokämpfen im Freien. Ohne Schätzung erscheinen der letzte Treffer einschließlich kritischer Treffer und Schadensminderung sowie die Anzahl der Beobachtungen. Beim Deaktivieren oder Neuladen werden die Daten gelöscht."
 L.DAMAGEESTIMATES_CLEAR = "Beobachtete Treffer löschen"

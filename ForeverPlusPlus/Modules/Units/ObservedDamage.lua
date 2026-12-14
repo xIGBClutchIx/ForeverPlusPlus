@@ -23,10 +23,8 @@ local function active()
 end
 
 function part:IsAvailable()
-    if not GetBuildInfo then return false end
-    local version, build = GetBuildInfo()
     local types = Enum and Enum.DamageMeterType
-    return ns.IsText(version) and ns.IsText(build) and version .. "." .. build == ns.TableData.damageBuild
+    return parent:SupportsBuild()
         and types and ns.IsNumber(types.DamageDone) and meter and meter.IsDamageMeterAvailable
         and meter.GetAvailableCombatSessions and meter.GetCombatSessionFromID
         and meter.GetCombatSessionSourceFromID and true or false

@@ -524,9 +524,19 @@ local function onMacro(tooltip, data)
     append(tooltip, data, true)
 end
 
-function module:OnEnable()
+function module:SupportsBuild()
+    if not GetBuildInfo then return false end
     local version, build = GetBuildInfo()
-    if not (ns.IsText(version) and ns.IsText(build)) or version .. "." .. build ~= ns.TableData.damageBuild then
+    return ns.IsText(version) and ns.IsText(build) and version .. "." .. build == ns.TableData.damageBuild
+end
+
+module.notice = {
+    text = L.DAMAGEESTIMATES_BUILD:format(ns.TableData.damageBuild),
+    shown = function() return not module:SupportsBuild() end,
+}
+
+function module:OnEnable()
+    if not self:SupportsBuild() then
         return
     end
     self:HookScript(GameTooltip, "OnTooltipCleared", cleared)

@@ -413,6 +413,7 @@ L.TARGETMARKERS_SHIFT_HINT = "按住Shift以放置世界標記" -- under the rin
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "傷害估算"
 L.DAMAGEESTIMATES_DESC = "顯示對單一目標的減傷前基礎傷害估算。按完整持續時間計算，不計致命一擊和部分取決於目標的加成。"
+L.DAMAGEESTIMATES_BUILD = "目前遊戲版本不支援傷害估算。法術資料需要 Forever 版本 %s。"
 L.DAMAGEESTIMATES_LEARN = "記錄實際傷害"
 L.DAMAGEESTIMATES_LEARN_DESC = "在野外單人戰鬥中，從傷害統計記錄可單獨確認的命中。無法估算時，顯示上次命中的實際傷害（計入致命一擊與減傷）及樣本數。關閉功能或重新載入介面後清空。"
 L.DAMAGEESTIMATES_CLEAR = "清除命中記錄"
