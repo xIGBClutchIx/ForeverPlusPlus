@@ -13,6 +13,13 @@ ns.changelog = {
         version = L.CHANGELOG_UNRELEASED,
         sections = {
             { L.CHANGELOG_ADDED, {
+                { L.SMARTMACROS_TITLE, "Select Key Only before enabling Smart Buff to skip creating a macro. Bind "
+                    .. "Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with "
+                    .. "either the macro or the key and follows your mouseover casting settings "
+                    .. "outside combat. Both options start off." },
+                { L.BAGS_TITLE, "Auction Value, off by default, shows a recent auction estimate beside your "
+                    .. "money when space permits. A fraction or star marks a partial estimate. Your "
+                    .. "currency controls stay clickable." },
                 { L.GATHERING_TITLE, "Keep Tracking On can pause in battlegrounds. It leaves your "
                     .. "tracking alone until you leave. Off by default." },
                 { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "
@@ -414,12 +421,9 @@ ns.changelog = {
                 { L.CHANGELOG_SETTINGS, "Color settings show a small swatch of each color in their "
                     .. "dropdown, and a new Custom... choice opens the game's color picker to "
                     .. "choose any color." },
-                { L.CHANGELOG_SETTINGS, "All Modules Off, a new preset, turns every module off, so "
-                    .. "Forever++ changes nothing until you turn modules on. A fresh install asks "
-                    .. "once, at its first login, whether to start from it or from Recommended "
-                    .. "Defaults, for players whose UI replacement such as ElvUI already does some "
-                    .. "of the same things. Cancel keeps Recommended Defaults, and updating from an "
-                    .. "older version asks nothing." },
+                { L.CHANGELOG_SETTINGS, "A fresh install starts with All Modules Off. At first login you can choose "
+                    .. "Recommended Defaults or keep everything off. Closing the prompt keeps "
+                    .. "everything off. Updates preserve your choices." },
                 { L.ITEMTOOLTIPS_TITLE, "Item Count's Other Characters, off by default, adds a "
                     .. "line for each of your other characters on the same realm that has the item, "
                     .. "its full name in its class color, with what's in its bags and bank as it left "
@@ -540,6 +544,9 @@ ns.changelog = {
                     .. "do. Thanks to the CurseForge tester who asked for it." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.SMARTMACROS_TITLE, "Turning off a macro stops updates and leaves it on your bars. Pick Up asks "
+                    .. "before replacing older or edited macros. Duplicate names must be resolved "
+                    .. "first." },
                 "Forever's new raids, Hyjal Summit and The Barrow Deeps, are in Forever++'s list of "
                     .. "dungeons and raids, as level 60 raids.",
                 "A box that shows text for you to copy, such as a chat line, a profile to share, or "
@@ -694,6 +701,18 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                { L.MAIL_TITLE, "Bank Alt separates first and last names with a space and keeps your place in "
+                    .. "the rules list." },
+                { L.CHATTOOLS_TITLE, "Chat Copy skips closed whisper tabs even when combat prevented the window from "
+                    .. "hiding." },
+                { L.TOWNSFOLK_TITLE, "Innkeepers with no recorded faction restriction can appear on the map." },
+                { L.CHARACTERWINDOW_TITLE, "Side Tabs keeps the original tab row when another button needs the space. Your "
+                    .. "preference is saved." },
+                { L.WORLDMAP_TITLE, "The silver flight icon no longer shows a white patch behind its heel." },
+                { L.QUESTITEMBUTTON_TITLE, "The cooldown fits inside the round icon again." },
+                { L.TOOLTIPS_TITLE, "Long quest objectives with counts wrap, and unit level colors use the same "
+                    .. "difficulty rules as the target frame." },
+                { L.CHANGELOG_SETTINGS, "Long notices and Console Variables explanations wrap in their tooltips." },
                 { L.NAMEPLATES_TITLE, "Quest Nameplates' icon on the left of the bar sits past a "
                     .. "creature's buffs, where a buff's icon covered it. Thanks to xh43k for the "
                     .. "report." },

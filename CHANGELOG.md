@@ -6,6 +6,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Added
 
+- **Smart Macros**: Select Key Only before enabling Smart Buff to skip creating a macro. Bind Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with either the macro or the key and follows your mouseover casting settings outside combat. Both options start off.
+- **Bags**: Auction Value, off by default, shows a recent auction estimate beside your money when space permits. A fraction or star marks a partial estimate. Your currency controls stay clickable.
 - **Gathering**: Keep Tracking On can pause in battlegrounds. It leaves your tracking alone until you leave. Off by default.
 - **Small Helpers**: Mute Creature Sounds, off by default, silences the Mechanostrider's engine loop, the Succubus's idle sound, or both. Other creatures that use those sounds lose them too.
 - **Unit Frames**: Taller Health Bar, off by default, doubles the height of your health bar and moves your name above it.
@@ -83,7 +85,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Gear Warnings**: Low Reagents Warning, a new part, off by default, warns once when a reagent your known spells use up drops below a count you pick (5 by default) and again when it runs out, on screen, in chat, or with a sound, as Low Ammo Warning does. A Warlock's Soul Shards count too. Only reagents you've carried since logging in warn, so a spell you never use is quiet.
 - **API Compatibility**: TomTom, a new part, off by default, stands in for the TomTom addon while it isn't installed, so addons that send waypoints to TomTom, such as Questie's Set TomTom Target and Ctrl+click on its map icons, put the map pin there instead, named for what it points to, and Waypoints' arrow follows it. There's one waypoint at a time, each taking the map pin's place, and TomTom's own arrow, waypoint list, and options aren't part of it. `/way` stays Waypoints'. Polestar's TomTom options need TomTom itself installed.
 - **Settings**: Color settings show a small swatch of each color in their dropdown, and a new Custom... choice opens the game's color picker to choose any color.
-- **Settings**: All Modules Off, a new preset, turns every module off, so Forever++ changes nothing until you turn modules on. A fresh install asks once, at its first login, whether to start from it or from Recommended Defaults, for players whose UI replacement such as ElvUI already does some of the same things. Cancel keeps Recommended Defaults, and updating from an older version asks nothing.
+- **Settings**: A fresh install starts with All Modules Off. At first login you can choose Recommended Defaults or keep everything off. Closing the prompt keeps everything off. Updates preserve your choices.
 - **Item Tooltips**: Item Count's Other Characters, off by default, adds a line for each of your other characters on the same realm that has the item, its full name in its class color, with what's in its bags and bank as it left them. A character shows once it has logged in with Item Count on, and the bank counts Item Count already kept come along. Forget Character drops one you deleted.
 - **Currency Bar**: All Characters, off by default, lists each of your characters' gold in the tooltip, with their total. A character shows once it has logged in with it on, and Forget Character drops one you deleted.
 - **Mail**: A new module in Items, off by default with each of its four parts. Express Clicks: Shift+click a mail to take everything in it, Ctrl+click to send it back, and Alt+click an item in your bags to attach it while you write a mail; a mail's tooltip says so and lists every item in a mail of more than one. Mail with C.O.D. and mail from a GM are never taken. Recipients: a button beside To: opens a menu of your characters on the realm (with their surnames), the names you mailed last there, your friends, and your guildmates. Select Mail: a checkbox on each mail, and Open Selected and Return Selected, one mail action at a time as the game's own Open All Mail goes, stopping when your bags are full. Mail Summary says in chat the items you took once you leave the mailbox.
@@ -107,6 +109,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
+- **Smart Macros**: Turning off a macro stops updates and leaves it on your bars. Pick Up asks before replacing older or edited macros. Duplicate names must be resolved first.
 - Forever's new raids, Hyjal Summit and The Barrow Deeps, are in Forever++'s list of dungeons and raids, as level 60 raids.
 - A box that shows text for you to copy, such as a chat line, a profile to share, or debug info, closes by itself once you press Ctrl+C. Thanks to xh43k for the idea.
 - **Smart Macros**: Smart Buff leaves out a buff that costs rage, such as Battle Shout, out of combat, where you have no rage to cast it. When it's missing as a fight begins, the macro casts it in combat, and the Reminder Button shows it there, dimmed until you have the rage for it. Thanks to the tester who asked.
@@ -154,6 +157,14 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- **Mail**: Bank Alt separates first and last names with a space and keeps your place in the rules list.
+- **Chat Tools**: Chat Copy skips closed whisper tabs even when combat prevented the window from hiding.
+- **Townsfolk**: Innkeepers with no recorded faction restriction can appear on the map.
+- **Character Window**: Side Tabs keeps the original tab row when another button needs the space. Your preference is saved.
+- **World Map**: The silver flight icon no longer shows a white patch behind its heel.
+- **Quest Item Button**: The cooldown fits inside the round icon again.
+- **Tooltips**: Long quest objectives with counts wrap, and unit level colors use the same difficulty rules as the target frame.
+- **Settings**: Long notices and Console Variables explanations wrap in their tooltips.
 - **Nameplates**: Quest Nameplates' icon on the left of the bar sits past a creature's buffs, where a buff's icon covered it. Thanks to xh43k for the report.
 - **Item Marks**: Opening your bags no longer stutters. The marks were drawn over every slot once for each bag as the bags opened, and Appearance Icons and Already Known read the tooltip of every piece of gear and every recipe you don't know again each time. Now each bag window is marked once a frame, and an answer is kept until you wear something, collect an appearance, or learn something. Thanks to the tester who reported it.
 - **Auction House**: Recipe Shopping's buy box stays above a long list, where the rows under it took the click on Buy Now. Thanks to sam-sly for the report.
