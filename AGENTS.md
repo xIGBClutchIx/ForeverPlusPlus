@@ -127,7 +127,7 @@ Rules the Lib files carry, for code anywhere:
 | `StandIns.lua` | `StandIns` | Standing in for Auctionator, Pawn, and TomTom when they aren't installed. |
 | `Players.lua` | `Players` | Class, level, race, and guild of players seen, kept by kind. |
 | `Characters.lua` | `Characters` | This account's characters: gold, level, item counts in bags and bank, bank slots. |
-| `Prices.lua` | `Prices` | Auction and vendor prices, the price worth posting at, and the bag items worth posting. |
+| `Prices.lua` | `Prices` | Auction and vendor prices, the price worth posting at, the bag items worth posting, and the value of sellable stacks at recent buyouts. |
 
 **Values and text**
 

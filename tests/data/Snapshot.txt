@@ -1286,6 +1286,7 @@ part AuctionHouse.recipeShopping | checkbox false
 part Bags.autoOpen | checkbox false
 part Bags.autoWeaponBuff | checkbox false
 part Bags.bagSlotCounter | checkbox true
+part Bags.bagValue | checkbox false
 part Bags.bankSnapshot | checkbox false
 part Bags.comprehendScrolls | checkbox true
 part Bags.easyDelete | checkbox false

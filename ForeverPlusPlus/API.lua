@@ -405,6 +405,12 @@ export("GetAuctionPrice", function(item)
     return copper, seenAt
 end)
 
+---Recent buyouts in the bags, with the number of stacks priced and the number sellable.
+export("GetBagAuctionValue", function()
+    local copper, priced, eligible = ns.Prices.BagValue()
+    return copper, priced, eligible
+end)
+
 -- Disenchanting ----------------------------------------------------------------------------------
 
 -- An item's disenchant outcomes and bracket from its item info (see ns.Disenchant.ForItem): nil,

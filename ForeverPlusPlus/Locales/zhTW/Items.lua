@@ -625,6 +625,18 @@ L.BAGSLOTCOUNTER_HUD_TITLE = "背包" -- the controller button's tooltip title
 L.BAGSLOTCOUNTER_HUD_BAG = "背包%d" -- a bag the game gives no name
 L.BAGSLOTCOUNTER_HUD_FREE = "空格%d/%d"
 
+-- BagValue
+L.BAGVALUE_TITLE = "拍賣價值"
+L.BAGVALUE_DESC = "在背包視窗的金錢旁顯示可拍賣物品的價值。分數或 * 表示只計入部分物品。"
+L.BAGVALUE_LIMIT = "估值採用最近一天內的直購價，未扣除手續費，空間不足時四捨五入至整金。"
+L.BAGVALUE_TOTAL = "拍賣  %s"
+L.BAGVALUE_PARTIAL = "拍賣  %s（%d/%d組）"
+L.BAGVALUE_UNKNOWN = "拍賣  沒有近期價格"
+L.BAGVALUE_EMPTY = "沒有可拍賣的物品"
+L.BAGVALUE_SHORT_PARTIAL = "拍賣 %s*"
+L.BAGVALUE_SHORT_UNKNOWN = "拍賣 ?"
+L.BAGVALUE_SHORT_EMPTY = "拍賣 -"
+
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "銀行快照"
 L.BANKSNAPSHOT_DESC = "在背包視窗加入一個銀行按鈕，隨時隨地顯示你上次看到的銀行。"

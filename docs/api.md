@@ -101,6 +101,7 @@ Prices come from Auction House's Auction Prices: Forever++'s own scans of the au
 | --- | --- |
 | `HasAuctionPrices()` | Whether there are prices to give. |
 | `GetAuctionPriceSource()` | `"ForeverPlusPlus"`, `"Auctionator"`, or `nil` without prices. |
+| `GetBagAuctionValue()` | Buyout value in copper before fees, priced stack count and sellable stack count across all bags including reagents. Excludes bound and locked stacks. Only prices seen within the last day count. The value is `nil` if none are priced, and the counts are also `nil` without a source or sellability check. |
 | `GetAuctionPrice(item)` | The lowest buyout for one of the item in copper, and the `time()` it was seen (`nil` when unknown). `nil` when there's no price. |
 
 ## Disenchanting

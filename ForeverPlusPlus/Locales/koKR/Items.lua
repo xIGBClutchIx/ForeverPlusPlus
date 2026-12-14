@@ -700,6 +700,18 @@ L.BAGSLOTCOUNTER_HUD_TITLE = "가방" -- the controller button's tooltip title
 L.BAGSLOTCOUNTER_HUD_BAG = "가방 %d" -- a bag the game gives no name
 L.BAGSLOTCOUNTER_HUD_FREE = "%d/%d칸 비어 있음"
 
+-- BagValue
+L.BAGVALUE_TITLE = "경매 가치"
+L.BAGVALUE_DESC = "가방 창의 소지금 옆에 경매에 부칠 수 있는 아이템의 가치를 표시합니다. 일부만 합산한 경우 분수나 *로 표시합니다."
+L.BAGVALUE_LIMIT = "하루 이내의 즉시 구입가로 수수료를 빼기 전의 가치를 추정하며 공간이 부족하면 골드 단위로 반올림합니다."
+L.BAGVALUE_TOTAL = "경매  %s"
+L.BAGVALUE_PARTIAL = "경매  %s  (%d/%d묶음)"
+L.BAGVALUE_UNKNOWN = "경매  최근 가격 없음"
+L.BAGVALUE_EMPTY = "경매에 부칠 아이템 없음"
+L.BAGVALUE_SHORT_PARTIAL = "경매 %s*"
+L.BAGVALUE_SHORT_UNKNOWN = "경매 ?"
+L.BAGVALUE_SHORT_EMPTY = "경매 -"
+
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "은행 스냅샷"
 L.BANKSNAPSHOT_DESC = "가방 창에 은행 버튼을 추가해, 마지막으로 본 은행을 어디서든 보여줍니다."

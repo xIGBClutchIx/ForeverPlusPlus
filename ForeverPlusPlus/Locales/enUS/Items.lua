@@ -745,6 +745,20 @@ L.BAGSLOTCOUNTER_HUD_TITLE = "Bags" -- the controller button's tooltip title
 L.BAGSLOTCOUNTER_HUD_BAG = "Bag %d" -- a bag the game gives no name
 L.BAGSLOTCOUNTER_HUD_FREE = "%d of %d free"
 
+-- BagValue
+L.BAGVALUE_TITLE = "Auction Value"
+L.BAGVALUE_DESC = "Show the auction value of sellable items beside your money in the bag window. A "
+    .. "fraction or * marks a partial total."
+L.BAGVALUE_LIMIT = "The estimate uses buyouts up to a day old before fees and rounds to whole gold "
+    .. "when space is tight."
+L.BAGVALUE_TOTAL = "AH  %s"
+L.BAGVALUE_PARTIAL = "AH  %s  (%d/%d stacks)"
+L.BAGVALUE_UNKNOWN = "AH  No recent prices"
+L.BAGVALUE_EMPTY = "Nothing to auction"
+L.BAGVALUE_SHORT_PARTIAL = "AH %s*"
+L.BAGVALUE_SHORT_UNKNOWN = "AH ?"
+L.BAGVALUE_SHORT_EMPTY = "AH -"
+
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "Bank Snapshot"
 L.BANKSNAPSHOT_DESC = "Add a bank button to your bag window that shows your bank as you last saw it, "

@@ -755,6 +755,20 @@ L.BAGSLOTCOUNTER_HUD_TITLE = "Taschen" -- the controller button's tooltip title
 L.BAGSLOTCOUNTER_HUD_BAG = "Tasche %d" -- a bag the game gives no name
 L.BAGSLOTCOUNTER_HUD_FREE = "%d von %d frei"
 
+-- BagValue
+L.BAGVALUE_TITLE = "Auktionswert"
+L.BAGVALUE_DESC = "Zeigt den Auktionswert verkäuflicher Gegenstände neben Eurem Geld im "
+    .. "Taschenfenster an. Ein Bruch oder * kennzeichnet eine Teilsumme."
+L.BAGVALUE_LIMIT = "Die Schätzung nutzt bis zu einen Tag alte Sofortkaufpreise vor Abzug der Gebühren "
+    .. "und rundet bei Platzmangel auf ganze Goldstücke."
+L.BAGVALUE_TOTAL = "AH  %s"
+L.BAGVALUE_PARTIAL = "AH  %s  (%d/%d Stapel)"
+L.BAGVALUE_UNKNOWN = "AH  Keine aktuellen Preise"
+L.BAGVALUE_EMPTY = "Nichts zum Versteigern"
+L.BAGVALUE_SHORT_PARTIAL = "AH %s*"
+L.BAGVALUE_SHORT_UNKNOWN = "AH ?"
+L.BAGVALUE_SHORT_EMPTY = "AH -"
+
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "Bank-Schnappschuss"
 L.BANKSNAPSHOT_DESC = "Fügt Eurem Taschenfenster einen Bankknopf hinzu, der Eure Bank von überall "

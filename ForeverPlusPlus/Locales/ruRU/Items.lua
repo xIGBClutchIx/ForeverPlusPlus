@@ -747,6 +747,20 @@ L.BAGSLOTCOUNTER_HUD_TITLE = "Сумки" -- the controller button's tooltip tit
 L.BAGSLOTCOUNTER_HUD_BAG = "Сумка %d" -- a bag the game gives no name
 L.BAGSLOTCOUNTER_HUD_FREE = "Свободно: %d из %d"
 
+-- BagValue
+L.BAGVALUE_TITLE = "Стоимость на аукционе"
+L.BAGVALUE_DESC = "Показывать стоимость предметов, которые можно выставить на аукцион, рядом с "
+    .. "деньгами в окне сумок. Дробь или * означает неполную сумму."
+L.BAGVALUE_LIMIT = "Оценка по ценам выкупа не старше суток без вычета комиссии округляется до целых "
+    .. "золотых, если мало места."
+L.BAGVALUE_TOTAL = "Аукцион  %s"
+L.BAGVALUE_PARTIAL = "Аукцион  %s  (%d/%d стопок)"
+L.BAGVALUE_UNKNOWN = "Аукцион  Нет свежих цен"
+L.BAGVALUE_EMPTY = "Нечего выставить на аукцион"
+L.BAGVALUE_SHORT_PARTIAL = "Аукц. %s*"
+L.BAGVALUE_SHORT_UNKNOWN = "Аукц. ?"
+L.BAGVALUE_SHORT_EMPTY = "Аукц. -"
+
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "Снимок банка"
 L.BANKSNAPSHOT_DESC = "Добавить в окно сумок кнопку банка, которая откуда угодно показывает банк "

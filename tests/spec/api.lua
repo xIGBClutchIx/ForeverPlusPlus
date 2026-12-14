@@ -130,6 +130,11 @@ do
     eq(v1.HasAuctionPrices(), false, "api: no prices without a source")
     eq(v1.GetAuctionPrice(4305), nil, "api: no price without a source")
     eq(v1.GetAuctionPriceSource(), nil, "api: no source")
+    eq(v1.GetBagAuctionValue(), nil, "api: no bag value without a source")
+    local bagValue = ns.Prices.BagValue
+    ns.Prices.BagValue = function() return 360, 1, 2, 1000 end
+    T.same({ v1.GetBagAuctionValue() }, { 360, 1, 2 }, "api: bag value with its coverage")
+    ns.Prices.BagValue = bagValue
     ns.Prices.SetSource({
         price = function(itemID)
             if itemID == 4305 then
@@ -604,7 +609,7 @@ end
 -- API.lua gains one; taking one out of this list is the breaking change the promise forbids, and
 -- wants a v2 beside it instead.
 do
-    local V1 = [[CanDisenchant ClearWaypoint FindZone GetAuctionPrice GetAuctionPriceSource GetClassColor
+    local V1 = [[CanDisenchant ClearWaypoint FindZone GetAuctionPrice GetAuctionPriceSource GetBagAuctionValue GetClassColor
         GetCurrentFlight GetDisenchantResults GetDisenchantValue GetFishingPoolByObject GetFlightEstimate
         GetFlightTime GetFlightTimes GetGatheringMaps GetGatheringNode GetGatheringNodes GetInstanceInfo
         GetInstances GetItemGatheringSkill GetItemScore GetItemUpgradeInfo GetKnownFlightPoints
