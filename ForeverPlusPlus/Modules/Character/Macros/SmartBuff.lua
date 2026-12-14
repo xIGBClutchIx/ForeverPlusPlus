@@ -105,6 +105,7 @@ local module = macros:NewPart({
     section = L.MACROS_SMARTBUFF,
 }, {
     smartBuff = true,
+    smartBuffKeyOnly = false,
     smartBuffRecast = 50, -- percent of a buff's full length left below which it counts as missing
     smartBuffMouseover = false, -- follow the game's mouseover setting on a macro key press
     smartBuffNPCs = false, -- a targeted NPC or pet is buffed, not skipped
@@ -199,6 +200,10 @@ macros.perCharacter = macros.perCharacter or {}
 macros.perCharacter.smartBuffPetState = true
 
 module:AddOptions({
+    {
+        key = "smartBuffKeyOnly", name = L.MACROS_SMARTBUFF_KEY_ONLY,
+        description = L.MACROS_SMARTBUFF_KEY_ONLY_DESC, prepare = true, added = "2.0.0",
+    },
     {
         key = "smartBuffRecast", name = L.MACROS_SMARTBUFF_RECAST,
         description = L.MACROS_SMARTBUFF_RECAST_DESC,
@@ -380,6 +385,44 @@ local incomplete = false
 -- or false, selfUnit = whom the fallback buffs }.
 local written
 local lastBody -- the text refresh last wrote, so our own edit's UPDATE_MACROS is let pass
+
+do
+    local KEY_BUTTON = "ForeverPlusPlusSmartBuffKeyButton"
+    local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
+    _G["BINDING_NAME_" .. BINDING] = L.MACROS_SMARTBUFF
+    internal.buffBinding = BINDING
+    local keyButton
+
+    -- Key Only keeps the same /click feedback, conditional /cast and weapon /use in memory.
+    -- Forever's SecureActionButton_OnClick picks one edge according to ActionButtonUseKeyDown.
+    -- Only refresh calls this, out of combat. Never touch a saved macro in this mode.
+    ---@param text string
+    ---@return boolean
+    function internal.WriteBuff(text)
+        if not module.db.smartBuffKeyOnly then
+            return internal.Write(NAME, text)
+        end
+        if not keyButton then
+            keyButton = CreateFrame("Button", KEY_BUTTON, UIParent, "SecureActionButtonTemplate")
+            keyButton:Hide() -- like Quick Disenchant, only the binding clicks it
+            keyButton:RegisterForClicks("AnyUp", "AnyDown")
+            keyButton:SetAttribute("type", "macro")
+        end
+        if lastBody ~= text then
+            keyButton:SetAttribute("macrotext", text)
+        end
+        return true
+    end
+
+    -- Run even when the part has stopped listening for events. A later profile may already
+    -- have armed the key again by the time combat ends.
+    function internal.ClearBuffKey()
+        if keyButton and not (module.enabled and module.db.smartBuffKeyOnly) then
+            keyButton:SetAttribute("macrotext", nil)
+        end
+    end
+end
+
 local checkTimer = Frames.Timer(module)
 local rangeTimer = Frames.Timer(module)
 local button -- ours, clicked by the macro (explain)
@@ -1127,14 +1170,17 @@ local function unitText(unit)
     return color and ns.Colors.Text(color, name) or name
 end
 
--- The key that casts it, for the icon's corner: that of the action button holding the Smart Buff
--- macro. The plain explanation button cannot cast. As on action buttons: the game's
--- abbreviated text, or in short while Short Keybinds is on. Empty with none, or Key Label off.
+-- Show only the key for the active mode. The macro's /click button only gives feedback.
 local function keyText()
     if not module.db.smartBuffKey then
         return ""
     end
-    local key = internal.Managed(NAME) and ns.ActionButtons.MacroKey(NAME)
+    local key
+    if module.db.smartBuffKeyOnly then
+        key = GetBindingKey(internal.buffBinding)
+    else
+        key = internal.Managed(NAME) and ns.ActionButtons.MacroKey(NAME)
+    end
     if not key then
         return ""
     end
@@ -1465,7 +1511,9 @@ local function checkInCombat()
     if not state and not written.target and not written.self and not written.combat then
         state = "none"
     end
-    internal.Mark(NAME, state)
+    if not module.db.smartBuffKeyOnly then
+        internal.Mark(NAME, state)
+    end
 end
 
 -- In combat: the rage buff on the Reminder Button --------------------------------------------------
@@ -1593,7 +1641,8 @@ end
 -- out of combat (a buff for others, an elixir, food, the bag) never shows here.
 local function onCombatStart()
     fightState.on = true
-    if written and not written.target and not written.self and (written.combat or written.mouseover) then
+    if not module.db.smartBuffKeyOnly and written and not written.target and not written.self
+        and (written.combat or written.mouseover) then
         internal.Mark(NAME, not written.combat and "none" or nil)
     end
     if fightShown then
@@ -1718,7 +1767,7 @@ function refresh(targetChanged)
     end
     local combat = not fallback and combatChoice() or nil
     local text, first = body(targetChoice and targetChoice.cast, fallback, item, combat, mouseover)
-    if internal.Write(NAME, text) then
+    if internal.WriteBuff(text) then
         lastBody = text
         written = { target = target or false, self = fallback and fallback.cast or false,
             selfUnit = fallback and fallback.unit, combat = combat and combat.cast or false,
@@ -1726,7 +1775,9 @@ function refresh(targetChanged)
         if first then
             mouse.leave:Start(DELAY, mouse.checkLeave)
         end
-        internal.Mark(NAME, not (target or fallback or item or first) and "none" or nil)
+        if not module.db.smartBuffKeyOnly then
+            internal.Mark(NAME, not (target or fallback or item or first) and "none" or nil)
+        end
     end
     -- The Reminder Button ignores mouseover. If a right click hid its buff, show the next one the
     -- macro would cast with every hidden buff left out, which the button's own macro casts.
@@ -1811,9 +1862,9 @@ local keyChanged = Frames.Coalesce(function()
     end
 end, 0.2, module)
 
--- Deleted or edited by hand: made again. Our own EditMacro fires this too, and needs nothing.
+-- Recheck ownership after external edits. Our own EditMacro needs no refresh.
 local function onMacros()
-    if not (lastBody and internal.Holds(NAME, lastBody)) then
+    if not module.db.smartBuffKeyOnly and not (lastBody and internal.Holds(NAME, lastBody)) then
         queue()
     end
 end
@@ -2043,7 +2094,9 @@ function module:OnEnable()
     if not (Spellbook.Available() and C_Spell.GetSpellName) then
         return
     end
-    internal.Want(NAME)
+    if not module.db.smartBuffKeyOnly then
+        internal.Want(NAME)
+    end
     playerClass = classOf("player")
     ranks, written, lastBody = nil, nil, nil
     internal.SeeLevel(nil)
@@ -2091,11 +2144,22 @@ function module:OnDisable()
     fightState.on = false
     forgetHidden()
     internal.Release(NAME)
+    ns.AfterCombat(internal.ClearBuffKey)
     wantReminder()
 end
 
 function module:OnOptionChanged(key)
-    if key == "smartBuffReminder" then
+    if key == "smartBuffKeyOnly" then
+        lastBody, written = nil, nil
+        if module.db.smartBuffKeyOnly then
+            -- Cancel pending pickup and adoption as well as action bar feedback.
+            internal.Release(NAME)
+        else
+            internal.Want(NAME)
+        end
+        ns.AfterCombat(internal.ClearBuffKey)
+        queue()
+    elseif key == "smartBuffReminder" then
         forgetHidden()
         wantReminder()
         queue()
@@ -2189,7 +2253,11 @@ end, "Macros")
 macros.actions[#macros.actions + 1] = {
     name = L.MACROS_SMARTBUFF_PICKUP, button = L.MACROS_PICKUP_BUTTON,
     description = L.MACROS_SMARTBUFF_PICKUP_DESC, section = module.section, -- atop the part's rows
+    shown = function(db) return not db.smartBuffKeyOnly end,
     fn = function()
+        if module.db.smartBuffKeyOnly then
+            return
+        end
         internal.Pickup(NAME, function()
             ranks = nil
             refresh()

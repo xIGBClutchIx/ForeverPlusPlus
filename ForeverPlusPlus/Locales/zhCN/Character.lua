@@ -207,8 +207,9 @@ L.MACROS_FOCUS_PICKUP_DESC = "将宏放到动作条上，然后在按键设置�
 L.MACROS_SMARTBUFF = "智能增益"
 -- The macro's name, at most 16 letters. The same in every language: the module finds its macro
 -- by this name, so another name would make a second one.
-L.MACROS_SMARTBUFF_DESC = "保留一个宏，对你的友方目标（没有目标时对你自己）施放其缺少的你的增益，"
-    .. "使用对方可以接受的最高等级；增益之后，再使用你在下方开启的食物或睡袋。"
+L.MACROS_SMARTBUFF_DESC = "对友方目标（没有友方目标时对自己）施放其缺少的增益，使用对方可以接受的最高等级。然后使用你在下方开启的食物或睡袋。"
+L.MACROS_SMARTBUFF_KEY_ONLY = "仅用按键"
+L.MACROS_SMARTBUFF_KEY_ONLY_DESC = "在“按键设置”的 Forever++ 分类下为智能增益绑定按键，无需占用动作条栏位。保留现有宏不变，也不创建新宏。"
 L.MACROS_SMARTBUFF_SECTION_GROUP = "队伍" -- the header over Buff Your Group and Group Buffs
 L.MACROS_SMARTBUFF_RECAST = "低于此值时重新施放"
 L.MACROS_SMARTBUFF_RECAST_DESC = "剩余时间少于此比例的增益视为缺失，宏会再次施放：设为50%时，30分钟的增益会在最后"
@@ -255,8 +256,7 @@ L.MACROS_SMARTBUFF_REMINDER_SOLO = "单人时"
 L.MACROS_SMARTBUFF_BACKGROUND = "背景"
 L.MACROS_SMARTBUFF_BACKGROUND_DESC = "将按钮绘制在框中，带有细边框和半透明的深色背景。"
 L.MACROS_SMARTBUFF_KEY = "按键标签"
-L.MACROS_SMARTBUFF_KEY_DESC = "在按钮的图标上显示放有智能增益宏的动作按钮的按键。“按键文字”的“简短按键文字”"
-    .. "也会将它缩短。"
+L.MACROS_SMARTBUFF_KEY_DESC = "在按钮图标上显示智能增益的按键。“按键文字”的“简短按键文字”也会将它缩短。"
 L.MACROS_SMARTBUFF_DISMISS = "隐藏时长"
 L.MACROS_SMARTBUFF_DISMISS_DESC = "右键点击按钮后，按钮所显示的增益隐藏多长时间。宏仍会施放它。"
 L.MACROS_SMARTBUFF_DISMISS_RELOAD = "直到重载界面" -- Dismiss For's last step

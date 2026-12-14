@@ -207,8 +207,9 @@ L.MACROS_FOCUS_PICKUP_DESC = "將巨集放到快捷列上，然後在按鍵設�
 L.MACROS_SMARTBUFF = "智慧增益"
 -- The macro's name, at most 16 letters. The same in every language: the module finds its macro
 -- by this name, so another name would make a second one.
-L.MACROS_SMARTBUFF_DESC = "保留一個巨集，為你的友方目標（沒有目標時則是你自己）施放他缺少的你的增益，"
-    .. "並使用他能接受的最高等級；增益之後，再使用你在下方開啟的食物或睡袋。"
+L.MACROS_SMARTBUFF_DESC = "對友方目標（沒有友方目標時對自己）施放其缺少的增益，使用對方能接受的最高等級。然後使用你在下方開啟的食物或睡袋。"
+L.MACROS_SMARTBUFF_KEY_ONLY = "僅用按鍵"
+L.MACROS_SMARTBUFF_KEY_ONLY_DESC = "在「按鍵設定」的 Forever++ 分類下為智慧增益設定按鍵，不佔用快捷列欄位。保留現有巨集不變，也不建立新巨集。"
 L.MACROS_SMARTBUFF_SECTION_GROUP = "隊伍" -- the header over Buff Your Group and Group Buffs
 L.MACROS_SMARTBUFF_RECAST = "重新施放門檻"
 L.MACROS_SMARTBUFF_RECAST_DESC = "剩餘時間少於這個比例的增益會被視為缺少，巨集會再次施放："
@@ -255,8 +256,7 @@ L.MACROS_SMARTBUFF_REMINDER_SOLO = "單人時"
 L.MACROS_SMARTBUFF_BACKGROUND = "背景"
 L.MACROS_SMARTBUFF_BACKGROUND_DESC = "將按鈕繪製在框中，帶有細邊框與半透明的深色背景。"
 L.MACROS_SMARTBUFF_KEY = "按鍵標籤"
-L.MACROS_SMARTBUFF_KEY_DESC = "在按鈕的圖示上顯示放有智慧增益巨集的快捷按鈕的按鍵。「按鍵文字」的「簡短按鍵文字」"
-    .. "也會將它縮短。"
+L.MACROS_SMARTBUFF_KEY_DESC = "在按鈕圖示上顯示智慧增益的按鍵。「按鍵文字」的「簡短按鍵文字」也會將它縮短。"
 L.MACROS_SMARTBUFF_DISMISS = "隱藏時長"
 L.MACROS_SMARTBUFF_DISMISS_DESC = "右鍵點擊按鈕後，按鈕所顯示的增益隱藏多長時間。巨集仍會施放它。"
 L.MACROS_SMARTBUFF_DISMISS_RELOAD = "直到重新載入" -- Dismiss For's last step

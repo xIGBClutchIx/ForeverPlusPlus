@@ -88,7 +88,7 @@ end
 
 -- Every field an option may have (AGENTS.md's Options table, and what Core adds to a part's).
 local OPTION_FIELDS = {}
-for field in ([[key name description choices min max step format requires slider shown available
+for field in ([[key name description choices min max step format requires slider shown available prepare
     needs section subsection added changed cvar linked debug debugSection conflicts part toggle swatches mixedText]]):gmatch("%S+") do
     OPTION_FIELDS[field] = true
 end
@@ -262,6 +262,9 @@ for _, name in ipairs(ns.order or {}) do
             if option[field] ~= nil and not version(option[field]) then
                 problem("%s's %s %s isn't a version", key, field, tostring(option[field]))
             end
+        end
+        if option.prepare ~= nil and (option.prepare ~= true or not option.part or option.requires or option.toggle) then
+            problem("%s must be a child option without prerequisites to use prepare", key)
         end
         if option.shown ~= nil and type(option.shown) ~= "function" then
             problem("%s's shown isn't a function", key)

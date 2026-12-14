@@ -467,6 +467,7 @@ An option is `{ key, name, description }` in `module.options`, with its default 
 | `requires = key` | Nests it under a checkbox option (or a dropdown, on while it isn't `"off"`). |
 | `slider = key` | Puts a checkbox's slider in its row. |
 | `shown = fn(db)` | Shows its row only while true. |
+| `prepare = true` | Lets the player choose a part's output before activation. Changing it alone leaves the part off. |
 | `available = fn` | Greyed out while `fn()` is false (another addon, module, or client API it needs isn't there). Always give it `needs`. |
 | `needs = text` | What an `available` option needs, shown in red in its tooltip while it's greyed out (`L.SETTINGS_NEEDS_ADDON`, `L.SETTINGS_NEEDS_MODULE`, `L.SETTINGS_NEEDS_CLIENT`, `L.SETTINGS_NEEDS_LANGUAGE`, `L.SETTINGS_NEEDS_CLASS`). Greying out by class beats hiding: never `shown` for a class. |
 | `section` | The header it sits under (see Sections). |

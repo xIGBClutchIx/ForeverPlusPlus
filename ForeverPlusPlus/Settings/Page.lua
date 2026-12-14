@@ -1432,7 +1432,8 @@ function S.NewPage(frame, formName)
                 local function usable()
                     return live() and (not action.available or action.available())
                 end
-                S.addButtonRow(view, action.name, usable, nil, action.button, S.actionFn(module, action, row.index),
+                local shown = action.shown and function() return action.shown(module.db) end
+                S.addButtonRow(view, action.name, usable, shown, action.button, S.actionFn(module, action, row.index),
                     S.optionDescription(action), nil, indent)
             elseif kind == "page" then
                 S.addButtonRow(view, row.page.title, live, nil, L.SETTINGS_OPEN, function()

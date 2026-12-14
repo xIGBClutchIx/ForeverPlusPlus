@@ -691,6 +691,7 @@ option Macros.smartBuffGlow | dropdown "none" of none,edge,alert | part smartBuf
 option Macros.smartBuffGroup | checkbox false | part smartBuff
 option Macros.smartBuffIconStyle | dropdown "action" of action,cropped,plain | part smartBuff
 option Macros.smartBuffKey | checkbox true | part smartBuff
+option Macros.smartBuffKeyOnly | checkbox false | part smartBuff
 option Macros.smartBuffMouseover | checkbox false | part smartBuff
 option Macros.smartBuffNPCs | checkbox false | part smartBuff
 option Macros.smartBuffOpacity | slider 80 in 0..100 step 5 | part smartBuff

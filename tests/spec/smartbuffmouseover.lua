@@ -6,7 +6,24 @@ local spell = "Arcane Intellect"
 local hover, modifier, enabled, combat = true, "NONE", true, false
 local friendly, dead, npc, self, unreadable = true, false, false, false, false
 local buffs, events, timers = {}, {}, {}
+local secure
 local ns = T.Whole(function(env)
+    local create = env.CreateFrame
+    env.CreateFrame = function(kind, name, parent, template)
+        if name ~= "ForeverPlusPlusSmartBuffKeyButton" then
+            return create(kind, name, parent, template)
+        end
+        assert(not combat and template == "SecureActionButtonTemplate")
+        secure = {
+            Hide = function() end,
+            RegisterForClicks = function() end,
+            SetAttribute = function(frame, key, value)
+                assert(not combat)
+                frame[key] = value
+            end,
+        }
+        return secure
+    end
     env.GetCVarBool = function(name) return name == "enableMouseoverCast" and enabled end
     env.GetModifiedClick = function(name) return name == "MOUSEOVERCAST" and modifier end
     env.InCombatLockdown = function() return combat end
@@ -148,3 +165,17 @@ combat = false
 events.PLAYER_REGEN_ENABLED()
 tick()
 eq(text, prefix .. "[nocombat] item:42\n/use [nocombat] 16", "stone restored after combat")
+
+-- Switch outputs with the same mouseover. Clearing the key must not erase the saved macro.
+local saved = text
+part.db.smartBuffKeyOnly = true
+part:OnOptionChanged("smartBuffKeyOnly")
+hover, modifier = true, "SHIFT"
+tick()
+eq(secure.macrotext, prefix .. first .. ",mod:shift" .. low, "key-only preserves mouseover rank and modifier")
+eq(text, saved, "key-only leaves the shared macro alone")
+part.db.smartBuffKeyOnly = false
+part:OnOptionChanged("smartBuffKeyOnly")
+tick()
+eq(secure.macrotext, nil, "back to macro mode clears the click action")
+eq(text, prefix .. first .. ",mod:shift" .. low, "macro resumes with the same cast")
