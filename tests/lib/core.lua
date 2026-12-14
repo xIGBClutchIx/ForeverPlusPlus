@@ -130,9 +130,9 @@ core.OpenSettings = function() return true end
 c.ns = core
 
 ---Logs in: Core reads the saved variables and turns on the modules made so far.
----@param db? table what ForeverPlusPlusDB holds from the last session (nothing by default)
+---@param db? table what ForeverPlusPlusDB holds from the last session (existing sparse profile by default, pass {} for first install)
 function c.Login(db)
-    ForeverPlusPlusDB = db
+    ForeverPlusPlusDB = db or { version = core.Store.VERSION }
     ForeverPlusPlusCharDB = nil
     core.Start()
 end

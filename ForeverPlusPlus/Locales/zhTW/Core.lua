@@ -358,10 +358,9 @@ L.PRESETS_NO_SUCH = "沒有名為%s的範本。" -- what was asked for
 L.PRESETS_DEVELOPER_DESC = "在預設值之上，加上開發者自己使用的模組和選項。"
 L.PRESETS_OFF = "關閉所有模組" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "所有模組都關閉。在你開啟模組之前，Forever++不做任何變更。"
-L.PRESETS_WELCOME = "歡迎使用Forever++。建議的預設值會變更暴雪本身的部分聊天、浮動提示、增益效果"
-    .. "和單位框架，可能與ElvUI這類介面替換插件重疊。"
+L.PRESETS_WELCOME = "歡迎使用 Forever++。所有模組已關閉。建議預設值會啟用自動操作並變更暴雪介面。也可輸入 /fpp 在設定中個別選擇模組。"
 L.PROFILES_COPY_OF = "%s的複本" -- a profile
-L.PROFILES_FROM_DEFAULTS = "從預設值"
+L.PROFILES_FROM_DEFAULTS = "建議預設值"
 L.PROFILES_IN_USE = "此角色正在使用"
 L.PROFILES_SUMMARY = "已開啟%d個模組，%d項設定與預設值不同。"
 L.PROFILES_USED_BY = "使用者：%s。" -- character names

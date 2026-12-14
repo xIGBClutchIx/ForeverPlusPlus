@@ -358,10 +358,9 @@ L.PRESETS_NO_SUCH = "没有名为%s的预设。" -- what was asked for
 L.PRESETS_DEVELOPER_DESC = "默认设置，外加开发者使用的模块和选项。"
 L.PRESETS_OFF = "关闭所有模块" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "所有模块都关闭。在你开启模块之前，Forever++不做任何改动。"
-L.PRESETS_WELCOME = "欢迎使用Forever++。推荐的默认设置会改动暴雪自带的部分聊天、鼠标提示、增益效果"
-    .. "和单位框体，可能与ElvUI这类界面替换插件重叠。"
+L.PRESETS_WELCOME = "欢迎使用 Forever++。所有模块已关闭。推荐默认设置会启用自动操作并更改暴雪界面。也可输入 /fpp 在设置中单独选择模块。"
 L.PROFILES_COPY_OF = "%s的副本" -- a profile
-L.PROFILES_FROM_DEFAULTS = "使用默认设置"
+L.PROFILES_FROM_DEFAULTS = "推荐默认设置"
 L.PROFILES_IN_USE = "此角色正在使用"
 L.PROFILES_SUMMARY = "开启了%d个模块，%d项设置与默认不同。"
 L.PROFILES_USED_BY = "使用者：%s。" -- character names

@@ -365,10 +365,9 @@ L.PRESETS_NO_SUCH = "'%s' 프리셋이 없습니다." -- what was asked for
 L.PRESETS_DEVELOPER_DESC = "기본값에 개발자가 사용하는 모듈과 옵션을 더한 설정입니다."
 L.PRESETS_OFF = "모든 모듈 끄기" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "모든 모듈이 꺼집니다. 모듈을 켜기 전까지 Forever++는 아무것도 바꾸지 않습니다."
-L.PRESETS_WELCOME = "Forever++에 오신 것을 환영합니다. 권장 기본 설정은 블리자드 기본 대화창, 툴팁, "
-    .. "버프, 유닛 프레임의 일부를 바꾸므로 ElvUI 같은 UI 대체 애드온과 겹칠 수 있습니다."
+L.PRESETS_WELCOME = "Forever++에 오신 것을 환영합니다. 모든 모듈이 꺼져 있습니다. 권장 기본값은 자동 동작을 켜고 블리자드 UI를 변경합니다. /fpp 설정에서 모듈을 개별적으로 선택할 수도 있습니다."
 L.PROFILES_COPY_OF = "%s 복사본" -- a profile
-L.PROFILES_FROM_DEFAULTS = "기본값에서"
+L.PROFILES_FROM_DEFAULTS = "권장 기본값"
 L.PROFILES_IN_USE = "이 캐릭터가 사용 중"
 L.PROFILES_SUMMARY = "모듈 %d개 켜짐, 기본값에서 바뀐 설정 %d개."
 L.PROFILES_USED_BY = "사용 캐릭터: %s." -- character names

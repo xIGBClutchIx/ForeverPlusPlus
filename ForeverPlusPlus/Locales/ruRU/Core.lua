@@ -374,11 +374,9 @@ L.PRESETS_DEVELOPER_DESC = "Настройки по умолчанию плюс 
     .. "разработчик."
 L.PRESETS_OFF = "Все модули выключены" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Все модули выключены. Forever++ ничего не меняет, пока вы не включите модули."
-L.PRESETS_WELCOME = "Добро пожаловать в Forever++. Рекомендуемые настройки меняют часть чата, "
-    .. "подсказок, баффов и рамок юнитов Blizzard и могут пересекаться с заменой интерфейса, такой "
-    .. "как ElvUI."
+L.PRESETS_WELCOME = "Добро пожаловать в Forever++. Все модули выключены. Рекомендуемые настройки включают автоматические действия и меняют интерфейс Blizzard. Выбрать отдельные модули можно через /fpp."
 L.PROFILES_COPY_OF = "Копия: %s" -- a profile
-L.PROFILES_FROM_DEFAULTS = "Настройки по умолчанию"
+L.PROFILES_FROM_DEFAULTS = "Рекомендуемые настройки"
 L.PROFILES_IN_USE = "Используется этим персонажем"
 L.PROFILES_SUMMARY = "Включено модулей: %d, изменено настроек: %d."
 L.PROFILES_USED_BY = "Используют: %s." -- character names

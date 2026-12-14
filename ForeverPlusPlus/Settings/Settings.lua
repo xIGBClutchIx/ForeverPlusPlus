@@ -109,10 +109,7 @@ local function askDefaults()
     })
 end
 
----On a fresh install, once, which modules to start with, so a player with a UI replacement (ElvUI,
----a unit frame addon) can start with everything off in one click: All Modules Off | Recommended
----Defaults | Presets.... Recommended Defaults are on until they pick, so that button is the
----popup's Cancel, and Escape keeps them too.
+---The off base is already in effect. Escape or dismissing the welcome keeps it.
 ---Called at login (Init.lua), after ns.Start marks the install fresh (`ns.db.pickPreset`).
 function ns.OfferPresets()
     if not (ns.db and ns.db.pickPreset) then
@@ -121,9 +118,9 @@ function ns.OfferPresets()
     ns.db.pickPreset = nil -- asked once, whatever the answer
     ns.AfterCombat(function()
         ns.ConfirmButtons("PRESETS_WELCOME", L.PRESETS_WELCOME, {
-            { text = L.PRESETS_OFF, fn = function() ns.UsePreset("off") end },
+            { text = L.DEFAULTS_RECOMMENDED, fn = function() ns.ApplyPreset() end },
             ns.Presets.MenuButton(ns.UsePreset),
-        }, L.DEFAULTS_RECOMMENDED)
+        }, L.PRESETS_OFF)
     end)
 end
 

@@ -58,3 +58,61 @@ for _, level in ipairs({ "0", "1", "2" }) do
     eq(starts, 0, "module reset never starts the dormant writer")
     eq(ns.modules.Macros.enabled, false, "reset uses the preset")
 end
+
+local function quiet(ns, why)
+    local on = 0
+    for _, module in pairs(ns.modules) do
+        if not (module.alwaysOn or module.unavailable) and (module.db.enabled or module.enabled) then
+            on = on + 1
+        end
+    end
+    eq(on, 0, why)
+end
+
+local account, character = {}, {}
+quiet(login(account, "2", true, character), "full startup")
+quiet(login(account, "2", true, character), "full reload")
+quiet(login({ version = 50, profiles = { p = { name = "Alt", preset = "off" } },
+    characters = { ["Player-1"] = { moved = true, profile = "p" } },
+    settings = { ErrorCatcher = { enabled = true } } }, "2", true, { version = 50 }),
+    "alt assignment takes priority over saved default before login")
+
+local db = {}
+local fresh = login(db, "2")
+quiet(fresh, "first login before welcome")
+local choices, cancel
+fresh.ConfirmButtons = function(_, _, buttons, dismiss) choices, cancel = buttons, dismiss end
+fresh.OfferPresets()
+eq(cancel, fresh.L.PRESETS_OFF, "Escape keeps the off base")
+quiet(login(db, "2"), "second character on the same account")
+choices[1].fn()
+eq(db.preset, nil, "Recommended is an affirmative action")
+eq(fresh.modules.CompatibleAddons.db.enabled, true, "Recommended permits integrations")
+local blank = fresh.Profiles.Create("Blank")
+eq(fresh.Profiles.Preset(blank), "off", "a blank profile uses the off base")
+local copy = fresh.Profiles.Create("Copy", "default")
+eq(fresh.Profiles.Preset(copy), nil, "copy keeps Recommended")
+fresh.Profiles.Switch(blank)
+quiet(fresh, "switch to blank")
+fresh.Profiles.Switch(copy)
+fresh.UsePreset("off")
+quiet(fresh, "explicit off reset")
+
+for _, version in ipairs({ 9, 50 }) do
+    local old = login({ version = version, settings = { HideFilterReset = { enabled = false }, WorldMap = { enabled = false } } }, "0")
+    eq(old.modules.CompatibleAddons.db.enabled, true, "sparse existing profiles retain defaults")
+    eq(old.modules.WorldMap.db.enabled, false, "upgrade keeps explicit off")
+end
+local old = login({ version = 50, preset = "off", settings = { ItemMarks = { enabled = true } },
+    profiles = {
+        p1 = { name = "Disabled", preset = "off", settings = { WorldMap = { enabled = true },
+            CompatibleAddons = { enabled = false } } },
+        p2 = { name = "Allowed", preset = "off", settings = { Bags = { enabled = true } } },
+    } }, "1")
+eq(old.modules.CompatibleAddons.db.enabled, true, "existing consumer keeps its permission")
+eq(old.db.profiles.p1.settings.CompatibleAddons.enabled, false, "explicit denial wins")
+eq(old.db.profiles.p2.settings.CompatibleAddons.enabled, true, "named profile keeps its permission")
+old.UsePreset("off")
+quiet(login(old.db, "1"), "upgrade never replays after an off reset")
+local dev = login({ version = 50, preset = "developer", settings = { Macros = { enabled = false } } }, "1")
+eq(dev.modules.Macros.db.enabled, false, "explicit off wins over Developer")

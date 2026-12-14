@@ -471,10 +471,9 @@ L.PRESETS_OFF = "All Modules Off" -- a preset: every module off, beside Recommen
 L.PRESETS_OFF_DESC = "Every module off. Forever++ changes nothing until you turn modules on."
 -- The one popup a fresh install shows, above its buttons All Modules Off, Recommended Defaults, and
 -- Presets...
-L.PRESETS_WELCOME = "Welcome to Forever++. Recommended Defaults change some of Blizzard's own chat, "
-    .. "tooltips, buffs, and unit frames, and may overlap a UI replacement such as ElvUI."
+L.PRESETS_WELCOME = "Welcome to Forever++. All modules are off. Recommended Defaults enable automatic actions and change Blizzard's UI. You can also choose individual modules in Settings with /fpp."
 L.PROFILES_COPY_OF = "Copy of %s" -- a profile
-L.PROFILES_FROM_DEFAULTS = "From Defaults"
+L.PROFILES_FROM_DEFAULTS = "Recommended Defaults"
 L.PROFILES_IN_USE = "In use by this character"
 L.PROFILES_SUMMARY = "%d modules on, %d settings changed from their defaults."
 L.PROFILES_USED_BY = "Used by %s." -- character names

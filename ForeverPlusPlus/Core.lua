@@ -1453,6 +1453,7 @@ function ns.Start()
     -- A fresh install has the About page to see, which the Minimap Button offers once, and the
     -- choice of which modules to start with (Settings/Settings.lua's ns.OfferPresets).
     if fresh then
+        Store.SetPreset(ns.db, nil, "off")
         ns.db.welcome = true
         ns.db.pickPreset = true
     end

@@ -381,11 +381,9 @@ L.PRESETS_DEVELOPER_DESC = "Die Standardwerte, dazu die Module und Optionen, die
     .. "verwendet."
 L.PRESETS_OFF = "Alle Module aus" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Jedes Modul aus. Forever++ ändert nichts, bis du Module einschaltest."
-L.PRESETS_WELCOME = "Willkommen bei Forever++. Der empfohlene Standard ändert einiges an Blizzards "
-    .. "eigenem Chat, an Tooltips, Stärkungszaubern und Einheitenfenstern und kann sich mit einem "
-    .. "UI-Ersatz wie ElvUI überschneiden."
+L.PRESETS_WELCOME = "Willkommen bei Forever++. Alle Module sind aus. Empfohlene Einstellungen aktivieren automatische Aktionen und ändern Blizzards UI. Mit /fpp könnt Ihr einzelne Module auswählen."
 L.PROFILES_COPY_OF = "Kopie von %s" -- a profile
-L.PROFILES_FROM_DEFAULTS = "Aus Standardwerten"
+L.PROFILES_FROM_DEFAULTS = "Empfohlene Einstellungen"
 L.PROFILES_IN_USE = "Von diesem Charakter verwendet"
 L.PROFILES_SUMMARY = "%d Module an, %d Einstellungen gegenüber Standard geändert."
 L.PROFILES_USED_BY = "Verwendet von: %s" -- character names
