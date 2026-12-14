@@ -269,13 +269,42 @@ function S.refreshAll()
 end
 
 local function setEnabled(name, on)
-    ns.SetEnabled(name, on)
+    ns.Switch(name).Set(on)
     ns.RefreshSetting(name)
 end
 S.setEnabled = setEnabled
 
+-- Part checkboxes are activation shortcuts even while their parent is off.
+-- Child options and dropdowns keep their ordinary prerequisites.
+function S.optionSwitch(module, option)
+    if option.toggle and not option.choices then
+        return ns.Switch(module.name .. ":" .. option.key)
+    end
+end
+
+function S.optionLive(module, option)
+    local switch = S.optionSwitch(module, option)
+    if switch and not module.db.enabled then
+        return switch.Offered() and (not option.available or option.available())
+    end
+    return ns.OptionOn(module, option)
+end
+
+function S.checked(module, option)
+    local switch = S.optionSwitch(module, option)
+    if switch then
+        return switch.IsOn()
+    end
+    return module.db[option.key] and true or false
+end
+
 local function setOption(module, option, value)
-    ns.SetOption(module.name, option.key, value)
+    local switch = S.optionSwitch(module, option)
+    if switch then
+        switch.Set(value)
+    else
+        ns.SetOption(module.name, option.key, value)
+    end
     ns.RefreshSetting(module.name)
 end
 S.setOption = setOption
@@ -349,6 +378,12 @@ local function newModuleCheck(parent, name, size)
         end)
         box:HookScript("OnLeave", Kit.HideTooltip)
         return box
+    end
+    if module.parts then
+        box:HookScript("OnEnter", function(self)
+            Kit.ShowTooltip(self, module.title or name, ns.Switch(name).Description())
+        end)
+        box:HookScript("OnLeave", Kit.HideTooltip)
     end
     bind(name, function()
         box:SetChecked(module.db.enabled and true or false)
@@ -587,7 +622,7 @@ local function addOptionRow(view, module, option, byKey, done, gate, base, name)
         if gate and not gate() then
             return false
         end
-        return ns.OptionOn(module, option)
+        return S.optionLive(module, option)
     end
     local description = S.optionDescription(option)
     local depth, up = 0, parent
@@ -632,7 +667,7 @@ local function addOptionRow(view, module, option, byKey, done, gate, base, name)
     hover(box)
     if box then
         updates[#updates + 1] = function()
-            box:SetChecked(module.db[option.key] and true or false)
+            box:SetChecked(S.checked(module, option))
             box:SetEnabled(on())
         end
         addTooltip(row, option.name, description, box)

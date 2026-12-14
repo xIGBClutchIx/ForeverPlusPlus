@@ -116,3 +116,27 @@ old.UsePreset("off")
 quiet(login(old.db, "1"), "upgrade never replays after an off reset")
 local dev = login({ version = 50, preset = "developer", settings = { Macros = { enabled = false } } }, "1")
 eq(dev.modules.Macros.db.enabled, false, "explicit off wins over Developer")
+
+local single, env = login({}, "1")
+single.Print = function() end
+local function start(name, key, tool)
+    local started = {}
+    for _, part in ipairs(single.modules[name].parts) do
+        part.OnEnable = function() started[#started + 1] = part.key end
+    end
+    if tool == "alias" then
+        env.SlashCmdList.FOREVERPLUSPLUS("toggle UpgradeArrows")
+    elseif tool then
+        single.SettingsModel.TurnOnTool(single.SettingsModel.Tool(name .. "/" .. key))
+    else
+        single.Switch(name .. ":" .. key).Set(true)
+    end
+    eq(table.concat(started, ","), key, "only requested part ever starts: " .. key)
+    single.UsePreset("off")
+end
+start("ItemMarks", "upgradeArrows", true)
+start("ItemMarks", "upgradeArrows", "alias")
+start("ItemMarks", "upgradeArrows")
+start("Vendors", "bulkBuy")
+start("Bags", "bagSlotCounter")
+start("Loot", "lootLog")

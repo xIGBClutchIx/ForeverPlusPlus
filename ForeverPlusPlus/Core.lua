@@ -1661,16 +1661,46 @@ end
 -- toggles) goes through these, and keeps what it saves about one by its `id`: the module's name,
 -- or "Module:part" for a part.
 
+-- A whole-module request resumes the configured parts. A direct part request
+-- can instead start that feature alone. Never clear a saved sibling silently.
+local function pending(module, except)
+    local names, explicit = {}, false
+    local root = ns.Store.Root(ns.db, ns.Store.profile)
+    local saved = root.settings[module.name] or {}
+    for _, part in ipairs(module.parts or {}) do
+        if part ~= except and ns.PartOn(module, part.key) and not (except and part.dropdown) then
+            names[#names + 1] = part.toggle.name or part.key
+            explicit = explicit or saved[part.key] ~= nil
+        end
+    end
+    return concat(names, ", "), explicit
+end
+
 local function moduleSwitch(module)
     local switch = { id = module.name, name = module.name, module = module }
     function switch.Title() return module.title or module.name end
-    function switch.Description() return module.description end
+    function switch.Description()
+        if module.parts and not module.db.enabled then
+            local names = pending(module)
+            return names == "" and L.PART_CHOOSE or format(L.PART_STARTS, names)
+        end
+        return module.description
+    end
     function switch.Group() return module.quickToggle end
     function switch.Offered()
         return not module.alwaysOn and not module.unavailable and not module.locked
     end
     function switch.IsOn() return module.db.enabled and true or false end
-    function switch.Set(on) ns.SetEnabled(module.name, on and true or false) end
+    function switch.Set(on)
+        if on and not module.db.enabled and module.parts and pending(module) == "" then
+            if ns.OpenSettings then
+                ns.OpenSettings(module.name)
+            end
+            ns.Print(L.PART_CHOOSE)
+            return
+        end
+        ns.SetEnabled(module.name, on and true or false)
+    end
     return switch
 end
 
@@ -1685,27 +1715,46 @@ local function partSwitch(module, part)
             and not part.unavailable and not part.locked
     end
     function switch.IsOn() return module.db.enabled and ns.PartOn(module, key) or false end
-    -- Turning a part on while its module is off turns the module on for this part alone: the
-    -- other checkbox parts go off first, so nothing the player didn't ask for starts with it.
-    function switch.Set(on)
-        on = on and true or false
-        if on and not module.db.enabled then
+    local function start(only)
+        if only then
             for _, other in ipairs(module.parts) do
-                if other ~= part and not other.dropdown and module.db[other.key] then
+                if other ~= part and not other.dropdown and ns.PartOn(module, other.key) then
                     module.db[other.key] = false
                 end
             end
-            module.db[key] = true
-            ns.SetEnabled(module.name, true)
-            if ns.RefreshSetting then
-                ns.RefreshSetting(module.name)
+        end
+        module.db[key] = true
+        ns.SetEnabled(module.name, true)
+    end
+    function switch.Set(on, noninteractive)
+        if not switch.Offered() then
+            return false
+        end
+        if on and not module.db.enabled then
+            local names, explicit = pending(module, part)
+            if explicit then
+                local title = module.title or module.name
+                if noninteractive or not ns.ConfirmChoice then
+                    ns.Print(format(L.PART_CONFLICT, title, names))
+                    return false
+                end
+                local profile = ns.Store.profile
+                local function choose(only)
+                    if profile == ns.Store.profile and not module.db.enabled and switch.Offered()
+                        and pending(module, part) == names then
+                        start(only)
+                    end
+                end
+                ns.ConfirmChoice("PART_START", format(L.PART_ASK, names),
+                    format(L.PART_ONLY, switch.Title()), function() choose(true) end,
+                    format(L.PART_RESUME, title), function() choose(false) end)
+                return false
             end
-            return
+            start(true)
+        else
+            ns.SetOption(module.name, key, on and true or false)
         end
-        ns.SetOption(module.name, key, on)
-        if ns.RefreshSetting then
-            ns.RefreshSetting(module.name)
-        end
+        return true
     end
     return switch
 end

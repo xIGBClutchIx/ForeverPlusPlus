@@ -263,10 +263,10 @@ function Model.ToolNeeds(tool)
     if Model.PageOpen(module, tool.part) then
         return nil, false
     end
-    -- The module, and "> Part" while the part is off too: what the button turns on.
+    -- Name the requested feature even if its dormant checkbox defaults to on.
     local part = tool.part and Model.Option(module, tool.part)
     local what = module.title or tool.name
-    if part and not ns.PartOn(module, tool.part) then
+    if part and (not module.db.enabled or not ns.PartOn(module, tool.part)) then
         what = format("%s > %s", what, part.name)
     end
     return format(L.SETTINGS_TOOL_NEEDS, what), not (part and part.choices)
@@ -280,20 +280,14 @@ function Model.ToolOn(tool)
     return Model.PageOpen(ns.modules[tool.name], tool.part)
 end
 
----Turns on what a tool page needs, as the module's checkbox and the part's do: the module, then
----the part where it's off. From the Tools tab's Turn On button and its row's checkbox, the
----player's click.
+---The same activation as the part or module checkbox, from either Tools control.
 ---@param tool table one of Model.Tools
 function Model.TurnOnTool(tool)
-    local module = ns.modules[tool.name]
-    if not module.db.enabled then
-        ns.SetEnabled(tool.name, true)
-    end
-    if tool.part and not ns.PartOn(module, tool.part) then
-        local part = Model.Option(module, tool.part)
-        if part and not part.choices then
-            ns.SetOption(tool.name, tool.part, true)
-        end
+    local switch = tool.part and ns.Switch(tool.name .. ":" .. tool.part)
+    if switch then
+        switch.Set(true)
+    elseif not tool.part then
+        ns.Switch(tool.name).Set(true)
     end
 end
 

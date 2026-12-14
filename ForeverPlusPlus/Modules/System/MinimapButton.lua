@@ -187,6 +187,16 @@ local function quickLists()
     return groups, added
 end
 
+local function switchTooltip(entry)
+    return function(tooltip)
+        tooltip:SetText(entry.title, 1, 1, 1)
+        local description = entry.switch.Description()
+        if type(description) == "string" and description ~= "" then
+            tooltip:AddLine(description, GOLD[1], GOLD[2], GOLD[3], true)
+        end
+    end
+end
+
 -- Turned on and off through Core, as the Modules page does, so Settings and /fpp follow along.
 local function addGroup(root, label, entries)
     if not (entries and #entries > 0) then
@@ -197,10 +207,13 @@ local function addGroup(root, label, entries)
     end
     for _, entry in ipairs(entries) do
         local switch = entry.switch
-        root:CreateCheckbox(entry.title, switch.IsOn,
+        local box = root:CreateCheckbox(entry.title, switch.IsOn,
             function()
                 switch.Set(not switch.IsOn()) -- Settings follows by itself
             end)
+        if box and box.SetTooltip then
+            box:SetTooltip(switchTooltip(entry))
+        end
     end
     return true
 end
@@ -268,16 +281,6 @@ end
 
 -- A module's or part's title and description, as the Modules page shows them, on its Customize
 -- checkbox.
-local function switchTooltip(entry)
-    return function(tooltip)
-        tooltip:SetText(entry.title, 1, 1, 1)
-        local description = entry.switch.Description()
-        if type(description) == "string" and description ~= "" then
-            tooltip:AddLine(description, GOLD[1], GOLD[2], GOLD[3], true)
-        end
-    end
-end
-
 local PART_INDENT = "    " -- a part's row under its module's in Customize
 
 -- Customize, from the button in the module's settings: a submenu per Modules page category, each
