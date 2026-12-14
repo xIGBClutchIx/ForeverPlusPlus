@@ -132,7 +132,15 @@ L.GATHERINGTRACKING_BLOCKED = "게임이 '추적 유지'의 추적 변경을 막
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "작은 도우미"
 L.SMALLHELPERS_DESC = "무기를 집어넣고, 전장에서 자동으로 이동하며, 동영상을 건너뛰고, 애완동물을 "
-    .. "꺼내 두고, 특성에 맞춰 장비를 바꾸고, 소리 장치를 따라갑니다."
+    .. "꺼내 두고, 특성에 맞춰 장비를 바꾸고, 소리 장치를 따라가며 생물 소리를 끕니다."
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "생물 소리 끄기"
+L.MUTECREATURES_DESC = "기계타조의 엔진 소리와 서큐버스의 대기 소리 중 하나 또는 둘 다 끕니다."
+L.MUTECREATURES_MECHANOSTRIDER = "기계타조 엔진"
+L.MUTECREATURES_SUCCUBUS = "서큐버스 대기"
+L.MUTECREATURES_BOTH = "둘 다"
+L.MUTECREATURES_NOTICE = "같은 소리를 내는 다른 생물의 해당 소리도 꺼집니다."
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "무기 자동 집어넣기"

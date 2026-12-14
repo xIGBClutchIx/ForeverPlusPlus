@@ -149,8 +149,16 @@ L.GATHERINGTRACKING_BLOCKED = "Das Spiel hat Aufspüren an lassen daran gehinder
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "Kleine Helfer"
 L.SMALLHELPERS_DESC = "Steckt Eure Waffen weg, lässt Euren Geist auf Schlachtfeldern frei, überspringt "
-    .. "Videosequenzen, hält ein Haustier draußen, wechselt die Ausrüstung mit Euren Talenten und "
-    .. "folgt Eurem Audiogerät."
+    .. "Videosequenzen, hält ein Haustier draußen, wechselt die Ausrüstung mit Euren Talenten, "
+    .. "folgt Eurem Audiogerät und schaltet Kreaturengeräusche stumm."
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "Kreaturengeräusche stummschalten"
+L.MUTECREATURES_DESC = "Schaltet das Motorgeräusch des Roboschreiters, das Geräusch des untätigen Sukkubus oder beides stumm."
+L.MUTECREATURES_MECHANOSTRIDER = "Roboschreitermotor"
+L.MUTECREATURES_SUCCUBUS = "Sukkubus in Ruhe"
+L.MUTECREATURES_BOTH = "Beides"
+L.MUTECREATURES_NOTICE = "Das Geräusch wird auch bei anderen Kreaturen stummgeschaltet, die es verwenden."
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "Waffen automatisch wegstecken"

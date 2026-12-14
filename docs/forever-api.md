@@ -666,7 +666,14 @@ What the Mail module (`Modules/Items/Mail/`) relies on, read from the `forever` 
 
 - Blizzard's chat plays `SOUNDKIT.TELL_MESSAGE` (3081) for every `WHISPER` and `BN_WHISPER` line, at most once per `ChatFrameConstants.WhisperSoundAlertCooldown`, with no CVar or setting to stop it (`ChatFrameMixin`'s message handler in `Blizzard_ChatFrameBase/Mainline/ChatFrameOverrides.lua`). **[source]** (Gethe/wow-ui-source `forever`, read 2026-12-01)
 - That kit is one file, FileDataID 567421, and no other kit uses that file. **[web]** (wago.tools `SoundKitEntry`, build 1.60.1.71139)
-- `MuteSoundFile(fileID)` and `UnmuteSoundFile(fileID)` are Mainline globals not in the generated API documentation, so nothing in Blizzard's source shows them on Forever, and no installed Forever addon calls them. Chat Sounds' Whispers probes for both. That they exist and silence the whisper sound on Forever, and whether unmuting the file for the moment `PlaySound` is called (Lib/Sounds' `Play("whisper")` while it's muted) lets that sound be heard, are **Unverified**.
+- Chat Sounds' Whispers probes for both file mute functions. Whether unmuting the whisper file just for the call to play it works on Forever is **Unverified**.
+
+## Muting individual sound files
+
+- **[dump]** Both `MuteSoundFile` and `UnmuteSoundFile` appear as globals on Forever in [build 69893](https://github.com/Thunderz96/forever-addon-kit/blob/8dc297689059dd204bf8663a05aaa36d6a628b76/data/forever_api.json) and [build 70790](https://github.com/Atraeau/WoW-Addons/blob/3ac333828e758b56643d405c38959cd01a49f655/docs/api.json), checked 2026-12-11. Neither lists a query for an existing file mute.
+- **[web]** [Wowhead Forever's MechaStriderLoop](https://www.wowhead.com/forever/sound=4420/mechastriderloop) (kit 4420, used by the [Swift Blue Mechanostrider](https://www.wowhead.com/forever/npc=14562/swift-blue-mechanostrider)) uses FileDataID 555124. [SuccubusStand2A](https://www.wowhead.com/forever/sound=1121/succubusstand2a) (kit 1121) uses 561144, also in [kit 7096](https://www.wowhead.com/forever/sound=7096/succubusstand2a). The [verified listfile](https://github.com/wowdev/wow-listfile/releases/latest/download/verified-listfile.csv) agrees on both file names and IDs (2026-12-11). Other creatures share these sounds.
+- **[web]** [Warcraft Wiki](https://warcraft.wiki.gg/wiki/API_MuteSoundFile) reports that file mutes can survive logout and reload. Small Helpers releases its selections on `PLAYER_LOGOUT`. Avoid muting the same file in two addons because either can unmute it.
+- **Unverified** in live Forever. Check each sound before, during, and after muting it. Remount to start a fresh loop, wait for the next idle animation, and check a reload and a character with another profile.
 
 ## Screenshots and milestone events
 

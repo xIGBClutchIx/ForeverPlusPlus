@@ -94,6 +94,7 @@ Data\Townsfolk.lua
 Data\ZoneCrossings.lua
 Data\TrainerSpells.lua
 Data\HitCaps.lua
+Data\CreatureSounds.lua
 Data\Overlaps.lua
 Lib\Options.lua
 Lib\OtherAddons.lua
@@ -282,6 +283,7 @@ Modules\Automation\SmallHelpers\SkipCinematics.lua
 Modules\Automation\SmallHelpers\AutoCompanion.lua
 Modules\Automation\SmallHelpers\TalentGear.lua
 Modules\Automation\SmallHelpers\FollowSoundDevice.lua
+Modules\Automation\SmallHelpers\MuteCreatureSounds.lua
 Modules\Quests\QuestGivers\QuestGivers.lua
 Modules\Quests\QuestGivers\AutoQuest.lua
 Modules\Quests\QuestGivers\AutoGossip.lua

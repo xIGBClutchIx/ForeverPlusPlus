@@ -15,6 +15,9 @@ ns.changelog = {
             { L.CHANGELOG_ADDED, {
                 { L.GATHERING_TITLE, "Keep Tracking On can pause in battlegrounds. It leaves your "
                     .. "tracking alone until you leave. Off by default." },
+                { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "
+                    .. "Mechanostrider's engine loop, the Succubus's idle sound, or both. Other "
+                    .. "creatures that use those sounds lose them too." },
                 { L.AUTOCOMPANION_TITLE, "A new module, off by default, that brings out a companion "
                     .. "pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "

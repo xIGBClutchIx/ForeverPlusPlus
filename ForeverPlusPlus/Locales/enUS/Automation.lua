@@ -162,7 +162,15 @@ L.GATHERINGTRACKING_BLOCKED = "The game blocked Keep Tracking On from changing t
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "Small Helpers"
 L.SMALLHELPERS_DESC = "Put your weapons away, release in battlegrounds, skip cinematics, keep a "
-    .. "companion pet out, change gear with your talents, and follow your sound device."
+    .. "companion pet out, change gear with your talents, follow your sound device, and mute creature sounds."
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "Mute Creature Sounds"
+L.MUTECREATURES_DESC = "Mute the Mechanostrider's engine loop, the Succubus's idle sound, or both."
+L.MUTECREATURES_MECHANOSTRIDER = "Mechanostrider Engine"
+L.MUTECREATURES_SUCCUBUS = "Succubus Idle"
+L.MUTECREATURES_BOTH = "Both"
+L.MUTECREATURES_NOTICE = "Other creatures lose the same sound wherever they use it."
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "Auto Stow"

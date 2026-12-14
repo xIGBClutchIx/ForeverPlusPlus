@@ -1403,6 +1403,7 @@ part SmallHelpers.autoCompanion | checkbox false
 part SmallHelpers.autoRelease | checkbox false
 part SmallHelpers.autoStow | checkbox true
 part SmallHelpers.followSoundDevice | checkbox true
+part SmallHelpers.muteCreatureSounds | dropdown "off" of off,mechanostrider,succubus,both
 part SmallHelpers.skipCinematics | checkbox false
 part SmallHelpers.talentGear | checkbox false
 part Trainers.trainAll | checkbox false

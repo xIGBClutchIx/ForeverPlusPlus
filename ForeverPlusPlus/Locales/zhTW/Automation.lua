@@ -120,7 +120,15 @@ L.GATHERINGTRACKING_BLOCKED = "遊戲阻止「保持追蹤開啟」變更追蹤�
 
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "小幫手"
-L.SMALLHELPERS_DESC = "收起武器，在戰場中釋放靈魂，跳過過場動畫，讓小寵物一直跟著你，隨天賦更換裝備，並跟隨你的音效裝置。"
+L.SMALLHELPERS_DESC = "收起武器，在戰場中釋放靈魂，跳過過場動畫，讓小寵物一直跟著你，隨天賦更換裝備，跟隨你的音效裝置，並關閉生物音效。"
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "關閉生物音效"
+L.MUTECREATURES_DESC = "關閉機械陸行鳥的引擎聲、魅魔的待機音效，或同時關閉兩者。"
+L.MUTECREATURES_MECHANOSTRIDER = "機械陸行鳥引擎聲"
+L.MUTECREATURES_SUCCUBUS = "魅魔待機音效"
+L.MUTECREATURES_BOTH = "兩者"
+L.MUTECREATURES_NOTICE = "其他生物使用的相同音效也會關閉。"
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "自動收武器"
