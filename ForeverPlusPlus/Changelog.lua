@@ -20,6 +20,9 @@ ns.changelog = {
                     .. "creatures that use those sounds lose them too." },
                 { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, doubles the height of your "
                     .. "health bar and moves your name above it." },
+                { L.SMARTMACROS_TITLE, "Focus and Mark, off by default, makes a macro that sets "
+                    .. "your living target as your focus and marks it when permitted. Pick "
+                    .. "a marker, put the macro on an action bar and bind a key to that slot." },
                 { L.AUTOCOMPANION_TITLE, "A new module, off by default, that brings out a companion "
                     .. "pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "

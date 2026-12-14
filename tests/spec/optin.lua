@@ -140,3 +140,20 @@ start("ItemMarks", "upgradeArrows")
 start("Vendors", "bulkBuy")
 start("Bags", "bagSlotCounter")
 start("Loot", "lootLog")
+
+-- Dropdown parts participate in sibling consent even though they have no binary shortcut.
+local setup = login({}, "0")
+local macros = setup.modules.Macros
+local focus = setup.PartControl(macros, "focusMark")
+focus.Set("8")
+eq(macros.db.enabled and macros.db.focusMark, "8", "first marker starts the part")
+eq(macros.db.smartBuff or macros.db.restore, false, "a marker never starts inherited macros")
+setup.SetEnabled("Macros", false)
+local only
+setup.ConfirmChoice = function(_, _, _, first) only = first end
+setup.Switch("Macros:smartBuff").Set(true)
+eq(macros.db.enabled, false, "pending marker waits for consent")
+eq(macros.db.focusMark, "8", "cancel preserves the marker")
+only()
+eq(macros.db.focusMark, "off", "only Smart Buff leaves marker off")
+eq(macros.db.smartBuff, true, "only Smart Buff starts")

@@ -201,6 +201,9 @@ L.MACROS_CONFLICT = "已保留%s。确保只有一个同名通用宏，再点击
 L.MACROS_ADOPT = "替换通用宏%s的内容，并由Forever++为所有角色更新它？当前内容将丢失。"
 L.MACROS_IN_COMBAT = "战斗中无法拾取宏。"
 L.MACROS_PICKUP_BUTTON = "拾取"
+L.MACROS_FOCUS = "设为焦点并标记"
+L.MACROS_FOCUS_DESC = "选择一个标记来创建宏。宏会将活着的目标设为焦点，并在你有权限时为其添加标记。"
+L.MACROS_FOCUS_PICKUP_DESC = "将宏放到动作条上，然后在按键设置中为该栏位绑定按键。"
 L.MACROS_SMARTBUFF = "智能增益"
 -- The macro's name, at most 16 letters. The same in every language: the module finds its macro
 -- by this name, so another name would make a second one.

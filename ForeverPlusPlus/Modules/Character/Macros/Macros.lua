@@ -1,8 +1,7 @@
--- Macros: macros Forever++ writes and keeps up to date, one part each (SmartBuff.lua, which can
--- also eat food and unroll a sleeping bag, and Restore.lua's Health and Mana macros). A
--- part's macro is a general macro shared by your characters: made when its checkbox turns on, and
--- left in place when it turns off. Each character rewrites it for its own class when it
--- logs in or anything changes. The game doesn't let addons make or change macros in combat, so a
+-- Macros: Smart Buff, Health and Mana, and Focus and Mark each maintain general macros.
+-- Turning a part off leaves its macros on the player's bars. Characters share these macros,
+-- so a character updates its own choices when it logs in or anything changes.
+-- The game doesn't let addons make or change macros in combat, so a
 -- change waits until combat ends, and a mark of ours over each action button holding the macro
 -- says when it has nothing to cast (a red X) or is out of date until combat ends (a warning
 -- triangle).
@@ -140,8 +139,9 @@ end
 ---while `internal.Ready()`; returns whether the macro holds `body` now.
 ---@param name string
 ---@param body string
+---@param icons? table<string, string> default icon by generated body
 ---@return boolean
-function internal.Write(name, body)
+function internal.Write(name, body, icons)
     if not internal.Ready() then
         return false
     end
@@ -163,7 +163,7 @@ function internal.Write(name, body)
         if lookup(name, true) ~= 0 then
             return false
         end
-        local ok, made = pcall(CreateMacro, name, ICON, body)
+        local ok, made = pcall(CreateMacro, name, icons and icons[body] or ICON, body)
         if not (ok and made) then
             -- Said once on screen, like the game's own errors, with the game's reason when it gave one.
             if not saidFailed then
@@ -184,8 +184,16 @@ function internal.Write(name, body)
         if lookup(name, true) ~= index or not internal.Managed(name) then
             return false
         end
-        -- Leave the player's icon and all slots alone.
-        local ok = pcall(EditMacro, index, nil, nil, body)
+        -- Only advance a generated icon that still matches the previous marker.
+        local previous = icons and icons[managed[name]]
+        local icon
+        if previous then
+            local _, current = GetMacroInfo(index)
+            if current == previous or (current and GetFileIDFromPath and current == GetFileIDFromPath(previous)) then
+                icon = icons[body]
+            end
+        end
+        local ok = pcall(EditMacro, index, nil, icon, body)
         if not ok or GetMacroBody(index) ~= body then
             return false
         end

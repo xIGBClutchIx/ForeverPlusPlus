@@ -1368,6 +1368,7 @@ part Loot.autoRoll | checkbox false
 part Loot.fastLoot | checkbox true
 part Loot.lootLog | checkbox false
 part Loot.lootRolls | checkbox false
+part Macros.focusMark | dropdown "off" of off,1,2,3,4,5,6,7,8
 part Macros.restore | checkbox false
 part Macros.smartBuff | checkbox true
 part Mail.bankAlt | checkbox false

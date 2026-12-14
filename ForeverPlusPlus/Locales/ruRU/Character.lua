@@ -245,6 +245,9 @@ L.MACROS_CONFLICT = "Макрос «%s» не изменён. Чтобы упр�
 L.MACROS_ADOPT = "Заменить текст общего макроса «%s» и разрешить Forever++ обновлять его для всех персонажей? Текущий текст будет потерян."
 L.MACROS_IN_COMBAT = "Макросы нельзя брать в бою."
 L.MACROS_PICKUP_BUTTON = "Взять"
+L.MACROS_FOCUS = "Фокус и метка"
+L.MACROS_FOCUS_DESC = "Выберите метку, чтобы создать макрос, который берёт живую цель в фокус и ставит на неё метку, если у вас есть на это право."
+L.MACROS_FOCUS_PICKUP_DESC = "Перетащите макрос на панель команд и назначьте этой ячейке клавишу в настройках назначения клавиш."
 L.MACROS_SMARTBUFF = "Умное усиление"
 -- MACROS_SMARTBUFF_MACRO, the macro's own name, is left to enUS (at most 16 letters).
 L.MACROS_SMARTBUFF_DESC = "Держать макрос, который накладывает на дружественную цель (или на вас, "

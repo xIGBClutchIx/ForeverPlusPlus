@@ -274,11 +274,10 @@ local function setEnabled(name, on)
 end
 S.setEnabled = setEnabled
 
--- Part checkboxes are activation shortcuts even while their parent is off.
--- Child options and dropdowns keep their ordinary prerequisites.
+-- Picking a marker or a sound starts just that part, like ticking a part checkbox.
 function S.optionSwitch(module, option)
-    if option.toggle and not option.choices then
-        return ns.Switch(module.name .. ":" .. option.key)
+    if option.toggle then
+        return ns.PartControl(module, option.key)
     end
 end
 

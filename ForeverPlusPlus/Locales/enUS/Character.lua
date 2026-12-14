@@ -245,10 +245,14 @@ L.MACROS_CONFLICT = "Left %s unchanged. Use Pick Up to manage a single general m
 L.MACROS_ADOPT = "Replace the contents of general macro %s and let Forever++ keep it updated for all characters? Your current text will be lost."
 L.MACROS_IN_COMBAT = "Macros can't be picked up in combat."
 L.MACROS_PICKUP_BUTTON = "Pick Up"
+L.MACROS_FOCUS = "Focus and Mark"
+L.MACROS_FOCUS_DESC = "Choose a marker to make a macro that sets your living target as your focus and marks it if you have permission."
+L.MACROS_FOCUS_PICKUP_DESC = "Place the macro on an action bar, then bind a key to that slot in Key Bindings."
 L.MACROS_SMARTBUFF = "Smart Buff"
 -- The macro's name, at most 16 letters. The same in every language: the module finds its macro
 -- by this name, so another name would make a second one.
 -- [english]
+L.MACROS_FOCUS_MACRO = "Focus - F++"
 L.MACROS_SMARTBUFF_MACRO = "Buff - F++"
 -- [/english]
 L.MACROS_SMARTBUFF_DESC = "Keep a macro that casts the buff your friendly target, or you with none, "

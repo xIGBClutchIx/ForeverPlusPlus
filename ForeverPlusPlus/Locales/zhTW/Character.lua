@@ -201,6 +201,9 @@ L.MACROS_CONFLICT = "已保留%s。請確認只有一個同名的一般巨集，
 L.MACROS_ADOPT = "取代一般巨集%s的內容，並讓Forever++為所有角色更新它？目前的內容將會遺失。"
 L.MACROS_IN_COMBAT = "戰鬥中無法撿拾巨集。"
 L.MACROS_PICKUP_BUTTON = "撿拾"
+L.MACROS_FOCUS = "設為專注目標並標記"
+L.MACROS_FOCUS_DESC = "選擇一個標記來建立巨集。巨集會將活著的目標設為專注目標，並在你有權限時為其加上標記。"
+L.MACROS_FOCUS_PICKUP_DESC = "將巨集放到快捷列上，然後在按鍵設定中為該欄位指定按鍵。"
 L.MACROS_SMARTBUFF = "智慧增益"
 -- The macro's name, at most 16 letters. The same in every language: the module finds its macro
 -- by this name, so another name would make a second one.

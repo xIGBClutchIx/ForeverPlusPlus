@@ -1668,7 +1668,7 @@ local function pending(module, except)
     local root = ns.Store.Root(ns.db, ns.Store.profile)
     local saved = root.settings[module.name] or {}
     for _, part in ipairs(module.parts or {}) do
-        if part ~= except and ns.PartOn(module, part.key) and not (except and part.dropdown) then
+        if part ~= except and ns.PartOn(module, part.key) then
             names[#names + 1] = part.toggle.name or part.key
             explicit = explicit or saved[part.key] ~= nil
         end
@@ -1715,22 +1715,26 @@ local function partSwitch(module, part)
             and not part.unavailable and not part.locked
     end
     function switch.IsOn() return module.db.enabled and ns.PartOn(module, key) or false end
-    local function start(only)
+    local function start(only, value)
         if only then
             for _, other in ipairs(module.parts) do
-                if other ~= part and not other.dropdown and ns.PartOn(module, other.key) then
-                    module.db[other.key] = false
+                if other ~= part and ns.PartOn(module, other.key) then
+                    module.db[other.key] = other.dropdown and "off" or false
                 end
             end
         end
-        module.db[key] = true
+        module.db[key] = value
         ns.SetEnabled(module.name, true)
     end
     function switch.Set(on, noninteractive)
         if not switch.Offered() then
             return false
         end
-        if on and not module.db.enabled then
+        local value = on
+        if part.dropdown and not ns.IsChoice(part.toggle, value) then
+            return false
+        end
+        if value and value ~= "off" and not module.db.enabled then
             local names, explicit = pending(module, part)
             if explicit then
                 local title = module.title or module.name
@@ -1742,7 +1746,7 @@ local function partSwitch(module, part)
                 local function choose(only)
                     if profile == ns.Store.profile and not module.db.enabled and switch.Offered()
                         and pending(module, part) == names then
-                        start(only)
+                        start(only, value)
                     end
                 end
                 ns.ConfirmChoice("PART_START", format(L.PART_ASK, names),
@@ -1750,13 +1754,23 @@ local function partSwitch(module, part)
                     format(L.PART_RESUME, title), function() choose(false) end)
                 return false
             end
-            start(true)
+            start(true, value)
         else
-            ns.SetOption(module.name, key, on and true or false)
+            ns.SetOption(module.name, key, value)
         end
         return true
     end
     return switch
+end
+
+-- Settings also has part dropdowns. They need a specific choice, so they never
+-- appear among the binary shortcuts returned by Switches.
+function ns.PartControl(module, key)
+    local part = module.partsByKey and module.partsByKey[key]
+    if part then
+        part.switch = part.switch or partSwitch(module, part)
+        return part.switch
+    end
 end
 
 ---Every switch, in load order, each module before its parts (see above). A switch has `id`,
@@ -1801,6 +1815,5 @@ function ns.Switch(id)
     if not part or part.dropdown then
         return nil
     end
-    part.switch = part.switch or partSwitch(module, part)
-    return part.switch
+    return ns.PartControl(module, key)
 end

@@ -217,6 +217,8 @@ A part declares what a module declares, on itself, in its own file, and it joins
 
 Apart from `example`, nothing but Core reads the part's own fields: Settings, the presets, and the rest read the module's lists, where each joined entry has `part` set to the part's key.
 
+Selecting a non-Off value on a part dropdown in Settings starts that part through `ns.PartControl`. The same sibling confirmation applies to checkbox and dropdown parts. A direct `/fpp set` on a dormant option only prepares its value.
+
 **Switches.** A module, and each checkbox part of one, is a switch (`ns.Switches()`, `ns.Switch(id)`): one thing the player turns on and off, with a title, a description, a quick toggle group, and `IsOn()` and `Set(on)`. Its `id` is the module's name, or `"Module:part"`. Anything that lists or flips them without caring which uses these and saves by `id`: the Minimap Button's quick toggles today, Favorites later. When the module is off, Settings, Tools and minimap shortcuts stage other inherited checkbox parts off before activation. Explicitly enabled siblings trigger a choice to resume all or enable only the requested part. Old slash aliases decline ambiguous changes. Editing a dormant option stays distinct from activating it. The master resumes configured parts or opens the choices when none would start.
 
 ## Text style
