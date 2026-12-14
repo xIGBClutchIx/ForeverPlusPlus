@@ -625,14 +625,14 @@ function Characters.Forget(key)
     return true
 end
 
----The separator the game writes between a first name and a surname (Constants'
----CharacterNameSeparatorConsts), "-" without one.
+---Camelot's NameUtil joins a first name and surname with the surname separator, not the
+---realm separator. Use a space when the client doesn't supply one.
 ---@return string
 function Characters.Separator()
     local constants = _G.Constants
     local consts = type(constants) == "table" and rawget(constants, "CharacterNameSeparatorConsts")
-    local sep = type(consts) == "table" and consts.CHARACTERNAME_REALMNAME_SEPARATOR
-    return type(sep) == "string" and sep or "-"
+    local sep = type(consts) == "table" and consts.CHARACTERNAME_SURNAME_SEPARATOR
+    return ns.IsText(sep, true) and sep or " "
 end
 
 ---A character's full name as the game writes one (NameUtil's FormatUnitNameForDisplay: first
