@@ -504,6 +504,39 @@ do
         "flight nodes: one seen learned stays learned when unreachable")
 end
 
+-- Flight pins: only the learned silver boot needs the gold boot's outline. Each client caches
+-- its atlas choices the first time it draws a learned flight point.
+do
+    local function flightPins(missing)
+        local client = T.Whole(function(env)
+            env.C_Texture = { GetAtlasInfo = function(name) return name ~= missing and {} or nil end }
+            env.UnitFactionGroup = function() return "Alliance" end
+        end)
+        local poi = client.modules.WorldMap.internal.pointsOfInterest
+        poi.module.db = { flightMasters = true, flightSize = 80, flightGray = true,
+            learnedNodes = { [1] = true }, unlearnedNodes = { [2] = true } }
+        return function(id)
+            return poi.pinFor({ "flight", 42, 64, "A", "Flight master", node = id }, 1429)
+        end
+    end
+    local pin = flightPins()
+    local learned, unlearned, unknown = pin(1), pin(2), pin(3)
+    eq(learned.atlas, "FlightMaster", "flight pins: silver when learned")
+    eq(learned.maskAtlas, "TaxiNode_Neutral", "flight pins: clean outline on silver")
+    eq(learned.size, 14.4, "flight pins: sized by the slider, not the mask")
+    eq(unlearned.atlas, "TaxiNode_Alliance", "flight pins: faction when undiscovered")
+    eq(unlearned.desaturated, true, "flight pins: gray when undiscovered")
+    eq(unlearned.maskAtlas, nil, "flight pins: no mask on gray")
+    eq(unknown.desaturated, nil, "flight pins: keep the faction color when unknown")
+    eq(unknown.maskAtlas, nil, "flight pins: no mask when unknown")
+    local plain = flightPins("TaxiNode_Neutral")(1)
+    eq(plain.atlas, "FlightMaster", "flight pins: keep silver without the mask atlas")
+    eq(plain.maskAtlas, nil, "flight pins: skip a missing mask")
+    local fallback = flightPins("FlightMaster")(1)
+    eq(fallback.atlas, "TaxiNode_Alliance", "flight pins: faction without silver")
+    eq(fallback.maskAtlas, nil, "flight pins: no mask on the fallback")
+end
+
 -- Zone Crossings: the hand-kept rows (Data/ZoneCrossings.lua) laid over the generated arrows.
 do
     local internal = ns.modules.WorldMap.internal.pointsOfInterest

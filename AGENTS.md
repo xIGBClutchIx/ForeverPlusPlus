@@ -223,7 +223,7 @@ Rules the Lib files carry, for code anywhere:
 | --- | --- | --- |
 | `WorldMap.lua` | `WorldMap` | The world map, map names, the map pin, where things are, and our filter menu group. |
 | `MapTooltip.lua` | `MapTooltip` | How every tooltip over the world map looks. |
-| `MapPins.lua` | `MapPins` | Layers of our own icons on the world map, their clicks and options. |
+| `MapPins.lua` | `MapPins` | Layers of our own icons on the world map, their art and masks, clicks, and options. |
 | `MinimapPins.lua` | `MinimapPins` | Icons on the minimap, yards from the player, and the minimap's shape and tracking. |
 | `Instances.lua` | `Instances` | The dungeons and raids, and the kind of instance the player is in. |
 | `DungeonMaps.lua` | `DungeonMaps` | A dungeon's map over the world map. |
