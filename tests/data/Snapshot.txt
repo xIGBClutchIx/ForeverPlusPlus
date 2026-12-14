@@ -1060,6 +1060,7 @@ option Tooltips.sideIcon | checkbox false
 option Tooltips.spec | checkbox true
 option Tooltips.specText | dropdown "both" of both,name,icon,points
 option Tooltips.target | checkbox true
+option Tooltips.targetedBy | checkbox false
 option Tooltips.title | checkbox true
 option Townsfolk.allProfessions | checkbox false
 option Townsfolk.alpha | slider 100 in 10..100 step 5

@@ -15,9 +15,6 @@ local _G, type, setmetatable, ipairs, pairs = _G, type, setmetatable, ipairs, pa
 local find, sub, byte, format, match = string.find, string.sub, string.byte, string.format, string.match
 local Enum, C_Item, TooltipDataProcessor = Enum, C_Item, TooltipDataProcessor
 local UnitExists, UnitClass, UnitLevel, UnitName = UnitExists, UnitClass, UnitLevel, UnitName
-local UnitEffectiveLevel, UnitCanAttack, UnitIsCorpse = UnitEffectiveLevel, UnitCanAttack, UnitIsCorpse
-local UnitIsWildBattlePet, UnitIsBattlePetCompanion = UnitIsWildBattlePet, UnitIsBattlePetCompanion
-local UnitBattlePetLevel, C_PlayerInfo, GetDifficultyColor = UnitBattlePetLevel, C_PlayerInfo, GetDifficultyColor
 local UnitPVPName, UnitIsUnit, UnitReaction, UnitSelectionColor = UnitPVPName, UnitIsUnit, UnitReaction, UnitSelectionColor
 local GetGuildInfo, GetCreatureDifficultyColor = GetGuildInfo, GetCreatureDifficultyColor
 local GetQuestDifficultyColor, FACTION_BAR_COLORS = GetQuestDifficultyColor, FACTION_BAR_COLORS
@@ -57,6 +54,7 @@ local module = ns.NewModule("Tooltips", L.TOOLTIPS_DESC, {
     friends = true,
     title = true,
     target = true,
+    targetedBy = false,
     itemLevel = false, -- a player's average item level; another player's needs an inspect
     itemLevelColor = true, -- that number in the color of the quality most of their gear is
     spec = true, -- a player's talent tree with the most points
@@ -172,6 +170,8 @@ module.options = ns.Options({
         section = L.TOOLTIPS_SECTION_LINES },
     { key = "target", name = L.TOOLTIPS_TARGET, description = L.TOOLTIPS_TARGET_DESC,
         section = L.TOOLTIPS_SECTION_LINES },
+    { key = "targetedBy", name = L.TOOLTIPS_TARGETED_BY, description = L.TOOLTIPS_TARGETED_BY_DESC,
+        section = L.TOOLTIPS_SECTION_LINES, added = "2.0.0" },
     { key = "itemLevel", name = L.TOOLTIPS_ITEM_LEVEL, description = L.TOOLTIPS_ITEM_LEVEL_DESC,
         section = L.TOOLTIPS_SECTION_LINES, added = "1.10.0" },
     { key = "itemLevelColor", name = L.TOOLTIPS_ITEM_LEVEL_COLOR, description = L.TOOLTIPS_ITEM_LEVEL_COLOR_DESC,
@@ -777,6 +777,46 @@ local function addLabeled(tooltip, label, value, lr, lg, lb, r, g, b)
     end
 end
 
+-- UnitFrame_UpdateTooltip rebuilds the tooltip while hovered. Read just that snapshot on
+-- our own tooltip, so a target change or an unreadable answer leaves no old names behind.
+local function addTargetedBy(tooltip, unit)
+    if not ns.IsTrue(UnitIsUnit(unit, "player")) then
+        return
+    end
+    local raid = IsInRaid()
+    if not readable(raid) or raid == nil then
+        return
+    end
+    local count = (raid and GetNumGroupMembers or GetNumSubgroupMembers)()
+    if not ns.IsNumber(count) or count < 1 then
+        return
+    end
+    local prefix, limit = raid and "raid" or "party", raid and 40 or 4
+    local names, total = {}, 0
+    for i = 1, math.min(count, limit) do
+        local member = prefix .. i
+        local self = raid and UnitIsUnit(member, "player")
+        if readable(self) and self == false and ns.IsTrue(UnitIsConnected(member))
+            and ns.IsTrue(UnitIsUnit(member .. "target", "player")) then
+            local name = UnitName(member)
+            if ns.IsText(name, true) then
+                total = total + 1
+                if total <= 3 then
+                    names[total] = name
+                end
+            end
+        end
+    end
+    if total > 0 then
+        local value = table.concat(names, ", ")
+        if total > #names then
+            value = format(L.TOOLTIPS_TARGETED_BY_MORE, value, total - #names)
+        end
+        local r, g, b = NORMAL_FONT_COLOR:GetRGB()
+        addLabeled(tooltip, L.TOOLTIPS_TARGETED_BY_LINE, value, r, g, b, 1, 1, 1)
+    end
+end
+
 -- Adds "Target: <name>", or "Target: You", colored like names.
 local function addTarget(tooltip, unit)
     local target = unit .. "target"
@@ -1348,6 +1388,9 @@ local function onUnit(tooltip, data)
     end
     if db.target then
         addTarget(tooltip, unit)
+    end
+    if db.targetedBy then
+        addTargetedBy(tooltip, unit)
     end
     if tooltip == GameTooltip and (healthString or db.healthText ~= "off") then
         healthTextFor(unit)
