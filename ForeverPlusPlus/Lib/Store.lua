@@ -148,6 +148,15 @@ function Store.SavedOn(db, char, name, key)
     if type(db) ~= "table" or type(char) ~= "table" then
         return false
     end
+    -- An alt may have assigned this character elsewhere since its last login.
+    -- In that case wait for Profiles.Login before publishing any stand-ins.
+    if type(db.characters) == "table" then
+        local guid = UnitGUID and UnitGUID("player")
+        local entry = guid and db.characters[guid]
+        if type(entry) ~= "table" or entry.moved or entry.profile ~= char.profile then
+            return false
+        end
+    end
     local settings = Store.Root(db, char.profile).settings
     local saved = type(settings) == "table" and settings[name]
     return type(saved) == "table" and saved.enabled == true and (key == nil or saved[key] == true)

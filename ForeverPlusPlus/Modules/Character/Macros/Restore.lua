@@ -274,8 +274,6 @@ end
 
 function module:OnEnable()
     written, levelSeen = {}, 0
-    -- Now, not once written: turned off and on in combat, the delete waiting for combat to end
-    -- would otherwise empty the macros' action bar slots.
     for _, macro in ipairs(MACROS) do
         if self.db[macro.key] then
             internal.Want(macro.name)
@@ -291,7 +289,7 @@ end
 function module:OnDisable()
     written = {}
     for _, macro in ipairs(MACROS) do
-        internal.Delete(macro.name)
+        internal.Release(macro.name)
     end
 end
 
@@ -302,7 +300,7 @@ function module:OnOptionChanged(key)
                 internal.Want(macro.name)
             else
                 written[macro.name] = nil
-                internal.Delete(macro.name)
+                internal.Release(macro.name)
             end
         end
     end

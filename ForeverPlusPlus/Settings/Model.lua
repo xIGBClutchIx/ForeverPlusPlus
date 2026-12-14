@@ -726,16 +726,26 @@ end
 ---@param name string
 function Model.ResetModule(name)
     local module = ns.modules[name]
+    -- Stage every value before dispatch. Resetting a child first could briefly start a
+    -- macro writer even though the final state of the module was off.
+    local changed = {}
     for _, option in ipairs(shownOptions(module)) do
         local key = option.key
         if not (option.cvar or option.linked) and type(module.defaults[key]) ~= "table" then
-            ns.ResetOption(name, key)
+            local before = module.db[key]
+            module.db[key] = nil
+            if module.db[key] ~= before then
+                changed[#changed + 1] = key
+            end
         end
     end
     if not module.locked then
         ns.SetEnabled(name, ns.BaseValue(module, "enabled") and true or false)
     end
     module.db.enabled = nil -- at its base: forgotten, not a choice
+    for _, key in ipairs(changed) do
+        ns.OptionChanged(module, key)
+    end
 end
 
 -- NEW marks -----------------------------------------------------------------------------------------

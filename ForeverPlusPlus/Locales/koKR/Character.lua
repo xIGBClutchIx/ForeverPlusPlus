@@ -206,12 +206,14 @@ L.TALENTPLANNER_DELETE_CONFIRM = "이 특성 계획을 삭제하시겠습니까?
 -- Macros
 L.SMARTMACROS_TITLE = "스마트 매크로"
 L.MACROS_DESC = "알맞은 강화 효과, 물약, 음식, 음료를 대신 골라 주는 매크로를 일반 매크로에 둡니다."
-L.MACROS_NOTICE = "전투 중에는 매크로가 바뀌지 않으며, 전투가 끝나면 갱신됩니다."
+L.MACROS_NOTICE = "매크로는 전투 후 갱신됩니다. 꺼도 단축바에 남습니다."
 L.MACROS_NOTICE_DESC = "게임은 전투 중에 애드온이 매크로를 만들거나 바꾸지 못하게 합니다. 전투가 끝날 때까지 "
     .. "매크로는 마지막 내용을 유지하며, 새 대상에 맞지 않게 되면 버튼에 경고가 표시됩니다."
 L.MACROS_FAILED = "%s 매크로를 만들 수 없습니다: %s" -- the macro's name, then why
 L.MACROS_FULL_REASON = "일반 매크로를 더 만들 자리가 없습니다"
 L.MACROS_MISSING = "%s 매크로가 아직 만들어지지 않았습니다"
+L.MACROS_CONFLICT = "%s 매크로를 변경하지 않았습니다. 이 이름의 공용 매크로가 하나만 있을 때 집기를 눌러 관리하세요."
+L.MACROS_ADOPT = "공용 매크로 %s의 내용을 교체하고 모든 캐릭터에서 Forever++가 관리하도록 하시겠습니까? 기존 내용은 사라집니다."
 L.MACROS_IN_COMBAT = "전투 중에는 매크로를 집을 수 없습니다."
 L.MACROS_PICKUP_BUTTON = "획득"
 L.MACROS_SMARTBUFF = "스마트 강화 효과"

@@ -1,7 +1,7 @@
 -- Macros: macros Forever++ writes and keeps up to date, one part each (SmartBuff.lua, which can
 -- also eat food and unroll a sleeping bag, and Restore.lua's Health and Mana macros). A
 -- part's macro is a general macro shared by your characters: made when its checkbox turns on, and
--- deleted for all of them when it turns off. Each character rewrites it for its own class when it
+-- left in place when it turns off. Each character rewrites it for its own class when it
 -- logs in or anything changes. The game doesn't let addons make or change macros in combat, so a
 -- change waits until combat ends, and a mark of ours over each action button holding the macro
 -- says when it has nothing to cast (a red X) or is out of date until combat ends (a warning
@@ -10,7 +10,7 @@ local _, ns = ...
 
 local ipairs, pcall, format = ipairs, pcall, string.format
 local InCombatLockdown = InCombatLockdown
-local CreateMacro, EditMacro, DeleteMacro = CreateMacro, EditMacro, DeleteMacro
+local CreateMacro, EditMacro, GetMacroInfo, GetNumMacros = CreateMacro, EditMacro, GetMacroInfo, GetNumMacros
 local GetMacroIndexByName, GetMacroBody, PickupMacro = GetMacroIndexByName, GetMacroBody, PickupMacro
 
 local L = ns.L
@@ -18,6 +18,7 @@ local Frames, ActionButtons = ns.Frames, ns.ActionButtons
 
 local module = ns.NewModule("Macros", L.MACROS_DESC, {
     enabled = false,
+    managed = {}, -- general macro name -> last body written or explicitly adopted, account-wide
 })
 module.title = L.SMARTMACROS_TITLE
 module.group = "character"
@@ -42,7 +43,50 @@ local STALE_ATLAS, STALE_FILE = "services-icon-warning", "Interface\\DialogFrame
 -- Character macros may not be loaded before the player is in the world (or the game says they
 -- changed), and a macro looked up too early would be made twice.
 local inWorld = false
-local wanted = {} -- macro name -> true while its part is on
+local wanted = {} -- macro name -> token for this period of maintenance
+local warned = {}
+
+-- Only a unique general macro can be managed. Blizzard indexes character macros after
+-- MAX_ACCOUNT_MACROS, even when general slots are empty (Blizzard_MacroUI.lua).
+-- Rebuild the name index on demand after UPDATE_MACROS, and before any actual edit.
+local names
+local function lookup(name, refresh)
+    if not names or refresh then
+        local limits = Constants and Constants.MacroConsts
+        if not (limits and limits.MAX_ACCOUNT_MACROS and GetNumMacros and GetMacroInfo) then
+            return nil
+        end
+        local general, character = GetNumMacros()
+        if type(general) ~= "number" or type(character) ~= "number" then
+            return nil
+        end
+        local found = {}
+        for i = 1, general + character do
+            local index = i <= general and i or limits.MAX_ACCOUNT_MACROS + i - general
+            local title = GetMacroInfo(index)
+            if not title then
+                return nil -- incomplete list
+            end
+            found[title] = i <= general and not found[title] and index or -1
+        end
+        names = found
+    end
+    local index = names[name] or 0
+    if index < 0 or (GetMacroIndexByName(name) or 0) ~= index then
+        return nil
+    end
+    return index
+end
+
+-- The name or index alone cannot establish ownership. Always re-read the body.
+function internal.Managed(name)
+    if not wanted[name] then
+        return false
+    end
+    local index = lookup(name)
+    local body = module.db.managed[name]
+    return index and index > 0 and type(body) == "string" and GetMacroBody(index) == body or false
+end
 local states = {} -- macro name -> "none" or "stale" while its buttons are marked
 local saidFailed = false
 
@@ -74,7 +118,7 @@ local function drawMarks()
         -- By name: a macro's slot gives the spell it shows, not its index.
         local kind = ActionButtons.Content(button)
         local name = kind == "macro" and ActionButtons.MacroName(button)
-        local state = name and states[name] or nil
+        local state = name and states[name] and internal.Managed(name) and states[name] or nil
         local frame = state and marks.Get(button) or marks.Find(button)
         if frame then
             frame:SetShown(state ~= nil)
@@ -101,9 +145,24 @@ function internal.Write(name, body)
     if not internal.Ready() then
         return false
     end
-    wanted[name] = true
-    local index = GetMacroIndexByName(name)
-    if not index or index == 0 then
+    if not module.enabled or not wanted[name] then
+        return false
+    end
+    local index = lookup(name)
+    local managed = module.db.managed
+    if not index or (index > 0 and not internal.Managed(name)) then
+        if not warned[name] then
+            warned[name] = true
+            Frames.ErrorMessage(format(L.MACROS_CONFLICT, name))
+        end
+        return false
+    end
+    warned[name] = nil
+    if index == 0 then
+        managed[name] = nil
+        if lookup(name, true) ~= 0 then
+            return false
+        end
         local ok, made = pcall(CreateMacro, name, ICON, body)
         if not (ok and made) then
             -- Said once on screen, like the game's own errors, with the game's reason when it gave one.
@@ -115,53 +174,38 @@ function internal.Write(name, body)
             return false
         end
         saidFailed = false
+        index = lookup(name, true)
+        if index ~= made or not index or index <= 0 or GetMacroBody(index) ~= body then
+            return false
+        end
+        managed[name] = body
         queueMarks()
-        return true
-    end
-    if GetMacroBody(index) ~= body then
-        EditMacro(index, name, ICON, body)
+    elseif managed[name] ~= body then
+        if lookup(name, true) ~= index or not internal.Managed(name) then
+            return false
+        end
+        -- Leave the player's icon and all slots alone.
+        local ok = pcall(EditMacro, index, nil, nil, body)
+        if not ok or GetMacroBody(index) ~= body then
+            return false
+        end
+        managed[name] = body
     end
     return true
 end
 
----Whether the general macro `name` holds `body` now.
----@param name string
----@param body string
----@return boolean
 function internal.Holds(name, body)
-    local index = GetMacroIndexByName(name)
-    return index ~= nil and index > 0 and GetMacroBody(index) == body
+    return internal.Managed(name) and module.db.managed[name] == body
 end
 
----Says the part writing macro `name` is on, as soon as it turns on: a delete still waiting for
----combat to end then leaves the macro alone, so its action bar slots keep it.
----@param name string
 function internal.Want(name)
-    wanted[name] = true
+    wanted[name] = wanted[name] or {}
 end
 
----Deletes the general macro `name`, now or once combat ends, unless its part is back on by then.
----Only when the player turned its part off: a profile switch, a preset, or Defaults turning it
----off (ns.switching) leaves the macro, since deleting it empties its action bar slots for good,
----and it's often back on a moment later. Left behind, it's an ordinary macro the player can
----delete in the Macros window.
----@param name string
-function internal.Delete(name)
-    wanted[name] = nil
-    states[name] = nil
+-- Off only stops maintenance. Removing a general macro would empty slots on other characters.
+function internal.Release(name)
+    wanted[name], states[name], warned[name] = nil, nil, nil
     queueMarks()
-    if ns.switching then
-        return
-    end
-    ns.AfterCombat(function()
-        if wanted[name] then
-            return
-        end
-        local index = GetMacroIndexByName(name)
-        if index and index > 0 then
-            DeleteMacro(index)
-        end
-    end)
 end
 
 ---Marks the action buttons holding macro `name`: "none" when it has nothing to cast, "stale" when
@@ -175,29 +219,46 @@ function internal.Mark(name, state)
     end
 end
 
----Puts macro `name` on the cursor, to drop on an action bar. `make` writes it first when it isn't
----there yet (its part is on, but it couldn't be made before).
----@param name string
----@param make? function
+-- Pick Up is also the explicit way to adopt a pre-upgrade or edited general macro.
+-- The confirmation never applies to a different body, profile or character macro.
 function internal.Pickup(name, make)
     if InCombatLockdown() then
         Frames.ErrorMessage(L.MACROS_IN_COMBAT)
         return
     end
-    local index = GetMacroIndexByName(name)
-    if not (index and index > 0) and module.enabled and make then
-        inWorld = true -- a click in Settings is long past login
-        saidFailed = false
-        make()
-        index = GetMacroIndexByName(name)
-    end
-    if not (module.enabled and index and index > 0) then
-        if not saidFailed then
-            Frames.ErrorMessage(format(L.MACROS_MISSING, name))
-        end
+    if not module.enabled or not wanted[name] then
+        Frames.ErrorMessage(format(L.MACROS_MISSING, name))
         return
     end
-    PickupMacro(index)
+    inWorld = true
+    local index = lookup(name, true)
+    local function refresh()
+        saidFailed = false
+        make()
+        if internal.Managed(name) then
+            PickupMacro(GetMacroIndexByName(name))
+        elseif not saidFailed then
+            Frames.ErrorMessage(format(L.MACROS_MISSING, name))
+        end
+    end
+    if not index then
+        Frames.ErrorMessage(format(L.MACROS_CONFLICT, name))
+    elseif index > 0 and not internal.Managed(name) then
+        local body, profile, token = GetMacroBody(index), ns.Store.profile, wanted[name]
+        -- Confirm normally falls back to immediate acceptance without a popup. Never do
+        -- that for a macro we didn't write.
+        if type(body) == "string" and StaticPopupDialogs and StaticPopup_Show then
+            ns.Confirm("ADOPT_MACRO", L.MACROS_ADOPT, function()
+                if module.enabled and wanted[name] == token and ns.Store.profile == profile and internal.Ready()
+                    and lookup(name, true) == index and GetMacroBody(index) == body then
+                    module.db.managed[name] = body
+                    refresh()
+                end
+            end, name)
+        end
+    else
+        refresh()
+    end
 end
 
 -- Parts that are on, told when macros can first be made.
@@ -224,7 +285,11 @@ function module:OnEnable()
     self:On("ACTIONBAR_SLOT_CHANGED", queueMarks)
     self:On("ACTIONBAR_PAGE_CHANGED", queueMarks)
     self:On("UPDATE_BONUS_ACTIONBAR", queueMarks)
-    self:On("UPDATE_MACROS", queueMarks)
+    names = nil
+    self:On("UPDATE_MACROS", function()
+        names = nil
+        queueMarks()
+    end)
     ActionButtons.Watch(self, queueMarks) -- the controller interface's bars changing page
     self:On("PLAYER_REGEN_ENABLED", queueMarks) -- marks wanted in combat, on buttons without one yet
     queueMarks()

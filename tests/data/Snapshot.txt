@@ -32,6 +32,7 @@ data GearProbe.log | account
 data HideAndFade.layouts | profile
 data ItemMarks.trees | character
 data ItemMarks.weights | account
+data Macros.managed | account
 data Macros.smartBuffPetState | character
 data Mail.bankAltKept | character
 data Mail.bankAltTo | account

@@ -81,7 +81,7 @@ local UnitClass, UnitLevel, UnitExists, UnitCanAssist = UnitClass, UnitLevel, Un
 local UnitIsDeadOrGhost, UnitIsUnit, InCombatLockdown = UnitIsDeadOrGhost, UnitIsUnit, InCombatLockdown
 local UnitName, CreateFrame, UnitIsPlayer = UnitName, CreateFrame, UnitIsPlayer
 local GetTime, C_Spell = GetTime, C_Spell
-local GetBindingKey, GetBindingText = GetBindingKey, GetBindingText
+local GetBindingText = GetBindingText
 local UnitPowerType, Enum = UnitPowerType, Enum
 local IsInGroup, IsInRaid, GetNumGroupMembers = IsInGroup, IsInRaid, GetNumGroupMembers
 local UnitIsConnected, UnitIsVisible = UnitIsConnected, UnitIsVisible
@@ -1105,13 +1105,13 @@ local function unitText(unit)
 end
 
 -- The key that casts it, for the icon's corner: that of the action button holding the Smart Buff
--- macro, else one bound to a click on the macro's own button. As on action buttons: the game's
+-- macro. The plain explanation button cannot cast. As on action buttons: the game's
 -- abbreviated text, or in short while Short Keybinds is on. Empty with none, or Key Label off.
 local function keyText()
     if not module.db.smartBuffKey then
         return ""
     end
-    local key = ns.ActionButtons.MacroKey(NAME) or GetBindingKey("CLICK " .. BUTTON_NAME .. ":LeftButton")
+    local key = internal.Managed(NAME) and ns.ActionButtons.MacroKey(NAME)
     if not key then
         return ""
     end
@@ -1940,8 +1940,6 @@ function module:OnEnable()
     if not (Spellbook.Available() and C_Spell.GetSpellName) then
         return
     end
-    -- Now, not once it's written: turned off and on in combat, the delete waiting for combat to end
-    -- would otherwise empty the macro's action bar slots.
     internal.Want(NAME)
     playerClass = classOf("player")
     ranks, written, lastBody = nil, nil, nil
@@ -1988,7 +1986,7 @@ function module:OnDisable()
     written, ranks, lastBody, shown, fightShown = nil, nil, nil, nil, nil
     fightState.on = false
     forgetHidden()
-    internal.Delete(NAME)
+    internal.Release(NAME)
     wantReminder()
 end
 
