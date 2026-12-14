@@ -104,6 +104,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "켜 둘 추적입니다. 게임은 한 번에 
 L.GATHERINGTRACKING_TRACK_BOTH = "광물과 약초"
 L.GATHERINGTRACKING_TRACK_MINERALS = "광물만"
 L.GATHERINGTRACKING_TRACK_HERBS = "약초만"
+L.GATHERINGTRACKING_PAUSE_BG = "전장에서 일시 정지"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "전장에서는 추적을 변경하지 않습니다. 전장을 나가면 자동 추적을 다시 시작합니다."
 L.GATHERINGTRACKING_REAPPLY = "다시 켜기"
 L.GATHERINGTRACKING_REAPPLY_DESC = "접속하거나, 지역을 이동하거나, 되살아난 뒤 아무것도 추적하고 있지 않으면 "
     .. "추적을 다시 켭니다. 마지막에 켜져 있던 추적을, 아니면 여기서 고른 추적을 켭니다."

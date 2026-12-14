@@ -394,6 +394,7 @@ option Gathering.items | checkbox true | part skillTooltips
 option Gathering.lockpicking | checkbox true | part skillTooltips
 option Gathering.mining | checkbox true | part skillTooltips
 option Gathering.muteSwap | checkbox false | part keepTracking
+option Gathering.pauseInBattlegrounds | checkbox false | part keepTracking
 option Gathering.reapply | checkbox true | part keepTracking
 option Gathering.show | dropdown "known" of known,always | part skillTooltips
 option Gathering.skinning | checkbox true | part skillTooltips

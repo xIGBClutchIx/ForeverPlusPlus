@@ -134,6 +134,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "Which tracking to keep on. The game tracks one
 L.GATHERINGTRACKING_TRACK_BOTH = "Minerals and Herbs"
 L.GATHERINGTRACKING_TRACK_MINERALS = "Only Minerals"
 L.GATHERINGTRACKING_TRACK_HERBS = "Only Herbs"
+L.GATHERINGTRACKING_PAUSE_BG = "Pause in Battlegrounds"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "Leave your tracking alone in battlegrounds. Resume when you leave."
 L.GATHERINGTRACKING_REAPPLY = "Turn Back On"
 L.GATHERINGTRACKING_REAPPLY_DESC = "Turn tracking back on after logging in, zoning, or coming back "
     .. "to life, if nothing is tracked: what was on last, or else what you chose here."

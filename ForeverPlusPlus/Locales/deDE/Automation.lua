@@ -119,6 +119,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "Welche Sucharten aktiv bleiben sollen. Im Spie
 L.GATHERINGTRACKING_TRACK_BOTH = "Mineralien und Kräuter"
 L.GATHERINGTRACKING_TRACK_MINERALS = "Nur Mineralien"
 L.GATHERINGTRACKING_TRACK_HERBS = "Nur Kräuter"
+L.GATHERINGTRACKING_PAUSE_BG = "Auf Schlachtfeldern pausieren"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "Lasst die Suche auf Schlachtfeldern unverändert. Nach dem Verlassen geht es weiter."
 L.GATHERINGTRACKING_REAPPLY = "Wieder einschalten"
 L.GATHERINGTRACKING_REAPPLY_DESC = "Schaltet das Aufspüren nach dem Einloggen, einem Zonenwechsel oder "
     .. "der Wiederbelebung wieder ein, wenn nichts aufgespürt wird: das zuletzt aktive, sonst das "

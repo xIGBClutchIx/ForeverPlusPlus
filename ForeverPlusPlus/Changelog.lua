@@ -13,6 +13,8 @@ ns.changelog = {
         version = L.CHANGELOG_UNRELEASED,
         sections = {
             { L.CHANGELOG_ADDED, {
+                { L.GATHERING_TITLE, "Keep Tracking On can pause in battlegrounds. It leaves your "
+                    .. "tracking alone until you leave. Off by default." },
                 { L.AUTOCOMPANION_TITLE, "A new module, off by default, that brings out a companion "
                     .. "pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "

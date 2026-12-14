@@ -116,6 +116,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "Какое отслеживание держа
 L.GATHERINGTRACKING_TRACK_BOTH = "Минералы и травы"
 L.GATHERINGTRACKING_TRACK_MINERALS = "Только минералы"
 L.GATHERINGTRACKING_TRACK_HERBS = "Только травы"
+L.GATHERINGTRACKING_PAUSE_BG = "Пауза на полях боя"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "Не менять отслеживание на полях боя. Возобновить после выхода."
 L.GATHERINGTRACKING_REAPPLY = "Включать снова"
 L.GATHERINGTRACKING_REAPPLY_DESC = "Снова включать отслеживание после входа в игру, смены зоны или "
     .. "воскрешения, если ничего не отслеживается: то, что было включено последним, а иначе "
