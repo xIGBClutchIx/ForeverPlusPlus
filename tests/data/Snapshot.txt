@@ -89,6 +89,7 @@ module CompatibleAddons | Use Installed Addons | system | on
 module ConsoleVariables | Console Variables | developer | off
 module ControllerMode | Controller Mode | system | off
 module CurrencyBar | Currency Bar | interface | off
+module DamageEstimates | Damage Estimates | units | off
 module Debug | Debug | developer | off
 module EditMode | Edit Mode | interface | on
 module Enchanting | Enchanting | character | on
@@ -1323,6 +1324,7 @@ part CompatibleAddons.openMap | checkbox true
 part CompatibleAddons.polestar | checkbox false
 part CompatibleAddons.questieDB | checkbox true
 part CompatibleAddons.totalRP3 | checkbox true
+part DamageEstimates.learn | checkbox false
 part EditMode.dimBoxes | checkbox false
 part EditMode.framerate | checkbox false
 part EditMode.sharedLayout | checkbox false

@@ -1682,7 +1682,10 @@ local function moduleSwitch(module)
     function switch.Description()
         if module.parts and not module.db.enabled then
             local names = pending(module)
-            return names == "" and L.PART_CHOOSE or format(L.PART_STARTS, names)
+            if names == "" then
+                return module.hasBaseFeature and module.description or L.PART_CHOOSE
+            end
+            return format(L.PART_STARTS, names)
         end
         return module.description
     end
@@ -1692,7 +1695,7 @@ local function moduleSwitch(module)
     end
     function switch.IsOn() return module.db.enabled and true or false end
     function switch.Set(on)
-        if on and not module.db.enabled and module.parts and pending(module) == "" then
+        if on and not module.db.enabled and module.parts and not module.hasBaseFeature and pending(module) == "" then
             if ns.OpenSettings then
                 ns.OpenSettings(module.name)
             end

@@ -15,7 +15,7 @@ saved settings, and today's modules are its parts.
 | Level | In the layout | Count |
 | --- | --- | --- |
 | Group | A tab across the top | 9 |
-| Module | A row in the left list, with a checkbox and "on / total" for its parts | 61 |
+| Module | A row in the left list, with a checkbox and "on / total" for its parts | 62 |
 | Part | A checkbox nested under its module in the list, and a band heading its options on the page | 131 of today's modules, plus the parts some already have |
 | Option | A row under its part, under the part's section headers | as today |
 
@@ -59,13 +59,14 @@ Bars, windows, and what's on screen. 9 modules.
 
 ## Units
 
-Unit frames, nameplates, unit tooltips, and rares. 5 modules.
+Unit frames, nameplates, tooltips, and rares. 6 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
 | **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | 2 of 6 | 30 | unitframes |
 | **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | 4 of 7 | 69 | nameplate |
 | Tooltips | itself | on | 39 | unittooltip |
+| Damage Estimates (new in 2.0.0) | itself, with its part Learn observed damage | off | 1 | |
 | Target Markers | itself | off | 4 | frame |
 | Rare Alert (new in 2.0.0) | itself | off | 9 | frame |
 
@@ -180,7 +181,7 @@ Tools for finding what's wrong. 4 modules.
 | Group | Modules | Of them new names | Today's modules inside |
 | --- | --- | --- | --- |
 | Interface | 9 | 5 | 26 |
-| Units | 5 | 3 | 14 |
+| Units | 6 | 4 | 14 |
 | Items | 7 | 6 | 24 |
 | Map | 9 | 3 | 12 |
 | Quests | 4 | 2 | 8 |
@@ -188,7 +189,7 @@ Tools for finding what's wrong. 4 modules.
 | Character | 9 | 4 | 13 |
 | System | 8 | 1 | 10 |
 | Developer | 4 | 0 | 4 |
-| **All** | **61** | **28** | **131**, and the four Debug tools make 135 |
+| **All** | **62** | **29** | **131**, and the four Debug tools make 135 |
 
 ## What changed from the artifact's map
 

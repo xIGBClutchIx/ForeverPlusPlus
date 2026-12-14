@@ -138,6 +138,7 @@ Lib\Generated\RecipeKinds.lua
 Lib\Professions.lua
 Lib\Generated\LockboxSkills.lua
 Lib\Generated\ComprehendScrolls.lua
+Lib\Generated\DamageEstimates.lua
 Lib\Generated\WeaponBuffs.lua
 Lib\Generated\Restores.lua
 Lib\Generated\WellFed.lua
@@ -274,6 +275,8 @@ Modules\Items\Mail\BankAlt.lua
 Modules\Items\Loot\AutoRoll.lua
 Modules\Items\Loot\AutoRollRules.lua
 Modules\Interface\Tooltips.lua
+Modules\Units\DamageEstimates.lua
+Modules\Units\ObservedDamage.lua
 Modules\Character\Gathering\Gathering.lua
 Modules\Character\Gathering\KeepTracking.lua
 Modules\Character\Gathering\SkillTooltips.lua

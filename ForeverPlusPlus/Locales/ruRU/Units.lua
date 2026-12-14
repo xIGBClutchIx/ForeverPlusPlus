@@ -480,6 +480,20 @@ L.TARGETMARKERS_CLEAR_ALL = "Убрать все метки на земле"
 L.TARGETMARKERS_ON_GROUND = "%s на земле" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Удерживайте Shift, чтобы поставить метку на земле" -- under the ring, in a group
 
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "Оценка урона"
+L.DAMAGEESTIMATES_DESC = "Оценивает базовый урон по одной цели до снижения за всё время действия без критических ударов. Некоторые бонусы, зависящие от цели, не учитываются."
+L.DAMAGEESTIMATES_LEARN = "Запоминать нанесённый урон"
+L.DAMAGEESTIMATES_LEARN_DESC = "Запоминает одиночные попадания из счётчика урона в боях в одиночку в открытом мире. Если оценки нет, показывает последнее попадание с учётом критического урона и снижения урона, а также число наблюдений. При отключении или перезагрузке данные удаляются."
+L.DAMAGEESTIMATES_CLEAR = "Удалить наблюдения"
+L.DAMAGEESTIMATES_OBSERVED = "Последнее попадание (n=%d)"
+L.DAMAGEESTIMATES_LINE = "Примерный урон до снижения:"
+L.DAMAGEESTIMATES_PROC = "(за срабатывание)"
+L.DAMAGEESTIMATES_TOTAL = "(всего)"
+L.DAMAGEESTIMATES_FIRST = "(первая цель или применение)"
+L.DAMAGEESTIMATES_BASE = "(только базовый)"
+L.DAMAGEESTIMATES_LIMIT = "(макс.)"
+
 -- RareAlert
 L.RAREALERT_TITLE = "Оповещение о редких"
 L.RAREALERT_DESC = "Проигрывать звук и сообщать в чате, когда рядом редкий или редкий элитный "

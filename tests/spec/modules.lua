@@ -421,7 +421,7 @@ eq(Kit.GroupOf({ category = "professions" }) .. Kit.GroupOf({ category = "action
 eq(Kit.GroupOf({ group = "nonsense" }) .. Kit.GroupOf({}), "systemsystem", "modules: no group is System")
 
 -- Each group's list (Settings/Model.lua): every module of ours has its place in its own group's
--- order, no list is longer than nine (so none needs a scroll bar), and there are 57.
+-- order, no list is longer than nine (so none needs a scroll bar), and the total matches the Settings map.
 do
     local Model = ns.SettingsModel
     local placed, total, longest = {}, 0, 0
@@ -442,9 +442,9 @@ do
         end
     end
     eq(table.concat(missing, " "), "", "modules: every module has a place in its group's order")
-    eq(total, 61, "modules: 61 modules on the Settings page")
+    eq(total, 62, "modules: 62 modules on the Settings page")
     eq(longest <= 9, true, "modules: no group has more than nine modules")
-    eq(#Model.All(), 61, "modules: all of them, group by group")
+    eq(#Model.All(), 62, "modules: all of them, group by group")
 end
 
 -- Zone Info lists a zone's dungeons from where Data/PointsOfInterest.lua places their entrances:

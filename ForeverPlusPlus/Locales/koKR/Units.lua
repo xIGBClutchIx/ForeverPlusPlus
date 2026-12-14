@@ -452,6 +452,20 @@ L.TARGETMARKERS_CLEAR_ALL = "모든 위치 표시기 지우기"
 L.TARGETMARKERS_ON_GROUND = "%s 위치 표시기" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Shift를 누르고 있으면 위치 표시기를 놓습니다" -- under the ring, in a group
 
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "예상 피해량"
+L.DAMAGEESTIMATES_DESC = "한 대상에게 전체 지속시간 동안 입히는 피해 감소 적용 전 기본 피해량을 추정합니다. 치명타와 대상에 따라 달라지는 일부 보너스는 제외합니다."
+L.DAMAGEESTIMATES_LEARN = "실제 피해량 기록"
+L.DAMAGEESTIMATES_LEARN_DESC = "야외에서 혼자 전투할 때 피해량 측정기에서 단일 적중을 확인해 기록합니다. 예상치가 없으면 치명타와 피해 감소가 반영된 마지막 피해량과 표본 수를 표시합니다. 기능을 끄거나 UI를 다시 불러오면 기록이 삭제됩니다."
+L.DAMAGEESTIMATES_CLEAR = "적중 기록 지우기"
+L.DAMAGEESTIMATES_OBSERVED = "마지막 관측 피해량 (표본 %d개)"
+L.DAMAGEESTIMATES_LINE = "감소 효과 적용 전 예상 피해량:"
+L.DAMAGEESTIMATES_PROC = "(발동당)"
+L.DAMAGEESTIMATES_TOTAL = "(합계)"
+L.DAMAGEESTIMATES_FIRST = "(첫 대상 또는 첫 적용)"
+L.DAMAGEESTIMATES_BASE = "(기본 피해만)"
+L.DAMAGEESTIMATES_LIMIT = "(최대)"
+
 -- RareAlert
 L.RAREALERT_TITLE = "희귀 몬스터 알림"
 L.RAREALERT_DESC = "희귀 또는 희귀 정예 몬스터가 가까이 있으면 소리를 재생하고 위치와 함께 대화창에 "

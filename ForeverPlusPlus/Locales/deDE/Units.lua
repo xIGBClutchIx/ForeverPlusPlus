@@ -501,6 +501,20 @@ L.TARGETMARKERS_CLEAR_ALL = "Alle Weltmarkierungen entfernen"
 L.TARGETMARKERS_ON_GROUND = "%s (am Boden)" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Umschalt halten, um eine Weltmarkierung zu setzen" -- under the ring, in a group
 
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "Schadensschätzung"
+L.DAMAGEESTIMATES_DESC = "Zeigt den geschätzten Grundschaden vor Schadensminderung für ein Ziel bei voller Dauer und ohne kritische Treffer. Einige zielabhängige Boni sind ausgenommen."
+L.DAMAGEESTIMATES_LEARN = "Beobachteten Schaden lernen"
+L.DAMAGEESTIMATES_LEARN_DESC = "Merkt sich einzelne Treffer aus der Schadensanzeige bei Solokämpfen im Freien. Ohne Schätzung erscheinen der letzte Treffer einschließlich kritischer Treffer und Schadensminderung sowie die Anzahl der Beobachtungen. Beim Deaktivieren oder Neuladen werden die Daten gelöscht."
+L.DAMAGEESTIMATES_CLEAR = "Beobachtete Treffer löschen"
+L.DAMAGEESTIMATES_OBSERVED = "Letzter beobachteter Treffer (n=%d)"
+L.DAMAGEESTIMATES_LINE = "Geschätzter Schaden vor Abzügen:"
+L.DAMAGEESTIMATES_PROC = "(je Auslösung)"
+L.DAMAGEESTIMATES_TOTAL = "(gesamt)"
+L.DAMAGEESTIMATES_FIRST = "(erstes Ziel oder erste Anwendung)"
+L.DAMAGEESTIMATES_BASE = "(nur Grundschaden)"
+L.DAMAGEESTIMATES_LIMIT = "(max.)"
+
 -- RareAlert
 L.RAREALERT_TITLE = "Rare-Alarm"
 L.RAREALERT_DESC = "Spielt einen Ton und nennt im Chat, wenn ein rarer oder rarer Elitegegner in der "

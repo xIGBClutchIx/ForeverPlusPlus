@@ -410,6 +410,20 @@ L.TARGETMARKERS_CLEAR_ALL = "清除所有世界標記"
 L.TARGETMARKERS_ON_GROUND = "地面上的%s" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "按住Shift以放置世界標記" -- under the ring, in a group
 
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "傷害估算"
+L.DAMAGEESTIMATES_DESC = "顯示對單一目標的減傷前基礎傷害估算。按完整持續時間計算，不計致命一擊和部分取決於目標的加成。"
+L.DAMAGEESTIMATES_LEARN = "記錄實際傷害"
+L.DAMAGEESTIMATES_LEARN_DESC = "在野外單人戰鬥中，從傷害統計記錄可單獨確認的命中。無法估算時，顯示上次命中的實際傷害（計入致命一擊與減傷）及樣本數。關閉功能或重新載入介面後清空。"
+L.DAMAGEESTIMATES_CLEAR = "清除命中記錄"
+L.DAMAGEESTIMATES_OBSERVED = "上次實際命中（樣本數 %d）"
+L.DAMAGEESTIMATES_LINE = "減傷前預估傷害："
+L.DAMAGEESTIMATES_PROC = "（每次觸發）"
+L.DAMAGEESTIMATES_TOTAL = "（總計）"
+L.DAMAGEESTIMATES_FIRST = "（首個目標或首次施放）"
+L.DAMAGEESTIMATES_BASE = "（僅基礎傷害）"
+L.DAMAGEESTIMATES_LIMIT = "（上限）"
+
 -- RareAlert
 L.RAREALERT_TITLE = "稀有提示"
 L.RAREALERT_DESC = "附近有稀有或稀有精英時播放音效，在聊天中說明它在哪裡，並在畫面上方顯示它的名字。"

@@ -23,6 +23,11 @@ ns.changelog = {
                 { L.SMARTMACROS_TITLE, "Focus and Mark, off by default, makes a macro that sets "
                     .. "your living target as your focus and marks it when permitted. Pick "
                     .. "a marker, put the macro on an action bar and bind a key to that slot." },
+                { L.DAMAGEESTIMATES_TITLE, "A new module, off by default, that adds a line for "
+                    .. "estimated damage before mitigation to supported ability tooltips across "
+                    .. "all nine classes. The original wording stays in place. Learn observed "
+                    .. "damage is a separate checkbox, also off by default. It remembers recent "
+                    .. "single hits from solo fights until you turn it off or reload." },
                 { L.AUTOCOMPANION_TITLE, "A new module, off by default, that brings out a companion "
                     .. "pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "

@@ -532,6 +532,20 @@ L.TARGETMARKERS_CLEAR_ALL = "Clear All World Markers"
 L.TARGETMARKERS_ON_GROUND = "%s on the Ground" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Hold Shift to place a world marker" -- under the ring, in a group
 
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "Damage Estimates"
+L.DAMAGEESTIMATES_DESC = "Shows estimated base damage before mitigation for one target. Assumes a full duration and no critical hits. Some bonuses depend on the target and are excluded."
+L.DAMAGEESTIMATES_LEARN = "Learn observed damage"
+L.DAMAGEESTIMATES_LEARN_DESC = "Remember isolated single hits from the damage meter during solo outdoor fights. Shows the last hit, including critical hits and mitigation, and the sample count when no estimate applies. Cleared on disable or reload."
+L.DAMAGEESTIMATES_CLEAR = "Clear observed hits"
+L.DAMAGEESTIMATES_OBSERVED = "Last observed hit (n=%d)"
+L.DAMAGEESTIMATES_LINE = "Est. damage before mitigation:"
+L.DAMAGEESTIMATES_PROC = "(per proc)"
+L.DAMAGEESTIMATES_TOTAL = "(total)"
+L.DAMAGEESTIMATES_FIRST = "(first)"
+L.DAMAGEESTIMATES_BASE = "(base only)"
+L.DAMAGEESTIMATES_LIMIT = "(max)"
+
 -- RareAlert
 L.RAREALERT_TITLE = "Rare Alert"
 L.RAREALERT_DESC = "Play a sound and say in chat when a rare or rare elite is near, with where it is, "

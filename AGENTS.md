@@ -233,7 +233,7 @@ Rules the Lib files carry, for code anywhere:
 | `Quests.lua` | `Quests` | Quest windows, quest levels and tags, quest text, and quest log headers. |
 | `QuestieDB.lua` | `QuestieDB` | The QuestieDB addon: item sources, quest spots, and quest XP. |
 
-**Generated**, in `Lib/Generated/` (never edit by hand): `InstanceLevels.lua`, `DisenchantBrackets.lua`, `LockboxSkills.lua`, `ComprehendScrolls.lua`, `WeaponBuffs.lua`, `Restores.lua`, `WellFed.lua`, `BuffItems.lua`, `TaxiRoutes.lua`, `NewItems.lua`, `ExplorableMaps.lua`, `ZoneCrossings.lua`, `ClassSpells.lua`, `RecipeKinds.lua`.
+**Generated**, in `Lib/Generated/` (never edit by hand): `InstanceLevels.lua`, `DisenchantBrackets.lua`, `LockboxSkills.lua`, `ComprehendScrolls.lua`, `DamageEstimates.lua`, `WeaponBuffs.lua`, `Restores.lua`, `WellFed.lua`, `BuffItems.lua`, `TaxiRoutes.lua`, `NewItems.lua`, `ExplorableMaps.lua`, `ZoneCrossings.lua`, `ClassSpells.lua`, `RecipeKinds.lua`.
 
 ### Modules
 
@@ -264,7 +264,8 @@ Rules the Lib files carry, for code anywhere:
 `lua5.1 tools/datagen/generate.lua [build]` downloads the tables a `wowf` build needs from wago.tools and writes every generated file: Unexplored Areas' and Professions' `Data.lua`, the thirteen files in `Lib/Generated/` made from tables (with `--terrain`, also `ZoneCrossings.lua`, worked out from the continents' map files), `tests/data/GameText.lua` (the client's own text in each language we ship, for the locales spec), `Locales/Game.lua` (the keys read from the game at run time), and `Reference.txt` (what the tables say about data kept by hand, so a new build's diff shows what to check). [docs/architecture.md](docs/architecture.md#generated-data-toolsdatagen) has what each comes from, `summary.lua` and `survey.lua`, and the `table-data.yml` workflow that regenerates for a new build and opens a pull request.
 
 - **Never edit a generated file by hand.** Change the generator (one module per file, listed in `generators.lua`) and run it again.
-- `BUILD` is the build they came from. Output is sorted, so the same build gives the same bytes.
+- Damage Estimates has a separate reviewed build pin. Run `lua5.1 tools/datagen/generate.lua --damage` to regenerate it offline. See [docs/damage-estimates.md](docs/damage-estimates.md).
+- `BUILD` is the build the other tables came from. Output is sorted, so the same build gives the same bytes.
 
 ## The client
 
@@ -445,6 +446,7 @@ The goal is to add to Blizzard frames without tainting or breaking them.
 | --- | --- |
 | `module.quickToggle = "loot"` | Puts it in that group of the Minimap Button's quick toggles by default (`loot`, `npcs`, `world`, `nameplates`, `gathering`, `other`). |
 | `module.presets = { developer = { enabled, options } }` | What each preset does to it. Nothing elsewhere lists modules by name. |
+| `module.hasBaseFeature = true` | The module has a function of its own even when every optional part is off. |
 | `module.alwaysOn = true` | A tool with nothing to turn off; no checkbox. |
 | `module:IsAvailable()` | False at login keeps it off and out of Settings and `/fpp`. |
 | `module.added = "x.y.z"` | The version it first ships in; marks it NEW. |
