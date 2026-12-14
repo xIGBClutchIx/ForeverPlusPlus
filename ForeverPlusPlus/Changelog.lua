@@ -18,6 +18,8 @@ ns.changelog = {
                 { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "
                     .. "Mechanostrider's engine loop, the Succubus's idle sound, or both. Other "
                     .. "creatures that use those sounds lose them too." },
+                { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, doubles the height of your "
+                    .. "health bar and moves your name above it." },
                 { L.AUTOCOMPANION_TITLE, "A new module, off by default, that brings out a companion "
                     .. "pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "

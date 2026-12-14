@@ -1413,6 +1413,7 @@ part UnitFrames.clickCastExceptions | checkbox false
 part UnitFrames.druidManaBar | checkbox true
 part UnitFrames.partyFrameText | checkbox false
 part UnitFrames.portraitDragons | checkbox false
+part UnitFrames.tallHealthBar | checkbox false
 part Vendors.bulkBuy | checkbox true
 part Vendors.repair | checkbox true
 part Vendors.restock | checkbox false

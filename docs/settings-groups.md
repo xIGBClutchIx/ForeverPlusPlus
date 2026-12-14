@@ -63,7 +63,7 @@ Unit frames, nameplates, unit tooltips, and rares. 5 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Click Cast Exceptions | 2 of 5 | 30 | unitframes |
+| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | 2 of 6 | 30 | unitframes |
 | **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | 4 of 7 | 69 | nameplate |
 | Tooltips | itself | on | 39 | unittooltip |
 | Target Markers | itself | off | 4 | frame |

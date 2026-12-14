@@ -30,7 +30,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "在戰場和競技場中也簡化名�
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "單位框架"
-L.UNITFRAMES_DESC = "為暴雪的單位框架加入內容：職業顏色、德魯伊法力條、頭像巨龍、隊伍框架文字大小，"
+L.UNITFRAMES_DESC = "為暴雪的單位框架加入內容：職業顏色、德魯伊法力條、加高的生命條、頭像巨龍、隊伍框架文字大小，"
     .. "以及不使用點擊施放的框架。"
 
 -- ClickCastExceptions
@@ -67,6 +67,9 @@ L.DRUIDMANABAR_TEXT_DESC = "像遊戲的「狀態數值」設定在其他條上�
     .. "滑鼠指向時也會顯示。關閉時，這條永遠不顯示文字。"
 L.DRUIDMANABAR_FORM_COLOR = "較淺的藍色"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "以較淺的藍色填滿法力條，讓它不會和上方玩家框架本身的法力條混淆。"
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "加高生命條"
+L.TALLHEALTHBAR_DESC = "將你的生命條高度加倍，並將你的名字移到生命條上方。"
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "頭像巨龍"
 L.PLAYERPORTRAIT_TITLE = "玩家頭像"

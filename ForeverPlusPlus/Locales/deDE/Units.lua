@@ -37,7 +37,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "Vereinfacht sie auch auf Schlachtfelde
 -- UnitFrames
 L.UNITFRAMES_TITLE = "Einheitenfenster"
 L.UNITFRAMES_DESC = "Ergänzt Blizzards Einheitenfenster: Klassenfarben, die Manaleiste des Druiden, "
-    .. "Porträtdrachen, die Textgröße der Gruppenfenster und Fenster, die von der Klickbelegung "
+    .. "eine höhere Gesundheitsleiste, Porträtdrachen, die Textgröße der Gruppenfenster und Fenster, die von der Klickbelegung "
     .. "ausgenommen sind."
 
 -- ClickCastExceptions
@@ -84,6 +84,9 @@ L.DRUIDMANABAR_TEXT_DESC = "Zeigt Euer Mana auf der Leiste so an, wie es die Ein
 L.DRUIDMANABAR_FORM_COLOR = "Helleres Blau"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "Füllt die Manaleiste in einem helleren Blau, damit sie nie wie die "
     .. "Manaleiste des Spielerfensters darüber aussieht."
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "Höhere Gesundheitsleiste"
+L.TALLHEALTHBAR_DESC = "Verdoppelt die Höhe Eurer Gesundheitsleiste und verschiebt Euren Namen darüber."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "Porträtdrachen"
 L.PLAYERPORTRAIT_TITLE = "Spielerporträt"

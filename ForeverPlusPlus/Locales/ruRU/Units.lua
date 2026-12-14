@@ -34,7 +34,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "Упрощать их также на 
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "Рамки юнитов"
-L.UNITFRAMES_DESC = "Дополнения к рамкам юнитов Blizzard: цвета классов, полоса маны друида, драконы "
+L.UNITFRAMES_DESC = "Дополнения к рамкам юнитов Blizzard: цвета классов, полоса маны друида, высокая полоса здоровья, драконы "
     .. "на портрете, размер текста рамок группы и рамки, исключённые из применения заклинаний по кнопке мыши."
 
 -- ClickCastExceptions
@@ -73,6 +73,9 @@ L.DRUIDMANABAR_TEXT_DESC = "Показывать ману на полосе та
 L.DRUIDMANABAR_FORM_COLOR = "Голубой цвет"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "Заливать полосу маны более светлым синим, чтобы ее нельзя было "
     .. "спутать с полосой маны самой рамки игрока над ней."
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "Высокая полоса здоровья"
+L.TALLHEALTHBAR_DESC = "Удвоить высоту вашей полосы здоровья и перенести ваше имя над ней."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "Драконы на портрете"
 L.PLAYERPORTRAIT_TITLE = "Портрет игрока"

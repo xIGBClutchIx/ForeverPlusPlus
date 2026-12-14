@@ -31,7 +31,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "전장과 투기장에서도 간소화
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "개체창"
-L.UNITFRAMES_DESC = "블리자드의 개체창에 더합니다: 직업 색상, 드루이드 마나 막대, 초상화 용 장식, 파티 "
+L.UNITFRAMES_DESC = "블리자드의 개체창에 더합니다: 직업 색상, 드루이드 마나 막대, 더 높은 생명력 막대, 초상화 용 장식, 파티 "
     .. "개체창 텍스트 크기, 그리고 클릭 시전에서 뺀 개체창."
 
 -- ClickCastExceptions
@@ -71,6 +71,9 @@ L.DRUIDMANABAR_TEXT_DESC = "게임의 '상태 숫자' 설정이 다른 막대에
 L.DRUIDMANABAR_FORM_COLOR = "더 밝은 파란색"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "마나 막대를 더 밝은 파란색으로 채워, 위에 있는 플레이어 개체창 자체의 마나 "
     .. "막대와 헷갈리지 않게 합니다."
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "더 높은 생명력 막대"
+L.TALLHEALTHBAR_DESC = "내 생명력 막대의 높이를 두 배로 늘리고 그 위로 이름을 옮깁니다."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "초상화 용 장식"
 L.PLAYERPORTRAIT_TITLE = "플레이어 초상화"

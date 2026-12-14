@@ -40,7 +40,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "Also simplify them in battlegrounds an
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "Unit Frames"
-L.UNITFRAMES_DESC = "Add to Blizzard's unit frames: class colors, a druid's mana bar, portrait dragons, "
+L.UNITFRAMES_DESC = "Add to Blizzard's unit frames: class colors, a druid's mana bar, a taller health bar, portrait dragons, "
     .. "the size of the party frames' text, and frames left out of click casting."
 
 -- ClickCastExceptions
@@ -86,6 +86,9 @@ L.DRUIDMANABAR_TEXT_DESC ="Show your mana on the bar as the game's Status Text s
 L.DRUIDMANABAR_FORM_COLOR = "Lighter Blue"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "Fill the mana bar a lighter blue, so it never looks like the "
     .. "player frame's own mana bar above it."
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "Taller Health Bar"
+L.TALLHEALTHBAR_DESC = "Double the height of your health bar and move your name above it."
 -- PlayerPortrait (Portrait Dragons)
 L.PORTRAITDRAGONS_TITLE = "Portrait Dragons"
 L.PLAYERPORTRAIT_TITLE = "Player Portrait" -- the module's title up to 1.10.0, for the changelog

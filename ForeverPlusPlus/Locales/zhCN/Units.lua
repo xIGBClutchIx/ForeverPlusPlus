@@ -30,7 +30,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "在战场和竞技场中也简化它�
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "单位框体"
-L.UNITFRAMES_DESC = "为暴雪的单位框体添加内容：职业颜色、德鲁伊法力条、头像巨龙、小队框体文字大小，"
+L.UNITFRAMES_DESC = "为暴雪的单位框体添加内容：职业颜色、德鲁伊法力条、加高的生命条、头像巨龙、小队框体文字大小，"
     .. "以及不使用点击施法的框体。"
 
 -- ClickCastExceptions
@@ -67,6 +67,9 @@ L.DRUIDMANABAR_TEXT_DESC = "像游戏的“状态文字”设置在其他状态�
     .. "指向时也会显示。关闭后，法力条从不显示文字。"
 L.DRUIDMANABAR_FORM_COLOR = "浅蓝色"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "用较浅的蓝色填充法力条，使它不会被误认作上方玩家框体自己的法力条。"
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "加高生命条"
+L.TALLHEALTHBAR_DESC = "将你的生命条高度加倍，并将你的名字移到生命条上方。"
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "头像巨龙"
 L.PLAYERPORTRAIT_TITLE = "玩家头像"
