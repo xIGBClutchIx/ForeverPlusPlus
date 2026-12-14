@@ -130,14 +130,20 @@ local function kindOf(entry, db)
     end
 end
 
--- Whether the player's side can use an NPC: friendly to it, or to both. Mailboxes have no side.
-local function friendly(entry, side)
+-- QuestieDB 1.1.13 gives Farholde Keep's innkeeper a spawn and the innkeeper flag but no
+-- friendly side. Allow only the innkeeper icon in that case, even when the NPC also sells.
+-- Mailboxes have no side.
+local function visibleKind(entry, db, side)
     local to = entry.friendly
-    if entry.object then
-        return true
+    if to and to ~= "AH" and to ~= side then
+        return nil
     end
-    return to ~= nil and (to == "AH" or to == side)
+    local kind = kindOf(entry, db)
+    if entry.object or to or (kind and kind.key == "innkeeper") then
+        return kind
+    end
 end
+internal.visibleKind = visibleKind
 
 -- The maps whose townsfolk show on a map: its own, and on a continent's map, with On Continent
 -- Maps, those of every zone under it. With the OpenMap addon's stitched map up, a continent's
@@ -176,7 +182,7 @@ local function fill(mapID, add)
     for _, zone in ipairs(mapsFor(mapID, db)) do
         for _, spot in ipairs(internal.byMap[zone] or {}) do
             local entry = spot.entry
-            local kind = friendly(entry, side) and kindOf(entry, db)
+            local kind = visibleKind(entry, db, side)
             local x, y = spot.x, spot.y
             if kind and zone ~= mapID then
                 x, y = MapPins.Translate(zone, mapID, x, y)

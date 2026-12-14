@@ -471,6 +471,24 @@ do
     eq(keys(1429), "", "zone dungeons: Elwynn Forest has none")
 end
 
+-- Townsfolk: an innkeeper can have a spawn but no friendly side in QuestieDB.
+do
+    local visible = ns.modules.Townsfolk.internal.visibleKind
+    local db = { innkeeper = true, food = true, mailbox = true }
+    local npc = { kinds = { innkeeper = true, food = true } }
+    eq(visible(npc, db, "A").key, "innkeeper", "townsfolk: innkeeper with no side")
+    db.innkeeper = false
+    eq(visible(npc, db, "A"), nil, "townsfolk: no other icon for an NPC with no side")
+    npc.friendly = "AH"
+    eq(visible(npc, db, "H").key, "food", "townsfolk: neutral vendor with innkeepers off")
+    db.innkeeper = true
+    npc.friendly = "H"
+    eq(visible(npc, db, "A"), nil, "townsfolk: other side's innkeeper hidden")
+    eq(visible(npc, db, "H").key, "innkeeper", "townsfolk: own side's innkeeper")
+    local box = { object = true, kinds = { mailbox = true } }
+    eq(visible(box, db, "A").key, "mailbox", "townsfolk: mailboxes need no side")
+end
+
 -- Gray Out Undiscovered: a flight master's nodes noted as learned or not, by state.
 do
     local note = ns.modules.WorldMap.internal.pointsOfInterest.noteNodes
