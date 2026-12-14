@@ -219,7 +219,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "The key to hold while clicking the button 
     .. "saved error, from every session, while Error Catcher is on. It asks first."
 
 -- Commands
-L.COMMANDS_TITLE = "Slash Commands"
+L.COMMANDS_TITLE = "Command Shortcuts"
 L.COMMANDS_DESC = "Add short slash commands: /rl to reload the UI, /clear to empty a chat "
     .. "window, /kb to bind keys, and /pull to start a pull timer. /way is in Waypoints."
 L.COMMANDS_RELOAD = "/rl"
@@ -290,7 +290,7 @@ L.MOVABLEFRAMERATE_DESC = "Move and resize the framerate text (Ctrl+R) in Edit M
 -- CompatibleAddons. Baganator, GW2 UI, Bagnon, Bagnonium, BetterBags, ArkInventory,
 -- DungeonJournal, Forever Leveling BiS, OpenMap, Polestar, QuestieDB, and Total RP 3 are other
 -- addons' names, and most of its parts' names as they are. None is translated.
-L.COMPATIBLEADDONS_TITLE = "Compatible Addons"
+L.COMPATIBLEADDONS_TITLE = "Use Installed Addons"
 L.COMPATIBLEADDONS_DESC = "Put Forever++'s item marks and map icons in the windows of the bag, map, and "
     .. "loot addons you have, and read the quest and roleplay data of QuestieDB and Total RP 3."
 L.COMPATIBLEADDONS_BAGS_TITLE = "Bag Addons"
@@ -329,7 +329,7 @@ L.OVERLAP_NOTICE_DESC = "Both do the same job, so it's done twice or one undoes 
 
 -- APICompatibility. Auctionator, Pawn, TomTom, Cheap Upgrades, and Questie are other addons' names,
 -- and its parts' names as they are; Forever++ is the name of the one Pawn scale. None is translated.
-L.APICOMPAT_TITLE = "API Compatibility"
+L.APICOMPAT_TITLE = "Provide Addon APIs"
 L.APICOMPAT_DESC = "Stand in for Auctionator, Pawn, or TomTom while it isn't installed, so addons made "
     .. "for them, such as Cheap Upgrades and Questie, use Forever++'s auction prices, stat weights, "
     .. "and map pin instead."

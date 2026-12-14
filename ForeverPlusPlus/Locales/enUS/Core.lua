@@ -381,6 +381,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "On the items in the Polestar addon's window: a guide's rewards, a dungeon's quest rewards and boss drops, and the item Lookup shows."
 L.SETTINGS_TURN_ON = "Turn On" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "Reset to Default" -- the arrow at the end of an option's row while it's changed
+L.SETTINGS_GAME = "Blizzard setting. Changes apply outside this profile."
+L.SETTINGS_RESET_GAME = "Reset Game Setting"
 L.SETTINGS_RESET_TO = "Default: %s" -- what the option goes back to
 L.SETTINGS_RESET_PAIR = "%s, %s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "Checked" -- a checkbox's default
@@ -534,7 +536,7 @@ L.CHARACTERS_FORGET = "Forget Character"
 L.CHARACTERS_FORGET_BUTTON = "Forget"
 L.CHARACTERS_FORGET_DESC = "Pick one of your other characters, such as one you deleted, to stop "
     .. "showing its gold and items. It comes back if it logs in again."
-L.CHARACTERS_FORGET_ASK = "Forget %s? Its gold and items stop showing until it logs in again." -- character
+L.CHARACTERS_FORGET_ASK = "Forget %s? This clears saved gold, bag and bank records across profiles. Log in and open the bank again to rebuild them." -- character
 L.CHARACTERS_NONE = "No other characters are remembered yet. Log in on each one to add it."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
 
@@ -634,6 +636,5 @@ L.QUESTIEDB_LOCKED = "Locked: this module needs the QuestieDB addon. Download it
 L.QUESTIEDB_PROBLEM = "This version of QuestieDB doesn't fit Forever++."
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB is on, but it doesn't answer the way Forever++ reads it. "
     .. "Update whichever of the two is older."
-L.QUESTIEDB_UNUSED = "QuestieDB is turned off in Compatible Addons."
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB is installed, but Compatible Addons or its QuestieDB part is off, "
-    .. "so nothing is read from it."
+L.QUESTIEDB_UNUSED = "QuestieDB is off under Use Installed Addons."
+L.QUESTIEDB_UNUSED_DESC = "Enable the module and its QuestieDB option to read the installed data."

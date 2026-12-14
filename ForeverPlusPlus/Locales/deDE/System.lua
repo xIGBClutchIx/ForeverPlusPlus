@@ -211,7 +211,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "Die Taste, die Ihr beim Klick auf den Knop
     .. "vorher nach."
 
 -- Commands
-L.COMMANDS_TITLE = "Slash-Befehle"
+L.COMMANDS_TITLE = "Befehlskürzel"
 L.COMMANDS_DESC = "Fügt kurze Slash-Befehle hinzu: /rl zum Neuladen des Interface, /clear zum "
     .. "Leeren eines Chatfensters, /kb zum Belegen von Tasten und /pull für einen Pull-Timer. /way "
     .. "gehört zu Wegpunkte."
@@ -266,7 +266,7 @@ L.MOVABLEFRAMERATE_DESC = "Verschiebt den Bildratentext (Strg+R) im Bearbeitungs
     .. "hinsetzt."
 
 -- CompatibleAddons
-L.COMPATIBLEADDONS_TITLE = "Kompatible Addons"
+L.COMPATIBLEADDONS_TITLE = "Installierte Addons nutzen"
 L.COMPATIBLEADDONS_DESC = "Setzt die Gegenstandsmarkierungen und Kartensymbole von Forever++ in die "
     .. "Fenster Eurer Taschen-, Karten- und Beute-Addons und liest die Quest- und Rollenspieldaten von "
     .. "QuestieDB und Total RP 3."
@@ -307,7 +307,7 @@ L.OVERLAP_NOTICE_DESC = "Beide erledigen dieselbe Aufgabe, also geschieht sie do
     .. "das andere rückgängig. Forever++ ändert an keinem der beiden Addons etwas."
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "API-Kompatibilität"
+L.APICOMPAT_TITLE = "Addon-APIs bereitstellen"
 L.APICOMPAT_DESC = "Vertritt Auctionator, Pawn oder TomTom, solange es nicht installiert ist, damit "
     .. "Addons, die dafür gemacht sind, etwa Cheap Upgrades und Questie, stattdessen die Auktionspreise, "
     .. "die Wertegewichtung und die Kartenmarkierung von Forever++ nutzen."

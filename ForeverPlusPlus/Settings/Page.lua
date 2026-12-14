@@ -1429,8 +1429,11 @@ function S.NewPage(frame, formName)
                 end)
             elseif kind == "action" then
                 local action = row.action
-                S.addButtonRow(view, action.name, live, nil, action.button, S.actionFn(module, action, row.index),
-                    action.description, nil, indent)
+                local function usable()
+                    return live() and (not action.available or action.available())
+                end
+                S.addButtonRow(view, action.name, usable, nil, action.button, S.actionFn(module, action, row.index),
+                    S.optionDescription(action), nil, indent)
             elseif kind == "page" then
                 S.addButtonRow(view, row.page.title, live, nil, L.SETTINGS_OPEN, function()
                     page.OpenTool(name, row.partKey)

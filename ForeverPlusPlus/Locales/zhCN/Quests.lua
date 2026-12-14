@@ -113,7 +113,7 @@ L.QUESTTRACKER_INTERACT_TO_ON = "<点击开启>"
 L.QUESTTRACKER_INTERACT_TO_OFF_RIGHT = "<右键点击关闭>"
 L.QUESTTRACKER_INTERACT_TO_ON_RIGHT = "<右键点击开启>"
 L.QUESTTRACKER_INTERACT_BINDING = "切换“开启交互按键”" -- in Blizzard's Key Bindings
-L.QUESTTRACKER_WAYPOINTS = "“路径点样式”按钮"
+L.QUESTTRACKER_WAYPOINTS = "显示/隐藏路径点按钮"
 L.QUESTTRACKER_WAYPOINTS_DESC = "在追踪栏的“任务”标题栏上添加一个按钮，点击会隐藏“路径点”的箭头和标记，再次点击即可恢复。"
     .. "右键点击会在箭头、标记和两者之间切换。"
 L.QUESTTRACKER_SWAP_ONE_DESC = "改为右键点击按钮来切换，左键点击不再有作用。"

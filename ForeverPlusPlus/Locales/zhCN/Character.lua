@@ -464,12 +464,12 @@ L.SPELLRANKS_CORNER_DESC = "警告标志显示在动作按钮的哪个角落。"
 L.SPELLRANKS_SIZE = "标志大小"
 L.SPELLRANKS_TOOLTIP = "提示信息"
 L.SPELLRANKS_TOOLTIP_DESC = "在有更高等级的法术的提示信息中加入你已学会的最高等级。"
-L.SPELLRANKS_REPLACE = "动作条上的最高等级"
-L.SPELLRANKS_REPLACE_DESC = "学会法术时，把动作条上所有较低等级替换为你已学会的最高等级。不包括宏。"
+L.SPELLRANKS_REPLACE = "替换动作条上的低等级法术"
+L.SPELLRANKS_REPLACE_DESC = "学习法术时，将动作条上的低等级替换为已学最高等级。宏保持不变。关闭此选项无法还原原来的栏位。"
 L.SPELLRANKS_REPLACED = { -- count
     "已把%d个法术的最高等级放到你的动作条上。",
 }
-L.SPELLRANKS_CHAT_DESC = "学会新法术或升级后，在聊天中提示动作条上有多少法术有更高等级，以及“动作条上的最高等级”替换了多少。"
+L.SPELLRANKS_CHAT_DESC = "学习法术或升级后报告低等级法术和替换数量。"
 L.SPELLRANKS_BEST = "已学会更高等级："
 L.SPELLRANKS_BEST_RANK = "等级 %d" -- the best rank known
 L.SPELLRANKS_FOUND = { -- count

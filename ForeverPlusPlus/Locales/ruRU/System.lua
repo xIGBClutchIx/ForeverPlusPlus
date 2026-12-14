@@ -210,7 +210,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "Клавиша, которую нужно 
     .. "спрашивает подтверждение."
 
 -- Commands
-L.COMMANDS_TITLE = "Команды чата"
+L.COMMANDS_TITLE = "Короткие команды"
 L.COMMANDS_DESC = "Добавить короткие команды: /rl для перезагрузки интерфейса, /clear для очистки "
     .. "окна чата, /kb для назначения клавиш и /pull для запуска таймера пула. /way – в модуле "
     .. "«Путевые точки»."
@@ -266,7 +266,7 @@ L.MOVABLEFRAMERATE_DESC = "Перемещать текст частоты кад
     .. "где его ставит Blizzard."
 
 -- CompatibleAddons
-L.COMPATIBLEADDONS_TITLE = "Совместимые модификации"
+L.COMPATIBLEADDONS_TITLE = "Использовать установленные аддоны"
 L.COMPATIBLEADDONS_DESC = "Ставить отметки на предметах и значки на карте Forever++ в окна ваших "
     .. "модификаций сумок, карт и добычи и читать данные о заданиях и ролевой игре из QuestieDB и Total RP 3."
 L.COMPATIBLEADDONS_BAGS_TITLE = "Модификации сумок"
@@ -306,7 +306,7 @@ L.OVERLAP_NOTICE_DESC = "Обе делают одну и ту же работу,
     .. "отменяет другую. Forever++ ничего не меняет ни в одной из модификаций."
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "Совместимость API"
+L.APICOMPAT_TITLE = "Предоставлять API аддонов"
 L.APICOMPAT_DESC = "Заменять Auctionator, Pawn или TomTom, пока они не установлены, чтобы модификации, "
     .. "созданные для них, например Cheap Upgrades и Questie, использовали цены аукциона, веса "
     .. "характеристик и точку на карте Forever++."

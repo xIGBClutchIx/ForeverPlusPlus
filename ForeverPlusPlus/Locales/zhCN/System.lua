@@ -186,7 +186,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY = "全部清除按键"
 L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "“错误捕获”开启时，点击按钮清除每一次登录保存的所有错误需要按住的键。清除前会先询问。"
 
 -- Commands
-L.COMMANDS_TITLE = "斜杠命令"
+L.COMMANDS_TITLE = "快捷命令"
 L.COMMANDS_DESC = "添加简短的斜杠命令：/rl重新加载界面，/clear清空聊天窗口，/kb设置按键，/pull开始"
     .. "开怪倒计时。/way在“路径点”中。"
 L.COMMANDS_RELOAD = "/rl"
@@ -231,7 +231,7 @@ L.MOVABLEFRAMERATE_DESC = "像暴雪自己的框体一样，在编辑模式中�
     .. "它保持在暴雪默认的位置。"
 
 -- CompatibleAddons
-L.COMPATIBLEADDONS_TITLE = "兼容插件"
+L.COMPATIBLEADDONS_TITLE = "使用已安装的插件"
 L.COMPATIBLEADDONS_DESC = "把Forever++的物品标记和地图图标放进你安装的背包、地图和掉落插件的窗口，"
     .. "并读取QuestieDB和Total RP 3的任务与角色扮演数据。"
 L.COMPATIBLEADDONS_BAGS_TITLE = "背包插件"
@@ -262,7 +262,7 @@ L.OVERLAP_NOTICE = "%s也在做同样的事，请关闭其中一个。"
 L.OVERLAP_NOTICE_DESC = "两者做的是同一件事，所以会做两遍，或者一个抵消另一个。Forever++不会更改任何一个插件。"
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "API 兼容"
+L.APICOMPAT_TITLE = "提供插件 API"
 L.APICOMPAT_DESC = "在未安装 Auctionator、Pawn 或 TomTom 时代替它们，让为它们制作的插件（例如 Cheap "
     .. "Upgrades 和 Questie）改为使用 Forever++ 的拍卖价格、属性权重和地图标记。"
 L.AUCTIONATORCOMPAT_TITLE = "Auctionator"

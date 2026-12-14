@@ -466,13 +466,12 @@ L.SPELLRANKS_CORNER_DESC = "警告徽章要顯示在快捷列按鈕的哪個角�
 L.SPELLRANKS_SIZE = "徽章大小"
 L.SPELLRANKS_TOOLTIP = "提示資訊"
 L.SPELLRANKS_TOOLTIP_DESC = "在有更高等級的法術提示資訊中，加入你已學會的最高等級。"
-L.SPELLRANKS_REPLACE = "快捷列上的最高等級"
-L.SPELLRANKS_REPLACE_DESC = "學會法術時，以你已學會的最高等級取代快捷列上所有較低的等級。不包括巨集。"
+L.SPELLRANKS_REPLACE = "取代快捷列上的低等級法術"
+L.SPELLRANKS_REPLACE_DESC = "學習法術時，將快捷列上的低等級取代為已學最高等級。巨集保持不變。關閉此選項無法還原原來的欄位。"
 L.SPELLRANKS_REPLACED = { -- count
     "已將%d個法術換成快捷列上的最高等級。",
 }
-L.SPELLRANKS_CHAT_DESC = "學會新法術或升級後，在聊天中顯示快捷列上有幾個法術有更高等級，"
-    .. "以及「快捷列上的最高等級」取代了幾個。"
+L.SPELLRANKS_CHAT_DESC = "學習法術或升級後報告低等級法術與取代數量。"
 L.SPELLRANKS_BEST = "已學會更高等級："
 L.SPELLRANKS_BEST_RANK = "等級%d" -- the best rank known
 L.SPELLRANKS_FOUND = { -- count

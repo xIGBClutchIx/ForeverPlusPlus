@@ -136,7 +136,7 @@ L.QUESTTRACKER_INTERACT_TO_ON = "<Klicken zum Einschalten>"
 L.QUESTTRACKER_INTERACT_TO_OFF_RIGHT = "<Rechtsklick zum Ausschalten>"
 L.QUESTTRACKER_INTERACT_TO_ON_RIGHT = "<Rechtsklick zum Einschalten>"
 L.QUESTTRACKER_INTERACT_BINDING = "„Interaktionstaste aktivieren“ umschalten" -- in Blizzard's Key Bindings
-L.QUESTTRACKER_WAYPOINTS = "Schaltfläche „Wegpunktanzeige“"
+L.QUESTTRACKER_WAYPOINTS = "Wegpunkte ein-/ausblenden"
 L.QUESTTRACKER_WAYPOINTS_DESC = "Fügt der Überschrift „Quests“ der Verfolgung eine Schaltfläche hinzu, "
     .. "die Pfeil und Markierung der „Wegpunkte“ ausblendet, bis Ihr sie erneut anklickt. Ein "
     .. "Rechtsklick schaltet zwischen Pfeil, Markierung und beidem um."

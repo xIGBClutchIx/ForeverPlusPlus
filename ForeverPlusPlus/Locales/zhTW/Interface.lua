@@ -415,6 +415,9 @@ L.CURRENCYBAR_TITLE = "通貨列"
 L.CURRENCYBAR_DESC = "在小方框中顯示你的金錢和追蹤的通貨，讓它們隨時都看得到。可在編輯模式中移動和調整大小。"
 -- [quotes: SHOW_ON_BACKPACK, CURRENCY]
 L.CURRENCYBAR_HINT = "在「兌換通貨」分頁中勾選「顯示於背包」即可追蹤通貨。"
+L.CURRENCYBAR_BAR = "列上顯示"
+L.CURRENCYBAR_CHOOSE = "選擇貨幣…"
+L.CURRENCYBAR_UNAVAILABLE = "遊戲清單中至少要有一種貨幣才能開啟貨幣分頁。"
 L.CURRENCYBAR_MONEY = "金錢"
 L.CURRENCYBAR_MONEY_DESC = "顯示你攜帶的金幣、銀幣和銅幣。"
 L.CURRENCYBAR_PER_HOUR = "每小時金錢"
@@ -422,10 +425,11 @@ L.CURRENCYBAR_PER_HOUR_DESC = "在提示資訊中顯示這次登入期間每小�
     .. "第一分鐘過後才會顯示。"
 L.CURRENCYBAR_PER_HOUR_LINE = "每小時"
 L.CURRENCYBAR_PER_HOUR_VALUE = "%s/小時" -- a session's gold per hour, such as 3g 20s/h
-L.CURRENCYBAR_CURRENCIES = "通貨"
+L.CURRENCYBAR_CURRENCIES = "背包貨幣"
 L.CURRENCYBAR_TOOLTIP = "提示資訊"
+L.CURRENCYBAR_SHOW_TOOLTIP = "顯示金幣和追蹤的貨幣"
 L.CURRENCYBAR_TOOLTIP_DESC = "滑鼠指向方框時，顯示你的金錢和追蹤的通貨。"
-L.CURRENCYBAR_SESSION = "本次登入"
+L.CURRENCYBAR_SESSION = "本次登入變化"
 L.CURRENCYBAR_SESSION_DESC = "在提示資訊中顯示這次登入期間獲得或花費的數量。"
 -- [quotes: SHOW_ON_BACKPACK]
 L.CURRENCYBAR_CURRENCIES_DESC = "顯示你在「兌換通貨」分頁中勾選「顯示於背包」的通貨。"

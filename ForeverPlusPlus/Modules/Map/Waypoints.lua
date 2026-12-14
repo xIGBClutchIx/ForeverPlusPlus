@@ -171,11 +171,14 @@ module.options = ns.Options({
 -- the marker shows.
 local markerMissing = false
 module.notice = {
-    text = L.WAYPOINTS_MARKER_MISSING,
-    description = L.WAYPOINTS_MARKER_MISSING_DESC,
-    shown = function()
-        return markerMissing and module.enabled and worldStyle()
-    end,
+    { text = L.WAYPOINTS_CHARACTER_HIDDEN, shown = isHidden },
+    {
+        text = L.WAYPOINTS_MARKER_MISSING,
+        description = L.WAYPOINTS_MARKER_MISSING_DESC,
+        shown = function()
+            return not isHidden() and markerMissing and module.enabled and worldStyle()
+        end,
+    },
 }
 
 -- /way ----------------------------------------------------------------------------------------
@@ -1243,6 +1246,7 @@ function setHidden(hidden)
         return
     end
     saved.on = hidden or nil
+    ns.RefreshSetting(module.name)
     if not hidden then
         forgetDismissed()
     end

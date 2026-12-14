@@ -71,7 +71,7 @@ data Windows.sets | account
 data WorldMap.learnedNodes | character
 data WorldMap.leyLineSpots | account
 data WorldMap.unlearnedNodes | character
-module APICompatibility | API Compatibility | system | off
+module APICompatibility | Provide Addon APIs | system | off
 module ActionBars | Action Bars | interface | on
 module AuctionHouse | Auction House | items | on
 module AutoScreenshot | Auto Screenshot | system | off
@@ -83,9 +83,9 @@ module ChatText | Chat Text | chat | on
 module ChatTools | Chat Tools | chat | on
 module ChatWindow | Chat Window | chat | on
 module CombatAlert | Combat Alert | interface | off
-module Commands | Slash Commands | system | on
+module Commands | Command Shortcuts | system | on
 module CompassBar | Compass Bar | map | off
-module CompatibleAddons | Compatible Addons | system | on
+module CompatibleAddons | Use Installed Addons | system | on
 module ConsoleVariables | Console Variables | developer | off
 module ControllerMode | Controller Mode | system | off
 module CurrencyBar | Currency Bar | interface | off

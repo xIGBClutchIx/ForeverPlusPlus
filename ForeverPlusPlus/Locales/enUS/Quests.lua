@@ -157,7 +157,7 @@ L.QUESTTRACKER_INTERACT_TO_OFF_RIGHT = "<Right click to turn it off>" -- with Sw
 L.QUESTTRACKER_INTERACT_TO_ON_RIGHT = "<Right click to turn it on>"
 -- [quotes: ENABLE_INTERACT_TEXT]
 L.QUESTTRACKER_INTERACT_BINDING = "Switch Enable Interact Key" -- in Blizzard's Key Bindings
-L.QUESTTRACKER_WAYPOINTS = "Waypoint Style Button"
+L.QUESTTRACKER_WAYPOINTS = "Show/Hide Waypoints Button"
 L.QUESTTRACKER_WAYPOINTS_DESC = "Put a button on the tracker's Quests header that hides "
     .. "Waypoints' arrow and marker until you click it again. A right-click switches between the "
     .. "arrow, the marker, and both."

@@ -201,7 +201,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "'오류 수집기'가 켜져 있을 때, �
     .. "저장된 오류를 모두 지우는 키입니다. 먼저 확인을 묻습니다."
 
 -- Commands
-L.COMMANDS_TITLE = "슬래시 명령어"
+L.COMMANDS_TITLE = "명령어 단축어"
 L.COMMANDS_DESC = "짧은 슬래시 명령어를 더합니다. /rl은 UI를 재시작하고, /clear는 대화창을 비우고, /kb는 "
     .. "단축키를 지정하고, /pull은 풀링 타이머를 시작합니다. /way는 '웨이포인트'에 있습니다."
 L.COMMANDS_RELOAD = "/rl"
@@ -251,7 +251,7 @@ L.MOVABLEFRAMERATE_DESC = "블리자드 기본 개체창처럼 편집 모드에�
     .. "옮기기 전까지는 블리자드가 놓는 자리에 그대로 있습니다."
 
 -- CompatibleAddons
-L.COMPATIBLEADDONS_TITLE = "호환 애드온"
+L.COMPATIBLEADDONS_TITLE = "설치된 애드온 사용"
 L.COMPATIBLEADDONS_DESC = "Forever++의 아이템 표시와 지도 아이콘을 사용 중인 가방, 지도, 전리품 애드온의 창에 "
     .. "넣고, QuestieDB와 Total RP 3의 퀘스트 및 역할 연기 데이터를 읽습니다."
 L.COMPATIBLEADDONS_BAGS_TITLE = "가방 애드온"
@@ -284,7 +284,7 @@ L.OVERLAP_NOTICE_DESC = "둘 다 같은 일을 하므로 두 번 하거나 하�
     .. "애드온도 바꾸지 않습니다."
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "API 호환"
+L.APICOMPAT_TITLE = "애드온 API 제공"
 L.APICOMPAT_DESC = "Auctionator, Pawn, TomTom이 설치되어 있지 않을 때 그 자리를 대신하여, Cheap Upgrades나 "
     .. "Questie처럼 그 애드온용으로 만들어진 애드온이 Forever++의 경매 가격, 능력치 가중치, 지도 핀을 쓰게 합니다."
 L.AUCTIONATORCOMPAT_TITLE = "Auctionator"

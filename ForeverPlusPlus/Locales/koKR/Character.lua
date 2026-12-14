@@ -511,14 +511,12 @@ L.SPELLRANKS_CORNER_DESC = "경고 배지를 행동 단축 버튼의 어느 모�
 L.SPELLRANKS_SIZE = "배지 크기"
 L.SPELLRANKS_TOOLTIP = "툴팁 줄"
 L.SPELLRANKS_TOOLTIP_DESC = "더 높은 등급이 있는 주문의 툴팁에 알고 있는 가장 높은 등급을 더합니다."
-L.SPELLRANKS_REPLACE = "단축바에 최고 등급"
-L.SPELLRANKS_REPLACE_DESC = "주문을 배울 때 행동 단축바의 낮은 등급을 모두 알고 있는 가장 높은 등급으로 "
-    .. "바꿉니다. 매크로는 제외합니다."
+L.SPELLRANKS_REPLACE = "단축바의 낮은 등급 교체"
+L.SPELLRANKS_REPLACE_DESC = "주문을 배우면 단축바의 낮은 등급을 배운 최고 등급으로 바꿉니다. 매크로는 유지됩니다. 꺼도 이전 단축바가 복원되지 않습니다."
 L.SPELLRANKS_REPLACED = { -- count
     "행동 단축바에 주문 %d개의 최고 등급을 놓았습니다.",
 }
-L.SPELLRANKS_CHAT_DESC = "새 주문을 배우거나 레벨이 오른 뒤, 더 높은 등급이 있는 행동 단축바 주문의 수와 '단축바에 "
-    .. "최고 등급'이 바꾼 수를 대화창에 알립니다."
+L.SPELLRANKS_CHAT_DESC = "주문을 배우거나 레벨이 오르면 낮은 등급의 주문과 교체 내역을 알립니다."
 L.SPELLRANKS_BEST = "알고 있는 더 높은 등급:"
 L.SPELLRANKS_BEST_RANK = "%d 등급" -- the best rank known
 L.SPELLRANKS_FOUND = { -- count

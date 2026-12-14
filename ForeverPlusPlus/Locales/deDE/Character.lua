@@ -568,16 +568,13 @@ L.SPELLRANKS_SIZE = "Zeichengröße"
 L.SPELLRANKS_TOOLTIP = "Tooltipzeile"
 L.SPELLRANKS_TOOLTIP_DESC = "Fügt dem Tooltip eines Zaubers mit höherem Rang den besten bekannten Rang "
     .. "hinzu."
-L.SPELLRANKS_REPLACE = "Höchster Rang auf Leisten"
-L.SPELLRANKS_REPLACE_DESC = "Setzt beim Erlernen eines Zaubers den höchsten bekannten Rang auf Euren "
-    .. "Aktionsleisten an die Stelle jedes niedrigeren. Nicht in Makros."
+L.SPELLRANKS_REPLACE = "Niedrigere Ränge auf Leisten ersetzen"
+L.SPELLRANKS_REPLACE_DESC = "Ersetzt beim Erlernen eines Zaubers niedrigere Ränge auf Leisten durch den höchsten bekannten Rang. Makros bleiben erhalten. Ausschalten stellt die alten Plätze nicht wieder her."
 L.SPELLRANKS_REPLACED = { -- count
     "Höchster Rang von %d Zauber auf Euren Aktionsleisten gesetzt.",
     "Höchster Rang von %d Zaubern auf Euren Aktionsleisten gesetzt.",
 }
-L.SPELLRANKS_CHAT_DESC = "Nennt im Chat, wie viele Zauber auf Aktionsleisten nach dem Erlernen neuer "
-    .. "Zauber oder einem Aufstieg einen höheren Rang haben und wie viele „Höchster Rang auf Leisten“ "
-    .. "ersetzt hat."
+L.SPELLRANKS_CHAT_DESC = "Meldet nach dem Erlernen von Zaubern oder einem Stufenaufstieg veraltete und ersetzte Zauber."
 L.SPELLRANKS_BEST = "Höherer Rang bekannt:"
 L.SPELLRANKS_BEST_RANK = "Rang %d" -- the best rank known
 L.SPELLRANKS_FOUND = { -- count

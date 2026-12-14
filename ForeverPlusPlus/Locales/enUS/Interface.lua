@@ -521,6 +521,9 @@ L.CURRENCYBAR_DESC = "Show your gold and the currencies you track in a small box
     .. "always in view. Move and resize it in Edit Mode."
 -- [quotes: SHOW_ON_BACKPACK, CURRENCY]
 L.CURRENCYBAR_HINT = "Track currencies by ticking Show on Backpack in the Currency tab."
+L.CURRENCYBAR_BAR = "On the Bar"
+L.CURRENCYBAR_CHOOSE = "Choose Currencies..."
+L.CURRENCYBAR_UNAVAILABLE = "The Currency tab needs at least one currency in the game list."
 L.CURRENCYBAR_MONEY = "Gold"
 L.CURRENCYBAR_MONEY_DESC = "Show how much gold, silver, and copper you carry."
 L.CURRENCYBAR_PER_HOUR = "Gold per Hour"
@@ -528,10 +531,11 @@ L.CURRENCYBAR_PER_HOUR_DESC = "Show in the tooltip how much you've earned per ho
     .. "in green, or lost, in red. It shows after the first minute."
 L.CURRENCYBAR_PER_HOUR_LINE = "Per Hour"
 L.CURRENCYBAR_PER_HOUR_VALUE = "%s/h" -- a session's gold per hour, such as 3g 20s/h
-L.CURRENCYBAR_CURRENCIES = "Currencies"
+L.CURRENCYBAR_CURRENCIES = "Backpack Currencies"
 L.CURRENCYBAR_TOOLTIP = "Tooltip"
+L.CURRENCYBAR_SHOW_TOOLTIP = "Show Gold and Watched Currencies"
 L.CURRENCYBAR_TOOLTIP_DESC = "Show your gold and tracked currencies when you hover the box."
-L.CURRENCYBAR_SESSION = "Session"
+L.CURRENCYBAR_SESSION = "Session Change"
 L.CURRENCYBAR_SESSION_DESC = "Show what you gained or spent this session in the tooltip."
 -- [quotes: SHOW_ON_BACKPACK]
 L.CURRENCYBAR_CURRENCIES_DESC ="Show the currencies you have ticked Show on Backpack in the "

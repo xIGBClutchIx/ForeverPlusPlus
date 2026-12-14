@@ -312,6 +312,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "在Polestar插件視窗的物品上：指南的獎勵、地城的任務獎勵和首領掉落，以及查詢所顯示的物品。"
 L.SETTINGS_TURN_ON = "開啟" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "重置為預設" -- the arrow at the end of an option's row while it's changed
+L.SETTINGS_GAME = "暴雪設定。變更也會在此設定檔之外生效。"
+L.SETTINGS_RESET_GAME = "重設遊戲設定"
 L.SETTINGS_RESET_TO = "預設值：%s" -- what the option goes back to
 L.SETTINGS_RESET_PAIR = "%s，%s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "已勾選" -- a checkbox's default
@@ -416,7 +418,7 @@ L.DEFAULTS_ASK_PROFILE = "要將%s設定檔的Forever++設定恢復為預設值�
 L.CHARACTERS_FORGET = "忘記角色"
 L.CHARACTERS_FORGET_BUTTON = "忘記"
 L.CHARACTERS_FORGET_DESC = "選擇你的另一個角色（例如已刪除的角色），不再顯示它的金錢和物品。它再次登入後會重新出現。"
-L.CHARACTERS_FORGET_ASK = "要忘記%s嗎？在它再次登入前，不再顯示它的金錢和物品。" -- character
+L.CHARACTERS_FORGET_ASK = "忘記%s？這會清除所有設定檔共用的金幣、背包和銀行紀錄。重新登入並開啟銀行即可重新記錄。" -- character
 L.CHARACTERS_NONE = "還沒有記住其他角色。登入每個角色即可加入。"
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
 
@@ -506,5 +508,5 @@ L.QUESTIEDB_LOCKED = "已鎖定：這個模組需要QuestieDB插件。請下載�
 L.QUESTIEDB_PROBLEM = "這個版本的QuestieDB與Forever++不相容。"
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB已開啟，但它回應的方式與Forever++讀取的方式不符。"
     .. "請更新兩者中較舊的那一個。"
-L.QUESTIEDB_UNUSED = "QuestieDB已在「相容插件」中關閉。"
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB已安裝，但「相容插件」或它的QuestieDB部分已關閉，因此不會從中讀取任何資料。"
+L.QUESTIEDB_UNUSED = "「使用已安裝的插件」中的 QuestieDB 已關閉。"
+L.QUESTIEDB_UNUSED_DESC = "請啟用模組及其中的 QuestieDB 選項以讀取已安裝的資料。"

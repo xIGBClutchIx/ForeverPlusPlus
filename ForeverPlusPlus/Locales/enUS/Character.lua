@@ -623,15 +623,13 @@ L.SPELLRANKS_SIZE = "Badge Size"
 L.SPELLRANKS_TOOLTIP = "Tooltip Line"
 L.SPELLRANKS_TOOLTIP_DESC = "Add the best rank you know to the tooltip of a spell that has a "
     .. "higher rank."
-L.SPELLRANKS_REPLACE = "Highest Rank on Bars"
-L.SPELLRANKS_REPLACE_DESC = "When you learn a spell, put the highest rank you know on your action "
-    .. "bars in place of every lower one. Not in macros."
+L.SPELLRANKS_REPLACE = "Replace Lower Ranks on Action Bars"
+L.SPELLRANKS_REPLACE_DESC = "When you learn a spell, replace lower ranks on your bars with the highest known rank. Macros are unchanged. Turning this off cannot restore previous slots."
 L.SPELLRANKS_REPLACED = { -- count
     "Put the highest rank of %d spell on your action bars.",
     "Put the highest rank of %d spells on your action bars.",
 }
-L.SPELLRANKS_CHAT_DESC = "Say in chat how many action bar spells have a higher rank after you "
-    .. "learn new spells or level up, and how many Highest Rank on Bars replaced."
+L.SPELLRANKS_CHAT_DESC = "Report outdated spells and replacements after learning spells or leveling up."
 L.SPELLRANKS_BEST = "Higher Rank Known:"
 L.SPELLRANKS_BEST_RANK = "Rank %d" -- the best rank known
 L.SPELLRANKS_FOUND = { -- count

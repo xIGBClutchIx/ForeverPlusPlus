@@ -319,6 +319,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "Polestar 애드온 창의 아이템에 표시합니다: 가이드의 보상, 던전의 퀘스트 보상과 우두머리 전리품, 그리고 검색에서 선택한 아이템."
 L.SETTINGS_TURN_ON = "켜기" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "기본값 복원" -- the arrow at the end of an option's row while it's changed
+L.SETTINGS_GAME = "블리자드 설정입니다. 이 프로필 밖에서도 변경 사항이 적용됩니다."
+L.SETTINGS_RESET_GAME = "게임 설정 초기화"
 L.SETTINGS_RESET_TO = "기본값: %s" -- what the option goes back to
 L.SETTINGS_RESET_PAIR = "%s, %s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "선택" -- a checkbox's default
@@ -427,7 +429,7 @@ L.CHARACTERS_FORGET = "캐릭터 지우기"
 L.CHARACTERS_FORGET_BUTTON = "지우기"
 L.CHARACTERS_FORGET_DESC = "삭제한 캐릭터처럼 다른 캐릭터 하나를 골라 그 캐릭터의 골드와 아이템을 더 이상 표시하지 않습니다. 다시 접속하면 다시 "
     .. "나타납니다."
-L.CHARACTERS_FORGET_ASK = "%s 캐릭터를 지우시겠습니까? 다시 접속할 때까지 골드와 아이템이 표시되지 않습니다." -- character
+L.CHARACTERS_FORGET_ASK = "%s 캐릭터를 잊을까요? 모든 프로필에서 저장된 소지금, 가방, 은행 기록이 삭제됩니다. 다시 로그인하고 은행을 열면 기록이 갱신됩니다." -- character
 L.CHARACTERS_NONE = "아직 기억된 다른 캐릭터가 없습니다. 각 캐릭터로 접속하면 추가됩니다."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
 
@@ -521,6 +523,5 @@ L.QUESTIEDB_LOCKED = "잠김: 이 모듈에는 QuestieDB 애드온이 필요합�
 L.QUESTIEDB_PROBLEM = "이 버전의 QuestieDB는 Forever++와 맞지 않습니다."
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB가 켜져 있지만 Forever++가 읽는 방식대로 응답하지 않습니다. 둘 중 더 "
     .. "오래된 쪽을 업데이트하십시오."
-L.QUESTIEDB_UNUSED = "QuestieDB가 호환 애드온에서 꺼져 있습니다."
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB가 설치되어 있지만 호환 애드온 모듈이나 그 QuestieDB 부분이 꺼져 있어, "
-    .. "아무것도 읽지 않습니다."
+L.QUESTIEDB_UNUSED = "설치된 애드온 사용에서 QuestieDB가 꺼져 있습니다."
+L.QUESTIEDB_UNUSED_DESC = "설치된 데이터를 읽으려면 모듈과 QuestieDB 옵션을 켜세요."

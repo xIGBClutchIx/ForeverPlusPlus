@@ -585,7 +585,8 @@ local function addResetButton(view, row, module, option, pair, on)
         if pair then
             text = format(L.SETTINGS_RESET_PAIR, text, defaultText(module, pair))
         end
-        showTooltip(self, L.SETTINGS_RESET, format(L.SETTINGS_RESET_TO, text))
+        showTooltip(self, option.cvar and L.SETTINGS_RESET_GAME or L.SETTINGS_RESET,
+            format(L.SETTINGS_RESET_TO, text))
     end)
     button:SetScript("OnLeave", Kit.HideTooltip)
     view.updates[#view.updates + 1] = function()
@@ -602,14 +603,18 @@ S.addResetButton = addResetButton
 ---@param option table
 ---@return string|function|nil
 function S.optionDescription(option)
+    local description = option.description
+    if option.cvar then
+        description = format("%s\n\n%s", L.SETTINGS_GAME, description or "")
+    end
     if not (option.available and option.needs) then
-        return option.description
+        return description
     end
     return function()
         if option.available() then
-            return option.description
+            return description
         end
-        return format("%s\n\n%s", option.description or "", RED_FONT_COLOR:WrapTextInColorCode(option.needs))
+        return format("%s\n\n%s", description or "", RED_FONT_COLOR:WrapTextInColorCode(option.needs))
     end
 end
 

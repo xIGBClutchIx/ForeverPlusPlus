@@ -327,6 +327,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "На предметах в окне модификации Polestar: наградах руководства, наградах за задания и добыче с боссов подземелья и предмете, который показывает поиск."
 L.SETTINGS_TURN_ON = "Включить" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "Восстановить значение по умолчанию"
+L.SETTINGS_GAME = "Настройка Blizzard. Изменения действуют и вне этого профиля."
+L.SETTINGS_RESET_GAME = "Сбросить настройку игры"
 L.SETTINGS_RESET_TO = "По умолчанию: %s"
 L.SETTINGS_RESET_PAIR = "%s, %s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "Включено" -- a checkbox's default
@@ -438,8 +440,7 @@ L.CHARACTERS_FORGET = "Забыть персонажа"
 L.CHARACTERS_FORGET_BUTTON = "Забыть"
 L.CHARACTERS_FORGET_DESC = "Выберите другого своего персонажа, например удаленного, чтобы "
     .. "больше не показывать его золото и предметы. Он вернется, если снова зайдет в игру."
-L.CHARACTERS_FORGET_ASK = "Забыть персонажа %s? Его золото и предметы не будут показываться, "
-    .. "пока он снова не зайдет в игру." -- character
+L.CHARACTERS_FORGET_ASK = "Забыть %s? Записи о золоте, сумках и банке удалятся для всех профилей. Войдите в игру и откройте банк снова, чтобы собрать данные заново." -- character
 L.CHARACTERS_NONE = "Других персонажей пока нет. Зайдите в игру каждым из них, чтобы добавить "
     .. "его."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
@@ -535,6 +536,5 @@ L.QUESTIEDB_LOCKED = "Заблокирован: этому модулю нужн
 L.QUESTIEDB_PROBLEM = "Эта версия QuestieDB не подходит для Forever++."
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB включена, но отвечает не так, как ожидает Forever++. "
     .. "Обновите ту из двух, что старее."
-L.QUESTIEDB_UNUSED = "QuestieDB выключена в модуле «Совместимые модификации»."
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB установлена, но модуль «Совместимые модификации» или его часть "
-    .. "QuestieDB выключены, поэтому из нее ничего не читается."
+L.QUESTIEDB_UNUSED = "QuestieDB отключена в разделе «Использовать установленные аддоны»."
+L.QUESTIEDB_UNUSED_DESC = "Чтобы читать установленные данные, включите модуль и его настройку QuestieDB."

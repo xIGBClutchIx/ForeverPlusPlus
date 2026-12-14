@@ -517,6 +517,9 @@ L.CURRENCYBAR_DESC = "Zeigt Euer Gold und die Abzeichen, die Ihr verfolgt, in ei
 -- [quotes: SHOW_ON_BACKPACK, CURRENCY]
 L.CURRENCYBAR_HINT = "Verfolgt Abzeichen, indem Ihr im Reiter „Abzeichen“ die Option „Am Rucksack "
     .. "anzeigen“ anhakt."
+L.CURRENCYBAR_BAR = "Auf der Leiste"
+L.CURRENCYBAR_CHOOSE = "Währungen wählen..."
+L.CURRENCYBAR_UNAVAILABLE = "Der Abzeichenreiter benötigt mindestens eine Währung in der Liste."
 L.CURRENCYBAR_MONEY = "Gold"
 L.CURRENCYBAR_MONEY_DESC = "Zeigt, wie viel Gold, Silber und Kupfer Ihr dabeihabt."
 L.CURRENCYBAR_PER_HOUR = "Gold pro Stunde"
@@ -524,11 +527,12 @@ L.CURRENCYBAR_PER_HOUR_DESC = "Zeigt im Tooltip, wie viel Ihr in dieser Sitzung 
     .. "(grün) oder verloren (rot) habt. Erscheint nach der ersten Minute."
 L.CURRENCYBAR_PER_HOUR_LINE = "Pro Stunde"
 L.CURRENCYBAR_PER_HOUR_VALUE = "%s/h" -- a session's gold per hour, such as 3g 20s/h
-L.CURRENCYBAR_CURRENCIES = "Abzeichen"
+L.CURRENCYBAR_CURRENCIES = "Rucksackwährungen"
 L.CURRENCYBAR_TOOLTIP = "Tooltip"
+L.CURRENCYBAR_SHOW_TOOLTIP = "Gold und verfolgte Währungen anzeigen"
 L.CURRENCYBAR_TOOLTIP_DESC = "Zeigt Euer Gold und die verfolgten Abzeichen, wenn Ihr über den Kasten "
     .. "fahrt."
-L.CURRENCYBAR_SESSION = "Sitzung"
+L.CURRENCYBAR_SESSION = "Änderung dieser Sitzung"
 L.CURRENCYBAR_SESSION_DESC = "Zeigt im Tooltip, was Ihr in dieser Sitzung gewonnen oder ausgegeben "
     .. "habt."
 -- [quotes: SHOW_ON_BACKPACK]

@@ -133,7 +133,7 @@ L.QUESTTRACKER_INTERACT_TO_ON = "<Щелкните, чтобы включить>
 L.QUESTTRACKER_INTERACT_TO_OFF_RIGHT = "<Щелкните правой кнопкой мыши, чтобы выключить>"
 L.QUESTTRACKER_INTERACT_TO_ON_RIGHT = "<Щелкните правой кнопкой мыши, чтобы включить>"
 L.QUESTTRACKER_INTERACT_BINDING = "Переключить «Включить клавишу взаимодействия»" -- in Blizzard's Key Bindings
-L.QUESTTRACKER_WAYPOINTS = "Кнопка вида путевой точки"
+L.QUESTTRACKER_WAYPOINTS = "Кнопка показа и скрытия точек"
 L.QUESTTRACKER_WAYPOINTS_DESC = "Кнопка на заголовке «Задания», которая скрывает стрелку и метку "
     .. "«Путевых точек», пока вы снова по ней не щелкнете. Правый щелчок переключает стрелку, метку "
     .. "и обе сразу."

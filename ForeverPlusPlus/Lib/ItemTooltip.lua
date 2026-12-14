@@ -531,6 +531,13 @@ end
 -- the module that colors item tooltips' borders (Tooltips) asks, so the tooltip matches the icon
 -- without either knowing the other.
 
+---Whether an item border provider can currently show its color in tooltips.
+---@return boolean
+function ItemTooltip.BorderEnabled()
+    local owner = ns.modules.Tooltips
+    return owner and owner.enabled and owner.db.itemBorder or false
+end
+
 local borderColors = {} -- fn(item) -> r, g, b, in the order added
 
 ---Offers a color for an item tooltip's border in place of its quality's: `fn(item)` returns

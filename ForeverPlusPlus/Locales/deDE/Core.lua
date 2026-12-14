@@ -329,6 +329,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "Auf den Gegenständen im Fenster des Addons Polestar: den Belohnungen eines Guides, den Questbelohnungen und der Bossbeute eines Dungeons und dem Gegenstand, den die Suche zeigt."
 L.SETTINGS_TURN_ON = "Einschalten" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "Auf Standard zurücksetzen" -- the arrow at the end of an option's row while it's changed
+L.SETTINGS_GAME = "Blizzard-Einstellung. Änderungen gelten auch außerhalb dieses Profils."
+L.SETTINGS_RESET_GAME = "Spieleinstellung zurücksetzen"
 L.SETTINGS_RESET_TO = "Standard: %s" -- what the option goes back to
 L.SETTINGS_RESET_PAIR = "%s, %s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "Angehakt" -- a checkbox's default
@@ -449,8 +451,7 @@ L.CHARACTERS_FORGET_BUTTON = "Vergessen"
 L.CHARACTERS_FORGET_DESC = "Wählt einen Eurer anderen Charaktere, etwa einen gelöschten, damit "
     .. "sein Gold und seine Gegenstände nicht mehr angezeigt werden. Er erscheint wieder, wenn er "
     .. "sich erneut anmeldet."
-L.CHARACTERS_FORGET_ASK = "%s vergessen? Sein Gold und seine Gegenstände werden nicht mehr "
-    .. "angezeigt, bis er sich wieder anmeldet." -- character
+L.CHARACTERS_FORGET_ASK = "%s vergessen? Gespeichertes Gold sowie Taschen- und Bankdaten werden für alle Profile gelöscht. Meldet Euch erneut an und öffnet die Bank, um sie wieder zu erfassen." -- character
 L.CHARACTERS_NONE = "Noch sind keine anderen Charaktere bekannt. Meldet Euch mit jedem einmal "
     .. "an, um ihn hinzuzufügen."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
@@ -548,6 +549,5 @@ L.QUESTIEDB_LOCKED = "Gesperrt: Dieses Modul benötigt das Addon QuestieDB. Lade
 L.QUESTIEDB_PROBLEM = "Diese Version von QuestieDB passt nicht zu Forever++."
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB ist an, antwortet aber nicht so, wie Forever++ es liest. "
     .. "Aktualisiert das ältere der beiden."
-L.QUESTIEDB_UNUSED = "QuestieDB ist unter Kompatible Addons ausgeschaltet."
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB ist installiert, aber Kompatible Addons oder sein Teil QuestieDB "
-    .. "ist aus, also wird nichts daraus gelesen."
+L.QUESTIEDB_UNUSED = "QuestieDB ist unter „Installierte Addons nutzen“ aus."
+L.QUESTIEDB_UNUSED_DESC = "Aktiviert das Modul und die Option QuestieDB zum Lesen der installierten Daten."
