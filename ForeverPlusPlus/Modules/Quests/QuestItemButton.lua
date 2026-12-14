@@ -647,7 +647,7 @@ local function dress(button)
     button.icon:SetAllPoints()
     -- Its numbers sized as Cooldown Numbers says while it's on.
     button.cooldown = ns.Cooldowns.New(button, ICON_SIZE)
-    button.cooldown:SetAllPoints()
+    button.cooldownEdge = button.cooldown:GetDrawEdge()
     -- The frame art, highlight, and glow; the count and key on its text frame, over the art, the
     -- glow, and the cooldown.
     button.style = ns.IconStyle.New(button, button.icon, ICON_SIZE)
@@ -726,6 +726,19 @@ local function apply()
         button:EnableMouse(shownAlpha() > 0)
         button:SetShown(on)
         draw()
+        -- The mask rounds only the icon. Match ActionButtonTemplate's 3-pixel inset on a
+        -- 45-pixel button and leave off its bright edge. Square styles use the whole icon.
+        local cooldown = button.cooldown
+        cooldown:ClearAllPoints()
+        if button.style.masked then
+            local inset = 3 * ICON_SIZE / ns.Cooldowns.ACTION_BUTTON
+            cooldown:SetPoint("TOPLEFT", button.icon, "TOPLEFT", inset, -inset)
+            cooldown:SetPoint("BOTTOMRIGHT", button.icon, "BOTTOMRIGHT", -inset, inset)
+            cooldown:SetDrawEdge(false)
+        else
+            cooldown:SetAllPoints(button.icon)
+            cooldown:SetDrawEdge(button.cooldownEdge)
+        end
     end)
 end
 

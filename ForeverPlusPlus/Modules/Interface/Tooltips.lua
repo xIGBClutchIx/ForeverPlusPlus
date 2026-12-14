@@ -2107,11 +2107,11 @@ local function questObjectiveLine(tooltip, line)
     color = readable(color) and type(color) == "table" and color.r and color or NORMAL_FONT_COLOR
     if words then
         -- Blizzard indents an objective by its offset; a line with two sides takes none, so the
-        -- same indent goes in as a gap in front of the words.
+        -- same indent goes in as a gap in front of the words. Let long objectives wrap.
         local offset = line.leftOffset
         local indent = ns.IsNumber(offset) and offset > 0 and format(INDENT, offset) or "  "
         tooltip:AddDoubleLine(indent .. words .. (chance and (" " .. chance) or ""), count,
-            color.r, color.g, color.b, color.r, color.g, color.b)
+            color.r, color.g, color.b, color.r, color.g, color.b, true)
         return true
     end
     -- As Blizzard adds the line (TooltipDataHandlerMixin:AddLineDataText), with the chance after it.
