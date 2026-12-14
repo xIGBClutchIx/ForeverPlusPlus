@@ -15,6 +15,9 @@ local _G, type, setmetatable, ipairs, pairs = _G, type, setmetatable, ipairs, pa
 local find, sub, byte, format, match = string.find, string.sub, string.byte, string.format, string.match
 local Enum, C_Item, TooltipDataProcessor = Enum, C_Item, TooltipDataProcessor
 local UnitExists, UnitClass, UnitLevel, UnitName = UnitExists, UnitClass, UnitLevel, UnitName
+local UnitEffectiveLevel, UnitCanAttack, UnitIsCorpse = UnitEffectiveLevel, UnitCanAttack, UnitIsCorpse
+local UnitIsWildBattlePet, UnitIsBattlePetCompanion = UnitIsWildBattlePet, UnitIsBattlePetCompanion
+local UnitBattlePetLevel, C_PlayerInfo, GetDifficultyColor = UnitBattlePetLevel, C_PlayerInfo, GetDifficultyColor
 local UnitPVPName, UnitIsUnit, UnitReaction, UnitSelectionColor = UnitPVPName, UnitIsUnit, UnitReaction, UnitSelectionColor
 local GetGuildInfo, GetCreatureDifficultyColor = GetGuildInfo, GetCreatureDifficultyColor
 local GetQuestDifficultyColor, FACTION_BAR_COLORS = GetQuestDifficultyColor, FACTION_BAR_COLORS
@@ -405,7 +408,7 @@ local function unitColor(unit, mode)
     end
 end
 
--- The color for a unit of `level` against the player's, as quest levels are colored.
+-- A friend's card has a level but no unit to ask the game about.
 local function levelColor(level)
     if level <= 0 then
         local own = UnitLevel("player")
@@ -416,6 +419,51 @@ local function levelColor(level)
     end
     local getColor = GetCreatureDifficultyColor or GetQuestDifficultyColor
     return getColor and getColor(level)
+end
+
+-- As Forever's TargetFrameMixin:CheckLevel (docs/forever-api.md). A skull has no number
+-- to color. Keep Blizzard's text and color when we can't tell which rule applies.
+local LEVEL_GOLD = { r = 1, g = 0.82, b = 0 }
+
+local function targetLevel(unit)
+    if not (UnitIsCorpse and UnitIsWildBattlePet and UnitIsBattlePetCompanion) then
+        return
+    end
+    local corpse = UnitIsCorpse(unit)
+    if not readable(corpse) or corpse ~= false then
+        return
+    end
+    local wild, companion = UnitIsWildBattlePet(unit), UnitIsBattlePetCompanion(unit)
+    if not (readable(wild) and readable(companion)) or wild == nil or companion == nil then
+        return
+    end
+    if wild or companion then
+        local pet = UnitBattlePetLevel and UnitBattlePetLevel(unit)
+        if ns.IsNumber(pet) and pet > 0 then
+            return pet, LEVEL_GOLD, true
+        end
+        return
+    end
+    local level = UnitEffectiveLevel and UnitEffectiveLevel(unit)
+    if not ns.IsNumber(level) or level <= 0 then
+        return
+    end
+    local attack = UnitCanAttack and UnitCanAttack("player", unit)
+    if not readable(attack) or attack == nil then
+        return
+    end
+    if not attack then
+        return level, LEVEL_GOLD
+    end
+    local get = C_PlayerInfo and C_PlayerInfo.GetContentDifficultyCreatureForPlayer
+    local difficulty = get and get(unit)
+    if ns.IsNumber(difficulty) and GetDifficultyColor then
+        local color = GetDifficultyColor(difficulty)
+        if readable(color) and type(color) == "table" and ns.IsNumber(color.r)
+            and ns.IsNumber(color.g) and ns.IsNumber(color.b) then
+            return level, color
+        end
+    end
 end
 
 -- Border -------------------------------------------------------------------------------------
@@ -545,24 +593,43 @@ local function colorLevelLine(tooltip, data, unit, guildLine, rewrite)
         end
     end
     local db = module.db
-    local level = UnitLevel(unit)
-    if not (ns.IsNumber(level)) then
+    local level, color, battlePet
+    if db.levelColor then
+        level, color, battlePet = targetLevel(unit)
+    end
+    -- A scaled unit's tooltip can still show its original level. Match either number
+    -- without replacing it. Class Color also needs to find the line with Level Color off.
+    local effective = level and "%f[%d]" .. level .. "%f[%D]"
+    local original
+    if not battlePet then
+        local raw = UnitLevel(unit)
+        if ns.IsNumber(raw) and raw ~= level then
+            if raw > 0 then
+                original = "%f[%d]" .. raw .. "%f[%D]"
+            elseif not level then
+                original = "%?%?"
+            end
+        end
+    end
+    if not effective and not (db.classColor and original) then
         return
     end
-    local levelPattern = level > 0 and "%f[%d]" .. level .. "%f[%D]" or "%?%?"
     local className = db.classColor and UnitClass(unit)
     local class = classColor(unit)
     local classWord = readable(className) and className ~= "" and class and className
     for i = 2, #data.lines do
         local ours = rewrite and i == rewrite.index
         local text = i ~= guildLine and (ours and rewrite.text or lineText(data, i))
-        if text and find(text, levelPattern) then
+        local levelPattern
+        if text and effective and find(text, effective) then
+            levelPattern = effective
+        elseif text and original and find(text, original) then
+            levelPattern = original
+        end
+        if levelPattern then
             local changed, found = false, nil
-            if db.levelColor then
-                local color = levelColor(level)
-                if color then
-                    text, changed = colorMatch(text, levelPattern, color.r, color.g, color.b)
-                end
+            if color then
+                text, changed = colorMatch(text, levelPattern, color.r, color.g, color.b)
             end
             if classWord then
                 local r, g, b = class:GetRGB()
