@@ -747,13 +747,14 @@ end
 -- `tooltip` goes under `text` in the row's tooltip; without it there's none.
 local function addGrayRow(view, text, shown, button, fn, tooltip)
     local gray = format("|cff999999%s|r", text)
+    local title = tooltip and { text = text, wrap = true } or text
     if button then
-        return addButtonRow(view, gray, nil, shown, button, fn, tooltip, text)
+        return addButtonRow(view, gray, nil, shown, button, fn, tooltip, title)
     end
     local row, label = addRow(view, gray, 0, nil, shown)
     label:SetWidth(view:GetWidth() - 8)
     row:SetHeight(max(ROW_HEIGHT, label:GetStringHeight() + 8))
-    addTooltip(row, text, tooltip)
+    addTooltip(row, title, tooltip)
     return row
 end
 
