@@ -89,7 +89,7 @@ end
 -- Every field an option may have (AGENTS.md's Options table, and what Core adds to a part's).
 local OPTION_FIELDS = {}
 for field in ([[key name description choices min max step format requires slider shown available
-    needs section subsection added changed cvar linked debug debugSection conflicts part toggle swatches]]):gmatch("%S+") do
+    needs section subsection added changed cvar linked debug debugSection conflicts part toggle swatches mixedText]]):gmatch("%S+") do
     OPTION_FIELDS[field] = true
 end
 
@@ -157,6 +157,9 @@ for _, name in ipairs(ns.order or {}) do
         end
         if default == nil and not option.cvar and not (option.toggle and option.choices) then
             problem("%s has no default", key)
+        end
+        if option.mixedText and not (text(option.mixedText) and option.choices and option.linked) then
+            problem("%s needs a linked dropdown to show mixed values", key)
         end
         if option.choices and option.min then
             problem("%s has both choices and a slider range; it can only be one", key)

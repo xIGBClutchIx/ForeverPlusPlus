@@ -35,7 +35,6 @@ L.GAMEICONS_PLAYER = "플레이어 화살표"
 L.GAMEICONS_GROUP = "파티원"
 
 -- PointsOfInterest. Place names on the map come from the game, or from Data/PointsOfInterest.lua.
-L.WORLDMAP_FILTER_TRAVEL = "배와 비행선" -- one checkbox for both, in the world map's filter menu
 L.POI_TITLE = "관심 지점"
 -- Debug's button that lists the dungeons the map doesn't place yet
 L.POI_FIND = "새 던전 찾기"

@@ -33,7 +33,6 @@ L.GAMEICONS_PLAYER = "玩家箭头"
 L.GAMEICONS_GROUP = "队伍成员"
 
 -- PointsOfInterest. Place names on the map come from the game, or from Data/PointsOfInterest.lua.
-L.WORLDMAP_FILTER_TRAVEL = "船只和飞艇" -- one checkbox for both, in the world map's filter menu
 L.POI_TITLE = "关注点"
 -- Debug's button that lists the dungeons the map doesn't place yet
 L.POI_FIND = "查找新地下城"

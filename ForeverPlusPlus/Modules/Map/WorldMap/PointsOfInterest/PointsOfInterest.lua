@@ -170,6 +170,13 @@ local function kind(key, sizeKey, name, description)
 end
 
 -- Each row's options go under its `section`, a smaller header in the part's section in Settings.
+-- Shared with the map filter so it offers exactly the same choices.
+ns.modules.WorldMap.internal.capitalChoices = {
+    { "ours", L.POI_CAPITALS_OURS },
+    { "blizzard", L.POI_CAPITALS_BLIZZARD },
+    { "off", L.POI_CAPITALS_OFF },
+}
+
 local options = {}
 local INSTANCES, CITIES, TRAVEL, OTHER = L.POI_SECTION_INSTANCES, L.POI_SECTION_CITIES,
     L.POI_SECTION_TRAVEL, L.POI_SECTION_OTHER
@@ -202,11 +209,7 @@ for _, rows in ipairs({
     -- Ours, Blizzard's, or none: ours hide Blizzard's city icons, so there's no checkbox.
     { section = CITIES, {
         key = "capitals", name = L.POI_CAPITALS, description = L.POI_CAPITALS_DESC,
-        choices = {
-            { "ours", L.POI_CAPITALS_OURS },
-            { "blizzard", L.POI_CAPITALS_BLIZZARD },
-            { "off", L.POI_CAPITALS_OFF },
-        },
+        choices = ns.modules.WorldMap.internal.capitalChoices,
     }, kind("capitals", "capitalSize") },
     { section = TRAVEL, kind("flightMasters", "flightSize", L.POI_FLIGHT, L.POI_FLIGHT_DESC) },
     { section = TRAVEL, {

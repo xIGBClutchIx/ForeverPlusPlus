@@ -425,13 +425,17 @@ local function newDropdown(parent, module, option, width)
             end
         end)
     end
-    return Kit.NewDropdown(parent, width, function()
+    local dropdown = Kit.NewDropdown(parent, width, function()
         return option.choices
     end, function()
         return module.db[option.key]
     end, function(value)
         setOption(module, option, value)
     end)
+    if dropdown and option.mixedText and dropdown.SetDefaultText then
+        dropdown:SetDefaultText(option.mixedText)
+    end
+    return dropdown
 end
 S.newDropdown = newDropdown
 

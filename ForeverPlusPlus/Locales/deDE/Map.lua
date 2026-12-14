@@ -37,7 +37,6 @@ L.GAMEICONS_PLAYER = "Spielerpfeil"
 L.GAMEICONS_GROUP = "Gruppenmitglieder"
 
 -- PointsOfInterest. Place names on the map come from the game, or from Data/PointsOfInterest.lua.
-L.WORLDMAP_FILTER_TRAVEL = "Schiffe und Zeppeline" -- one checkbox for both, in the world map's filter menu
 L.POI_TITLE = "Interessante Orte"
 -- Debug's button that lists the dungeons the map doesn't place yet
 L.POI_FIND = "Neue Dungeons finden"

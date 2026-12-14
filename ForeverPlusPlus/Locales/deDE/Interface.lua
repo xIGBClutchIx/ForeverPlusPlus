@@ -382,6 +382,8 @@ L.LAYOUTVIS_EDITMODE_DESC = "Wann dies im verwendeten Layout zu sehen ist. Es is
     .. "des Bearbeitungsmodus, im Layout gespeichert: Hier oder dort geändert, ist es dasselbe."
 L.LAYOUTVIS_PARTS_DESC = "Wann dies im verwendeten Layout zu sehen ist, alle Teile auf einmal. Es ist die "
     .. "eigene Einstellung des Bearbeitungsmodus, im Layout gespeichert; dort lässt sich jeder Teil einzeln festlegen."
+L.LAYOUTVIS_MIXED = "Gemischt"
+L.LAYOUTVIS_ALL = "%s (alle)"
 L.LAYOUTVIS_NEEDS = "Benötigt ein eigenes Layout und einen geschlossenen Bearbeitungsmodus."
 L.LAYOUTVIS_OURS_DESC = "Blendet dies im verwendeten Layout aus. Das Ausblenden übernimmt ein anderer "
     .. "Teil von \"Ausblenden und Verblassen\", wie dessen Optionen es sagen, und er wird eingeschaltet, "

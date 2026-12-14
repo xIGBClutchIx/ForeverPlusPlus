@@ -390,6 +390,8 @@ L.LAYOUTVIS_EDITMODE_DESC = "When this shows in the layout in use. It's Edit Mod
 -- for a row that stands for several frames: the Cooldown Manager's parts, the swing timer bars
 L.LAYOUTVIS_PARTS_DESC = "When this shows in the layout in use, every part of it at once. It's "
     .. "Edit Mode's own setting, saved in the layout; Edit Mode can set each part by itself."
+L.LAYOUTVIS_MIXED = "Mixed"
+L.LAYOUTVIS_ALL = "%s (all)"
 -- in red in a greyed-out row's tooltip
 L.LAYOUTVIS_NEEDS = "Needs a layout of your own, with Edit Mode closed."
 -- a row for a frame another module hides; %s is that module's name

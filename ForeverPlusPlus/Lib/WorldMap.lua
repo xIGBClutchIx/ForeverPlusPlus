@@ -894,6 +894,7 @@ end
 ---@param get fun(): boolean
 ---@param set fun(on: boolean)
 ---@param kinds table[]
+---@return table layer the layer checkbox, for additional submenu entries
 function WorldMap.FilterLayer(root, name, get, set, kinds)
     local box = root:CreateCheckbox(name, function()
         return get() and true or false
@@ -917,6 +918,7 @@ function WorldMap.FilterLayer(root, name, get, set, kinds)
             end
         end
     end
+    return box
 end
 
 -- Blizzard's panels ---------------------------------------------------------------------------

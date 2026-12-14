@@ -37,7 +37,6 @@ L.GAMEICONS_PLAYER = "Стрелка игрока"
 L.GAMEICONS_GROUP = "Участники группы"
 
 -- PointsOfInterest. Place names on the map come from the game, or from Data/PointsOfInterest.lua.
-L.WORLDMAP_FILTER_TRAVEL = "Корабли и дирижабли" -- one checkbox for both, in the world map's filter menu
 L.POI_TITLE = "Достопримечательности"
 -- Debug's button that lists the dungeons the map doesn't place yet
 L.POI_FIND = "Поиск новых подземелий"
