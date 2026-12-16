@@ -78,3 +78,65 @@ draw(combined)
 core.SetEnabled("Marks", false)
 nextFrame()
 eq(#drawn, 1, "once a frame: a queued draw is dropped while the module is off")
+
+-- Multiple marks on the same bag addon share a single view of its pooled buttons per redraw.
+local watches, scans, reads = {}, 0, 0
+local slot = 1
+core.BagAddons = {
+    Watch = function(part, fn) watches[fn] = part end,
+    EachButton = function(visit)
+        scans = scans + 1
+        visit({ icon = "bag" }, 0, slot, false)
+        visit({ icon = "bank" }, 6, 1, true)
+    end,
+}
+C_Container = { GetContainerItemLink = function(bag, index)
+    reads = reads + 1
+    if bag == 0 then return "item:" .. index end
+end }
+local function makeMark()
+    local part = { enabled = true, db = { bags = true, bank = true }, Hook = function() end }
+    local walk = ItemButtons.Walk(part, function(icon, link)
+        part[icon] = tostring(link)
+    end, { places = { "bags", "bank" } })
+    walk:Hook()
+    return part, walk
+end
+local a, walk = makeMark()
+local b = makeMark()
+local function notify()
+    for fn, part in pairs(watches) do
+        if part.enabled then fn() end
+    end
+end
+notify()
+notify()
+nextFrame()
+eq(scans, 1, "bag addon: one enumeration for two marks and repeated view notifications")
+eq(reads, 2, "bag addon: one link lookup per visible button, including an empty slot")
+eq(a.bag, "item:1", "bag addon: first mark sees the item")
+eq(b.bag, "item:1", "bag addon: second mark sees the item")
+eq(b.bank, "nil", "bag addon: empty slot clears")
+slot = 2
+notify()
+b.enabled = false
+nextFrame()
+eq(a.bag, "item:2", "bag addon: read a pooled button again after relayout")
+eq(b.bag, "item:1", "bag addon: drop queued work on disable")
+a.db.bank = false
+walk:Refresh()
+eq(a.bank, "false", "bag addon: an unchecked bank clears independently of bags")
+slot = 3
+notify()
+nextFrame()
+eq(a.bag, "item:3", "bag addon: the only remaining mark still follows the next layout")
+b.enabled = true
+notify()
+nextFrame()
+eq(a.bank, "false", "bag addon: shared redraw still honors the disabled bank")
+eq(b.bank, "nil", "bag addon: another mark can still read that bank slot")
+local before = scans
+notify()
+a.enabled, b.enabled = false, false
+nextFrame()
+eq(scans, before, "bag addon: skip the whole view if all queued marks are disabled")

@@ -384,19 +384,49 @@ function ItemButtons.EachAddonBagButton(fn)
     end)
 end
 
-local addonBagUpdates = weak() -- update -> it coalesced, the same one every OnEnable
+-- Bag addons pool their buttons. Share one enumeration and one link lookup per
+-- button across the marks queued for this redraw, never across layouts.
+local function addonBagView()
+    local view = {}
+    ItemButtons.EachAddonBagButton(function(_, icon, bag, slot, bank)
+        view[#view + 1] = { icon = icon, bag = bag, slot = slot, place = bank and "bank" or "bags" }
+    end)
+    return view
+end
 
----Runs `update()` on the next frame whenever a bag addon's bags show, hide, or lay their items
----out again, while `module` is on. Call it from OnEnable.
----@param module table
----@param update fun()
-function ItemButtons.HookAddonBags(module, update)
-    local coalesced = addonBagUpdates[update]
-    if not coalesced then
-        coalesced = ns.Frames.Coalesce(update, nil, module)
-        addonBagUpdates[update] = coalesced
+local addonBagUpdates = weak()
+local pending, flush = {}, nil
+
+local function redrawAddonBags()
+    local draws, view = pending, nil
+    pending = {}
+    local first = next(draws)
+    local shared = first and next(draws, first)
+    for draw, module in pairs(draws) do
+        if module.enabled then
+            if shared and not view then
+                view = addonBagView()
+            end
+            ns.Call(draw, view)
+        end
     end
-    ns.BagAddons.Watch(module, coalesced)
+end
+
+---Runs the marks together on the next frame when a bag addon lays out its buttons.
+---@param module table
+---@param update fun(view?: table[])
+function ItemButtons.HookAddonBags(module, update)
+    local queue = addonBagUpdates[update]
+    if not queue then
+        flush = flush or ns.Frames.Coalesce(redrawAddonBags)
+        local draw = ns.Profiler.Wrap(module, update, ns.Profiler.SOURCE_DELAYED)
+        queue = function()
+            pending[draw] = module
+            flush()
+        end
+        addonBagUpdates[update] = queue
+    end
+    ns.BagAddons.Watch(module, queue)
 end
 
 -- Bank --------------------------------------------------------------------------------------------
@@ -1238,23 +1268,30 @@ function ItemButtons.Walk(module, mark, opts)
     -- A bag addon's buttons (Lib/BagAddons.lua): its bags as bags, its bank as the bank, each
     -- with its bag and slot. Marked again each time it lays them out, since its buttons can show
     -- another slot then.
-    local function updateAddonBags()
-        local bags, bank, linkOf = shows("bags"), shows("bank"), _G.C_Container.GetContainerItemLink
-        -- Left to the bag addon: off there as an unchecked place is, so a mark made before goes.
-        if opts and opts.addonBags and not opts.addonBags() then
-            bags, bank = false, false
+    local function updateAddonBags(view)
+        local enabled = ns.OtherAddons.On("bagAddons") and (not opts or not opts.addonBags or opts.addonBags())
+        local on = { bags = enabled and shows("bags"), bank = enabled and shows("bank") }
+        local linkOf = _G.C_Container.GetContainerItemLink
+        if not view then
+            -- A single mark, including a settings change, needs no per-button storage.
+            ItemButtons.EachAddonBagButton(function(_, icon, bag, slot, inBank)
+                local place = inBank and "bank" or "bags"
+                if has[place] then
+                    mark(icon, on[place] and linkOf(bag, slot), place, bag, slot)
+                end
+            end)
+            return
         end
-        -- The Compatible Addons module's Bag Addons part is off: the same, so the marks come off.
-        if not ns.OtherAddons.On("bagAddons") then
-            bags, bank = false, false
-        end
-        ItemButtons.EachAddonBagButton(function(_, icon, bag, slot, inBank)
-            local place = inBank and "bank" or "bags"
+        for _, item in ipairs(view) do
+            local place = item.place
             if has[place] then
-                local on = inBank and bank or bags
-                mark(icon, on and linkOf(bag, slot), place, bag, slot)
+                if on[place] and not item.read then
+                    item.link = linkOf(item.bag, item.slot)
+                    item.read = true -- an empty slot has no link
+                end
+                mark(item.icon, on[place] and item.link, place, item.bag, item.slot)
             end
-        end)
+        end
     end
     -- The Bank Snapshot window's slots, with the item as kept: a link when the bank gave one, so
     -- a random suffix's stats count, else the plain item.
