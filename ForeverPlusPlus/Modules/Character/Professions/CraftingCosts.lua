@@ -7,7 +7,7 @@
 -- window's Filter menu. On tooltips: what a recipe item's recipe costs to craft, and what filling a
 -- Craftsman's Writ costs.
 --
--- Auction prices come through ns.Prices (Item Tooltips' Auction Prices, or Auctionator through
+-- Auction prices come through ns.Prices (Auction House's Auction Prices, or Auctionator through
 -- it). A reagent a merchant sells costs the merchant's price when that's lower than the auction's;
 -- those prices are learned at merchants while this part is on. A crafted item with no auction
 -- price is worth what a merchant pays for it. Our own frame on Blizzard's recipe form; only the
@@ -35,6 +35,7 @@ local module = professions:NewPart({
     craftingSort = "off",
     craftingFlat = false, -- sorted as one list, without Blizzard's categories
     craftingOutdated = false, -- the recipe list leaves out a gray rank a stronger known one outclasses
+    craftingVendorCost = false, -- the learned purchase price on reagent tooltips
     craftingTooltip = true, -- a recipe item's tooltip says what crafting it costs
     craftingWrits = true, -- a Craftsman's Writ's tooltip says what filling it costs
     -- Where the crafted item is sold: "auction" (a merchant only when it has no auction price),
@@ -71,6 +72,10 @@ module:AddOptions({
         added = "2.0.0",
     },
     {
+        key = "craftingVendorCost", name = L.PROFESSIONS_VENDOR_COST,
+        description = L.PROFESSIONS_VENDOR_COST_DESC, added = "2.0.0",
+    },
+    {
         key = "craftingTooltip", name = L.PROFESSIONS_CRAFTING_TOOLTIP,
         description = L.PROFESSIONS_CRAFTING_TOOLTIP_DESC, added = "1.9.0",
     },
@@ -97,38 +102,23 @@ local sumsOf = {} -- recipeID -> craftSums' table, or false for none
 
 -- Merchants ----------------------------------------------------------------------------------------
 
--- A merchant's item: its price, how many that price buys, how many are left (-1: unlimited),
--- and whether it costs something besides money. Probe: C_MerchantFrame.GetItemInfo is newer
--- Mainline; GetMerchantItemInfo the older one.
-local function merchantItem(index)
-    local C_MerchantFrame = _G.C_MerchantFrame
-    if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
-        local info = C_MerchantFrame.GetItemInfo(index)
-        if info then
-            return info.price, info.stackCount, info.numAvailable, info.hasExtendedCost
-        end
-    elseif _G.GetMerchantItemInfo then
-        local _, _, price, stack, available, _, _, extended = _G.GetMerchantItemInfo(index)
-        return price, stack, available, extended
-    end
-end
-
--- Remembers what the open merchant charges for one of each item it always has, for money only.
-local function recordMerchant()
-    local count = _G.GetMerchantNumItems and _G.GetMerchantNumItems() or 0
-    local getID = _G.GetMerchantItemID
-    if not getID then
+-- Unlimited stock for money only. As in Auto Restock, try the link when the slot has no ID.
+local function merchantOffer(index)
+    local api = _G.C_MerchantFrame
+    local info = api and api.GetItemInfo and api.GetItemInfo(index)
+    if not info or info.numAvailable ~= -1 or info.hasExtendedCost or info.isPurchasable == false
+        or not info.price or info.price <= 0 then
         return
     end
-    local vendor = module.db.vendor
-    for i = 1, count do
-        local id = getID(i)
-        local price, stack, available, extended = merchantItem(i)
-        if id and price and price > 0 and available == -1 and not extended then
-            vendor[id] = price / ((stack and stack > 0) and stack or 1)
-        end
+    local id = _G.GetMerchantItemID and _G.GetMerchantItemID(index)
+    if not ns.IsNumber(id) or id <= 0 then
+        local link = GetMerchantItemLink and GetMerchantItemLink(index)
+        id = link and C_Item.GetItemInfoInstant(link)
     end
-    wipe(sumsOf) -- a reagent's merchant price may be new
+    if ns.IsNumber(id) and id > 0 then
+        local count = info.stackCount
+        return id, info.price / (count and count > 0 and count or 1)
+    end
 end
 
 -- Sums ---------------------------------------------------------------------------------------------
@@ -266,6 +256,20 @@ local function craftSums(recipeID)
 end
 
 -- Recipe tooltips ----------------------------------------------------------------------------------
+-- Keep the auction quote and the price a merchant pays separate from what it
+-- costs to buy the materials. The comparison in reagentCost always runs.
+local function addVendorCost(tooltip, data)
+    if not (module.enabled and module.db.craftingVendorCost) then
+        return
+    end
+    local id = ns.ItemTooltip.ItemID(data)
+    local unit = id and module.db.vendor[id]
+    if unit and ns.ItemTooltip.ReagentCount(tooltip) then
+        local mode, align = ns.ItemTooltip.Style()
+        ns.ItemTooltip.AddPrice(tooltip, data, L.PROFESSIONS_VENDOR_BUY, unit, mode, align, "white")
+    end
+end
+
 -- A recipe item (a Plans, Pattern, Formula...) says what crafting its recipe costs, known or not:
 -- the same reagent sum as the window's Total Cost. The item is found in the generated recipe table,
 -- which names the item that teaches each recipe.
@@ -772,14 +776,28 @@ local function hookRows()
     end
 end
 
--- Registered once; does nothing while the part is off but forget what it kept. Also how a change
--- of price source (Use Auctionator's Prices, Auction Prices turned on or off) reaches the totals.
-ns.Prices.OnChanged(function()
+-- Both sources feed the same totals, recipe rows and sort order.
+local function pricesChanged()
     wipe(sumsOf)
     if module.enabled then
         redrawSoon()
     end
-end)
+end
+ns.Prices.OnChanged(pricesChanged)
+
+local function recordMerchant()
+    local vendor, changed = module.db.vendor, false
+    for i = 1, (_G.GetMerchantNumItems and _G.GetMerchantNumItems() or 0) do
+        local id, unit = merchantOffer(i)
+        if id and vendor[id] ~= unit then
+            vendor[id] = unit
+            changed = true
+        end
+    end
+    if changed then
+        pricesChanged()
+    end
+end
 
 -- Auctionator's prices change without telling us, so each time the window opens they're read again.
 local function onTradeSkillShow()
@@ -867,13 +885,19 @@ end
 function module:OnEnable()
     self:On("MERCHANT_SHOW", recordMerchant)
     self:On("MERCHANT_UPDATE", recordMerchant)
+    if ns.ItemButtons.MerchantShown() then
+        recordMerchant()
+    end
     ns.AddOns.WhenLoaded("Blizzard_Professions", hookProfessions)
     -- The hook can't be removed; addRecipeCost checks the part is on instead.
     ns.ItemTooltip.OnPrices(addRecipeCost, module)
     ns.ItemTooltip.OnPrices(addWritCost, module)
+    ns.ItemTooltip.OnPrices(addVendorCost, module)
+    ns.ItemTooltip.RedrawOnShift(self, self.db.craftingVendorCost)
 end
 
 function module:OnDisable()
+    ns.ItemTooltip.RedrawOnShift(self, false)
     ns.AddOns.Cancel("Blizzard_Professions", hookProfessions)
     if panel then
         panel:Hide()
@@ -890,7 +914,9 @@ function module:OnDisable()
 end
 
 function module:OnOptionChanged(key)
-    if key == "craftingRows" then
+    if key == "craftingVendorCost" then
+        ns.ItemTooltip.RedrawOnShift(self, self.db.craftingVendorCost)
+    elseif key == "craftingRows" then
         wipe(sumsOf)
         wipe(waiting)
         hookRows()

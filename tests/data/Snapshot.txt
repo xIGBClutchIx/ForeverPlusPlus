@@ -826,6 +826,7 @@ option Professions.craftingRows | checkbox true | part crafting
 option Professions.craftingSell | dropdown "auction" of auction,vendor,best | part crafting
 option Professions.craftingSort | dropdown "off" of off,profit,cost,kind | part crafting
 option Professions.craftingTooltip | checkbox true | part crafting
+option Professions.craftingVendorCost | checkbox false | part crafting
 option Professions.craftingWrits | checkbox true | part crafting
 option Professions.gray | checkbox true | part recipeColors
 option Professions.highlight | checkbox true | part recipeColors

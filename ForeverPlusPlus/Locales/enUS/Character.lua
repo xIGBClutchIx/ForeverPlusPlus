@@ -593,6 +593,10 @@ L.PROFESSIONS_OUTDATED_DESC = "Hide a recipe that can't raise your skill any mor
     .. "a stronger rank of it. A potion and an elixir aren't ranks of each other, and favorites "
     .. "always show. Also in the Filter menu."
 L.PROFESSIONS_OUTDATED_COUNT = "Hide Outdated Ranks (%d)" -- how many it hides
+L.PROFESSIONS_VENDOR_COST = "Vendor Cost on Reagents"
+L.PROFESSIONS_VENDOR_COST_DESC = "Show vendor prices on reagent tooltips after you visit a vendor. "
+    .. "Total Cost always uses the lower known price from vendors and the auction house."
+L.PROFESSIONS_VENDOR_BUY = "Vendor Cost"
 L.PROFESSIONS_CRAFTING_TOOLTIP = "Cost to Craft on Recipes"
 L.PROFESSIONS_CRAFTING_TOOLTIP_DESC = "Show what crafting a recipe costs on its Plans, Pattern, "
     .. "or Formula's tooltip, before you learn it: the same Total Cost as the professions window."

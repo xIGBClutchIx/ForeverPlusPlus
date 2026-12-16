@@ -6,6 +6,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Added
 
+- **Professions**: Vendor Cost on Reagents, off by default, shows what a vendor charges on reagent tooltips in the professions window. Visit a vendor with Crafting Costs on to learn prices. Total Cost and Estimated Profit always use the lower known price for each reagent, even with this line off. Thanks to xh43k for the suggestion.
+
 - **Smart Macros**: Select Key Only before enabling Smart Buff to skip creating a macro. Bind Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with either the macro or the key and follows your mouseover casting settings outside combat. Both options start off.
 - **Bags**: Auction Value, off by default, shows a recent auction estimate beside your money when space permits. A fraction or star marks a partial estimate. Your currency controls stay clickable.
 - **Gathering**: Keep Tracking On can pause in battlegrounds. It leaves your tracking alone until you leave. Off by default.
@@ -157,6 +159,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- **Professions**: Crafting Costs now picks up vendor prices when only the item link is available or the vendor window is already open when you turn it on. New prices update the open recipe, the list and its sort order.
 - **Mail**: Bank Alt separates first and last names with a space and keeps your place in the rules list.
 - **Chat Tools**: Chat Copy skips closed whisper tabs even when combat prevented the window from hiding.
 - **Townsfolk**: Innkeepers with no recorded faction restriction can appear on the map.

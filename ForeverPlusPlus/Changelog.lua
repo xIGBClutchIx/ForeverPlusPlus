@@ -13,6 +13,10 @@ ns.changelog = {
         version = L.CHANGELOG_UNRELEASED,
         sections = {
             { L.CHANGELOG_ADDED, {
+                { L.PROFESSIONS_TITLE, "Vendor Cost on Reagents, off by default, shows what a vendor charges on reagent "
+                    .. "tooltips in the professions window. Visit a vendor with Crafting Costs on to learn "
+                    .. "prices. Total Cost and Estimated Profit always use the lower known price for each "
+                    .. "reagent, even with this line off. Thanks to xh43k for the suggestion." },
                 { L.SMARTMACROS_TITLE, "Select Key Only before enabling Smart Buff to skip creating a macro. Bind "
                     .. "Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with "
                     .. "either the macro or the key and follows your mouseover casting settings "
@@ -701,6 +705,9 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                { L.PROFESSIONS_TITLE, "Crafting Costs now picks up vendor prices when only the item link is available or the "
+                    .. "vendor window is already open when you turn it on. New prices update the open recipe, "
+                    .. "the list and its sort order." },
                 { L.MAIL_TITLE, "Bank Alt separates first and last names with a space and keeps your place in "
                     .. "the rules list." },
                 { L.CHATTOOLS_TITLE, "Chat Copy skips closed whisper tabs even when combat prevented the window from "

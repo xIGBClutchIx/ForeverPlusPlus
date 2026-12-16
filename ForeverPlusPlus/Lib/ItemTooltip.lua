@@ -353,9 +353,10 @@ local function inBagsOrWorn(location)
     return (bag or worn) and location:IsValid() or false
 end
 
--- A reagent in the professions window: how many the recipe takes, or nil. The tooltip's owner is
--- the slot's button, or the slot. Probe: Mainline's reagent slot has GetReagentSlotSchematic.
-local function reagentCount(tooltip)
+---How many the recipe takes, only for a reagent slot or its button in the professions window.
+---@param tooltip? table
+---@return number?
+function ItemTooltip.ReagentCount(tooltip)
     local owner = tooltip and tooltip.GetOwner and tooltip:GetOwner()
     for _ = 1, 2 do
         if type(owner) ~= "table" then
@@ -403,7 +404,7 @@ end
 ---@param tooltip? table the tooltip, to find a reagent slot, quest item, or bag button it belongs to
 ---@return number
 function ItemTooltip.StackCount(data, tooltip)
-    local reagent = reagentCount(tooltip) or questItemCount(tooltip)
+    local reagent = ItemTooltip.ReagentCount(tooltip) or questItemCount(tooltip)
     if reagent then
         return reagent
     end
@@ -486,7 +487,7 @@ end
 ---@param note? string text about the price to put before the coins ("2h ago"), with its own color
 function ItemTooltip.AddPrice(tooltip, data, name, unitPrice, mode, align, color, note)
     local count = priceCount(tooltip, data, mode)
-    local amount = unitPrice * count
+    local amount = floor(unitPrice * count + 0.5) -- a vendor pack can cost fractional copper per item
     local quantity = ItemTooltip.ColorText(format(L.PRICE_QUANTITY, count), color)
     -- The padding goes before the quantity, so the "x20"s line up.
     local label = format(L.PRICE_LINE, name .. padding(tooltip, name), quantity)
