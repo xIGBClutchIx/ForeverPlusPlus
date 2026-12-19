@@ -705,6 +705,10 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                { L.SMALLHELPERS_TITLE, "Follow Sound Device could miss a switch between two connected outputs. It "
+                    .. "now listens for active output changes and checks the system default every "
+                    .. "three seconds when the game reports it. A device you chose by name stays "
+                    .. "selected." },
                 { L.WAYPOINTS_TITLE, "On 1.60.2 the screen arrow takes over for both world marker styles. Your style "
                     .. "stays saved, and hiding the arrow leaves the game's marker alone." },
                 { L.QUESTITEMBUTTON_TITLE, "In 1.60.2 dungeons and raids, the button now uses available map locations to "

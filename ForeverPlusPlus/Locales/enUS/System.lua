@@ -273,10 +273,12 @@ L.KEEPAUDIOSYNCED_LOG_DESC = "Print in chat, with timestamps, each sound device 
 L.KEEPAUDIOSYNCED_LOG_LINE = "Follow Sound Device %.3f: %s" -- GetTime(), what happened
 -- Whether each event was in the burst, whether a list changed, and whether each list exists.
 L.KEEPAUDIOSYNCED_LOG_EVENTS = "SOUND_DEVICE_UPDATE %s, VOICE_CHAT_OUTPUT_DEVICES_UPDATED %s, "
-    .. "list changed %s (voice list %s, game list %s)"
+    .. "VOICE_CHAT_ACTIVE_OUTPUT_DEVICE_UPDATED %s, list changed %s (voice list %s, game list %s)"
+L.KEEPAUDIOSYNCED_LOG_ECHO = "%s ignored just after our own restart"
+L.KEEPAUDIOSYNCED_LOG_POLL = "system default changed between checks, confirming"
 L.KEEPAUDIOSYNCED_LOG_OWN = "ignored, just after our own restart"
 L.KEEPAUDIOSYNCED_LOG_WARMUP = "ignored, nothing changed and the module only just turned on"
-L.KEEPAUDIOSYNCED_LOG_SAME = "ignored, the lists are the same"
+L.KEEPAUDIOSYNCED_LOG_SAME = "ignored, the default change could not be confirmed"
 L.KEEPAUDIOSYNCED_LOG_WAITING = "restart waits for the cinematic, movie, or loading screen to end"
 L.KEEPAUDIOSYNCED_LOG_NOT_DEFAULT = "no restart, Sound_OutputDriverIndex is %s" -- the CVar's value
 L.KEEPAUDIOSYNCED_LOG_RESTART = "restarting the sound"

@@ -159,6 +159,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- **Small Helpers**: Follow Sound Device could miss a switch between two connected outputs. It now listens for active output changes and checks the system default every three seconds when the game reports it. A device you chose by name stays selected.
 - **Waypoints**: On 1.60.2 the screen arrow takes over for both world marker styles. Your style stays saved, and hiding the arrow leaves the game's marker alone.
 - **Quest Item Button**: In 1.60.2 dungeons and raids, the button now uses available map locations to choose an item when the game restricts quest distance.
 - **Professions**: Crafting Costs now picks up vendor prices when only the item link is available or the vendor window is already open when you turn it on. New prices update the open recipe, the list and its sort order.
