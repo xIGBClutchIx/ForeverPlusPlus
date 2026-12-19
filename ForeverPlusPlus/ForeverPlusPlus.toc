@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Forever++
 ## Notes: Small additions and changes to the default UI for WoW Forever.
 ## Author: xIGBClutchIx

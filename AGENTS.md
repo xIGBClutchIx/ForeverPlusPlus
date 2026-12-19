@@ -27,7 +27,7 @@ A World of Warcraft addon for **WoW: Forever** that adds to and changes the defa
 | Display name | `Forever++` |
 | Slash commands | `/fpp`, `/forever++` |
 | SavedVariables | `ForeverPlusPlusDB`, `ForeverPlusPlusPlayersDB` (players seen), and `ForeverPlusPlusCharDB` per character |
-| Interface | `16001` |
+| Interface | `16001, 16002` |
 
 ## Project map
 
@@ -221,7 +221,7 @@ Rules the Lib files carry, for code anywhere:
 
 | File | `ns` | For |
 | --- | --- | --- |
-| `WorldMap.lua` | `WorldMap` | The world map, map names, the map pin, where things are, and our filter menu group. |
+| `WorldMap.lua` | `WorldMap` | The world map, map names, the map pin, navigation restrictions, where things are, and our filter menu group. |
 | `MapTooltip.lua` | `MapTooltip` | How every tooltip over the world map looks. |
 | `MapPins.lua` | `MapPins` | Layers of our own icons on the world map, their art and masks, clicks, and options. |
 | `MinimapPins.lua` | `MinimapPins` | Icons on the minimap, yards from the player, and the minimap's shape and tracking. |

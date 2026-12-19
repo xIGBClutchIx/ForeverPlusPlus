@@ -420,7 +420,8 @@ L.WAYPOINTS_WAY = "/way"
 L.WAYPOINTS_WAY_DESC = "/way [zone] x y [note] puts the game's map pin on a spot, /way share links "
     .. "it in chat, and /way clear takes it away. Left to TomTom or another addon that has /way."
 L.WAYPOINTS_ARROW = "Waypoint Display"
-L.WAYPOINTS_ARROW_DESC = "Show an arrow, a marker in the world, or both for the current destination."
+L.WAYPOINTS_ARROW_DESC = "Show directions to your destination. On 1.60.2 Forever++ uses the screen arrow and "
+    .. "leaves the game's marker alone."
 L.WAYPOINTS_SECTION_MARKER = "Marker" -- header: the arrow, a marker in the world, or both, and the marker's size
 L.WAYPOINTS_SECTION_ARROW = "Arrow" -- header: what the arrow points to and shows
 L.WAYPOINTS_SECTION_HIDING = "Hiding" -- header: hiding the arrow and the marker for a while
@@ -445,8 +446,7 @@ L.WAYPOINTS_ETA_DESC = "Show how long until you get there after the distance, li
     .. "0:45\", from how fast you're closing in."
 L.WAYPOINTS_ETA_FORMAT = "%s, %s" -- the distance, the time left: "120 yds, 0:45"
 L.WAYPOINTS_DISMISS = "Right Click to Dismiss"
-L.WAYPOINTS_DISMISS_DESC = "Right-click the arrow to hide it and the marker for a while, as when "
-    .. "another addon leads the way. A new map pin shows them again."
+L.WAYPOINTS_DISMISS_DESC = "Right-click the arrow to hide directions for a while. A new map pin brings them back."
 L.WAYPOINTS_DISMISS_FOR = "Dismiss For"
 L.WAYPOINTS_DISMISS_FOR_DESC = "How long a right-click on the arrow hides it."
 L.WAYPOINTS_DISMISS_TOOLTIP = "Arrow Tooltip"
@@ -473,13 +473,13 @@ L.WAYPOINTS_MARKER_SIZE = "Marker Size"
 L.WAYPOINTS_MARKER_SIZE_DESC = "How big the marker in the world is."
 L.WAYPOINTS_HIDE = "Hide Waypoints" -- what the Waypoint Style Button's click switches
 L.WAYPOINTS_HIDE_BINDING = "Hide or Show Waypoints" -- in Blizzard's Key Bindings
-L.WAYPOINTS_HIDDEN = "Arrow and marker hidden" -- on the Waypoint Style Button's tooltip
+L.WAYPOINTS_HIDDEN = "Waypoints hidden" -- on the Waypoint Style Button's tooltip
 L.WAYPOINTS_CHARACTER_HIDDEN = "Waypoints are hidden on this character. Use the tracker button or key binding to show them."
-L.WAYPOINTS_HINT_HIDE = "<Click to hide the arrow and marker>"
-L.WAYPOINTS_HINT_SHOW = "<Click to show the arrow and marker again>"
+L.WAYPOINTS_HINT_HIDE = "<Click to hide waypoints>"
+L.WAYPOINTS_HINT_SHOW = "<Click to show waypoints again>"
 -- The same, while Quest Tracker's Swap Click and Right Click is on.
-L.WAYPOINTS_HINT_HIDE_RIGHT = "<Right click to hide the arrow and marker>"
-L.WAYPOINTS_HINT_SHOW_RIGHT = "<Right click to show the arrow and marker again>"
+L.WAYPOINTS_HINT_HIDE_RIGHT = "<Right click to hide waypoints>"
+L.WAYPOINTS_HINT_SHOW_RIGHT = "<Right click to show waypoints again>"
 L.WAYPOINTS_HIDE_GAME = "Hide the Game's Marker Too"
 L.WAYPOINTS_HIDE_GAME_DESC = "Also hide Blizzard's marker while the waypoint is hidden."
 L.WAYPOINTS_MARKER_MISSING = "No marker here, so the arrow shows."

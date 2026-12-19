@@ -13,6 +13,11 @@ local FACTION_ALLIANCE, FACTION_HORDE = FACTION_ALLIANCE, FACTION_HORDE
 local WorldMap = {}
 ns.WorldMap = WorldMap
 
+-- 1.60.2 reserves C_Navigation and Blizzard's marker for secure code and restricts quest
+-- distances in dungeons and raids. The functions may still exist. Fail closed on an unknown client.
+local interface = GetBuildInfo and select(4, GetBuildInfo())
+WorldMap.RESTRICTED_NAVIGATION = not ns.IsNumber(interface) or interface >= 16002
+
 local ADDON = "Blizzard_WorldMap"
 
 ---The world map, once its addon has loaded, or nil. Probe: it's loaded at login on Mainline, but

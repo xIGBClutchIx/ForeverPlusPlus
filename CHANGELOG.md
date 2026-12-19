@@ -159,6 +159,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- **Waypoints**: On 1.60.2 the screen arrow takes over for both world marker styles. Your style stays saved, and hiding the arrow leaves the game's marker alone.
+- **Quest Item Button**: In 1.60.2 dungeons and raids, the button now uses available map locations to choose an item when the game restricts quest distance.
 - **Professions**: Crafting Costs now picks up vendor prices when only the item link is available or the vendor window is already open when you turn it on. New prices update the open recipe, the list and its sort order.
 - **Mail**: Bank Alt separates first and last names with a space and keeps your place in the rules list.
 - **Chat Tools**: Chat Copy skips closed whisper tabs even when combat prevented the window from hiding.
