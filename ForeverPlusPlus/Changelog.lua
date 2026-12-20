@@ -705,6 +705,9 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                { L.MOUNTS_TITLE, "Mount Speed Gear now searches your bags once for the trinket, gloves and "
+                    .. "boots together when you mount, and once for your original gear when you "
+                    .. "dismount. This reduces the work done during each switch." },
                 { L.SMALLHELPERS_TITLE, "Follow Sound Device could miss a switch between two connected outputs. It "
                     .. "now listens for active output changes and checks the system default every "
                     .. "three seconds when the game reports it. A device you chose by name stays "
