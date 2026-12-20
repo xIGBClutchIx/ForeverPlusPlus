@@ -321,8 +321,8 @@ L.MACROS_SMARTBUFF_KEY = "Key Label"
 L.MACROS_SMARTBUFF_KEY_DESC = "Show the Smart Buff key on the button's icon. Keybind Text's Short "
     .. "Keybinds shortens it too."
 L.MACROS_SMARTBUFF_DISMISS = "Dismiss For"
-L.MACROS_SMARTBUFF_DISMISS_DESC = "How long a right-click on the button hides the buff it shows. The "
-    .. "macro still casts it."
+L.MACROS_SMARTBUFF_DISMISS_DESC = "How long a right-click hides a buff on the button. The macro and key "
+    .. "skip hidden items but still cast hidden spells."
 L.MACROS_SMARTBUFF_DISMISS_RELOAD = "Until Reload" -- Dismiss For's last step
 L.MACROS_SMARTBUFF_DISMISS_HINT_RELOAD = "<Right click to hide this buff until you reload>" -- on the button's tooltip
 L.MACROS_SMARTBUFF_DISMISS_HINT = { "<Right click to hide this buff for %d minute>",

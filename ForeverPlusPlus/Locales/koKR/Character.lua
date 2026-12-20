@@ -283,8 +283,8 @@ L.MACROS_SMARTBUFF_BACKGROUND_DESC = "버튼을 상자 안에 그립니다. 얇�
 L.MACROS_SMARTBUFF_KEY = "단축키 글자"
 L.MACROS_SMARTBUFF_KEY_DESC = "버튼 아이콘에 스마트 강화 효과 단축키를 표시합니다. '단축키 글자'의 '짧은 단축키 표시'로 이것도 짧아집니다."
 L.MACROS_SMARTBUFF_DISMISS = "숨기는 시간"
-L.MACROS_SMARTBUFF_DISMISS_DESC = "버튼을 오른쪽 클릭했을 때 버튼이 보여 주는 강화 효과를 숨기는 "
-    .. "시간입니다. 매크로는 그 효과를 그대로 시전합니다."
+L.MACROS_SMARTBUFF_DISMISS_DESC = "버튼을 오른쪽 클릭하면 강화 효과를 숨기는 시간입니다. 매크로와 단축키는 "
+    .. "숨긴 아이템을 건너뛰지만 숨긴 주문은 계속 시전합니다."
 L.MACROS_SMARTBUFF_DISMISS_RELOAD = "UI 재시작까지" -- Dismiss For's last step
 L.MACROS_SMARTBUFF_DISMISS_HINT_RELOAD = "<이 강화 효과를 UI 재시작까지 숨기려면 오른쪽 클릭>"
 L.MACROS_SMARTBUFF_DISMISS_HINT = { "<이 강화 효과를 %d분 동안 숨기려면 오른쪽 클릭>" } -- on the button's tooltip

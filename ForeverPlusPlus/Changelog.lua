@@ -713,6 +713,9 @@ ns.changelog = {
                     .. "stays saved, and hiding the arrow leaves the game's marker alone." },
                 { L.QUESTITEMBUTTON_TITLE, "In 1.60.2 dungeons and raids, the button now uses available map locations to "
                     .. "choose an item when the game restricts quest distance." },
+                { L.SMARTMACROS_TITLE, "Dismissing a sharpening stone or weightstone on Smart Buff's Reminder Button now "
+                    .. "removes it from the macro and key until the dismissal ends. This also works for "
+                    .. "elixirs, food and the sleeping bag." },
                 { L.PROFESSIONS_TITLE, "Crafting Costs now picks up vendor prices when only the item link is available or the "
                     .. "vendor window is already open when you turn it on. New prices update the open recipe, "
                     .. "the list and its sort order." },

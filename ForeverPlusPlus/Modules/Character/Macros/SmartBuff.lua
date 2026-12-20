@@ -31,8 +31,8 @@
 -- combat, so it never shows a stale buff there (but for a rage buff, below). With Background on, it sits in a box whose border
 -- is the player frame's thin bronze rim or a tooltip's, as Border, Border Style, and Border Size
 -- say, at Background Opacity (Frames.StyledBox). A right click on it hides the buff it shows, for everyone, for Dismiss For's
--- minutes: it shows the next buff the macro would cast that isn't hidden, while the macro itself
--- still casts what it always would. Only the left button casts (its `*type2` is the no-op "").
+-- minutes. The macro and key also skip hidden items, but keep casting hidden spells.
+-- Only the left button casts (its `*type2` is the no-op "").
 --
 -- With Summon Your Pet on, a Hunter or Warlock whose pet isn't out gets the spell that brings it
 -- back as the macro's fallback, before their own buffs and the group's (SmartBuffPet.lua's rules):
@@ -1705,10 +1705,10 @@ end
 
 -- What a press casts, as { cast, unit, id, buff }: the target's buff (or nil) and the fallback's
 -- (your missing pet, else yours, or with Buff Your Group the group's), the target's single cast,
--- when the soonest buff runs low, and with no fallback, food or the sleeping bag to use out of
--- combat ({ item, unit, id, buff }, itemChoice's). `skip` as pick's, for the Reminder Button's
--- hidden buffs.
-local function choose(skip)
+-- when the soonest buff runs low, and with no fallback, an item to use out of combat.
+-- Both actions skip dismissed items. Only the reminder skips dismissed spells.
+local function choose(hidden, forReminder)
+    local skip = forReminder and hidden or nil
     local target, soonTarget, targetEntry = nil, huge, nil
     if givesOthers() and friendlyTarget() then
         local _
@@ -1727,13 +1727,13 @@ local function choose(skip)
     end
     -- A missing pet comes before your buffs and the group's: a friendly target still goes first.
     fallback = petChoice(skip) or fallback
-    -- Food and the bag come after every buff: the macro reaches them only with no fallback.
+    -- Items come after every buff: the macro reaches them only with no fallback.
     local item, soonItem
     if not fallback then
-        item, soonItem = internal.ItemChoice(module.db, skip) -- SmartBuffItems.lua's
+        item, soonItem = internal.ItemChoice(module.db, hidden) -- SmartBuffItems.lua's
     end
     local mouseover, soonMouse
-    if not skip then
+    if not forReminder then
         mouseover, soonMouse = mouse.buff(members, wideFor)
     end
     return targetChoice, fallback, target,
@@ -1759,7 +1759,8 @@ function refresh(targetChanged)
         ranks, complete = Spellbook.Ranks()
         incomplete = not complete
     end
-    local targetChoice, fallback, target, soonest, item, mouseover = choose(nil)
+    local hidden = reminder and hiddenBuffs()
+    local targetChoice, fallback, target, soonest, item, mouseover = choose(hidden)
     if buffsGroup() then
         rangeTimer:Start(RANGE_RECHECK, function() refresh() end)
     else
@@ -1779,12 +1780,10 @@ function refresh(targetChanged)
             internal.Mark(NAME, not (target or fallback or item or first) and "none" or nil)
         end
     end
-    -- The Reminder Button ignores mouseover. If a right click hid its buff, show the next one the
-    -- macro would cast with every hidden buff left out, which the button's own macro casts.
+    -- The Reminder Button ignores mouseover and can advance past a spell the macro still casts.
     shown = targetChoice or fallback or item
-    local hidden = reminder and shown and hiddenBuffs()
-    if hidden and hidden[shown.buff] then
-        local hiddenTarget, hiddenFallback, _, soonHidden, hiddenItem = choose(hidden)
+    if hidden and shown and hidden[shown.buff] then
+        local hiddenTarget, hiddenFallback, _, soonHidden, hiddenItem = choose(hidden, true)
         shown = hiddenTarget or hiddenFallback or hiddenItem
         soonest = min(soonest, soonHidden)
     end

@@ -320,8 +320,8 @@ L.MACROS_SMARTBUFF_KEY = "Tastenbeschriftung"
 L.MACROS_SMARTBUFF_KEY_DESC = "Zeigt die Taste für Schlauer Buff auf dem Symbol des Knopfes. „Kurze "
     .. "Tastenbelegung“ von Tastentext kürzt auch sie."
 L.MACROS_SMARTBUFF_DISMISS = "Ausblenden für"
-L.MACROS_SMARTBUFF_DISMISS_DESC = "Wie lange ein Rechtsklick auf den Knopf den Buff, den er zeigt, "
-    .. "ausblendet. Das Makro wirkt ihn weiterhin."
+L.MACROS_SMARTBUFF_DISMISS_DESC = "Wie lange ein Rechtsklick einen Buff auf dem Knopf ausblendet. Makro und "
+    .. "Taste überspringen ausgeblendete Gegenstände, wirken aber weiterhin ausgeblendete Zauber."
 L.MACROS_SMARTBUFF_DISMISS_RELOAD = "Bis zum Neuladen" -- Dismiss For's last step
 L.MACROS_SMARTBUFF_DISMISS_HINT_RELOAD = "<Rechtsklick, um diesen Buff bis zum Neuladen auszublenden>"
 L.MACROS_SMARTBUFF_DISMISS_HINT = { "<Rechtsklick, um diesen Buff %d Minute auszublenden>",
