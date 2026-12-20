@@ -941,6 +941,7 @@ option QuestPins.upcomingLevels | slider 3 in 1..10 step 1
 option QuestPins.warEffort | checkbox false
 option QuestPins.warEffortAlways | checkbox false
 option QuestPins.worldMap | checkbox true
+option QuestPins.xpOnly | checkbox false
 option QuestTracker.background | checkbox true
 option QuestTracker.border | checkbox false
 option QuestTracker.borderSize | slider 100 in 50..200 step 10

@@ -6,6 +6,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Added
 
+- **Quest Pins**: Only Quests That Give XP, off by default, shows available quests with a positive XP estimate at your level. Turn it on in Quest Pins or the world map filter menu. Turn-ins and objective areas stay visible.
 - **Professions**: Vendor Cost on Reagents, off by default, shows what a vendor charges on reagent tooltips in the professions window. Visit a vendor with Crafting Costs on to learn prices. Total Cost and Estimated Profit always use the lower known price for each reagent, even with this line off. Thanks to xh43k for the suggestion.
 - **Professions**: Cost to Craft Key in Crafting Costs lets you hold Shift, Ctrl, or Alt to see costs on recipe and Craftsman's Writ tooltips. By default, no key is required. Thanks to xh43k for the suggestion.
 - **Smart Macros**: Select Key Only before enabling Smart Buff to skip creating a macro. Bind Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with either the macro or the key and follows your mouseover casting settings outside combat. Both options start off.
