@@ -1427,6 +1427,7 @@ part Vendors.bulkBuy | checkbox true
 part Vendors.repair | checkbox true
 part Vendors.restock | checkbox false
 part Vendors.sellJunk | checkbox false
+part Vendors.vendorTint | checkbox false
 part Vendors.wideWindow | checkbox false
 part Windows.addonsList | checkbox true
 part Windows.localCalendar | checkbox true

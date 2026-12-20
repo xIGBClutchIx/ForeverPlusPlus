@@ -328,6 +328,9 @@ L.VENDORS_TITLE = "상인"
 L.VENDORS_DESC = "상인과 대화하면 장비를 수리하고 잡동사니를 판매하며 탄약과 재료를 보충하고, 한 번에 한 묶음보다 많이 사고, 페이지마다 물품을 20개 "
     .. "표시합니다."
 L.VENDORS_SECTION_WINDOW = "상인 창"
+L.VENDORTINT_TITLE = "상인 거래 시 아이템 어둡게 표시"
+L.VENDORTINT_DESC = "블리자드 가방에서 상인이 사지 않는 아이템과 퀘스트 표시가 있는 아이템을 어둡게 표시합니다. ‘설치된 애드온 사용’에서 Polestar를 켜면 "
+    .. "Polestar가 필요하다고 표시한 아이템도 어둡게 표시합니다. 판매를 막지는 않습니다."
 
 -- Mail
 L.MAIL_TITLE = "우편"

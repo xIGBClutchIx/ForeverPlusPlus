@@ -296,6 +296,8 @@ L.BULKBUY_NOTICE_DESC = "需要代幣或其他物品購買的物品仍使用遊�
 L.VENDORS_TITLE = "商人"
 L.VENDORS_DESC = "與商人交談時修理裝備、出售垃圾並補充彈藥和材料，一次購買超過一疊，每頁顯示20件物品。"
 L.VENDORS_SECTION_WINDOW = "商人視窗"
+L.VENDORTINT_TITLE = "在商人處調暗物品"
+L.VENDORTINT_DESC = "在暴雪預設背包中調暗商人不收購的物品和帶有任務標記的物品。在「使用已安裝的插件」中啟用Polestar後，也會調暗它標記為需要的物品。調暗不會阻止販售。"
 
 -- Mail
 L.MAIL_TITLE = "郵件"

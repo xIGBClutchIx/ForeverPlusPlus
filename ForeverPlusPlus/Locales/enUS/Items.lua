@@ -355,6 +355,10 @@ L.VENDORS_TITLE = "Vendors"
 L.VENDORS_DESC = "Repair your gear, sell your junk, and restock ammo and reagents when you talk to a "
     .. "vendor, buy more than a stack at once, and see 20 items to a page."
 L.VENDORS_SECTION_WINDOW = "Vendor Window" -- the header over the parts that change the vendor's window
+L.VENDORTINT_TITLE = "Dim Items at Vendors"
+L.VENDORTINT_DESC = "In Blizzard's bags, dim items a vendor won't buy and items marked for "
+    .. "quests. With Polestar enabled in Use Installed Addons, also dim items it says "
+    .. "you need. This doesn't prevent sales."
 
 -- Mail (its parts: Express Clicks, Recipients, Select Mail, Mail Summary, Bank Alt)
 L.MAIL_TITLE = "Mail"

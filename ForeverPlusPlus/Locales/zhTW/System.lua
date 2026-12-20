@@ -248,6 +248,7 @@ L.COMPATIBLEADDONS_OPENMAP_DESC = "除了OpenMap插件地圖中央的區域，�
     .. "採集點、城鎮居民和地標。"
 L.COMPATIBLEADDONS_POLESTAR_DESC = "在Polestar插件視窗的物品上顯示下方勾選的物品標示：指南的獎勵、"
     .. "地城的任務獎勵和首領掉落，以及查詢顯示的物品。"
+    .. "啟用商人處的物品變暗功能時，也會將Polestar標示為任務仍需要的物品變暗。"
 L.COMPATIBLEADDONS_QUESTIEDB_DESC = "從QuestieDB插件讀取任務、生物、物品和物件資料，供需要它的模組和選項使用，"
     .. "例如「任務圖釘」、「任務名條」和「物品提示資訊」的「任務」。"
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "QuestieDB的資料出自它的作者，而不是遊戲本身。"

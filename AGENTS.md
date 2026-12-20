@@ -180,7 +180,7 @@ Rules the Lib files carry, for code anywhere:
 | File | `ns` | For |
 | --- | --- | --- |
 | `ItemTooltip.lua` | `ItemTooltip` | Our lines on item tooltips, kept together at the sell price, modifier key redraws, a recipe's reagent count, and the border color. |
-| `Bags.lua` | `Bags` | Walking the bags, free slots, room for an item, quest items, and junk. |
+| `Bags.lua` | `Bags` | Walking the bags, free slots, room for an item, quest items, items Polestar says a quest needs, and junk. |
 | `ItemButtons.lua` | `ItemButtons` | Every item button we mark (bags, bank, merchant, loot, Bank Snapshot, other addons' windows) and the mark options. |
 | `BagClicks.lua` | `BagClicks` | Secure overlays on bag items for a right click that uses or casts on one. |
 | `BagAddons.lua` | `BagAddons` | The item buttons of bag addons that replace Blizzard's bags. |

@@ -5,7 +5,7 @@
 --     DungeonJournal (dungeon maps opened in it, and item marks on its loot lists), OpenMap (our
 --     map icons across its stitched map), Polestar (item marks on its item tiles);
 --   we read its data: Forever Leveling BiS (its stat weights, for Upgrade Arrows), QuestieDB,
---     Total RP 3.
+--     Polestar (quest items for Vendors), Total RP 3.
 -- Standing in for an addon that isn't installed is API Compatibility's (Modules/System/
 -- APICompatibility), a module of its own: off by default, and the opposite of this one's job.
 -- The parts here do nothing themselves. The code that works with each addon is in Lib/ and asks

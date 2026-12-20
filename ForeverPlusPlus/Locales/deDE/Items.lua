@@ -357,6 +357,11 @@ L.VENDORS_DESC = "Repariert Eure Ausrüstung, verkauft Euren Plunder und kauft M
     .. "Reagenzien nach, wenn Ihr mit einem Händler sprecht, kauft mehr als einen Stapel auf "
     .. "einmal und zeigt 20 Gegenstände pro Seite."
 L.VENDORS_SECTION_WINDOW = "Händlerfenster"
+L.VENDORTINT_TITLE = "Gegenstände beim Händler abdunkeln"
+L.VENDORTINT_DESC = "Dunkelt in Blizzards Taschen Gegenstände ab, die ein Händler nicht kauft "
+    .. "oder die für Quests markiert sind. Ist Polestar unter „Installierte Addons nutzen“ "
+    .. "aktiv, gilt das auch für Gegenstände, die Ihr laut Polestar braucht. Der "
+    .. "Verkauf wird dadurch nicht verhindert."
 
 -- Mail
 L.MAIL_TITLE = "Post"

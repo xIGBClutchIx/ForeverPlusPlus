@@ -220,6 +220,7 @@ Modules\Items\Vendors\Vendors.lua
 Modules\Items\Vendors\Repair.lua
 Modules\Items\Vendors\SellJunk.lua
 Modules\Items\Vendors\Restock.lua
+Modules\Items\Vendors\VendorTint.lua
 Modules\Items\Vendors\BulkBuy.lua
 Modules\Items\Vendors\WideWindow.lua
 Modules\Items\ItemTooltips\ItemTooltips.lua
