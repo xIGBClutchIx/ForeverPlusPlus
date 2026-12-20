@@ -17,6 +17,9 @@ ns.changelog = {
                     .. "tooltips in the professions window. Visit a vendor with Crafting Costs on to learn "
                     .. "prices. Total Cost and Estimated Profit always use the lower known price for each "
                     .. "reagent, even with this line off. Thanks to xh43k for the suggestion." },
+                { L.PROFESSIONS_TITLE, "Cost to Craft Key in Crafting Costs lets you hold Shift, Ctrl, or Alt to see "
+                    .. "costs on recipe and Craftsman's Writ tooltips. By default, no key is required. "
+                    .. "Thanks to xh43k for the suggestion." },
                 { L.SMARTMACROS_TITLE, "Select Key Only before enabling Smart Buff to skip creating a macro. Bind "
                     .. "Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with "
                     .. "either the macro or the key and follows your mouseover casting settings "

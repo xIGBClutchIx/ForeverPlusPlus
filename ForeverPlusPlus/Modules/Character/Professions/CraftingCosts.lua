@@ -38,6 +38,7 @@ local module = professions:NewPart({
     craftingVendorCost = false, -- the learned purchase price on reagent tooltips
     craftingTooltip = true, -- a recipe item's tooltip says what crafting it costs
     craftingWrits = true, -- a Craftsman's Writ's tooltip says what filling it costs
+    craftingTooltipKey = "none", -- the key to hold for recipe and writ costs
     -- Where the crafted item is sold: "auction" (a merchant only when it has no auction price),
     -- "vendor", or "best" (whichever pays more after the auction house's cut).
     craftingSell = "auction",
@@ -82,6 +83,10 @@ module:AddOptions({
     {
         key = "craftingWrits", name = L.PROFESSIONS_CRAFTING_WRITS,
         description = L.PROFESSIONS_CRAFTING_WRITS_DESC, added = "1.9.0",
+    },
+    {
+        key = "craftingTooltipKey", name = L.PROFESSIONS_CRAFTING_TOOLTIP_KEY,
+        description = L.PROFESSIONS_CRAFTING_TOOLTIP_KEY_DESC, added = "2.0.0", choices = ns.Keys.CHOICES,
     },
     {
         key = "craftingSell", name = L.PROFESSIONS_CRAFTING_SELL, description = L.PROFESSIONS_CRAFTING_SELL_DESC,
@@ -288,12 +293,8 @@ local function recipeSpell(itemID)
     return recipeOfItem[itemID]
 end
 
-local function addRecipeCost(tooltip, data)
-    if not (module.enabled and module.db.craftingTooltip and ns.Prices.Available()) then
-        return
-    end
-    local itemID = ns.ItemTooltip.ItemID(data)
-    local spell = itemID and recipeSpell(itemID)
+local function addRecipeCost(tooltip, itemID)
+    local spell = recipeSpell(itemID)
     local sums = spell and craftSums(spell)
     if not sums then
         return
@@ -343,12 +344,8 @@ local function forCount(text, count)
     return text
 end
 
-local function addWritCost(tooltip, data)
-    if not (module.enabled and module.db.craftingWrits and ns.Prices.Available()) then
-        return
-    end
-    local itemID = ns.ItemTooltip.ItemID(data)
-    local writ = itemID and (professions.internal.writs or {})[itemID]
+local function addWritCost(tooltip, itemID)
+    local writ = (professions.internal.writs or {})[itemID]
     if not writ then
         return
     end
@@ -373,6 +370,35 @@ local function addWritCost(tooltip, data)
     local price = auctionPrice(writ.item)
     local text = price and coins(price * count) or GRAY:WrapTextInColorCode(L.PROFESSIONS_CRAFT_NO_PRICE)
     ns.ItemTooltip.AddInfo(tooltip, L.PROFESSIONS_WRIT_BUY, forCount(text, count), align, "white")
+end
+
+-- Recipe and writ costs share a modifier. As with other tooltip details, the controller
+-- interface shows them without a key. Vendor Cost keeps Shift for switching quantities.
+local function tooltipKey()
+    local key = module.db.craftingTooltipKey
+    if key and key ~= "none" and not ns.Gamepad.On() then
+        return key
+    end
+end
+
+local function addCosts(tooltip, data)
+    if not module.enabled or not (module.db.craftingTooltip or module.db.craftingWrits) then
+        return
+    end
+    local key = tooltipKey()
+    if key and not ns.Keys.IsDown(key) then
+        return
+    end
+    local itemID = ns.ItemTooltip.ItemID(data)
+    if not itemID or not ns.Prices.Available() then
+        return
+    end
+    if module.db.craftingTooltip then
+        addRecipeCost(tooltip, itemID)
+    end
+    if module.db.craftingWrits then
+        addWritCost(tooltip, itemID)
+    end
 end
 
 -- The totals ---------------------------------------------------------------------------------------
@@ -882,6 +908,12 @@ local function hookProfessions()
     redrawRows()
 end
 
+local function watchTooltipKey()
+    local db = module.db
+    local key = (db.craftingTooltip or db.craftingWrits) and tooltipKey() or nil
+    ns.ItemTooltip.RedrawOnModifier(addCosts, key)
+end
+
 function module:OnEnable()
     self:On("MERCHANT_SHOW", recordMerchant)
     self:On("MERCHANT_UPDATE", recordMerchant)
@@ -889,15 +921,16 @@ function module:OnEnable()
         recordMerchant()
     end
     ns.AddOns.WhenLoaded("Blizzard_Professions", hookProfessions)
-    -- The hook can't be removed; addRecipeCost checks the part is on instead.
-    ns.ItemTooltip.OnPrices(addRecipeCost, module)
-    ns.ItemTooltip.OnPrices(addWritCost, module)
+    -- Both providers check the part is on because the hook stays after disable.
+    ns.ItemTooltip.OnPrices(addCosts, module)
     ns.ItemTooltip.OnPrices(addVendorCost, module)
     ns.ItemTooltip.RedrawOnShift(self, self.db.craftingVendorCost)
+    watchTooltipKey()
 end
 
 function module:OnDisable()
     ns.ItemTooltip.RedrawOnShift(self, false)
+    ns.ItemTooltip.RedrawOnModifier(addCosts, nil)
     ns.AddOns.Cancel("Blizzard_Professions", hookProfessions)
     if panel then
         panel:Hide()
@@ -916,6 +949,8 @@ end
 function module:OnOptionChanged(key)
     if key == "craftingVendorCost" then
         ns.ItemTooltip.RedrawOnShift(self, self.db.craftingVendorCost)
+    elseif key == "craftingTooltipKey" or key == "craftingTooltip" or key == "craftingWrits" then
+        watchTooltipKey()
     elseif key == "craftingRows" then
         wipe(sumsOf)
         wipe(waiting)

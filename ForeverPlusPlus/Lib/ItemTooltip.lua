@@ -8,7 +8,7 @@
 local _, ns = ...
 
 local ipairs, next, setmetatable, format, type = ipairs, next, setmetatable, string.format, type
-local pcall = pcall
+local pcall, pairs = pcall, pairs
 local floor, max, UIParent = math.floor, math.max, UIParent
 local TooltipDataProcessor, Enum, C_Item, GameTooltip = TooltipDataProcessor, Enum, C_Item, GameTooltip
 local IsShiftKeyDown = IsShiftKeyDown
@@ -219,13 +219,22 @@ local function onItem(tooltip, data)
     reset(tooltip)
 end
 
--- Redraws the item tooltip when Shift goes up or down, so lines that depend on it change. Other
--- tooltips (units, spells) are left alone.
+-- One redraw on press or release even when several price lines use the same key.
+local modifierUsers = {} -- owner -> key, as in Keys.CHOICES
+local MODIFIERS = {
+    LSHIFT = "shift", RSHIFT = "shift", LCTRL = "ctrl", RCTRL = "ctrl", LALT = "alt", RALT = "alt",
+}
+
 local function onModifier(_, key)
-    local shift = key == "LSHIFT" or key == "RSHIFT"
-    if shift and GameTooltip:IsShown() and GameTooltip.RefreshData
-        and (not GameTooltip.GetPrimaryTooltipData or itemData(GameTooltip)) then
-        GameTooltip:RefreshData()
+    local changed = MODIFIERS[key]
+    for _, wanted in pairs(modifierUsers) do
+        if wanted == changed then
+            if GameTooltip:IsShown() and GameTooltip.RefreshData
+                and (not GameTooltip.GetPrimaryTooltipData or itemData(GameTooltip)) then
+                GameTooltip:RefreshData()
+            end
+            return
+        end
     end
 end
 
@@ -257,19 +266,24 @@ local function hook()
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, onItem)
 end
 
-local shiftUsers = {} -- owner -> true while it has lines that change with Shift
-
----Redraws item tooltips when Shift goes up or down while any owner wants it. A module turns this
----on in OnEnable and off in OnDisable, so nothing listens while every price module is off.
----@param owner any usually the module
----@param on boolean
-function ItemTooltip.RedrawOnShift(owner, on)
-    shiftUsers[owner] = on or nil
-    if next(shiftUsers) then
+---Redraws the item tooltip when the chosen modifier goes up or down. Each owner can change
+---its key or stop listening without affecting the others.
+---@param owner any the module or a price provider
+---@param key? string "shift", "ctrl", "alt", or nil to stop
+function ItemTooltip.RedrawOnModifier(owner, key)
+    modifierUsers[owner] = key
+    if next(modifierUsers) then
         ns.On("MODIFIER_STATE_CHANGED", onModifier)
     else
         ns.Off("MODIFIER_STATE_CHANGED", onModifier)
     end
+end
+
+---For price lines that switch between one and the stack on Shift.
+---@param owner any usually the module
+---@param on boolean
+function ItemTooltip.RedrawOnShift(owner, on)
+    ItemTooltip.RedrawOnModifier(owner, on and "shift" or nil)
 end
 
 -- Adds `fn` to a provider list unless it's already there, so a module can ask on every enable.
