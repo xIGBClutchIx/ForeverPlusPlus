@@ -6,7 +6,8 @@ local riding = { [8] = "item:800:464", [10] = "item:1000:930", [14] = "item:1112
 local original = { [8] = "item:81:31", [10] = "item:101:7:11:12:::-8", [14] = "item:7148" }
 local bags, worn, locked = {}, {}, {}
 local reads, lookups, swaps = 0, 0, 0
-local mounted, cursor, run, busy, afterCombat, moveNext, refused
+local mounted, cursor, run, busy, afterCombat, moveNext, refused, rejected, slotLocked
+local unboundAt
 local function index(bag, slot) return bag * 20 + slot end
 for i = 1, 100 do
     bags[i] = "item:" .. (5000 + i) .. ":0:0:0:0:0:0:0:60:0:0:0:0:0"
@@ -18,7 +19,7 @@ bags[1], bags[2], bags[3] = "item:801:464", "item:11122", "item:101:7:11:12:::-7
 local ns = T.Whole(function(e)
     e.IsMounted = function() return mounted end
     e.GetInventoryItemLink = function(_, slot) return worn[slot] end
-    e.IsInventoryItemLocked = function() return false end
+    e.IsInventoryItemLocked = function(slot) return slot == slotLocked end
     e.ClearCursor = function() cursor = nil end
     e.GetCursorInfo = function() return nil end
     e.CursorHasItem = function() return cursor ~= nil end
@@ -30,7 +31,7 @@ local ns = T.Whole(function(e)
             reads = reads + 1
             local i = index(bag, slot)
             if not bags[i] then return nil end
-            return { hyperlink = bags[i], isBound = i ~= 2 and bags[i] ~= original[14], isLocked = locked[i] }
+            return { hyperlink = bags[i], isBound = i ~= 2 and i ~= unboundAt and bags[i] ~= original[14], isLocked = locked[i] }
         end,
         PickupContainerItem = function(bag, slot)
             if type(cursor) == "string" then
@@ -47,6 +48,7 @@ local ns = T.Whole(function(e)
         end
         if slot == refused then return end
         swaps = swaps + 1
+        if slot == rejected then cursor = nil return end -- the client sent it, the server says no
         worn[slot], bags[cursor] = bags[cursor], worn[slot]
         if moveNext then
             -- Move another candidate before its turn, leaving an unrelated item behind.
@@ -98,7 +100,8 @@ change(false)
 T.same(worn, original, "restore exact suffix and the never-binding trinket")
 eq(swaps, 3, "restore each slot once")
 T.ok(reads <= 103, "restore in one pass plus checks, got " .. reads)
-eq(next(part.db.worn), nil, "all records cleared")
+run()
+eq(next(part.db.worn), nil, "all records cleared once the swaps have landed")
 change(false)
 eq(reads, 0, "unmounted with no pending restore")
 
@@ -136,7 +139,46 @@ change(true)
 worn[10] = "item:9999"
 change(false)
 eq(worn[10], "item:9999", "leave a manual gear change alone")
+run()
 eq(next(part.db.worn), nil, "forget replaced gear")
+worn[10] = original[10]
+
+change(true)
+rejected = 14
+change(false)
+eq(worn[14], riding[14], "the server refused the trinket's swap")
+rejected = nil
+run()
+T.same(worn, original, "a swap the server refused is tried again")
+run()
+eq(next(part.db.worn), nil, "then forgotten")
+
+-- Mounted again while the trinket's restore is still on its way.
+change(true)
+rejected = 14
+change(false)
+slotLocked, rejected = 14, nil
+change(true)
+eq(worn[8], riding[8], "the boots go back on")
+local at
+for i, link in pairs(bags) do at = link == original[14] and i or at end
+worn[14], bags[at], slotLocked = original[14], riding[14], nil -- it lands
+run()
+eq(worn[14], riding[14], "the trinket goes back on for the new ride")
+change(false)
+run()
+T.same(worn, original, "and the original comes back after it")
+
+-- A spare of the original that isn't bound yet sits ahead of it in the bags.
+change(true)
+local spare = bags[1]
+bags[1] = original[8]
+unboundAt = 1
+change(false)
+run()
+eq(bags[1], original[8], "the unbound spare stays in the bags")
+eq(worn[8], original[8], "the bound original comes back")
+bags[1], unboundAt = spare, nil
 
 part.db.boots, part.db.gloves = false, false
 worn[13] = "item:1313"

@@ -107,7 +107,7 @@ end
 -- suffix and gems) only for IDs we need. A previously worn item can be unbound if it never
 -- binds, as with Goblin Jumper Cables. Never put on new unbound gear.
 local function findInBags(needed, restoring)
-    local found, left = {}, 0
+    local found, left, unbound = {}, 0, {}
     local trinket, byKey, ids
     if restoring then byKey, ids = {}, {} end
     for slot, key in pairs(needed) do
@@ -133,11 +133,20 @@ local function findInBags(needed, restoring)
             slot = mountSlot(link, trinket)
         end
         if needed[slot] and not found[slot] then
-            found[slot] = { bag = bag, index = index, link = link }
+            local item = { bag = bag, index = index, link = link }
+            if restoring and info.isBound == false then
+                -- Only when no bound one turns up: a spare that binds when equipped would ask.
+                unbound[slot] = unbound[slot] or item
+                return
+            end
+            found[slot] = item
             left = left - 1
             if left == 0 then return true end
         end
     end)
+    for slot, item in pairs(unbound) do
+        found[slot] = found[slot] or item
+    end
     return found
 end
 
@@ -193,10 +202,10 @@ local function needBack(slot, needed)
         if done == "full" then
             module.db.worn[slot] = nil
             module:Print(format(L.MOUNTGEAR_BAGS_FULL, worn))
-        elseif done then
-            module.db.worn[slot] = nil
+            return false
         end
-        return false
+        record.returning = done or nil
+        return true
     end
     if ns.IsText(record.back, true) then
         needed[slot] = record.back
@@ -230,23 +239,40 @@ local function takeOff(wanted)
             local link = worn[slot].link
             worn[slot] = nil
             module:Print(format(L.MOUNTGEAR_MISSING, ns.IsText(link, true) and link or key))
-        elseif ready(item, true) and swap(item.bag, item.index, slot) then
-            worn[slot] = nil
         else
-            again = true -- locked, moved or refused just after dismounting
+            -- Remembered until the slot shows it landed (needBack), since the server can still
+            -- refuse what the client sent. Also looked at again when locked, moved or refused here.
+            if ready(item, true) and swap(item.bag, item.index, slot) then
+                worn[slot].returning = true
+            end
+            again = true
         end
     end
     return again
 end
 
 local function putOn(wanted)
+    local again = false
     for slot in pairs(wanted) do
+        local record = module.db.worn[slot]
+        if type(record) == "table" and record.returning then
+            -- Mounted again while the original was on its way back: wait for the slot, then see.
+            if ns.IsTrueOrSecret(IsInventoryItemLocked(slot)) then
+                again = true
+            else
+                local worn = ns.Equipment.Worn(slot)
+                if worn and itemKey(worn) == record.put then
+                    record.returning = nil -- refused, so ours is still on
+                else
+                    module.db.worn[slot] = nil
+                end
+            end
+        end
         if module.db.worn[slot] or alreadyOn(slot) then
             wanted[slot] = nil
         end
     end
-    if not next(wanted) then return false end
-    local again = false
+    if not next(wanted) then return again end
     for slot, item in pairs(findInBags(wanted, false)) do
         if not ready(item, false) or ns.IsTrueOrSecret(IsInventoryItemLocked(slot)) then
             again = true
