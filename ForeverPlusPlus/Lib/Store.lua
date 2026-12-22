@@ -106,7 +106,8 @@ ns.Store = Store
 -- Version 46 moves Item Count's bank counts into the account's list of characters (Lib/Characters.lua).
 -- Version 47 turns every module's Chat Messages checkbox into its dropdown (the end of this file).
 -- Version 51 preserves active integrations on older All Modules Off profiles.
-Store.VERSION = 51
+-- Version 52 keeps Auto Screenshot on where 1.10.0's default had it on.
+Store.VERSION = 52
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?

@@ -624,12 +624,13 @@ ns.changelog = {
                     .. "own, and a Defaults button for that module alone. "
                     .. "The search box finds modules, parts, and options in every group and lists them under their module, best match "
                     .. "first, each result can be changed right in the list, and All, On, Off, "
-                    .. "Changed, New, and a group's name narrow it.Console Variables, Controller Mode, CPU Profiler, Debug, Gathering Map, "
+                    .. "Changed, New, and a group's name narrow it. Console Variables, Controller Mode, CPU Profiler, Debug, Gathering Map, "
                     .. "and Upgrade Arrows' stat weights open from a button on their module, not from "
                     .. "the sidebar." },
                 { L.VENDORS_TITLE, "Auto Repair, Auto Sell Junk, Bulk Buy, and Wide Vendor Window are "
                     .. "one module, Vendors, each a part of it with its own checkbox. What you had on "
                     .. "and how you had it set carries over." },
+                { L.AUTOSCREENSHOT_TITLE, "Off by default again. If it was on in 1.10.0, it stays on." },
                 { L.MOUNTS_TITLE, "Auto Dismount and Mount Speed Gear are one module, Mounts, each a "
                     .. "part of it with its own checkbox." },
                 { L.MINIMAP_TITLE, "Square Minimap and Hide Minimap Buttons are one module, Minimap, "
