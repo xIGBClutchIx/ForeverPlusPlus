@@ -221,7 +221,7 @@ A child option with `prepare = true` can be set before enabling its part, provid
 
 Selecting a non-Off value on a part dropdown in Settings starts that part through `ns.PartControl`. The same sibling confirmation applies to checkbox and dropdown parts. A direct `/fpp set` on a dormant option only prepares its value.
 
-A module with `hasBaseFeature = true` can start with every optional part off. Damage Estimates calculates tooltips without listening to the damage meter. Only Learn observed damage starts that listener.
+A module with `hasBaseFeature = true` can start with every optional part off. One that does something of its own (Quest Pins, Character Window, World Map) needs it, or its checkbox refuses to turn it on while no part is on; the `modules` spec checks each one with no part on by default. Damage Estimates calculates tooltips without listening to the damage meter. Only Learn observed damage starts that listener.
 
 **Switches.** A module, and each checkbox part of one, is a switch (`ns.Switches()`, `ns.Switch(id)`): one thing the player turns on and off, with a title, a description, a quick toggle group, and `IsOn()` and `Set(on)`. Its `id` is the module's name, or `"Module:part"`. Anything that lists or flips them without caring which uses these and saves by `id`: the Minimap Button's quick toggles today, Favorites later. When the module is off, Settings, Tools and minimap shortcuts stage other inherited checkbox parts off before activation. Explicitly enabled siblings trigger a choice to resume all or enable only the requested part. Old slash aliases decline ambiguous changes. Editing a dormant option stays distinct from activating it. The master resumes configured parts or opens the choices when none would start.
 

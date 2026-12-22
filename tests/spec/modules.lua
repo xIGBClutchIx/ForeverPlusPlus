@@ -615,3 +615,23 @@ do
     eq(table.concat(styles, " "), "WARRIOR:1=nil WARRIOR:2=dual WARRIOR:3=shield PALADIN:1=nil PALADIN:2=shield "
         .. "PALADIN:3=nil ROGUE:2=dual SHAMAN:1=nil SHAMAN:3=nil", "upgrade arrows: each tree's hands")
 end
+
+-- A module that works with none of its parts on says so (hasBaseFeature), or its switch refuses to
+-- turn it on. One with an OnEnable of its own and no part on by default is one of those.
+do
+    local stuck = {}
+    for _, name in ipairs(ns.order) do
+        local module = ns.modules[name]
+        if module.parts and rawget(module, "OnEnable") and not module.hasBaseFeature then
+            local on = false
+            for _, part in ipairs(module.parts) do
+                local value = module.defaults[part.key]
+                on = on or value and value ~= "off"
+            end
+            if not on then
+                stuck[#stuck + 1] = name
+            end
+        end
+    end
+    eq(table.concat(stuck, ", "), "", "modules: each that works without its parts has hasBaseFeature")
+end
