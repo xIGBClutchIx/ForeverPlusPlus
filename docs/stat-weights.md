@@ -13,6 +13,7 @@ Choose **Manage** and **Compare this profile** to add its results alongside the 
 - **Equipped gear** follows what you wear.
 - **Best gear worn** remembers the highest scoring pieces worn while tracking that profile, including both rings and trinkets. Weapons and off-hand items are kept as a pair. Temporary swaps by Mount Speed Gear and Fishing Mode leave the original pieces in the comparison. Use **Manage** and **Reset best gear** to start over, for example after changing your weights.
 - **A saved equipment set** follows its Equipment Manager ID through renames. Ignored slots use equipped gear. An unavailable item, including a bank item away from the bank or a copy with an uncertain suffix, pauses comparisons for the slots it affects. Selecting a set here never equips it.
+- Against a two-hander in a set or the best gear, a one-hander or off-hand is judged alone, not paired with another item. It's marked only when it wins by itself, and never as a downgrade.
 
 An icon shows the largest upgrade across the active profiles, including on Baganator buttons when Bag Addons is on. With multiple profiles, tooltip comparisons have a line per profile that crosses the upgrade threshold. Show Downgrades adds negative comparisons. The public API and Pawn stand-in still compare the current tree with equipped gear.
 

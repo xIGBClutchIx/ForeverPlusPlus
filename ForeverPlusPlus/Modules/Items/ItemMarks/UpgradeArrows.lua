@@ -553,6 +553,14 @@ local function compute(link, scale, live)
     -- A downgrade is worse by more than the threshold too; nothing is a downgrade against an
     -- empty slot.
     local downgrade = not upgrade and percent ~= nil and percent < -threshold
+    -- A saved set or the best gear worn has no partner for the other hand, so one hand item that
+    -- loses to its two-hander alone may still win as a pair: that says nothing either way.
+    if not upgrade and not live and scale.compare and HAND_SLOTS[info.slot] then
+        local main = scale.gear[16] and ItemStats.Get(scale.gear[16])
+        if main and main.slot == "INVTYPE_2HWEAPON" then
+            return false
+        end
+    end
     -- The level it's usable at, for gear judged ahead (Higher Level Gear) that the character
     -- can't wear yet. Scores are forgotten at a level-up, so this never goes stale.
     local level = UnitLevel("player")

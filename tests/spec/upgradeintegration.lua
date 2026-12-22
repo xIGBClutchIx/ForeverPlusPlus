@@ -109,6 +109,26 @@ eq(api.GetItemUpgradeInfo("item:3").percent, 100, "pending comparison edit canno
 flush()
 eq(weights.CurrentProfile().gear, nil, "returning to worn gear clears saved hand and hit context")
 same(compare(), { Restoration = "+100%" }, "worn result after switching back")
+-- One hand item against a saved set's two-hander: worse alone, but it may win as a pair.
+items["item:4"], items["item:5"], items["item:6"] = { MP5 = 20 }, { MP5 = 10 }, { MP5 = 30 }
+local slotOf = { ["item:4"] = "INVTYPE_2HWEAPON", ["item:5"] = "INVTYPE_WEAPONMAINHAND", ["item:6"] = "INVTYPE_WEAPONMAINHAND" }
+local get, setGear = ns.ItemStats.Get, equipment.SetGear
+ns.ItemStats.Get = function(link)
+    local info = get(link)
+    info.slot = slotOf[link] or info.slot
+    return info
+end
+env.C_Item.GetItemInfoInstant = function(link) return nil, nil, nil, slotOf[link] or "INVTYPE_HEAD" end
+equipment.SetGear = function() return { [16] = "item:4" } end
+arrows.db.upgradeDowngrades = true
+weights.SetComparison(source, 0)
+flush()
+local scale = weights.CurrentProfile()
+eq(weights.BestMark("item:5", { scale }), false, "no red arrow on half a pair")
+eq(weights.BestMark("item:6", { scale }).upgrade, true, "one that wins alone is an upgrade")
+ns.ItemStats.Get, equipment.SetGear, arrows.db.upgradeDowngrades = get, setGear, nil
+weights.SetComparison(source, nil)
+flush()
 local menu = ns.Providers.Get("upgrades")
 group = 2
 arrows.db.trees["DRUID:2"] = "bear"
