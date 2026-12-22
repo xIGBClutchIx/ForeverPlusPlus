@@ -33,6 +33,8 @@ module.notice = {
 -- The same font as Camelot's watched currencies. The existing coin border supplies the art.
 -- Stay within SmallMoneyFrameTemplate even when a gamepad bag dropdown extends below its slot.
 local HEIGHT = 13
+-- Auctionator gives a price's age in whole days, so one a day old always looks about to run out.
+local AUCTIONATOR_CHECK = 60 -- seconds
 
 local function newFooter(parent)
     local footer = CreateFrame("Frame", nil, parent)
@@ -42,6 +44,11 @@ local function newFooter(parent)
     footer.label = footer:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     footer.label:SetPoint("LEFT")
     footer.label:SetWordWrap(false)
+    -- The font is 15 high on the Chinese clients (Blizzard_Fonts_Shared, Fonts.xml).
+    local _, size = footer.label:GetFont()
+    if ns.IsNumber(size) and size > HEIGHT then
+        footer:SetHeight(size)
+    end
     return footer
 end
 
@@ -57,7 +64,7 @@ local function fit(footer)
     if label:GetStringWidth() > width then
         label:SetText(footer.short)
     end
-    if label:GetStringWidth() <= width and label:GetStringHeight() <= HEIGHT then
+    if label:GetStringWidth() <= width then
         label:Show()
     end
 end
@@ -112,7 +119,8 @@ local function refresh()
     draw(footer, copper, priced, eligible)
     -- The price can age out while the bags stay open and nothing in them changes.
     if oldest then
-        expiry:Start(max(1, oldest + Prices.POST_AGE + 1 - time()), refresh)
+        local soonest = Prices.UsingAuctionator() and AUCTIONATOR_CHECK or 1
+        expiry:Start(max(soonest, oldest + Prices.POST_AGE + 1 - time()), refresh)
     end
 end
 
