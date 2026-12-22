@@ -64,7 +64,7 @@ unspecified and Eviscerate uses a multiplier whose AP behavior the dump cannot e
 Ice Lance states the frozen bonus. The original descriptions and any numbers the client
 already evaluates stay visible. Abilities with complete native values need no observation.
 
-On [Forever build 71346](https://github.com/Gethe/wow-ui-source/tree/733304ddcbc8d5253be566457fd2e95f59985d76/Interface/AddOns/Blizzard_DamageMeter),
+The meter's code is the same in 71542. On [Forever build 71346](https://github.com/Gethe/wow-ui-source/tree/733304ddcbc8d5253be566457fd2e95f59985d76/Interface/AddOns/Blizzard_DamageMeter),
 [the meter](https://github.com/Gethe/wow-ui-source/blob/733304ddcbc8d5253be566457fd2e95f59985d76/Interface/AddOns/Blizzard_APIDocumentationGenerated/DamageMeterDocumentation.lua#L157-L244)
 returns source and spell totals, rates, overkill and limited unit details. The row has no
 hit count, tick count, crit flag, cast GUID, per-hit time, stats or completion flag.
@@ -92,7 +92,7 @@ the sample. The feature never changes Blizzard's meter settings.
 
 ### Live verification on Windows
 
-1. Check `/dump GetBuildInfo()` for 1.60.1 and 71346. Verify the built-in meter works.
+1. Check `/dump GetBuildInfo()` for 1.60.1 and 71542. Verify the built-in meter works.
    With a fresh profile, check that neither switch is on. Enable Damage Estimates alone.
    Hover Shield Slam rank 2 (23923) in the spellbook and on the bar. Expect no learned row.
 2. Enable Learn observed damage. While solo outdoors, start a fight with an ordinary attack.
@@ -119,12 +119,24 @@ the sample. The feature never changes Blizzard's meter settings.
 ## Build and reproducibility
 
 The baseline is [Forever++ 025753f](https://github.com/xIGBClutchIx/ForeverPlusPlus/tree/025753faff864311ff778539a12a42bf5ddf5f1c).
-The inventory starts with all nine [client input groups](https://github.com/wowsims/forever/blob/09ff1b358ce507215275f1a429d74ef9694b6c68/assets/db_inputs/spell_store_inputs.json)
+The inventory starts with all nine [client input groups](https://github.com/wowsims/forever/blob/bffddd91c65ad94948a769573ef28150a7c17c8e/assets/db_inputs/spell_store_inputs.json)
 from WoWSims Forever, all trait spells, the [class skill-line extraction](https://github.com/xIGBClutchIx/ForeverPlusPlus/blob/025753faff864311ff778539a12a42bf5ddf5f1c/ForeverPlusPlus/Lib/Generated/ClassSpells.lua)
 and every record labeled Racial or Racial Passive in the dump. The two inputs are SHA-256 pinned.
-The compressed client dump records build **1.60.1.71346**, hotfix **115019**. Review the
+The compressed client dump records build **1.60.1.71542**, hotfix **115195**. Review the
 [group update process](https://github.com/wowsims/forever/blob/09ff1b358ce507215275f1a429d74ef9694b6c68/docs/spell_data/partial-updates.md) before refreshing. No other
 addon's source, coefficients or tables are generation inputs.
+
+The refresh from 71346 (hotfix 115019) on 2026-12-21 changed the rules of eight ranks. Every
+other row, the counts and the eligibility list stayed the same.
+
+- Mortal Strike 1 to 4 now deal 150% weapon damage. [EV-0101](https://github.com/wowsims/forever/blob/bffddd91c65ad94948a769573ef28150a7c17c8e/docs/evidence/EV-0101-holy-strike-tooltip-range.md)
+  measures the percent scaling the flat amount too, 240 at rank 4, as effect 31 already does here.
+- Eureka! now covers Arcane Wrath 1 to 4.
+- Power Infusion repeats its effects for the priest and the target. The extractor counts it once.
+
+The evidence and code links below stay at the revision they were reviewed at, `09ff1b3`. Of the
+reports cited, only EV-0012 and EV-0101 changed since, neither in a number used here. EV-0267 now
+rolls a spell's base and power apart, which leaves the lowest and highest hit where they were.
 
 From the repository root with Python 3.9+ and Lua 5.1, run
 

@@ -10,7 +10,7 @@ eq(generator.Build({}, nil, "tools/datagen/generate.lua", "."), T.Read(generator
 local tip, post, clear, calls, lines = {}, nil, nil, 0, {}
 local secret = "<secret>"
 game.secret = secret
-local build, known, rank, primary = "71346", true, 1, nil
+local build, known, rank, primary = "71542", true, 1, nil
 local main, off, ranged, ap, physical, aura = 41, 19, 91, 140, 1, nil
 local durability, forbidden, restricted = 20, false, false
 local macroPost, subtype, shown, slot = nil, "spell", 14251, 4
@@ -105,7 +105,7 @@ eq(warning.shown(), true, "damage: explain why estimates cannot run on this buil
 toggle()
 eq(calls, 0, "damage: no hook for an unreviewed build")
 toggle()
-build = "71346"
+build = "71542"
 eq(warning.shown(), false, "damage: no build warning on supported clients")
 toggle()
 eq(calls, 1, "damage: registered after opt-in")
@@ -178,6 +178,19 @@ eq(hover(14251, "151% weapon damage"), nil, "damage: changed coefficient")
 eq(hover(14251, "0.150% weapon damage"), nil, "damage: decimal coefficient")
 eq(hover(14251, "150\194\160%"), "62 - 89", "damage: nonbreaking space")
 eq(hover(14251, "150\239\188\133"), "62 - 89", "damage: full-width percent")
+-- (roll + 160 flat - 0.3 s of 150 AP / 14) at 150%.
+rank = 4
+eq(hover(21553, "150% weapon damage plus 160"), "297 - 324", "damage: Mortal Strike's percent scales its flat amount")
+rank = 1
+for id, rule in pairs(ns.TableData.damageEstimates) do
+    for _, part in ipairs(rule.parts) do
+        local seen = {}
+        for _, m in ipairs(part.mods or {}) do
+            assert(m[1] ~= "a" or not seen[m[2]], "damage: one bonus for each aura, spell " .. id)
+            seen[m[2]] = m[1] == "a"
+        end
+    end
+end
 toggle()
 eq(hover(14251, riposte), nil, "damage: disabled")
 toggle()

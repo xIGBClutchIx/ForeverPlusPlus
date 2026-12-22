@@ -2,7 +2,7 @@
 -- and its coverage audit separately using extract_damage.py. See docs/damage-estimates.md.
 local CSV, Lua = require("csv"), require("luaout")
 local M = { path = "ForeverPlusPlus/Lib/Generated/DamageEstimates.lua", tables = {} }
-local BUILD, PUSH = "1.60.1.71346", "115019"
+local BUILD, PUSH = "1.60.1.71542", "115195"
 local columns = { "Build", "Push", "Class", "ID", "Name", "Rank", "Part", "Source", "Effect",
     "Model", "School", "Base", "Spread", "Gain", "Start", "Cap", "SP", "AP", "RAP", "Count",
     "Percent", "Dagger", "Weapons", "Form", "Combo", "Extra", "Check", "Bonus", "Tag", "Mods" }

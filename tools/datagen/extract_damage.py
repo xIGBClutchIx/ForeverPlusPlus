@@ -11,11 +11,11 @@ from collections import Counter, defaultdict, namedtuple
 from pathlib import Path
 from urllib.request import urlopen
 
-REV = "09ff1b358ce507215275f1a429d74ef9694b6c68"
+REV = "bffddd91c65ad94948a769573ef28150a7c17c8e"
 URL = f"https://raw.githubusercontent.com/wowsims/forever/{REV}/assets/db_inputs/spell_store_inputs.json"
-SHA256 = "fb616c95a89d5c4f898a9528ccc6616063817fda54a4d6cc8590d652fa920d35"
+SHA256 = "420d102629a407bedd82caa54743015b00390cde5437a90e5f927fa2cc6a9053"
 ROOT = Path(__file__).resolve().parents[2]
-BUILD, PUSH = "1.60.1.71346", 115019
+BUILD, PUSH = "1.60.1.71542", 115195
 CLASSES = "druid hunter mage paladin priest rogue shaman warlock warrior".split()
 TRAINERS = "d8abd7c264d4fb1bcadd2b006813935f690135db0e85f76ef8c64ca1aa5a0817"
 WEAPON = (17, 31, 58, 121)
@@ -181,6 +181,9 @@ def mods(c, i, target, periodic, school, period, model):
         # Percent damage done by school. The physical sheet already includes such effects.
         for a in (10060, 15473, 642, 1020):
             for e in effects(a):
+                # Power Infusion repeats its effects for the priest and the target. One aura, one bonus.
+                if f"a{a}/{e['BasePoints']}" in out:
+                    continue
                 if e["Aura"] == 79 and e["Misc"] & school and (a != 15473 or c == "priest") and (
                         a not in (642, 1020) or c == "paladin"):
                     out.append(f"a{a}/{e['BasePoints']}")
