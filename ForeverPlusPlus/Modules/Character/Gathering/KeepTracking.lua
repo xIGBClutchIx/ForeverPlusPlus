@@ -244,10 +244,11 @@ local function stopSwapping()
     end
 end
 
+-- `switch` stays: a Track choice made while paused in a battleground is applied on leaving it.
 local function stopTrackingTimers()
     timer:Cancel()
     stopSwapping()
-    retry, switch, turnedOn = nil, false, nil
+    retry, turnedOn = nil, nil
 end
 
 -- A timer can come due before PLAYER_ENTERING_WORLD. Check again at the time of each cast.
@@ -420,6 +421,7 @@ end
 
 function module:OnDisable()
     stopTrackingTimers()
+    switch = false
     ns.CVars.RestoreAll(self.db.saved)
 end
 

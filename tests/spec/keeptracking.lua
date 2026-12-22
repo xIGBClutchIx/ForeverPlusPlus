@@ -115,3 +115,16 @@ active = nil
 c.fire("PLAYER_ENTERING_WORLD")
 c.wait(3)
 eq(active, nil, "disabled Gathering does not reapply")
+
+-- Track changed while paused: applied on leaving, even with Turn Back On off.
+kind, active = "pvp", minerals
+fpp("toggle Gathering")
+fpp("toggle Gathering reapply")
+c.fire("PLAYER_ENTERING_WORLD")
+fpp("set Gathering track herbs")
+c.wait(3)
+eq(active, minerals, "nothing changes in the battleground")
+kind = nil
+c.fire("PLAYER_ENTERING_WORLD")
+c.wait(2)
+eq(active, herbs, "the choice made while paused applies on leaving")
