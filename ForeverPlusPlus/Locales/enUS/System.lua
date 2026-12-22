@@ -323,6 +323,8 @@ L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "QuestieDB's data is its authors' own, no
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "Where a quest, a creature, or a drop is missing or in the "
     .. "wrong place, it is that way in QuestieDB, and an update of QuestieDB is what mends it. Experience "
     .. "from a quest is an estimate."
+L.COMPATIBLEADDONS_QUESTNAMES = "Polestar Quest Names"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "Remove the \"kept\" text the Polestar addon leaves after a quest's name when you hide it, so it doesn't repeat."
 L.COMPATIBLEADDONS_TRP3_DESC = "Read the roleplay names, name colors, and icons players set in the Total "
     .. "RP 3 addon, for the Total RP 3 options of Nameplates' Player Nameplates."
 L.COMPATIBLEADDONS_LEVELINGBIS_DESC = "Judge Item Marks' Upgrade Arrows by the stat weights the Forever "

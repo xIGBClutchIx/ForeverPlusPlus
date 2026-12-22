@@ -403,6 +403,9 @@ ns.changelog = {
                 { L.COMPATIBLEADDONS_TITLE, "Turning QuestieDB off here stops Forever++ reading it, "
                     .. "and the modules that need it, such as Quest Pins and Townsfolk, stop working "
                     .. "until you turn it back on." },
+                { L.COMPATIBLEADDONS_TITLE, "Polestar Quest Names, on by default if you have the "
+                    .. "Polestar addon, removes the \"kept\" text Polestar leaves after a quest's name "
+                    .. "each time you hide it." },
                 { L.COMPATIBLEADDONS_TITLE, "Forever Leveling BiS, a new part, off by default, has Upgrade Arrows judge gear "
                     .. "by that addon's stat weights for your spec, so both addons' arrows agree, and "
                     .. "the arrows change when its weights do. Your own weights stay as you set them for "

@@ -277,6 +277,8 @@ L.COMPATIBLEADDONS_QUESTIEDB_DESC = "퀘스트, 생물, 아이템, 물체 데이
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "QuestieDB의 데이터는 게임이 아니라 그 제작자들이 만든 것입니다."
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "퀘스트, 생물, 전리품이 없거나 엉뚱한 곳에 있다면 QuestieDB에 그렇게 "
     .. "되어 있는 것이며, QuestieDB를 업데이트해야 고쳐집니다. 퀘스트 경험치는 추정치입니다."
+L.COMPATIBLEADDONS_QUESTNAMES = "Polestar 퀘스트 이름"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "Polestar 애드온을 숨길 때 퀘스트 이름 뒤에 남는 'kept' 문구를 지워 반복되지 않게 합니다."
 L.COMPATIBLEADDONS_TRP3_DESC = "플레이어가 Total RP 3 애드온에서 정한 역할 연기 이름, 이름 색상, 아이콘을 읽어 "
     .. "'이름표'의 '플레이어 이름표'에 있는 Total RP 3 설정에 씁니다."
 L.COMPATIBLEADDONS_LEVELINGBIS_DESC = "Forever Leveling BiS 애드온이 전문화, 레벨, 무기에 맞춰 쓰는 능력치 "

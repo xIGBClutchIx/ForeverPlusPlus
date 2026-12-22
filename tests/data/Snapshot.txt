@@ -1329,6 +1329,7 @@ part CompatibleAddons.journal | checkbox true
 part CompatibleAddons.levelingBiS | checkbox false
 part CompatibleAddons.openMap | checkbox true
 part CompatibleAddons.polestar | checkbox false
+part CompatibleAddons.questNames | checkbox true
 part CompatibleAddons.questieDB | checkbox true
 part CompatibleAddons.totalRP3 | checkbox true
 part DamageEstimates.learn | checkbox false

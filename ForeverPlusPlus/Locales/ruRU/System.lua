@@ -299,6 +299,8 @@ L.COMPATIBLEADDONS_QUESTIEDB_DESC = "Читать данные о задания
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "Данные QuestieDB составлены ее авторами, а не взяты из игры."
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "Если задания, существа или добычи нет либо они не на своем "
     .. "месте, так записано в QuestieDB, и исправит это обновление QuestieDB. Опыт за задание - оценка."
+L.COMPATIBLEADDONS_QUESTNAMES = "Названия заданий Polestar"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "Убирать пометку «kept», которую модификация Polestar при скрытии оставляет после названия задания, чтобы она не повторялась."
 L.COMPATIBLEADDONS_TRP3_DESC = "Читать ролевые имена, цвета имен и значки, которые игроки задают в "
     .. "модификации Total RP 3, для параметров Total RP 3 части «Индикаторы игроков» модуля «Индикаторы "
     .. "здоровья»."

@@ -257,6 +257,8 @@ L.COMPATIBLEADDONS_QUESTIEDB_DESC = "从QuestieDB插件读取任务、生物、�
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "QuestieDB的数据出自它的作者，而不是游戏本身。"
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "如果某个任务、生物或掉落缺失或位置不对，那是QuestieDB中就是如此，"
     .. "要靠QuestieDB更新来修正。任务经验值是估算值。"
+L.COMPATIBLEADDONS_QUESTNAMES = "Polestar任务名称"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "隐藏Polestar插件时，移除它留在任务名称后面的“kept”文字，避免重复出现。"
 L.COMPATIBLEADDONS_TRP3_DESC = "读取玩家在Total RP 3插件中设置的角色扮演名字、名字颜色和图标，"
     .. "供“姓名板”的“玩家姓名板”中的Total RP 3选项使用。"
 L.COMPATIBLEADDONS_LEVELINGBIS_DESC = "按Forever Leveling BiS插件为你的专精、等级和武器所用的属性权重"

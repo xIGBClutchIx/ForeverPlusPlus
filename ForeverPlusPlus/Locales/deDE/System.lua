@@ -300,6 +300,8 @@ L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "Die Daten von QuestieDB stammen von dess
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "Wo eine Quest, eine Kreatur oder eine Beute fehlt oder am "
     .. "falschen Ort ist, steht es so in QuestieDB, und eine Aktualisierung von QuestieDB behebt es. "
     .. "Die Erfahrung einer Quest ist eine Schätzung."
+L.COMPATIBLEADDONS_QUESTNAMES = "Questnamen von Polestar"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "Entfernt den Zusatz „kept“, den das Addon Polestar beim Ausblenden hinter einem Questnamen zurücklässt, damit er sich nicht wiederholt."
 L.COMPATIBLEADDONS_TRP3_DESC = "Liest die Rollenspielnamen, Namensfarben und Symbole, die Spieler im "
     .. "Addon Total RP 3 festlegen, für die Total-RP-3-Optionen von „Spieler-Namensplaketten“ unter "
     .. "„Namensplaketten“."

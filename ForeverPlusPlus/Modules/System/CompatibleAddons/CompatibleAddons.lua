@@ -11,7 +11,9 @@
 -- The parts here do nothing themselves. The code that works with each addon is in Lib/ and asks
 -- `ns.OtherAddons.On(key)` (Lib/OtherAddons.lua), which reads these checkboxes; this file tells
 -- it when one changed. Every part is always listed; one whose addon is missing says what it needs.
--- The parts are in the order of their names, which are the addons' own but for Bag Addons.
+-- The parts are in the order of their names, which are the addons' own but for Bag Addons. The one
+-- that acts by itself comes after them: Polestar Quest Names (PolestarQuestNames.lua), which works
+-- around a bug of Polestar's.
 --
 -- Recommended Defaults allow integrations. All Modules Off requires a separate opt-in.
 local _, ns = ...

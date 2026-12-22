@@ -204,6 +204,7 @@ Lib\RealmTime.lua
 Lib\Arrival.lua
 Modules\System\ErrorCatcher.lua
 Modules\System\CompatibleAddons\CompatibleAddons.lua
+Modules\System\CompatibleAddons\PolestarQuestNames.lua
 Modules\Tools\Debug.lua
 Modules\Tools\ConsoleVariables\ConsoleVariables.lua
 Modules\Tools\ConsoleVariables\Popular.lua
