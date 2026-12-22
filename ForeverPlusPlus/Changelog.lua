@@ -52,9 +52,10 @@ ns.changelog = {
                     .. "estimated damage before mitigation to supported ability tooltips across "
                     .. "all nine classes. The original wording stays in place. Learn observed "
                     .. "damage is a separate checkbox, also off by default. It remembers recent "
-                    .. "single hits from solo fights until you turn it off or reload." },
-                { L.AUTOCOMPANION_TITLE, "A new module, off by default, that brings out a companion "
-                    .. "pet whenever you have none: after logging in, coming back to life, leaving "
+                    .. "single hits from solo fights for up to 30 minutes. A change of gear, "
+                    .. "talents, level, group, or zone clears them." },
+                { L.AUTOCOMPANION_TITLE, "A new part of Small Helpers, off by default, that brings out a "
+                    .. "companion pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "
                     .. "summoned, a random favorite, or any. It waits while you cast, eat, or drink, "
                     .. "never summons in battlegrounds, and leaves a pet you dismissed yourself alone "
@@ -343,11 +344,11 @@ ns.changelog = {
                     .. "the fight to end. Thanks to xh43k for the idea." },
                 { L.ITEMMARKS_TITLE, "Upgrade Arrows, Unusable Items Tint, Already Known, Appearance "
                     .. "Icons, Item Levels, and Bind on Equip Marks also mark the loot lists of the "
-                    .. "DungeonJournal addon, if you have it, each with a checkbox under Compatible "
-                    .. "Addons' DungeonJournal, off by default. Thanks to xh43k for the idea." },
+                    .. "DungeonJournal addon, if you have it, each with a checkbox under Use "
+                    .. "Installed Addons' DungeonJournal, off by default. Thanks to xh43k for the idea." },
                 { L.ITEMMARKS_TITLE, "The same marks also go on the items in the Polestar addon's "
                     .. "window, if you have it: a guide's rewards, a dungeon's quest rewards and "
-                    .. "boss drops, and the item Lookup shows. Turn on Compatible Addons' Polestar, "
+                    .. "boss drops, and the item Lookup shows. Turn on Use Installed Addons' Polestar, "
                     .. "off by default, which starts with Upgrade Arrows. Thanks to xh43k for the "
                     .. "idea." },
                 { L.CHARACTERWINDOW_TITLE, "Hit Cap, a new part, off by default. The Hit Chance "
@@ -591,9 +592,10 @@ ns.changelog = {
                     .. "looked worse than it is. Each tree weighs a school by how much of its damage "
                     .. "that school does, and the stat weights page has a slider for each. Weights you "
                     .. "set yourself stay as they are. Thanks to the CurseForge commenter who asked." },
-                { L.CHANGELOG_SETTINGS, "Every module's Chat Messages is now a choice of three: Off, "
-                    .. "Forever++ Style (the line with Forever++ in front, as before, and still the "
-                    .. "default), or Game Style, which shows the line as the game shows its own system "
+                { L.CHANGELOG_SETTINGS, "Every module's Chat Messages is now a choice of four: "
+                    .. "Global, the default, which follows Text Style's Chat Messages Style; Off; "
+                    .. "Forever++ Style (the line with Forever++ in front, as before); or Game "
+                    .. "Style, which shows the line as the game shows its own system "
                     .. "messages: in their yellow, or the color you gave them in the chat settings, with "
                     .. "no name in front. Chat Messages you turned off stay off. Thanks to xh43k for the "
                     .. "idea." },
@@ -726,6 +728,9 @@ ns.changelog = {
                 { L.MOUNTS_TITLE, "Mount Speed Gear now searches your bags once for the trinket, gloves and "
                     .. "boots together when you mount, and once for your original gear when you "
                     .. "dismount. This reduces the work done during each switch." },
+                { L.MOUNTS_TITLE, "Mount Speed Gear remembers your own gear until it's back on, so a switch "
+                    .. "the server refuses, such as when a hit dazes you off your mount, is tried "
+                    .. "again. Changing Trinket Slot while mounted moves the trinket to the new slot." },
                 { L.SMALLHELPERS_TITLE, "Follow Sound Device could miss a switch between two connected outputs. It "
                     .. "now listens for active output changes and checks the system default every "
                     .. "three seconds when the game reports it. A device you chose by name stays "
@@ -741,7 +746,7 @@ ns.changelog = {
                     .. "vendor window is already open when you turn it on. New prices update the open recipe, "
                     .. "the list and its sort order." },
                 { L.MAIL_TITLE, "Bank Alt separates first and last names with a space and keeps your place in "
-                    .. "the rules list." },
+                    .. "the item list." },
                 { L.CHATTOOLS_TITLE, "Chat Copy skips closed whisper tabs even when combat prevented the window from "
                     .. "hiding." },
                 { L.TOWNSFOLK_TITLE, "Innkeepers with no recorded faction restriction can appear on the map." },
