@@ -276,7 +276,9 @@ local function bankOrder(a, b)
     return a < b
 end
 
-local function bankBagIDs()
+---The character bank's container IDs in bank order. Shared, read only.
+---@return number[]
+function Characters.BankBags()
     if not bankBags then
         bankBags = {}
         local index = Enum and Enum.BagIndex
@@ -329,7 +331,7 @@ local function scanBank()
     end
     local counts = {}
     local bySlot = next(slotUsers) ~= nil and {} or nil
-    for _, bag in ipairs(bankBagIDs()) do
+    for _, bag in ipairs(Characters.BankBags()) do
         local size = C_Container.GetContainerNumSlots(bag)
         size = ns.IsNumber(size) and size or 0
         local items = bySlot and size > 0 and {} or nil

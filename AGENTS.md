@@ -126,7 +126,7 @@ Rules the Lib files carry, for code anywhere:
 | `Plugins.lua` | `Plugins` | Modules another addon adds through the public API. |
 | `StandIns.lua` | `StandIns` | Standing in for Auctionator, Pawn, and TomTom when they aren't installed. |
 | `Players.lua` | `Players` | Class, level, race, and guild of players seen, kept by kind. |
-| `Characters.lua` | `Characters` | This account's characters: gold, level, item counts in bags and bank, bank slots. |
+| `Characters.lua` | `Characters` | This account's characters: gold, level, item counts in bags and bank, bank containers and slots. |
 | `Prices.lua` | `Prices` | Auction and vendor prices, the price worth posting at, the bag items worth posting, and the value of sellable stacks at recent buyouts. |
 
 **Values and text**
@@ -179,14 +179,14 @@ Rules the Lib files carry, for code anywhere:
 
 | File | `ns` | For |
 | --- | --- | --- |
-| `ItemTooltip.lua` | `ItemTooltip` | Our lines on item tooltips, kept together at the sell price, modifier key redraws, a recipe's reagent count, and the border color. |
+| `ItemTooltip.lua` | `ItemTooltip` | Our lines on item tooltips, display-only stat formatting, modifier key redraws, a recipe's reagent count, and the border color. |
 | `Bags.lua` | `Bags` | Walking the bags, free slots, room for an item, quest items, items Polestar says a quest needs, and junk. |
 | `ItemButtons.lua` | `ItemButtons` | Every item button we mark (bags, bank, merchant, loot, Bank Snapshot, other addons' windows) and the mark options. |
 | `BagClicks.lua` | `BagClicks` | Secure overlays on bag items for a right click that uses or casts on one. |
 | `BagAddons.lua` | `BagAddons` | The item buttons of bag addons that replace Blizzard's bags. |
 | `ItemStats.lua` | `ItemStats` | An item's stats in short keys, and a stat weight score. |
 | `LevelingBiS.lua` | `LevelingBiS` | The Forever Leveling BiS addon's stat weights, through its public API. |
-| `Equipment.lua` | `Equipment` | Item level, slots, what's worn, swapping gear, armor types, and equipment sets. |
+| `Equipment.lua` | `Equipment` | Item level, slots, worn gear before and after temporary swaps, swapping gear, armor types, and equipment sets with their gear by slot. |
 | `Durability.lua` | `Durability` | How whole each equipped item is. |
 | `Ammo.lua` | `Ammo` | Ammo left for the ranged weapon. |
 | `Reagents.lua` | `Reagents` | The class reagents this character uses, how many are held, and how many to buy. |
@@ -203,7 +203,7 @@ Rules the Lib files carry, for code anywhere:
 | `Professions.lua` | `Professions` | Profession skills, recipes and their rows, and what tracked recipes still need. |
 | `Spellbook.lua` | `Spellbook` | The spells the player knows, with every rank. |
 | `TrainerSpells.lua` | `TrainerSpells` | The class spells a trainer teaches, and their costs. |
-| `Talents.lua` | `Talents` | Talent tabs and points, the player's or the last inspected. |
+| `Talents.lua` | `Talents` | Talent tabs and points, the player's or the last inspected, and the player's active talent group. |
 | `Inspect.lua` | `Inspect` | Another player's item level and talents, throttled and kept by GUID. |
 | `HitCap.lua` | `HitCap` | The hit caps from the game's tooltip, and how far a character is from one. |
 | `TalentPlan.lua` | `TalentPlan` | An ordered talent plan, share strings, and build links. |

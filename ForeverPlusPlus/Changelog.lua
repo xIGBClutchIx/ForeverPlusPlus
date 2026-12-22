@@ -13,6 +13,11 @@ ns.changelog = {
         version = L.CHANGELOG_UNRELEASED,
         sections = {
             { L.CHANGELOG_ADDED, {
+                { L.UPGRADEARROWS_TITLE, "Create or duplicate named stat weight profiles in /fpp weights. "
+                    .. "Compare several builds at once against equipped gear, the best gear worn for each "
+                    .. "profile, or saved equipment sets. Thanks to sam-sly for the suggestion." },
+                { L.WINDOWS_TITLE, "All Characters by Default opens the AddOns List on All outside combat. "
+                    .. "The option starts off. Thanks to xh43k for the suggestion." },
                 { L.QUESTPINS_TITLE, "Only Quests That Give XP, off by default, shows available quests with a "
                     .. "positive XP estimate at your level. Turn it on in Quest Pins or the world map "
                     .. "filter menu. Turn-ins and objective areas stay visible." },
@@ -714,6 +719,10 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                { L.ITEMTOOLTIPS_TITLE, "Short Stat Text and Stat Colors now leave the original stat lines "
+                    .. "in Pawn's private tooltip. Thanks to sam-sly for the report." },
+                { L.SMALLHELPERS_TITLE, "Talent Gear Sets follows renamed sets and waits for the game to "
+                    .. "identify your active talents before changing equipment." },
                 { L.MOUNTS_TITLE, "Mount Speed Gear now searches your bags once for the trinket, gloves and "
                     .. "boots together when you mount, and once for your original gear when you "
                     .. "dismount. This reduces the work done during each switch." },

@@ -114,9 +114,18 @@ Which items can be disenchanted follows the game's own brackets, by quality, ite
 | `GetDisenchantResults(item)` | What disenchanting gives, most likely first: a list of `{ itemID, chance (0 to 1), min, max }`, with `seen` on each when it was learned from the player's disenchants (how many). `nil` when the item can't be disenchanted, what it gives isn't known yet, or the client hasn't loaded it yet (ask again after `GET_ITEM_INFO_RECEIVED`). |
 | `GetDisenchantValue(item)` | The average value in copper at the auction prices, and how many results had no price (the total leaves those out). `nil` without prices or results. |
 
+## Equipment sets
+
+| Function | Result |
+| --- | --- |
+| `GetEquipmentSets()` | The character's sets in Equipment Manager order, each `{ id, name, icon, worn }`. An empty list if unavailable. Set IDs can be zero. |
+| `GetEquipmentSetGear(id)` | Two tables keyed by inventory slot. The first holds item links, keeping worn items in slots the set ignores. The second lists unresolved slots by item ID (`true` for unknown), or is nil if every slot was resolved. A slot absent from both is empty. Nil for a missing set or an unsupported client. |
+
+These reads work with Upgrade Arrows off. Bank items can be unavailable away from a banker. Two copies with the same ID but different enchants or suffixes may be ambiguous. Check the second table before scoring a slot, and read again after gear, bags, bank or equipment sets change, or when an item finishes loading.
+
 ## Upgrade scores
 
-These come from Upgrade Arrows while it's on. They use the same stat weights for the player's class and talent tree, and the same comparison against what's worn, as its arrows: a ring is compared with the weaker ring, and a two-hander with both hands. Pass an item link where you have one, since the link carries the item's suffix (like "of the Bear").
+These come from Upgrade Arrows while it's on. They always use the primary talent tree's weights and compare against worn gear, even if the player also tracks named profiles or selects other comparison gear for arrows. A ring is compared with the weaker ring, and a two-hander with both hands. Pass an item link where you have one, since the link carries the item's suffix (like "of the Bear").
 
 | Function | Returns |
 | --- | --- |

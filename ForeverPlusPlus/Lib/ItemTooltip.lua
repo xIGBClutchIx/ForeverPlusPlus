@@ -68,6 +68,7 @@ end
 local providers = {} -- fn(tooltip, data), in the order added
 local noteProviders = {} -- fn(tooltip, data) for lines about the prices, after every price line
 local lineReplacers = {} -- fn(tooltip, data, lineData) -> true when it drew the line itself
+local displayOnly = {} -- stat formatting must leave private scanners' original lines intact
 local infoProviders = {} -- fn(tooltip, data) for lines above the prices, in the order added
 local replacer -- fn(tooltip, data, lineData) -> true when it drew the sell price line
 local done = setmetatable({}, { __mode = "k" }) -- tooltip -> price lines already added
@@ -179,14 +180,33 @@ local function onAnyLinePost(tooltip, lineData)
     end
 end
 
+-- An addon's private scanner gets the same pre calls as a tooltip on screen. Pawn, for
+-- example, parses the rendered Equip: lines. Only reformat stats on known display tooltips.
+-- Checking visibility here would miss even GameTooltip while Blizzard builds it.
+local function displayTooltip(tooltip)
+    if tooltip == GameTooltip or tooltip == _G.ItemRefTooltip
+        or tooltip == _G.ShoppingTooltip1 or tooltip == _G.ShoppingTooltip2
+        or tooltip == _G.ItemRefShoppingTooltip1 or tooltip == _G.ItemRefShoppingTooltip2 then
+        return true
+    end
+    local embedded = _G.EmbeddedItemTooltip
+    return (GameTooltip and GameTooltip.ItemTooltip and tooltip == GameTooltip.ItemTooltip.Tooltip)
+        or tooltip == embedded or (embedded and embedded.ItemTooltip and tooltip == embedded.ItemTooltip.Tooltip)
+        or (ns.Previews and ns.Previews.IsSample and ns.Previews.IsSample(tooltip))
+end
+
 -- Before each line of an item tooltip: a module may draw it instead of Blizzard.
 local function onAnyLinePre(tooltip, lineData)
     local data = lineReplacers[1] and current[tooltip]
     if not data then
         return
     end
+    local display
     for _, fn in ipairs(lineReplacers) do
-        if run(fn, tooltip, data, lineData) then
+        if displayOnly[fn] and display == nil then
+            display = displayTooltip(tooltip) or false
+        end
+        if (not displayOnly[fn] or display) and run(fn, tooltip, data, lineData) then
             -- Blizzard's line is skipped, and with it the line's post-calls, so place the price
             -- lines here if this was the last one.
             onAnyLinePost(tooltip, lineData)
@@ -337,9 +357,11 @@ end
 ---again with the same `fn` changes nothing. `owner` as in OnPrices.
 ---@param fn fun(tooltip: table, data: table, lineData: table): boolean?
 ---@param owner? table
-function ItemTooltip.ReplaceLine(fn, owner)
+---@param onlyDisplay? boolean limit stat rewrites to known display and preview tooltips
+function ItemTooltip.ReplaceLine(fn, owner, onlyDisplay)
     hook()
     owners[fn] = owner
+    displayOnly[fn] = onlyDisplay
     addProvider(lineReplacers, fn)
 end
 

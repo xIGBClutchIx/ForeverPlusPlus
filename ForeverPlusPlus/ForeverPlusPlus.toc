@@ -257,6 +257,7 @@ Modules\Items\ItemMarks\UnusableItemsTint.lua
 Modules\Items\ItemMarks\AppearanceIcons.lua
 Modules\Items\ItemMarks\UpgradeArrows.lua
 Modules\Items\ItemMarks\UpgradeWeights.lua
+Modules\Items\ItemMarks\UpgradeProfiles.lua
 Modules\Items\ItemMarks\UpgradePage.lua
 Modules\Items\ItemMarks\DisenchantIcons.lua
 Modules\Items\ItemMarks\ItemLevels.lua

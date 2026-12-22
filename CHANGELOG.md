@@ -6,6 +6,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Added
 
+- **Upgrade Arrows**: Create or duplicate named stat weight profiles in /fpp weights. Compare several builds at once against equipped gear, the best gear worn for each profile, or saved equipment sets. Thanks to sam-sly for the suggestion.
+- **Windows**: All Characters by Default opens the AddOns List on All outside combat. The option starts off. Thanks to xh43k for the suggestion.
 - **Quest Pins**: Only Quests That Give XP, off by default, shows available quests with a positive XP estimate at your level. Turn it on in Quest Pins or the world map filter menu. Turn-ins and objective areas stay visible.
 - **Vendors**: Dim Items at Vendors, off by default, darkens items you can't sell and items needed for quests in the game's bags. Turn on Polestar under Use Installed Addons to include items needed later in your guide. Thanks to xh43k for the suggestion.
 - **Professions**: Vendor Cost on Reagents, off by default, shows what a vendor charges on reagent tooltips in the professions window. Visit a vendor with Crafting Costs on to learn prices. Total Cost and Estimated Profit always use the lower known price for each reagent, even with this line off. Thanks to xh43k for the suggestion.
@@ -161,6 +163,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- **Item Tooltips**: Short Stat Text and Stat Colors now leave the original stat lines in Pawn's private tooltip. Thanks to sam-sly for the report.
+- **Small Helpers**: Talent Gear Sets follows renamed sets and waits for the game to identify your active talents before changing equipment.
 - **Mounts**: Mount Speed Gear now searches your bags once for the trinket, gloves and boots together when you mount, and once for your original gear when you dismount. This reduces the work done during each switch.
 - **Small Helpers**: Follow Sound Device could miss a switch between two connected outputs. It now listens for active output changes and checks the system default every three seconds when the game reports it. A device you chose by name stays selected.
 - **Waypoints**: On 1.60.2 the screen arrow takes over for both world marker styles. Your style stays saved, and hiding the arrow leaves the game's marker alone.

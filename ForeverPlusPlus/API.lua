@@ -467,9 +467,18 @@ export("GetDisenchantValue", function(item)
     return ns.Disenchant.Value(list, ns.Prices.Auction)
 end)
 
+---The character's equipment sets as fresh records, in Equipment Manager order.
+export("GetEquipmentSets", function()
+    return ns.Equipment.Sets()
+end)
+
+---The gear an equipment set would put on, and any unresolved slots, by inventory slot.
+export("GetEquipmentSetGear", function(id)
+    return ns.Equipment.SetGear(id)
+end)
+
 -- Upgrade Arrows ---------------------------------------------------------------------------------
--- Offered by Upgrade Arrows while it's on (Lib/Providers.lua), judged by the same stat weights and
--- the same comparison against what's worn as its arrows.
+-- The primary tree against worn gear, even when the player tracks other profiles or sets.
 
 -- An item link from an ID, link, or name: a link keeps the suffix and enchant a score depends on.
 local function itemLink(item)

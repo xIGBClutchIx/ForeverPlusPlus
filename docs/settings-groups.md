@@ -53,7 +53,7 @@ Bars, windows, and what's on screen. 9 modules.
 | **XP and Reputation Bars** | XP Bar Text, Reputation Bar Text | 2 of 2 | 20 | statusbar |
 | **Hide and Fade** | Hide Bag and Menu Bars, Hide Stance Bar, Fade Action Bars, Hide Unit Frames, Hide Damage Meter, Hide Swing Timer, Hide Zone Text, Hide Error Messages, Hide Beta Feedback, Layout Visibility | 0 of 10 | 48 | none |
 | **Edit Mode** | Dim Edit Mode Boxes, Shared Edit Mode Layout, Movable Framerate | 0 of 3 | 7 | frame (Movable Framerate) |
-| **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search | 3 of 4 | 13 | none |
+| **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search | 3 of 4 | 14 | none |
 | Buff Timers | itself | on | 5 | buffs |
 | Combat Alert | itself | off | 9 | frame |
 | Currency Bar | itself | off | 15 | frame |

@@ -46,6 +46,7 @@ local module = ns.modules.Mounts:NewPart({
     worn = {},
 })
 module.perCharacter = { worn = true }
+ns.Equipment.RegisterSwaps(function() return module.db and module.db.worn end)
 module.added = "1.10.0"
 -- The game's rules, not ours; a notice with no button.
 module.notice = { text = L.NOTICE_WAITS_COMBAT, description = L.MOUNTGEAR_NOTICE_DESC }

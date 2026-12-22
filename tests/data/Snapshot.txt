@@ -30,6 +30,7 @@ data GatheringMap.hiddenWorld | character
 data GatheringMap.nodes | account
 data GearProbe.log | account
 data HideAndFade.layouts | profile
+data ItemMarks.gearProfiles | character
 data ItemMarks.trees | character
 data ItemMarks.weights | account
 data Macros.managed | account
@@ -1159,6 +1160,7 @@ option WhisperWindow.hideInChat | checkbox false
 option WhisperWindow.movingAlpha | slider 60 in 10..100 step 5
 option WhisperWindow.openOnWhisper | checkbox true
 option Windows.addonsListChat | dropdown "global" of global,off,addon,game | part addonsList
+option Windows.allCharacters | checkbox false | part addonsList
 option Windows.area | dropdown "anywhere" of anywhere,title | part movableWindows
 option Windows.dragOpacity | slider 100 in 10..100 step 5 | part movableWindows
 option Windows.enabledFirst | checkbox true | part addonsList

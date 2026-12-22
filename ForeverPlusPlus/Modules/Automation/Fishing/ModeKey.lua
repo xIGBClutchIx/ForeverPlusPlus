@@ -75,6 +75,7 @@ local module = parent:NewPart({
     worn = {},
 })
 parent.perCharacter = { worn = true }
+Equipment.RegisterSwaps(function() return module.db and module.db.worn end)
 
 -- The secure button: its left click is the cast (through the override binding), its right click
 -- the mode's key in Bindings.xml.

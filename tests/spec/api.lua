@@ -413,6 +413,24 @@ do
     eq(v1.GetModuleOption("Linked", "size"), 1, "api: and options read their defaults")
     api.db = savedDB
 
+    -- Equipment Manager, even with Upgrade Arrows off.
+    C_EquipmentSet = {
+        GetEquipmentSetIDs = function() return { 0 } end,
+        GetEquipmentSetInfo = function(id) if id == 0 then return "Bear", 13, 0, false end end,
+        GetItemIDs = function() return { [1] = 123 } end,
+        GetIgnoredSlots = function() return { [5] = true } end,
+    }
+    T.game.worn = { [5] = "item:456" }
+    local sets = v1.GetEquipmentSets()
+    eq(sets[1].name, "Bear", "api: sets are readable without the equip API")
+    sets[1].name = "Changed"
+    eq(v1.GetEquipmentSets()[1].name, "Bear", "api: equipment sets are copies")
+    local gear, missing = v1.GetEquipmentSetGear(0)
+    eq(gear[5], "item:456", "api: ignored slot keeps worn gear")
+    eq(missing[1], 123, "api: no link for this slot yet")
+    eq(v1.GetEquipmentSetGear(9), nil, "api: no such set")
+    C_EquipmentSet = nil
+
     -- Upgrade scores, while Upgrade Arrows offers them.
     C_Item.GetItemInfo = function(id)
         if id == 100 then
@@ -610,7 +628,8 @@ end
 -- wants a v2 beside it instead.
 do
     local V1 = [[CanDisenchant ClearWaypoint FindZone GetAuctionPrice GetAuctionPriceSource GetBagAuctionValue GetClassColor
-        GetCurrentFlight GetDisenchantResults GetDisenchantValue GetFishingPoolByObject GetFlightEstimate
+        GetCurrentFlight GetDisenchantResults GetDisenchantValue GetEquipmentSets GetEquipmentSetGear
+        GetFishingPoolByObject GetFlightEstimate
         GetFlightTime GetFlightTimes GetGatheringMaps GetGatheringNode GetGatheringNodes GetInstanceInfo
         GetInstances GetItemGatheringSkill GetItemScore GetItemUpgradeInfo GetKnownFlightPoints
         GetLevelColor GetModuleInfo GetModuleOption GetModules GetPlayerClassColor GetPlayerInfo
