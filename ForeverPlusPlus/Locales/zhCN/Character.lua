@@ -202,7 +202,8 @@ L.MACROS_ADOPT = "替换通用宏%s的内容，并由Forever++为所有角色更
 L.MACROS_IN_COMBAT = "战斗中无法拾取宏。"
 L.MACROS_PICKUP_BUTTON = "拾取"
 L.MACROS_FOCUS = "设为焦点并标记"
-L.MACROS_FOCUS_DESC = "选择一个标记来创建宏。宏会将活着的目标设为焦点，并在你有权限时为其添加标记。"
+L.MACROS_FOCUS_DESC = ""
+    .. "选择一个标记来创建宏。宏会将活着的目标设为焦点，并在你有权限时为其添加标记。若不想占用动作条，请在“按键设置”的 Forever++ 分类下为“设为焦点并标记”绑定按键。"
 L.MACROS_FOCUS_PICKUP_DESC = "将宏放到动作条上，然后在按键设置中为该栏位绑定按键。"
 L.MACROS_SMARTBUFF = "智能增益"
 -- The macro's name, at most 16 letters. The same in every language: the module finds its macro

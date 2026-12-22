@@ -30,6 +30,19 @@ DeleteMacro = function()
 end
 PickupMacro = function(index) picked = index end
 T.load("Locales/enUS/Character", ns)
+local key = {}
+local plainFrame = CreateFrame
+CreateFrame = function(kind, frameName, ...)
+    if frameName ~= "ForeverPlusPlusFocusMarkButton" then
+        return plainFrame(kind, frameName, ...)
+    end
+    return { Hide = function() end, RegisterForClicks = function() end,
+        SetAttribute = function(_, name, value)
+            assert(not c.inCombat, "secure button changed in combat")
+            key[name] = value
+        end }
+end
+T.load("Lib/Providers", ns)
 T.load("Modules/Character/Macros/Macros", ns)
 T.load("Modules/Character/Macros/Focus", ns)
 c.Login()
@@ -57,6 +70,7 @@ T.eq(picked, 1, "Pick Up puts the macro on the cursor")
 for i = 8, 1, -1 do
     selectMarker(tostring(i))
     T.eq(body, "/focus [@target,exists,nodead]\n/tm [@target,exists,nodead] !" .. i, "living target only")
+    T.eq(key.type == "macro" and key.macrotext, body, "the key does the same")
     T.eq(icon, "Interface\\TargetingFrame\\UI-RaidTargetingIcon_" .. i, "matching icon")
     c.fire("UPDATE_MACROS")
     c.wait(0)
@@ -82,3 +96,25 @@ body = "player edit"
 ns.Frames.ErrorMessage = function() end
 selectMarker("3")
 T.eq(body, "player edit", "changing markers leaves edited macros alone")
+T.eq(key.macrotext:sub(-2), "!3", "but the key follows the marker")
+
+-- The Minimap Button's submenu.
+local binding = "CLICK ForeverPlusPlusFocusMarkButton:LeftButton"
+T.eq(T.Read(T.ROOT .. "Bindings.xml"):find('"' .. binding .. '"', 1, true) ~= nil, true, "the binding is registered")
+T.eq(_G["BINDING_NAME_" .. binding], ns.L.MACROS_FOCUS, "and named")
+local focus = ns.Providers.Get("focusMarker")
+T.eq(focus.Picked(), "3", "the picked marker")
+T.eq(#focus.choices, 9, "eight markers and Off")
+focus.Pick("5")
+c.wait(0)
+T.eq(focus.Picked(), "5", "a pick is the option's")
+T.eq(key.macrotext:sub(-2), "!5", "and the key's")
+c.inCombat = true
+focus.Pick("off")
+T.eq(key.macrotext:sub(-2), "!5", "the key waits for combat to end")
+c.inCombat = false
+c.fire("PLAYER_REGEN_ENABLED")
+c.wait(0)
+T.eq(key.macrotext, nil, "Off clears the key")
+SlashCmdList.FOREVERPLUSPLUS("set Macros enabled off")
+T.eq(ns.Providers.Get("focusMarker"), nil, "nothing offered while Smart Macros is off")

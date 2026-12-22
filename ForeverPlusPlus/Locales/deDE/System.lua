@@ -169,6 +169,10 @@ L.MINIMAPBUTTON_WEIGHTS = "Wertegewichtung: %s" -- the tree Upgrade Arrows judge
 L.MINIMAPBUTTON_MENU_WEIGHTS = "Wertegewichtung im Menü"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "Zeigt das Untermenü „Wertegewichtung“ in den Schnellschaltern zum Wechseln "
     .. "des Talentbaums, nach dem Verbesserungspfeile Ausrüstung bewertet."
+L.MINIMAPBUTTON_FOCUS = "Fokusmarkierung: %s"
+L.MINIMAPBUTTON_MENU_FOCUS = "Fokusmarkierung im Menü"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "Zeigt das Untermenü „Fokusmarkierung“ in den Schnellschaltern zum Wählen des "
+    .. "Symbols von „Fokus und Markierung“ oder zum Ausschalten."
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "Einstellungen öffnen"
 L.MINIMAPBUTTON_HINT_WELCOME = "Über Forever++"

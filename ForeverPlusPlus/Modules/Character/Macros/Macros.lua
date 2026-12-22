@@ -324,9 +324,11 @@ function module:OnEnable()
     end)
     ActionButtons.Watch(self, queueMarks) -- the controller interface's bars changing page
     self:On("PLAYER_REGEN_ENABLED", queueMarks) -- marks wanted in combat, on buttons without one yet
+    ns.Providers.Set("focusMarker", internal.focusMarker)
     queueMarks()
 end
 
 function module:OnDisable()
+    ns.Providers.Set("focusMarker", nil)
     marks.HideAll()
 end

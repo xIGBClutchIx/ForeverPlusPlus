@@ -1,5 +1,6 @@
 -- Focus and Mark: the dropdown picks the marker and turns the macro on or off. Both lines
--- check the current target so a failed focus never puts a marker on an old focus.
+-- check the current target so a failed focus never puts a marker on an old focus. Its key in Key
+-- Bindings does the same without the macro on a bar.
 local _, ns = ...
 
 local L = ns.L
@@ -20,6 +21,28 @@ local module = ns.modules.Macros:NewPart({
     section = L.MACROS_FOCUS, choices = choices, added = "2.0.0",
 }, { focusMark = "off" })
 
+local KEY_BUTTON = "ForeverPlusPlusFocusMarkButton"
+local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
+_G["BINDING_NAME_" .. BINDING] = L.MACROS_FOCUS
+local keyButton
+
+-- Out of combat only: the button is secure. It acts on one edge of the key (ActionButtonUseKeyDown).
+local function arm(text)
+    if not keyButton then
+        keyButton = CreateFrame("Button", KEY_BUTTON, UIParent, "SecureActionButtonTemplate")
+        keyButton:Hide() -- only the binding clicks it
+        keyButton:RegisterForClicks("AnyUp", "AnyDown")
+        keyButton:SetAttribute("type", "macro")
+    end
+    keyButton:SetAttribute("macrotext", text)
+end
+
+local function disarm()
+    if keyButton and not module.enabled then
+        keyButton:SetAttribute("macrotext", nil)
+    end
+end
+
 local function refresh()
     local body = bodies[module.db.focusMark]
     if not body then
@@ -27,6 +50,7 @@ local function refresh()
     end
     -- Forever's /tm keeps a matching marker in place with ! before the number.
     if internal.Ready() then
+        arm(body)
         internal.Write(name, body, icons)
         internal.Mark(name, nil)
     elseif InCombatLockdown() then
@@ -53,7 +77,16 @@ end
 
 function module:OnDisable()
     internal.Release(name)
+    ns.AfterCombat(disarm)
 end
+
+-- For the Minimap Button's Focus Marker submenu, while Smart Macros is on: each choice's value and
+-- text, the picked one, and picking one as the dropdown in Settings does.
+internal.focusMarker = {
+    choices = choices,
+    Picked = function() return module.db.focusMark end,
+    Pick = function(value) ns.PartControl(ns.modules.Macros, "focusMark").Set(value) end,
+}
 
 module.actions = {
     { name = name, button = L.MACROS_PICKUP_BUTTON, description = L.MACROS_FOCUS_PICKUP_DESC,

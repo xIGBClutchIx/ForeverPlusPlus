@@ -22,6 +22,9 @@ For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89**
   for Ice Lance, Incinerate, Mutilate and Spearing Strike. Judgement of Command shows the
   incapacitated alternative. These are scenarios, not assertions about the current enemy.
 
+**Damage Type Colors** (off by default) writes the numbers in the game's own combat log color for
+their school. Damage of two schools (Frostfire) stays white, as it does there.
+
 Estimates exclude unmodeled set bonuses, creature-specific damage, target debuffs, PvP rules,
 future resources, stacked or refreshed effects and damage transferred from other spells.
 For example, Wrack includes its own channel only. Equipment and aura changes are read on the next

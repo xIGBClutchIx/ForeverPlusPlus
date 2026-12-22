@@ -10,11 +10,17 @@ local GameTooltip, Enum, C_Item, C_UnitAuras = GameTooltip, Enum, C_Item, C_Unit
 local readable = ns.IsReadable
 local spells = ns.GameData.New("damageEstimates", ns.TableData.damageEstimates, { kind = "spell" })
 
-local module = ns.NewModule("DamageEstimates", L.DAMAGEESTIMATES_DESC, { enabled = false })
+local module = ns.NewModule("DamageEstimates", L.DAMAGEESTIMATES_DESC, {
+    enabled = false,
+    schoolColors = false, -- the numbers in their damage school's color
+})
 module.title = L.DAMAGEESTIMATES_TITLE
 module.group = "units"
 module.hasBaseFeature = true -- formulas work without the optional damage meter listener
 module.added = "2.0.0"
+module.options = {
+    { key = "schoolColors", name = L.DAMAGEESTIMATES_COLORS, description = L.DAMAGEESTIMATES_COLORS_DESC },
+}
 
 ---@secret-guard value accessible
 local function finite(value)
@@ -402,6 +408,13 @@ local function range(low, high)
     return low == high and first or first .. " - " .. ns.Text.Number(high)
 end
 
+-- The same, in the school's color with Damage Type Colors on. No rule mixes schools.
+local function colored(low, high, school)
+    local color = module.db.schoolColors and ns.Colors.SCHOOLS[school]
+    local text = range(low, high)
+    return color and ns.Colors.Text(color, text) or text
+end
+
 local function estimate(id, lines)
     local rule = spells:Get(id)
     if not rule then
@@ -420,12 +433,14 @@ local function estimate(id, lines)
         return module:Observed(id)
     end
     local proc
+    local school = rule.parts[1].school
     local low, high, bonus, selected = 0, 0, rule.bonus, false
     for _, p in ipairs(rule.parts) do
         local judge = p.model == "judge" or p.model == "command"
         if p.model == "overload" or p.model == "bleed" then
             if talent(p.extra) > 0 then
-                proc = range(component(id, p))
+                local a, b = component(id, p)
+                proc = colored(a, b, p.school)
             end
         elseif not judge or buff(p.extra) then
             assert(not judge or not selected)
@@ -440,14 +455,14 @@ local function estimate(id, lines)
     if not selected then
         return nil
     end
-    local value = range(low, high)
+    local value = colored(low, high, school)
     if proc then
         return value .. " + " .. proc .. " " .. L.DAMAGEESTIMATES_PROC
     elseif rule.tag == "limit" then
         return value .. " " .. L.DAMAGEESTIMATES_LIMIT
     elseif bonus then
         local factor = 1 + bonus / 100
-        return value .. "  (+" .. bonus .. "%) " .. range(low * factor, high * factor)
+        return value .. "  (+" .. bonus .. "%) " .. colored(low * factor, high * factor, school)
     elseif rule.tag == "proc" then
         return value .. " " .. L.DAMAGEESTIMATES_PROC
     elseif rule.tag == "total" then

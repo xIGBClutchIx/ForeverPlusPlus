@@ -434,5 +434,15 @@ eq(macro(), nil, "damage: secret macro slot")
 slot, shown = 4, secret
 eq(macro(), nil, "damage: secret macro spell")
 shown = 14251
+T.load("Lib/Colors", ns)
+ns.modules.DamageEstimates.db.schoolColors = true
+eq(macro(), "|cffffff0062 - 89|r", "damage: Physical in the combat log's yellow")
+ns.modules.DamageEstimates.db.schoolColors = nil
+for id, rule in pairs(ns.TableData.damageEstimates) do
+    for _, p in ipairs(rule.parts) do
+        eq(p.school, rule.parts[1].school, "damage: one school, so one color, for " .. id)
+        eq(p.school == 35 or ns.Colors.SCHOOLS[p.school] ~= nil, true, "damage: a school we know " .. id)
+    end
+end
 toggle()
 eq(macro(), nil, "damage: macro disabled")

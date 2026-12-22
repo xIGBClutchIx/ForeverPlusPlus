@@ -37,6 +37,7 @@ local module = ns.NewModule("MinimapButton", L.MINIMAPBUTTON_DESC, {
     menuCustomize = true, -- Customize... at the bottom of the quick toggles
     menuProfiles = true, -- the Profile submenu, once there is more than one profile
     menuWeights = false, -- the Stat Weights submenu, while Upgrade Arrows is on
+    menuFocus = false, -- the Focus Marker submenu, while Smart Macros is on
     -- Keys held with a click, while Error Catcher is on.
     errorsKey = "shift", -- shows the errors
     clearModifier = "ctrl", -- clears this session's errors
@@ -385,11 +386,11 @@ end
 
 -- A Stat Weights submenu to switch the tree Upgrade Arrows judges gear by, as its weights page's
 -- Tree dropdown does (its provider), while that part is on. `divided` is whether the Profile
--- submenu before it drew the divider already.
+-- submenu before it drew the divider already; true when it's drawn now.
 local function addWeights(root, divided)
     local upgrades = module.db.menuWeights and ns.Providers.Get("upgrades")
     if not (upgrades and upgrades.Trees) then
-        return
+        return divided
     end
     local trees, picked = upgrades.Trees(), upgrades.Tree()
     local name = ""
@@ -408,6 +409,31 @@ local function addWeights(root, divided)
         end, function(value)
             upgrades.SetTree(value)
         end, tree.value)
+    end
+    return true
+end
+
+-- A Focus Marker submenu to pick Focus and Mark's marker, or Off, as its dropdown in Settings does.
+-- `divided` as addWeights'.
+local function addFocus(root, divided)
+    local focus = module.db.menuFocus and ns.Providers.Get("focusMarker")
+    if not focus then
+        return
+    end
+    local name = ""
+    for _, choice in ipairs(focus.choices) do
+        if choice[1] == focus.Picked() then
+            name = choice[2]
+        end
+    end
+    if not divided then
+        root:CreateDivider()
+    end
+    local sub = root:CreateButton(format(L.MINIMAPBUTTON_FOCUS, name))
+    for _, choice in ipairs(focus.choices) do
+        sub:CreateRadio(choice[2], function(value)
+            return focus.Picked() == value
+        end, focus.Pick, choice[1])
     end
 end
 
@@ -457,7 +483,7 @@ local function quickMenuItems(_, root)
         end
     end
     addGameToggles(root)
-    addWeights(root, addProfiles(root))
+    addFocus(root, addWeights(root, addProfiles(root)))
     if not module.db.menuCustomize then
         return
     end
@@ -954,6 +980,16 @@ module.options = {
         needs = L.SETTINGS_NEEDS_MODULE:format(L.UPGRADEARROWS_TITLE),
         added = "2.0.0",
     },
+    {
+        key = "menuFocus",
+        name = L.MINIMAPBUTTON_MENU_FOCUS,
+        description = L.MINIMAPBUTTON_MENU_FOCUS_DESC,
+        available = function()
+            return ns.Providers.Get("focusMarker") ~= nil
+        end,
+        needs = L.SETTINGS_NEEDS_MODULE:format(L.SMARTMACROS_TITLE),
+        added = "2.0.0",
+    },
     Keys.Option("errorsKey", { name = L.MINIMAPBUTTON_ERRORS_KEY, description = L.MINIMAPBUTTON_ERRORS_KEY_DESC }),
     -- Changed: a click instead of a right-click, and Shift is a choice.
     Keys.Option("clearModifier", { name = L.MINIMAPBUTTON_CLEAR_KEY, description = L.MINIMAPBUTTON_CLEAR_KEY_DESC,
@@ -984,7 +1020,7 @@ local SECTIONS = {
     keysLeftClick = L.MINIMAPBUTTON_SECTION_BUTTON,
     menuSide = L.MINIMAPBUTTON_SECTION_TOGGLES, menuOrder = L.MINIMAPBUTTON_SECTION_TOGGLES,
     menuCustomize = L.MINIMAPBUTTON_SECTION_TOGGLES, menuProfiles = L.MINIMAPBUTTON_SECTION_TOGGLES,
-    menuWeights = L.MINIMAPBUTTON_SECTION_TOGGLES,
+    menuWeights = L.MINIMAPBUTTON_SECTION_TOGGLES, menuFocus = L.MINIMAPBUTTON_SECTION_TOGGLES,
     errorsKey = L.MINIMAPBUTTON_SECTION_ERRORS, clearModifier = L.MINIMAPBUTTON_SECTION_ERRORS,
     clearAllKey = L.MINIMAPBUTTON_SECTION_ERRORS,
 }

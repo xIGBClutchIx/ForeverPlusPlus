@@ -151,6 +151,9 @@ L.MINIMAPBUTTON_MENU_PROFILES_DESC = "当你有不止一个配置时，在快捷
 L.MINIMAPBUTTON_WEIGHTS = "属性权重：%s" -- the tree Upgrade Arrows judges gear by, or Auto
 L.MINIMAPBUTTON_MENU_WEIGHTS = "菜单中显示属性权重"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "在快捷开关中显示“属性权重”子菜单，用来切换“升级箭头”判断装备所用的天赋系。"
+L.MINIMAPBUTTON_FOCUS = "焦点标记：%s"
+L.MINIMAPBUTTON_MENU_FOCUS = "菜单中显示焦点标记"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "在快捷开关中显示“焦点标记”子菜单，用来选择“设为焦点并标记”使用的标记或将其关闭。"
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "打开设置"
 L.MINIMAPBUTTON_HINT_WELCOME = "关于Forever++"

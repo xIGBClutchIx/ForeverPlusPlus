@@ -161,6 +161,9 @@ L.MINIMAPBUTTON_WEIGHTS = "능력치 가중치: %s" -- the tree Upgrade Arrows j
 L.MINIMAPBUTTON_MENU_WEIGHTS = "메뉴에 능력치 가중치"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "빠른 전환에 '업그레이드 화살표'가 장비를 판단하는 특성 계열을 바꾸는 "
     .. "'능력치 가중치' 하위 메뉴를 표시합니다."
+L.MINIMAPBUTTON_FOCUS = "주시 대상 징표: %s"
+L.MINIMAPBUTTON_MENU_FOCUS = "메뉴에 주시 대상 징표"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "빠른 전환에 '주시 대상과 징표'가 쓰는 징표를 고르거나 끄는 '주시 대상 징표' 하위 메뉴를 표시합니다."
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "설정 열기"
 L.MINIMAPBUTTON_HINT_WELCOME = "Forever++ 정보"

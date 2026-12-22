@@ -177,6 +177,10 @@ L.MINIMAPBUTTON_WEIGHTS = "Stat Weights: %s" -- the tree Upgrade Arrows judges g
 L.MINIMAPBUTTON_MENU_WEIGHTS = "Stat Weights in Menu"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "Show the Stat Weights submenu in the quick toggles, for switching "
     .. "the talent tree Upgrade Arrows judges gear by."
+L.MINIMAPBUTTON_FOCUS = "Focus Marker: %s" -- the marker Focus and Mark uses, or Off
+L.MINIMAPBUTTON_MENU_FOCUS = "Focus Marker in Menu"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "Show the Focus Marker submenu in the quick toggles, for picking the marker "
+    .. "Focus and Mark uses or turning it off."
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "Open Settings"
 L.MINIMAPBUTTON_HINT_WELCOME = "About Forever++"

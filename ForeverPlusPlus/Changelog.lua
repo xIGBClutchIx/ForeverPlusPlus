@@ -47,13 +47,15 @@ ns.changelog = {
                     .. "health bar and moves your name above it." },
                 { L.SMARTMACROS_TITLE, "Focus and Mark, off by default, makes a macro that sets "
                     .. "your living target as your focus and marks it when permitted. Pick "
-                    .. "a marker, put the macro on an action bar and bind a key to that slot." },
+                    .. "a marker, then put the macro on an action bar, or bind Focus and Mark "
+                    .. "under Forever++ in Key Bindings." },
                 { L.DAMAGEESTIMATES_TITLE, "A new module, off by default, that adds a line for "
                     .. "estimated damage before mitigation to supported ability tooltips across "
                     .. "all nine classes. The original wording stays in place. Learn observed "
                     .. "damage is a separate checkbox, also off by default. It remembers recent "
                     .. "single hits from solo fights for up to 30 minutes. A change of gear, "
-                    .. "talents, level, group, or zone clears them." },
+                    .. "talents, level, group, or zone clears them. Damage Type Colors, off by "
+                    .. "default, colors the numbers by damage type." },
                 { L.AUTOCOMPANION_TITLE, "A new part of Small Helpers, off by default, that brings out a "
                     .. "companion pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "
@@ -335,6 +337,9 @@ ns.changelog = {
                 { L.MINIMAPBUTTON_TITLE, "Keep On Edge, off by default, keeps the button on the "
                     .. "minimap's border: dragging it slides it around the edge instead of putting "
                     .. "it anywhere." },
+                { L.MINIMAPBUTTON_TITLE, "Focus Marker in Menu, off by default, adds a Focus "
+                    .. "Marker submenu to the quick toggles for picking the marker Focus and Mark "
+                    .. "uses." },
                 { L.MINIMAPBUTTON_TITLE, "Stat Weights in Menu, off by default, adds a Stat Weights "
                     .. "submenu to the quick toggles for switching the talent tree Upgrade Arrows "
                     .. "judges gear by, such as a Druid's Feral Bear. Thanks to xh43k for the idea." },

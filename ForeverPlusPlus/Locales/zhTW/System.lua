@@ -152,6 +152,9 @@ L.MINIMAPBUTTON_MENU_PROFILES_DESC = "當你有一個以上的設定檔時，在
 L.MINIMAPBUTTON_WEIGHTS = "屬性權重：%s" -- the tree Upgrade Arrows judges gear by, or Auto
 L.MINIMAPBUTTON_MENU_WEIGHTS = "選單中顯示屬性權重"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "在快速切換中顯示「屬性權重」子選單，用來切換「升級箭頭」評估裝備所用的天賦樹。"
+L.MINIMAPBUTTON_FOCUS = "專注目標標記：%s"
+L.MINIMAPBUTTON_MENU_FOCUS = "選單中顯示專注目標標記"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "在快速切換中顯示「專注目標標記」子選單，用來選擇「設為專注目標並標記」使用的標記或將其關閉。"
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "開啟設定"
 L.MINIMAPBUTTON_HINT_WELCOME = "關於Forever++"

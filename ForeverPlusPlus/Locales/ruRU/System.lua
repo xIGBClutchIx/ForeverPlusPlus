@@ -168,6 +168,10 @@ L.MINIMAPBUTTON_WEIGHTS = "Веса характеристик: %s" -- the tree 
 L.MINIMAPBUTTON_MENU_WEIGHTS = "Веса характеристик в меню"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "Показывать в быстрых переключателях подменю «Веса характеристик» для смены "
     .. "ветки талантов, по которой модуль «Стрелки улучшений» оценивает снаряжение."
+L.MINIMAPBUTTON_FOCUS = "Метка фокуса: %s"
+L.MINIMAPBUTTON_MENU_FOCUS = "Метка фокуса в меню"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "Показывать в быстрых переключателях подменю «Метка фокуса», чтобы выбирать "
+    .. "метку для «Фокус и метка» или отключать её."
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "Открыть настройки"
 L.MINIMAPBUTTON_HINT_WELCOME = "О Forever++"

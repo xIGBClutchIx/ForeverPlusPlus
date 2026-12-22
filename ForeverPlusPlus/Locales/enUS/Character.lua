@@ -246,7 +246,9 @@ L.MACROS_ADOPT = "Replace the contents of general macro %s and let Forever++ kee
 L.MACROS_IN_COMBAT = "Macros can't be picked up in combat."
 L.MACROS_PICKUP_BUTTON = "Pick Up"
 L.MACROS_FOCUS = "Focus and Mark"
-L.MACROS_FOCUS_DESC = "Choose a marker to make a macro that sets your living target as your focus and marks it if you have permission."
+L.MACROS_FOCUS_DESC = "Choose a marker to make a macro that sets your living target as your focus "
+    .. "and marks it if you have permission. To use it without an action bar, bind "
+    .. "Focus and Mark under Forever++ in Key Bindings."
 L.MACROS_FOCUS_PICKUP_DESC = "Place the macro on an action bar, then bind a key to that slot in Key Bindings."
 L.MACROS_SMARTBUFF = "Smart Buff"
 -- The macro's name, at most 16 letters. The same in every language: the module finds its macro

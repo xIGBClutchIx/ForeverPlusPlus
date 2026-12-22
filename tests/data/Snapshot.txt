@@ -347,6 +347,7 @@ option CurrencyBar.session | checkbox true
 option CurrencyBar.smooth | dropdown "global" of global,on,off
 option CurrencyBar.tooltip | checkbox true
 option CurrencyBar.vertical | checkbox false
+option DamageEstimates.schoolColors | checkbox false
 option EditMode.byProfile | checkbox false | part sharedLayout
 option EditMode.opacity | slider 40 in 0..100 step 5 | part dimBoxes
 option EditMode.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part framerate
@@ -724,6 +725,7 @@ option MinimapButton.clearModifier | dropdown "ctrl" of shift,ctrl,alt,none
 option MinimapButton.errorsKey | dropdown "shift" of shift,ctrl,alt,none
 option MinimapButton.keysLeftClick | checkbox true
 option MinimapButton.menuCustomize | checkbox true
+option MinimapButton.menuFocus | checkbox false
 option MinimapButton.menuOrder | dropdown "groups" of groups,category,title
 option MinimapButton.menuProfiles | checkbox true
 option MinimapButton.menuSide | dropdown "auto" of auto,left,right
