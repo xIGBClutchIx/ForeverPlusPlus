@@ -89,6 +89,28 @@ end
 local states = {} -- macro name -> "none" or "stale" while its buttons are marked
 local saidFailed = false
 
+-- Releases up to 1.10.0 kept no record of the macros they wrote, so without one, a macro that
+-- reads exactly as they wrote it is taken over and goes on updating. Any other text is the
+-- player's, and a macro we have a record of never comes here, so an edit made since stays.
+local shipped = {} -- macro name -> fn(body): whether an old release wrote that text
+
+---Says how to tell the text releases up to 1.10.0 wrote in macro `name`.
+---@param name string
+---@param fn fun(body: string): boolean
+function internal.Shipped(name, fn)
+    shipped[name] = fn
+end
+
+local function adoptShipped(name, index)
+    local managed = module.db.managed
+    if index and index > 0 and managed[name] == nil and shipped[name] then
+        local body = GetMacroBody(index)
+        if type(body) == "string" and shipped[name](body) then
+            managed[name] = body
+        end
+    end
+end
+
 local function setIcon(texture, atlas, file)
     if Frames.HasAtlas(atlas) then
         texture:SetAtlas(atlas)
@@ -150,6 +172,7 @@ function internal.Write(name, body, icons)
     end
     local index = lookup(name)
     local managed = module.db.managed
+    adoptShipped(name, index)
     if not index or (index > 0 and not internal.Managed(name)) then
         if not warned[name] then
             warned[name] = true
@@ -227,7 +250,7 @@ function internal.Mark(name, state)
     end
 end
 
--- Pick Up is also the explicit way to adopt a pre-upgrade or edited general macro.
+-- Pick Up is also the explicit way to adopt an edited general macro.
 -- The confirmation never applies to a different body, profile or character macro.
 function internal.Pickup(name, make)
     if InCombatLockdown() then
@@ -240,6 +263,7 @@ function internal.Pickup(name, make)
     end
     inWorld = true
     local index = lookup(name, true)
+    adoptShipped(name, index)
     local function refresh()
         saidFailed = false
         make()

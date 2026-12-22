@@ -66,3 +66,52 @@ list[1], list[121] = nil, "character only"
 a.Pickup(name, make)
 eq(list[1], nil, "a character-only collision cannot create a general macro")
 eq(list[121], "character only", "character body unchanged")
+
+-- What 1.0.0 to 1.10.0 wrote has no record: it's taken over as it is, and nothing else is.
+local CLICK = "\n/click ForeverPlusPlusSmartBuffButton"
+local ours = {
+    "#showtooltip" .. CLICK,
+    "#showtooltip Arcane Intellect" .. CLICK,
+    "#showtooltip" .. CLICK .. "\n/cast [@player] Arcane Intellect(Rank 5)",
+    "#showtooltip" .. CLICK .. "\n/cast [@raid12] Mark of the Wild(Rank 3)",
+    "#showtooltip" .. CLICK .. "\n/cast [@target,help,nodead] Blessing of Kings",
+    "#showtooltip" .. CLICK .. "\n/cast [@target,help,nodead] Thorns(Rank 2); [@party2] Thorns(Rank 6)",
+}
+local edited = {
+    "", "#showtooltip", "/cast [@player] Thorns", ours[3] .. "\n/say Buffed!", "/startattack\n" .. ours[3],
+    ours[3] .. "; [@focus] Thorns", "#showtooltip" .. CLICK .. "\n/cast [@focus] Thorns",
+    "#showtooltip" .. CLICK .. "\n/cast [@target,help,nodead] Thorns; [@mouseover] Thorns",
+    "#showtooltip" .. CLICK .. "\n/cast [mod:shift,@player] Thorns", ours[3] .. "\n",
+}
+local function try(macro, body)
+    name, list[1], list[121], m.db.managed = macro, nil, nil, {}
+    a.Want(name)
+    a.Pickup(name, function() a.Write(name, "made") end) -- reads the list of names again
+    list[1], m.db.managed = body, {}
+    return a.Write(name, "new") and list[1] == "new"
+end
+for i, body in ipairs(ours) do
+    eq(try("Buff - F++", body), true, "Smart Buff's old macro " .. i .. " goes on updating")
+end
+for i, body in ipairs(edited) do
+    eq(try("Buff - F++", body), false, "an edited one doesn't " .. i)
+    eq(list[1], body, "and keeps its text " .. i)
+end
+list[1] = ours[3]
+m.db.managed = { ["Buff - F++"] = "written since" }
+a.Want("Buff - F++")
+eq(a.Write("Buff - F++", "new"), false, "one with a record is never taken over by its shape")
+
+local use = "#showtooltip\n/use "
+for i, body in ipairs({ "#showtooltip", use .. "[combat] item:1; item:2", use .. "[combat] item:1",
+    use .. "[nocombat] item:2", use .. "[combat] item:1; item:2\n/use [combat] item:3",
+    use .. "[combat] item:1\n/use [combat] item:3" }) do
+    eq(try("Health - F++", body), true, "Health's old macro " .. i .. " goes on updating")
+    eq(try("Mana - F++", body), true, "and Mana's " .. i)
+end
+for i, body in ipairs({ "", use .. "Healing Potion", use .. "[combat] item:1\n/say Ouch",
+    use .. "item:1", use .. "[combat] item:1; item:2; item:3", use .. "[mod:shift] item:1",
+    use .. "[nocombat] item:2\n/use [combat] item:3", "/stopcasting\n" .. use .. "[combat] item:1" }) do
+    eq(try("Health - F++", body), false, "an edited Health macro doesn't " .. i)
+    eq(list[1], body, "and keeps its text too " .. i)
+end

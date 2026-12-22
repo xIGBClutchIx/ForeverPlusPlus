@@ -185,6 +185,25 @@ local function body(first, second, rest, sequence)
     return concat(lines, "\n")
 end
 
+-- What 1.10.0 wrote: #showtooltip, then its /use lines, each with items by ID and nothing else.
+local function shipped(text)
+    local lines = text:match("^#showtooltip(.*)$")
+    if not lines then
+        return false
+    end
+    lines = lines:gsub("^\n/use %[combat%] item:%d+; item:%d+", "", 1)
+    if lines:find("^\n/use %[nocombat%] item:%d+") then
+        lines = lines:gsub("^\n/use %[nocombat%] item:%d+", "", 1)
+    else
+        lines = lines:gsub("^\n/use %[combat%] item:%d+", "", 1)
+        lines = lines:gsub("^\n/use %[combat%] item:%d+", "", 1)
+    end
+    return lines == ""
+end
+for _, macro in ipairs(MACROS) do
+    internal.Shipped(macro.name, shipped)
+end
+
 local function refresh()
     if not module.enabled or not internal.Ready() then
         return

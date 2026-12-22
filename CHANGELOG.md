@@ -115,7 +115,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
-- **Smart Macros**: Turning off a macro stops updates and leaves it on your bars. Pick Up asks before replacing older or edited macros. Duplicate names must be resolved first.
+- **Smart Macros**: Turning off a macro stops updates and leaves it on your bars. Macros Forever++ made before this version go on updating. Pick Up asks before replacing one you edited. Duplicate names must be resolved first.
 - Forever's new raids, Hyjal Summit and The Barrow Deeps, are in Forever++'s list of dungeons and raids, as level 60 raids.
 - A box that shows text for you to copy, such as a chat line, a profile to share, or debug info, closes by itself once you press Ctrl+C. Thanks to xh43k for the idea.
 - **Smart Macros**: Smart Buff leaves out a buff that costs rage, such as Battle Shout, out of combat, where you have no rage to cast it. When it's missing as a fight begins, the macro casts it in combat, and the Reminder Button shows it there, dimmed until you have the rage for it. Thanks to the tester who asked.

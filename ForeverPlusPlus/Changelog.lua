@@ -563,9 +563,9 @@ ns.changelog = {
                     .. "do. Thanks to the CurseForge tester who asked for it." },
             } },
             { L.CHANGELOG_CHANGED, {
-                { L.SMARTMACROS_TITLE, "Turning off a macro stops updates and leaves it on your bars. Pick Up asks "
-                    .. "before replacing older or edited macros. Duplicate names must be resolved "
-                    .. "first." },
+                { L.SMARTMACROS_TITLE, "Turning off a macro stops updates and leaves it on your bars. Macros "
+                    .. "Forever++ made before this version go on updating. Pick Up asks before "
+                    .. "replacing one you edited. Duplicate names must be resolved first." },
                 "Forever's new raids, Hyjal Summit and The Barrow Deeps, are in Forever++'s list of "
                     .. "dungeons and raids, as level 60 raids.",
                 "A box that shows text for you to copy, such as a chat line, a profile to share, or "

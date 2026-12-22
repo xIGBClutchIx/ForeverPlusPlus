@@ -336,6 +336,27 @@ module:AddOptions({
 
 local NAME = L.MACROS_SMARTBUFF_MACRO -- the macro's name, at most 16 letters
 local BUTTON_NAME = "ForeverPlusPlusSmartBuffButton" -- a global name, since /click needs one
+
+-- What 1.0.0 to 1.10.0 wrote: a click on our button, then at most one /cast on the target, you, or
+-- a group member (their body function).
+do
+    local CLICK = "\n/click " .. BUTTON_NAME
+    local CAST = "[^%[%];\n]+"
+    internal.Shipped(NAME, function(text)
+        if text:match("^#showtooltip" .. CLICK .. "$") or text:match("^#showtooltip " .. CAST .. CLICK .. "$") then
+            return true
+        end
+        local cast = text:match("^#showtooltip" .. CLICK .. "\n/cast ([^\n]+)$")
+        if not cast then
+            return false
+        end
+        local rest = cast:match("^%[@target,help,nodead%] " .. CAST .. "$") and ""
+            or cast:match("^%[@target,help,nodead%] " .. CAST .. "; (.+)$") or cast
+        local unit = rest:match("^%[@(%a+%d*)%] " .. CAST .. "$")
+        return rest == "" or unit == "player" or unit ~= nil and unit:match("^party%d$") ~= nil
+            or unit ~= nil and unit:match("^raid%d%d?$") ~= nil
+    end)
+end
 local DELAY = 0.1 -- seconds to wait for a burst of changes to settle
 local GROUP_DELAY = 0.5 -- the same for the group's auras, which a raid changes often
 local RANGE_RECHECK = 2 -- seconds between looks at who in the group is in range, out of combat
