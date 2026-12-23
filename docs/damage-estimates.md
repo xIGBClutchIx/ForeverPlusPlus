@@ -31,19 +31,25 @@ For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89**
 - **Replace the Game's Numbers**: `62 - 89 damage`, `90 - 120 damage`. A weapon's second percentage
   (Hemorrhage with a dagger) goes too, since the estimate already goes by the weapon equipped.
 
-The estimate stays white, or its damage type's color, in the game's gold text. The place is found by
-the numbers: the reviewed percentage must be there exactly once, and the next number must be the
-rank's flat damage. Replacing also needs the client's whole phrase, since a number swapped alone
-would leave "90 - 120 weapon damage plus 15". Each language file lists those phrases and ours for
-them (`L.DAMAGEESTIMATES_PHRASES`), so in a language we don't ship nothing is replaced. When any of it
-isn't as expected, or another addon changed the line first, the estimate keeps its own line.
+The estimate stays white, or its damage type's color, in the game's gold text. The place is found in
+the line as the tooltip shows it, past any color codes. The reviewed percentage must be there exactly
+once, and the client's whole phrase around it, since a number swapped alone would leave "90 - 120
+weapon damage plus 15". Each language file lists those phrases and ours for them
+(`L.DAMAGEESTIMATES_PHRASES`). The flat damage can be any number or range: the tables say what it
+starts from, not what the client makes of it with talents, level, or spell damage (Holy Strike's has a
+spread and a coefficient). In a language we don't ship nothing is replaced, and After needs the flat
+damage to be the rank's base. When any of it isn't as expected, or another addon changed the words
+first, the estimate keeps its own line.
+
+A mage, priest, or warlock has none of these attacks, so the option is greyed out for them.
 
 Every other estimate keeps its own line in all three. A total, proc, or conditional bonus needs its
 label, and "weapon damage plus 15" has no percentage to go by. A spell's text already has a damage
 number (`$s1`). Nothing we have shows whether the client has put spell damage into it, so whether
 ours is the better number isn't known, and it stays.
 
-Checked offline against build 71619's descriptions with their base values put in: all 60 ranks match
+Checked offline against build 71619's descriptions with their base values put in, with another flat
+number, and with a range, each with the combo point text's plural escape (`|4point:points;`): all 60 ranks match
 and read as whole sentences in enUS, deDE, koKR, and zhTW. The game's own mistakes in ruRU (Claw's
 numbers in each other's places) and zhCN (Ravage without its percent sign) already kept those ranks
 from having any estimate.

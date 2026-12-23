@@ -444,6 +444,7 @@ local shownText
 local font = { GetText = function() return shownText end, SetText = function(_, text) shownText = text end }
 _G.TestTipTextLeft2 = font
 function tip:GetName() return "TestTip" end
+function tip:NumLines() return 2 end
 local function described(id, text, changed)
     clear(tip)
     lines, shownText = {}, changed or text
@@ -469,7 +470,9 @@ db.place = "after"
 within(14251, riposte, "Deals 150% (|cffffffff62 - 89|r) weapon damage.", "a percentage alone")
 within(14251, "150\194\160% Waffenschaden", "150\194\160% (|cffffffff62 - 89|r) Waffenschaden", "a no-break space")
 apart(14251, "Deals 150% weapon damage, or 150% more.", "the percentage twice")
-apart(14251, "Deals |cffffffff150%|r weapon damage.", "colors in the text")
+within(14251, "Deals |cffffffff150%|r weapon damage.", "Deals |cffffffff150%|r (|cffffffff62 - 89|r) weapon damage.",
+    "colors in the text")
+apart(14251, "Deals 150% weapon damage. |Hspell:1|h[More]|h", "a link in the text")
 apart(14251, riposte, "another addon's text", "Deals lots.")
 known = false
 eq(select(2, described(14251, riposte)), 0, "damage: nothing for a spell not learned")
@@ -479,9 +482,15 @@ local stab = "Causing 150%% weapon damage plus %s to the target. Awards 1 combo 
 local function with(n) return stab:format(n) end
 eq(described(53, with(base)):match("plus " .. base .. " %(|cffffffff%d+ %- %d+|r%) to the") ~= nil, true,
     "damage: after the flat damage")
-apart(53, with(base + 3), "a flat damage we don't expect")
+-- Combo point text has a plural escape, and talents or spell damage can change the flat number.
+local combo = "Causing 150% weapon damage plus 99 to the target.  Awards 1 combo |4point:points;."
+eq(described(53, combo):match("plus 99 %(|cffffffff%d+ %- %d+|r%) to the target%.  Awards 1 combo |4point:points;%.$")
+    ~= nil, true, "damage: a plural escape, and a flat damage of any size")
+eq(described(53, with("9 to 12")):match("plus 9 to 12 %(|c") ~= nil, true, "damage: a flat range")
+apart(53, "Verursacht 150% Schaden und nochmal " .. base + 3 .. ".", "unknown words and an unexpected flat damage")
+eq(described(53, "Inflige 150% des degats, plus " .. base .. "."):match("plus " .. base .. " %(|c") ~= nil, true,
+    "damage: unknown words with the flat damage we expect")
 apart(53, with(base .. "%"), "a percentage where the flat damage would be")
-apart(53, with(base .. ".5"), "a decimal where the flat damage would be")
 db.schoolColors = true
 within(14251, riposte, "Deals 150% (|cffffff0062 - 89|r) weapon damage.", "in its damage type's color")
 db.schoolColors = nil
@@ -493,7 +502,13 @@ within(14278, "Deals 125% (180% if a Dagger is equipped in your Main Hand) weapo
     "Deals |cffffffff68 - 100|r damage, and more.", "replacing both weapons' percentages")
 apart(14251, "Deals 150% of a weapon's damage.", "words we don't know")
 apart(53, "Causing 150% weapon damage, then " .. base .. " more.", "a flat damage apart from the percentage")
-apart(53, with(base + 3), "replacing, with a flat damage we don't expect")
+within(14251, "Deals |cffffffff150%|r weapon damage.", "Deals |cffffffff62 - 89|r damage.", "a color around the number")
+within(14251, "|cffff0000Deals 150% weapon damage.|r", "|cffff0000Deals |cffffffff62 - 89|r damage.|r", "a color around it all")
+apart(14251, "|cffff0000Deals 150%|r weapon damage.", "a color that ends inside the phrase")
+eq(described(53, combo):match("^Causing |cffffffff%d+ %- %d+|r damage to the target%.  Awards 1 combo |4point:points;%.$")
+    ~= nil, true, "damage: replacing before a plural escape")
+eq(described(53, with("9 to 12")):match("^Causing |cffffffff%d+ %- %d+|r damage to the target") ~= nil, true,
+    "damage: replacing a flat range")
 db.place = nil
 for id, rule in pairs(ns.TableData.damageEstimates) do
     for _, p in ipairs(rule.parts) do

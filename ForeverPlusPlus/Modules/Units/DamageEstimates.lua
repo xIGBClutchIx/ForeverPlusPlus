@@ -17,6 +17,15 @@ local module = ns.NewModule("DamageEstimates", L.DAMAGEESTIMATES_DESC, {
     place = "line",
     schoolColors = false, -- the numbers in their damage school's color
 })
+-- The classes with no attack the game describes by a percentage of weapon damage or attack power, so
+-- Estimate Placement could never do anything for them.
+local SPELLS_ONLY = { MAGE = true, PRIEST = true, WARLOCK = true }
+
+local function hasWeaponAttacks()
+    local _, class = UnitClass("player")
+    return not SPELLS_ONLY[class]
+end
+
 module.title = L.DAMAGEESTIMATES_TITLE
 module.group = "units"
 module.hasBaseFeature = true -- formulas work without the optional damage meter listener
@@ -26,6 +35,8 @@ module.options = {
         key = "place",
         name = L.DAMAGEESTIMATES_PLACE,
         description = L.DAMAGEESTIMATES_PLACE_DESC,
+        available = hasWeaponAttacks,
+        needs = L.SETTINGS_NEEDS_CLASS,
         choices = {
             { "line", L.DAMAGEESTIMATES_PLACE_LINE },
             { "after", L.DAMAGEESTIMATES_PLACE_AFTER },
@@ -432,90 +443,151 @@ end
 -- The attacks whose damage the game's text gives as a percentage, "150% weapon damage plus 15".
 local INLINE = { norm = true, main = true, ranged = true, form = true, off = true, holynorm = true, ap = true }
 
--- Where the percentage `wanted` ends in `text`, when it's there exactly once.
-local function percentEnd(text, wanted)
-    local found
-    local from = 1
-    while true do
-        local _, last, shown = text:find("(%d[%d.,]*)", from)
-        if not last then
-            return found
+-- What `text` shows, without its escape codes, and where each byte of that starts and ends in
+-- `text`. The odd spaces and the wide percent sign some languages use come out plain. A plural
+-- escape ("|4point:points;") stays as it is, since it's never in the words we look for. Nil for
+-- text with a link or an icon in it.
+local WIDE = { ["\194\160"] = " ", ["\226\128\175"] = " ", ["\239\188\133"] = "%" }
+local function visible(text)
+    if text:find("|[HTA]") then
+        return nil
+    end
+    local bytes, starts, ends = {}, {}, {}
+    local i = 1
+    while i <= #text do
+        local code = text:match("^|[cC]%x%x%x%x%x%x%x%x", i) or text:match("^|cn[^:|]*:", i) or text:match("^|[rR]", i)
+        if code then
+            i = i + #code
+        else
+            local wide = text:sub(i, i + 1)
+            if not WIDE[wide] then
+                wide = text:sub(i, i + 2)
+            end
+            local size = WIDE[wide] and #wide or 1
+            local n = #bytes + 1
+            bytes[n], starts[n], ends[n] = WIDE[wide] or text:sub(i, i), i, i + size - 1
+            i = i + size
         end
-        from = last + 1
-        -- Up to one space (plain, no-break, or narrow), then a percent sign (or its wide form).
-        local rest = text:sub(from, from + 6)
-        local space = rest:match("^ ") or rest:match("^\194\160") or rest:match("^\226\128\175") or ""
-        local sign = rest:match("^%%", #space + 1) or rest:match("^\239\188\133", #space + 1)
-        if sign and tonumber(shown) == wanted then
+    end
+    return table.concat(bytes), starts, ends
+end
+
+-- Where the percentage `wanted` ends in `plain`, when it's there exactly once.
+local function percentEnd(plain, wanted)
+    local found
+    for shown, last in plain:gmatch("(%d[%d.,]*) ?%%()") do
+        if tonumber(shown) == wanted then
             if found then
                 return nil
             end
-            found = last + #space + #sign
+            found = last - 1
         end
     end
+    return found
 end
 
--- `text` with `value` in place of the words that give the damage, "150% weapon damage plus 15".
--- Only the whole phrase can go: with just the number swapped, "90 - 120 weapon damage plus 15" would
--- be wrong. So the language file lists each way the client words it, "what it says => what we say".
--- {p} is the percentage, {d} the one with a dagger, {f} the flat damage, and {v} the estimate.
--- Nil when none of them is there exactly once, as in a language we have no phrases for.
-local function replace(p, check, text, flat, value)
-    local with = { p = check .. "%", d = p.dagger and p.dagger .. "%", f = flat }
+-- The flat damage as a phrase can show it: one number, or a range in any language's words ("14 to
+-- 18"). Which number isn't checked: the client may work talents, level, or spell damage into it.
+local NUMBERS = { "%d[%d.,]*[^%d%%]?[^%d%%]?[^%d%%]?[^%d%%]?[^%d%%]?[^%d%%]?%d[%d.,]*%d", "%d[%d.,]*%d", "%d" }
+
+-- Where `plain` has the words that give the damage, "150% weapon damage plus 15", where the flat
+-- damage in them ends, and what we say instead. The language file lists each way the client words
+-- it, "what it says => what we say": {p} is the percentage, {d} the one with a dagger, {f} the flat
+-- damage, and {v} the estimate. Nil when none of them is there exactly once, as in a language we
+-- have no phrases for.
+local function findPhrase(p, check, plain)
     for from, to in L.DAMAGEESTIMATES_PHRASES:gmatch("([^\n]+) => ([^\n]+)") do
         -- A phrase without the flat or dagger number the attack has is another attack's.
-        if (from:find("{f}", 1, true) ~= nil) == (flat ~= nil)
+        if (from:find("{f}", 1, true) ~= nil) == (p.base ~= nil)
             and (from:find("{d}", 1, true) ~= nil) == (p.dagger ~= nil) then
-            local phrase = from:gsub("{(%a)}", with)
-            local first, last = text:find(phrase, 1, true)
-            if first and not text:find("^%d", last + 1) and not text:sub(1, first - 1):find("[%d.,]$")
-                and not text:find(phrase, last + 1, true) then
-                return text:sub(1, first - 1) .. to:gsub("{v}", function() return value end) .. text:sub(last + 1)
+            for i = 1, p.base and #NUMBERS or 1 do
+                local with = {
+                    p = "%f[%d.,]" .. check .. " ?%%",
+                    d = p.dagger and "%f[%d.,]" .. p.dagger .. " ?%%",
+                    f = "%f[%d.,]" .. NUMBERS[i] .. "()",
+                }
+                local pattern = from:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0"):gsub("{(%a)}", with)
+                local first, last, flat = plain:find(pattern)
+                if first and not plain:find("^[.,]?%d", last + 1) and not plain:find("^ ?%%", last + 1)
+                    and not plain:find(pattern, last + 1) then
+                    return first, last, p.base and flat - 1 or nil, to
+                end
             end
         end
     end
 end
 
--- The game's description with the estimate in it: after the last number it's worked out from (the
--- percentage, or the flat damage added to it), or in place of those words. The place is found by
--- the numbers alone, so it's the same in every language. Nil when any of it isn't as expected, and
--- the estimate gets its own line.
-local function describe(rule, text, value)
-    local p = rule.parts[1]
-    if not rule.check or rule.tag or rule.bonus or rule.parts[2] or not INLINE[p.model] or text:find("|", 1, true) then
+-- `text` with `new` in place of its bytes `from` to `to`. A color that starts or ends inside them
+-- goes with them, when its other half is right beside. Nil when it isn't, rather than leave one open.
+local function splice(text, from, to, new)
+    local before, cut, after = text:sub(1, from - 1), text:sub(from, to), text:sub(to + 1)
+    local _, opened = cut:gsub("|[cC][%xn]", "")
+    local _, closed = cut:gsub("|[rR]", "")
+    if closed == opened + 1 then
+        local code = before:match("|[cC]%x%x%x%x%x%x%x%x$") or before:match("|cn[^:|]*:$")
+        if not code then
+            return nil
+        end
+        before = before:sub(1, -#code - 1)
+    elseif opened == closed + 1 then
+        local code = after:match("^|[rR]")
+        if not code then
+            return nil
+        end
+        after = after:sub(#code + 1)
+    elseif opened ~= closed then
         return nil
     end
-    local percent = p.dagger and gear(16, p) == 15 and p.dagger or rule.check
-    local at, added = percentEnd(text, percent), nil
-    if at and p.base then
-        local _, last, shown = text:find("(%d+)", at + 1)
-        -- A decimal, a thousand, or another percentage isn't the flat damage.
-        if not last or text:find("^[.,]%d", last + 1) or text:find("^ ?%%", last + 1) then
-            return nil
-        end
-        local level = number(UnitLevel("player"))
-        local flat = p.base + max(0, min(p.cap or level, level) - (p.start or 0)) * (p.gain or 0)
-        local n = tonumber(shown)
-        -- Ambush's text has its flat damage with the percentage already on it.
-        if math.abs(n - flat) >= 1 and math.abs(n - flat * percent / 100) >= 1 then
-            return nil
-        end
-        at, added = last, shown
+    return before .. new .. after
+end
+
+-- Whether Estimate Placement can do anything for `rule`.
+local function canPlace(rule)
+    local p = rule.parts[1]
+    return rule.check and not (rule.tag or rule.bonus or rule.parts[2]) and INLINE[p.model] or false
+end
+
+-- The game's description with the estimate in it: after the last number it's worked out from (the
+-- percentage, or the flat damage added to it), or in place of the whole phrase, since with just the
+-- number swapped "90 - 120 weapon damage plus 15" would be wrong. In a language we have no phrases
+-- for it can still go after the numbers, when the flat damage is the one we expect. Nil when any of
+-- it isn't as expected, and the estimate gets its own line.
+local function describe(rule, text, value)
+    local plain, starts, ends = visible(text)
+    if not plain then
+        return nil
     end
+    local p = rule.parts[1]
+    local at = percentEnd(plain, p.dagger and gear(16, p) == 15 and p.dagger or rule.check)
     if not at then
         return nil
     end
     if not value:find("|c", 1, true) then
         value = "|cffffffff" .. value .. "|r"
     end
+    local first, last, flat, to = findPhrase(p, rule.check, plain)
     if module.db.place == "replace" then
-        return replace(p, rule.check, text, added, value)
+        return first and splice(text, starts[first], ends[last], (to:gsub("{v}", function() return value end)))
     end
-    return text:sub(1, at) .. " (" .. value .. ")" .. text:sub(at + 1)
+    if first then
+        at = flat or at
+    elseif p.base then
+        local _, stop, shown = plain:find("(%d+)", at + 1)
+        -- A decimal, a thousand, or another percentage isn't the flat damage.
+        if not stop or plain:find("^[.,]%d", stop + 1) or plain:find("^ ?%%", stop + 1)
+            or math.abs(tonumber(shown) - p.base) >= 1 then
+            return nil
+        end
+        at = stop
+    end
+    local after = ends[at]
+    local close = text:match("^|[rR]", after + 1) -- after a color that ends with the number
+    after = after + (close and #close or 0)
+    return text:sub(1, after) .. " (" .. value .. ")" .. text:sub(after + 1)
 end
 
 -- The value for the estimate's own line, then, when it can go in the description instead, the data
--- of that line and its new text.
+-- of that line and its rule.
 local function estimate(id, lines)
     local rule = spells:Get(id)
     if not rule then
@@ -577,9 +649,8 @@ local function estimate(id, lines)
     elseif rule.tag == "first" then
         return value .. " " .. L.DAMAGEESTIMATES_FIRST
     end
-    local text = module.db.place ~= "line" and line and describe(rule, line.leftText, value)
-    if text then
-        return value, line, text
+    if module.db.place ~= "line" and line and canPlace(rule) then
+        return value, line, rule
     end
     return value
 end
@@ -621,17 +692,28 @@ local function forTooltip(tooltip, data, macro)
     end
 end
 
--- Puts `text` in place of the tooltip's line for `line`. False when that line isn't there or no
--- longer says what the game wrote, as when another addon changed it first.
-local function rewrite(tooltip, line, text)
-    local index = line.lineIndex -- its place in the tooltip, from Blizzard's TooltipDataHandler
-    local shown = ns.IsNumber(index) and ns.Text.LeftLine(tooltip, index)
-    local now = shown and shown:GetText()
-    if not (shown and ns.IsText(now) and now == line.leftText) then
-        return false
+-- What a line says, whatever its colors and spaces.
+local function words(text)
+    return (ns.Text.Plain(text):gsub("%s+", ""))
+end
+
+-- Puts the estimate in the tooltip's line for `line`. False when no line says what the game gave us,
+-- as when another addon changed it first, or the estimate has no certain place in it. It works on
+-- the text as shown, so a color another addon gave it stays.
+local function rewrite(tooltip, line, rule, value)
+    local wanted = words(line.leftText)
+    for i = 2, tooltip:NumLines() do
+        local left = ns.Text.LeftLine(tooltip, i)
+        local now = left and left:GetText()
+        if ns.IsText(now, true) and words(now) == wanted then
+            local text = describe(rule, now, value)
+            if text then
+                left:SetText(text) -- the tooltip sizes itself after its post-calls
+            end
+            return text ~= nil
+        end
     end
-    shown:SetText(text) -- the tooltip sizes itself after its post-calls
-    return true
+    return false
 end
 
 local function append(tooltip, data, macro)
@@ -644,11 +726,14 @@ local function append(tooltip, data, macro)
         return
     end
     -- Restricted stat and aura APIs can refuse the read altogether.
-    local ok, value, line, text = pcall(forTooltip, tooltip, data, macro)
+    local ok, value, line, rule = pcall(forTooltip, tooltip, data, macro)
     if ok and value then
-        if line and rewrite(tooltip, line, text) then
-            added = true
-            return
+        if line then
+            local done, placed = pcall(rewrite, tooltip, line, rule, value)
+            if done and placed then
+                added = true
+                return
+            end
         end
         local label
         if type(value) == "table" then label, value = value.label, value.value end
