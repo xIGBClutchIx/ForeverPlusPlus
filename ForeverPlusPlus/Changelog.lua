@@ -590,6 +590,8 @@ ns.changelog = {
                     .. "bank too. Each follows its Bank checkbox, Already Known its Bags." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.ITEMTOOLTIPS_TITLE, "The auction price is always right under the sell price. Disenchant and "
+                    .. "Repair Cost come after both, not between them." },
                 { L.SMARTMACROS_TITLE, "Turning off a macro stops updates and leaves it on your bars. Macros "
                     .. "Forever++ made before this version go on updating. Pick Up asks before "
                     .. "replacing one you edited. Duplicate names must be resolved first." },
