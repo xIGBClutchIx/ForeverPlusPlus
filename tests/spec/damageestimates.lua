@@ -438,6 +438,53 @@ T.load("Lib/Colors", ns)
 ns.modules.DamageEstimates.db.schoolColors = true
 eq(macro(), "|cffffff0062 - 89|r", "damage: Physical in the combat log's yellow")
 ns.modules.DamageEstimates.db.schoolColors = nil
+
+-- In the Description: the estimate after the numbers it comes from, or its own line when unsure.
+local shownText
+local font = { GetText = function() return shownText end, SetText = function(_, text) shownText = text end }
+_G.TestTipTextLeft2 = font
+function tip:GetName() return "TestTip" end
+local function described(id, text, changed)
+    clear(tip)
+    lines, shownText = {}, changed or text
+    primary = { id = id, lines = { { leftText = "Ability", lineIndex = 1 }, { leftText = text, lineIndex = 2 } } }
+    post(tip, primary)
+    post(tip, primary)
+    return shownText, #lines
+end
+local db = ns.modules.DamageEstimates.db
+local function within(id, text, wanted, why)
+    local now, rows = described(id, text)
+    eq(now, wanted, "damage: in the description, " .. why)
+    eq(rows, 0, "damage: no line of its own, " .. why)
+end
+local function apart(id, text, why, changed)
+    local now, rows = described(id, text, changed)
+    eq(now, changed or text, "damage: description left alone, " .. why)
+    eq(rows, 1, "damage: its own line, " .. why)
+end
+rank = 1
+apart(14251, riposte, "the option off")
+db.inline = true
+within(14251, riposte, "Deals 150% (|cffffffff62 - 89|r) weapon damage.", "a percentage alone")
+within(14251, "150\194\160% Waffenschaden", "150\194\160% (|cffffffff62 - 89|r) Waffenschaden", "a no-break space")
+apart(14251, "Deals 150% weapon damage, or 150% more.", "the percentage twice")
+apart(14251, "Deals |cffffffff150%|r weapon damage.", "colors in the text")
+apart(14251, riposte, "another addon's text", "Deals lots.")
+known = false
+eq(select(2, described(14251, riposte)), 0, "damage: nothing for a spell not learned")
+known = true
+local base = ns.TableData.damageEstimates[53].parts[1].base
+local stab = "Causing 150%% weapon damage plus %s to the target. Awards 1 combo point."
+local function with(n) return stab:format(n) end
+eq(described(53, with(base)):match("plus " .. base .. " %(|cffffffff%d+ %- %d+|r%) to the") ~= nil, true,
+    "damage: after the flat damage")
+apart(53, with(base + 3), "a flat damage we don't expect")
+apart(53, with(base .. "%"), "a percentage where the flat damage would be")
+apart(53, with(base .. ".5"), "a decimal where the flat damage would be")
+db.schoolColors = true
+within(14251, riposte, "Deals 150% (|cffffff0062 - 89|r) weapon damage.", "in its damage type's color")
+db.schoolColors, db.inline = nil, nil
 for id, rule in pairs(ns.TableData.damageEstimates) do
     for _, p in ipairs(rule.parts) do
         eq(p.school, rule.parts[1].school, "damage: one school, so one color, for " .. id)

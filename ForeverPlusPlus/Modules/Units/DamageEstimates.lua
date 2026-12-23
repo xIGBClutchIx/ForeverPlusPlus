@@ -12,6 +12,7 @@ local spells = ns.GameData.New("damageEstimates", ns.TableData.damageEstimates, 
 
 local module = ns.NewModule("DamageEstimates", L.DAMAGEESTIMATES_DESC, {
     enabled = false,
+    inline = false, -- in the game's description where its place there is certain, not on a line of its own
     schoolColors = false, -- the numbers in their damage school's color
 })
 module.title = L.DAMAGEESTIMATES_TITLE
@@ -19,6 +20,7 @@ module.group = "units"
 module.hasBaseFeature = true -- formulas work without the optional damage meter listener
 module.added = "2.0.0"
 module.options = {
+    { key = "inline", name = L.DAMAGEESTIMATES_INLINE, description = L.DAMAGEESTIMATES_INLINE_DESC },
     { key = "schoolColors", name = L.DAMAGEESTIMATES_COLORS, description = L.DAMAGEESTIMATES_COLORS_DESC },
 }
 
@@ -380,6 +382,7 @@ end
 
 -- The primary TooltipData is still Blizzard's text when a different post-call has
 -- edited the displayed font strings. Never deduce a missing effect from translated prose.
+-- True comes with the line that has the checked percentage.
 local function matches(lines, rule)
     object(lines)
     for i = 2, #lines do
@@ -393,7 +396,7 @@ local function matches(lines, rule)
             if percent then
                 local first = rule.parts[1]
                 return tonumber(percent) == rule.check and (first.model ~= "ap"
-                    or plain:find("%f[%d]" .. first.base .. "%f[%D]") ~= nil)
+                    or plain:find("%f[%d]" .. first.base .. "%f[%D]") ~= nil), lines[i]
             end
         end
     end
@@ -415,6 +418,68 @@ local function colored(low, high, school)
     return color and ns.Colors.Text(color, text) or text
 end
 
+-- The attacks whose damage the game's text gives as a percentage, "150% weapon damage plus 15".
+local INLINE = { norm = true, main = true, ranged = true, form = true, off = true, holynorm = true, ap = true }
+
+-- Where the percentage `wanted` ends in `text`, when it's there exactly once.
+local function percentEnd(text, wanted)
+    local found
+    local from = 1
+    while true do
+        local _, last, shown = text:find("(%d[%d.,]*)", from)
+        if not last then
+            return found
+        end
+        from = last + 1
+        -- Up to one space (plain, no-break, or narrow), then a percent sign (or its wide form).
+        local rest = text:sub(from, from + 6)
+        local space = rest:match("^ ") or rest:match("^\194\160") or rest:match("^\226\128\175") or ""
+        local sign = rest:match("^%%", #space + 1) or rest:match("^\239\188\133", #space + 1)
+        if sign and tonumber(shown) == wanted then
+            if found then
+                return nil
+            end
+            found = last + #space + #sign
+        end
+    end
+end
+
+-- The game's description with the estimate in it, after the last number it's worked out from: the
+-- percentage, or the flat damage added to it. By the numbers alone, so it's the same in every
+-- language. Nil when any of it isn't as expected, and the estimate gets its own line.
+local function describe(rule, text, value)
+    local p = rule.parts[1]
+    if not rule.check or rule.tag or rule.bonus or rule.parts[2] or not INLINE[p.model] or text:find("|", 1, true) then
+        return nil
+    end
+    local percent = p.dagger and gear(16, p) == 15 and p.dagger or rule.check
+    local at = percentEnd(text, percent)
+    if at and p.base then
+        local _, last, shown = text:find("(%d+)", at + 1)
+        -- A decimal, a thousand, or another percentage isn't the flat damage.
+        if not last or text:find("^[.,]%d", last + 1) or text:find("^ ?%%", last + 1) then
+            return nil
+        end
+        local level = number(UnitLevel("player"))
+        local flat = p.base + max(0, min(p.cap or level, level) - (p.start or 0)) * (p.gain or 0)
+        shown = tonumber(shown)
+        -- Ambush's text has its flat damage with the percentage already on it.
+        if math.abs(shown - flat) >= 1 and math.abs(shown - flat * percent / 100) >= 1 then
+            return nil
+        end
+        at = last
+    end
+    if not at then
+        return nil
+    end
+    if not value:find("|c", 1, true) then
+        value = "|cffffffff" .. value .. "|r"
+    end
+    return text:sub(1, at) .. " (" .. value .. ")" .. text:sub(at + 1)
+end
+
+-- The value for the estimate's own line, then, when it can go in the description instead, the data
+-- of that line and its new text.
 local function estimate(id, lines)
     local rule = spells:Get(id)
     if not rule then
@@ -423,7 +488,11 @@ local function estimate(id, lines)
         end
         return nil
     end
-    if not ns.IsTrue(ns.Spellbook.IsKnown(id)) or not matches(lines, rule) then
+    if not ns.IsTrue(ns.Spellbook.IsKnown(id)) then
+        return nil
+    end
+    local ok, line = matches(lines, rule)
+    if not ok then
         return nil
     end
     if rule.rank > 0 and ns.Spellbook.Rank(id) ~= rule.rank then
@@ -472,6 +541,10 @@ local function estimate(id, lines)
     elseif rule.tag == "first" then
         return value .. " " .. L.DAMAGEESTIMATES_FIRST
     end
+    local text = module.db.inline and line and describe(rule, line.leftText, value)
+    if text then
+        return value, line, text
+    end
     return value
 end
 
@@ -512,6 +585,19 @@ local function forTooltip(tooltip, data, macro)
     end
 end
 
+-- Puts `text` in place of the tooltip's line for `line`. False when that line isn't there or no
+-- longer says what the game wrote, as when another addon changed it first.
+local function rewrite(tooltip, line, text)
+    local index = line.lineIndex -- its place in the tooltip, from Blizzard's TooltipDataHandler
+    local shown = ns.IsNumber(index) and ns.Text.LeftLine(tooltip, index)
+    local now = shown and shown:GetText()
+    if not (shown and ns.IsText(now) and now == line.leftText) then
+        return false
+    end
+    shown:SetText(text) -- the tooltip sizes itself after its post-calls
+    return true
+end
+
 local function append(tooltip, data, macro)
     if tooltip ~= GameTooltip or added or tooltip:IsForbidden() or not readable(data)
         or type(data) ~= "table" then
@@ -522,8 +608,12 @@ local function append(tooltip, data, macro)
         return
     end
     -- Restricted stat and aura APIs can refuse the read altogether.
-    local ok, value = pcall(forTooltip, tooltip, data, macro)
+    local ok, value, line, text = pcall(forTooltip, tooltip, data, macro)
     if ok and value then
+        if line and rewrite(tooltip, line, text) then
+            added = true
+            return
+        end
         local label
         if type(value) == "table" then label, value = value.label, value.value end
         tooltip:AddDoubleLine(label or L.DAMAGEESTIMATES_LINE, value, 1, 1, 1, 1, 1, 1)

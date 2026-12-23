@@ -349,6 +349,7 @@ option CurrencyBar.smooth | dropdown "global" of global,on,off
 option CurrencyBar.tooltip | checkbox true
 option CurrencyBar.tooltipOn | dropdown "bar" of bar,bags,both
 option CurrencyBar.vertical | checkbox false
+option DamageEstimates.inline | checkbox false
 option DamageEstimates.schoolColors | checkbox false
 option EditMode.byProfile | checkbox false | part sharedLayout
 option EditMode.opacity | slider 40 in 0..100 step 5 | part dimBoxes

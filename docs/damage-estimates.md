@@ -2,7 +2,8 @@
 
 Enable **Units → Damage Estimates** in `/fpp`. The default is off. Hover a learned spell in
 the spellbook or on an action bar. A white row estimates one noncritical hit on one target,
-before armor, resistance, absorbs and other target effects. The spell description stays intact.
+before armor, resistance, absorbs and other target effects. The spell description stays intact unless **In the
+Description** is on.
 For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89** before mitigation.
 
 - **Total** includes the initial hit and full duration, assuming constant stats and no misses.
@@ -21,6 +22,18 @@ For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89**
 - A second amount beside a bonus percentage shows the alternative in the original description
   for Ice Lance, Incinerate, Mutilate and Spearing Strike. Judgement of Command shows the
   incapacitated alternative. These are scenarios, not assertions about the current enemy.
+
+**In the Description** (off by default) puts the estimate in the game's own text, after the last
+number it's worked out from: `150% (62 - 89) weapon damage`, `150% weapon damage plus 15 (90 - 120)`.
+The game's numbers all stay, and the estimate is the white one in parentheses. It's only for direct
+attacks the text gives as a percentage (60 ranks of 17 spells, such as Backstab, Mortal Strike, Hemorrhage and
+Riposte), found by the numbers alone, never by words: the reviewed percentage must be there exactly
+once, and the next number must be the rank's flat damage. Anything else keeps its own line: a total,
+proc, or conditional bonus needs its label, a spell's text already has its numbers, and "weapon
+damage plus 15" has no percentage to go by. So does a line another addon changed first. Checked
+offline against build 71619's descriptions with their base values put in: all 60 ranks match in
+enUS, deDE, koKR, and zhTW. The game's own mistakes in ruRU (Claw's numbers in each other's places) and zhCN
+(Ravage without its percent sign) already kept those ranks from having any estimate.
 
 **Damage Type Colors** (off by default) writes the numbers in the game's own combat log color for
 their school. Damage of two schools (Frostfire) stays white, as it does there.
