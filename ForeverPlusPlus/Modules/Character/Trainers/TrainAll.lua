@@ -2,17 +2,21 @@
 -- afford, one after another. Its tooltip says how many and what they cost together.
 --
 -- The game takes one purchase at a time and the list's rows move after each, so each is bought
--- once the list shows the one before learned, looking the list over again: PLAYER_MONEY comes first,
--- with the old rows still there, and buying on it would ask for the same skill twice. It goes on
+-- once the list shows the one before learned, looking the list over again. The money can change with
+-- the old rows still there, and a row's name can come late (Blizzard's window draws the list again on
+-- TRAINER_SERVICE_INFO_NAME_UPDATE): buying on either would ask for the same skill twice. It goes on
 -- until nothing is left to buy, so a rank the last one opened up is learned too. A
 -- new profession is never bought: that asks first (Blizzard's CONFIRM_PROFESSION) and is the
 -- player's to choose. Nor a hunter's pet skills, which cost training points, not money.
 --
 -- BuyTrainerService is what Blizzard's Train button calls (Blizzard_TrainerUI.lua, wow-ui-source's
--- forever branch). **Unverified** in game: whether the client takes it once a click has passed.
+-- forever branch), on its list's rows and on the profession rank it shows apart from them.
+-- **Unverified** in game: whether the client takes it once a click has passed, and what order its
+-- answer's events come in, which nothing here depends on.
 local _, ns = ...
 
-local _G, format, pcall, concat, tostring = _G, string.format, pcall, table.concat, tostring
+local _G, format, pcall = _G, string.format, pcall
+local ipairs = ipairs
 local GetNumTrainerServices, GetTrainerServiceInfo = GetNumTrainerServices, GetTrainerServiceInfo
 local GetTrainerServiceCost, BuyTrainerService = GetTrainerServiceCost, BuyTrainerService
 local GetMoney, GameTooltip, C_Trainer, Enum = GetMoney, GameTooltip, C_Trainer, Enum
@@ -65,14 +69,30 @@ local function buyable()
     return count, total, first
 end
 
--- The rows as text, to tell when the list has changed.
+-- The rows as they are now, to tell when the list has changed.
 local function listed()
     local rows = {}
     for index = 1, GetNumTrainerServices() do
         local name, kind = GetTrainerServiceInfo(index)
-        rows[index] = tostring(name) .. ":" .. tostring(kind) .. ":" .. tostring((GetTrainerServiceCost(index)))
+        rows[index] = { name = name, kind = kind, cost = GetTrainerServiceCost(index) }
     end
-    return concat(rows, "\n")
+    return rows
+end
+
+-- Whether the list isn't what it was. A name that has only just loaded is no change.
+local function changed(old)
+    local now = listed()
+    if #now ~= #old then
+        return true
+    end
+    for index, row in ipairs(now) do
+        local was = old[index]
+        if row.kind ~= was.kind or row.cost ~= was.cost
+            or was.name and was.name ~= "" and row.name ~= was.name then
+            return true
+        end
+    end
+    return false
 end
 
 local function refresh()
@@ -104,7 +124,7 @@ end
 
 local function onUpdate()
     if training then
-        if before and listed() ~= before then
+        if before and changed(before) then
             before = nil
         end
         if not before then

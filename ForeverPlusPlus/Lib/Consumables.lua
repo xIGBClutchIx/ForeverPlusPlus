@@ -350,11 +350,9 @@ function Consumables.WellFed()
 end
 
 -- Forever's Well Fed foods and drinks give an aura of their own while you eat, named Nutritious Food
--- or Nutritious Drink; the rest are named Food or Drink, whatever their spell ID.
-local EATING = {
-    ns.GameData.Spell(433, "Food"), ns.GameData.Spell(430, "Drink"),
-    ns.GameData.Spell(1248377, "Nutritious Food"), ns.GameData.Spell(1249906, "Nutritious Drink"),
-}
+-- or Nutritious Drink; nearly all the rest are named Food or Drink, whatever their spell ID, and a
+-- few after the item (Data/Spells.lua).
+local EATING = ns.GameData.New("eating", ns.Data.eating, { kind = "spell", label = "Eating and drinking" })
 local eatingNames
 
 ---Whether the player is eating or drinking now: true, false, or nil while the player's auras can't
@@ -366,7 +364,7 @@ function Consumables.Eating()
     end
     if not eatingNames then
         eatingNames = {}
-        for _, id in ipairs(EATING) do
+        for id in EATING:Pairs() do
             local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)
             if ns.IsText(name, true) then
                 eatingNames[name] = true

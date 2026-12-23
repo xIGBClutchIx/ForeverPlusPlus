@@ -59,6 +59,17 @@ c.fire("TRAINER_UPDATE")
 c.wait(1)
 eq(#bought, 4, "train all: and stays stopped")
 
+reset(100, { nil, "available", 10 }, { "B", "available", 10 })
+press()
+rows[1][1] = "A"
+c.fire("PLAYER_MONEY")
+c.fire("TRAINER_UPDATE")
+c.wait(0.2)
+eq(#bought + (inspected == 1 and 1 or 0), 1, "train all: a name that loads late isn't the trainer's answer")
+answer()
+eq(inspected, 2, "train all: and the next is bought once it has answered")
+answer()
+
 reset(100, { "A", "available", 10 }, { "B", "available", 10 })
 press()
 c.wait(4)

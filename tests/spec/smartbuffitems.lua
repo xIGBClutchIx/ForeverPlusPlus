@@ -32,6 +32,8 @@ end
 eq(Consumables.Eating(), false, "not eating")
 list = { { name = "Nutritious Food", spellId = 1248380 } }
 eq(Consumables.Eating(), true, "eating Well Fed food, whatever its spell ID")
+list = { { name = "Spell 23698", spellId = 23698 } }
+eq(Consumables.Eating(), true, "drinking what has an aura named after itself")
 canRead = false
 eq(Consumables.Eating(), nil, "eating can't be told while auras are withheld")
 canRead = true
