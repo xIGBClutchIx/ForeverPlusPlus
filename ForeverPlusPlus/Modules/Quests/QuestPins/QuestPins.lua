@@ -121,6 +121,9 @@ module.options = ns.Options({
     { key = "minimap", name = L.MAPPINS_MINIMAP, description = L.QUESTPINS_MINIMAP_DESC, section = PINS,
         added = "2.0.0" },
 
+    -- First, since it's under no checkbox: it goes for the quests in NPC tooltips with the pins off too.
+    { key = "reputation", name = L.QUESTPINS_REPUTATION, description = L.QUESTPINS_REPUTATION_DESC,
+        section = KINDS },
     { key = "normal", name = L.QUESTPINS_NORMAL, description = L.QUESTPINS_NORMAL_DESC, requires = "pins",
         section = KINDS },
     { key = "repeatable", name = L.QUESTPINS_REPEATABLE, description = L.QUESTPINS_REPEATABLE_DESC,
@@ -141,8 +144,6 @@ module.options = ns.Options({
         description = L.QUESTPINS_WAR_EFFORT_ALWAYS_DESC, requires = "warEffort", section = KINDS },
     { key = "xpOnly", name = L.QUESTPINS_XP_ONLY, description = L.QUESTPINS_XP_ONLY_DESC,
         requires = "pins", section = KINDS, added = "2.0.0" },
-    { key = "reputation", name = L.QUESTPINS_REPUTATION, description = L.QUESTPINS_REPUTATION_DESC,
-        section = KINDS },
 
     {
         key = "low", name = L.QUESTPINS_LOW, description = L.QUESTPINS_LOW_DESC,
