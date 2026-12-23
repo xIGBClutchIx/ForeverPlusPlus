@@ -599,8 +599,9 @@ ns.changelog = {
                     .. "icon shows the cooldown, the global cooldown too, and presses in when you "
                     .. "click it or use the macro or key. Text Width cuts off long names, so the "
                     .. "button stays narrow." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button can hide in cities and inns, while you're "
-                    .. "mounted, and, for elixirs, stones, food, and the sleeping bag, while you move. "
+                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button can hide, class buffs too, while you're "
+                    .. "resting in a city or an inn and while you're mounted, and, for elixirs, stones, "
+                    .. "food, and the sleeping bag, while you move. "
                     .. "All three are off by default." },
                 { L.NAMEPLATES_TITLE, "Nameplate Colors has two new options, both off by default. Keep Neutral Mobs' "
                     .. "Color leaves a neutral mob's health bar in the game's own color, and Reaction "
