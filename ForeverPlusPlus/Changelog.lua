@@ -62,7 +62,8 @@ ns.changelog = {
                     .. "damage is a separate checkbox, also off by default. It remembers recent "
                     .. "single hits from solo fights for up to 30 minutes. A change of gear, "
                     .. "talents, level, group, or zone clears them. Damage Type Colors, off by "
-                    .. "default, colors the numbers by damage type. Estimate Placement can put "
+                    .. "default, colors the numbers by damage type, in the estimate and in the "
+                    .. "game's own text for spells. Estimate Placement can put "
                     .. "the estimate in the game's own text for attacks it describes by a percentage, "
                     .. "after its numbers, as in 150% (62 - 89) weapon damage, or in place of them, "
                     .. "as in 62 - 89 damage. Thanks to xh43k for the idea." },

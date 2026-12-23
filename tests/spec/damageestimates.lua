@@ -510,6 +510,22 @@ eq(described(53, combo):match("^Causing |cffffffff%d+ %- %d+|r damage to the tar
 eq(described(53, with("9 to 12")):match("^Causing |cffffffff%d+ %- %d+|r damage to the target") ~= nil, true,
     "damage: replacing a flat range")
 db.place = nil
+
+-- Damage Type Colors on the game's own numbers in a spell's text.
+local fireball = "Hurls a fiery ball that causes 14 to 22 Fire damage and an additional 2 Fire damage over 4 sec."
+eq((described(133, fireball)), fireball, "damage: spell text left alone with the colors off")
+db.schoolColors = true
+eq((described(133, fireball)), "Hurls a fiery ball that causes |cffff800014 to 22|r Fire damage and an additional "
+    .. "|cffff80002|r Fire damage over 4 sec.", "damage: both of a spell's numbers colored, once")
+eq((described(133, "Deals 1,234 Fire damage, 5 additional damage, 3% more Fire damage, and 7 Frost damage. 9 yards.")),
+    "Deals |cffff80001,234|r Fire damage, |cffff80005|r additional damage, 3% more Fire damage, and |cff80ffff7|r "
+    .. "Frost damage. 9 yards.", "damage: only damage numbers, each in its own type")
+eq((described(133, "Causes |cffffffff14|r Fire damage and |cffff000014 to|r 22 Fire damage.")),
+    "Causes |cffffffff14|r Fire damage and |cffff000014 to|r 22 Fire damage.", "damage: numbers with a color keep it")
+eq((described(401502, "Causes 20 Frostfire damage.")), "Causes 20 Frostfire damage.", "damage: two types stay as they are")
+eq((described(133, fireball, "Changed 14 Fire damage.")), "Changed 14 Fire damage.", "damage: another addon's words stay")
+eq((described(999999, fireball)), fireball, "damage: a spell we don't know stays")
+db.schoolColors = nil
 for id, rule in pairs(ns.TableData.damageEstimates) do
     for _, p in ipairs(rule.parts) do
         eq(p.school, rule.parts[1].school, "damage: one school, so one color, for " .. id)

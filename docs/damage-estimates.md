@@ -57,6 +57,16 @@ from having any estimate.
 **Damage Type Colors** (off by default) writes the numbers in the game's own combat log color for
 their school. Damage of two schools (Frostfire) stays white, as it does there.
 
+It colors the game's own numbers in a spell's text too, without changing them, for every spell above
+that isn't Physical, even where no estimate can be made. A number counts only right before the words
+that name its damage ("14 to 22 Fire damage"), which each language file lists
+(`L.DAMAGEESTIMATES_SPELLS`). Words with no type ("an additional 8 damage", and many Chinese ones)
+take the spell's own. Checked offline against build 71619's descriptions in the six languages: it
+finds nothing to color in Frostfire Bolt (two types, left alone), Drain Life, Siphon Life, the
+Windfury spells, and Judgement, whose text gives no damage number, nor in a few whose translation
+words it another way (Feedback in German and Chinese, Mana Burn in German and Korean, Seal of Command
+in Russian). Percentages, durations, health, and absorbs stay as they are.
+
 Estimates exclude unmodeled set bonuses, creature-specific damage, target debuffs, PvP rules,
 future resources, stacked or refreshed effects and damage transferred from other spells.
 For example, Wrack includes its own channel only. Equipment and aura changes are read on the next

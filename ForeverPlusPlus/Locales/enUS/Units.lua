@@ -561,9 +561,18 @@ L.DAMAGEESTIMATES_PHRASES = "{p} weapon damage plus an additional {f} as Holy da
     .. "{p} weapon damage ({d} if a Dagger is equipped) => {v} damage\n"
     .. "{p} melee weapon damage => {v} damage\n"
     .. "{p} weapon damage => {v} damage"
+-- How the game words a spell's own damage, for Damage Type Colors: a line for each, in the client's own
+-- words (Spell.db2, Description_lang) in each language, so the lines differ in number too. A digit is
+-- the damage type the words name (2 Holy, 3 Fire, 4 Nature, 5 Frost, 6 Shadow, 7 Arcane), 0 for words
+-- that name none and so mean the spell's own. "+" is what can stand between the number and those
+-- words, "~" what joins the two numbers of a range. Longer lines of a kind needn't come first.
+L.DAMAGEESTIMATES_SPELLS = "2 Holy damage\n3 Fire damage\n3 fire damage\n"
+    .. "4 Nature damage\n5 Frost damage\n6 Shadow damage\n"
+    .. "7 Arcane damage\n0 damage\n+ additional\n"
+    .. "~ to\n~ -"
 L.DAMAGEESTIMATES_COLORS = "Damage Type Colors"
 L.DAMAGEESTIMATES_COLORS_DESC = "Color the numbers by damage type, such as orange for Fire or green for "
-    .. "Nature. Damage of two types stays white."
+    .. "Nature, in the estimate and in the game's own text for spells. Damage of two types stays as it is."
 L.DAMAGEESTIMATES_LEARN = "Learn observed damage"
 L.DAMAGEESTIMATES_LEARN_DESC = "Remember isolated single hits from the damage meter during solo outdoor fights. Shows the last hit, including critical hits and mitigation, and the sample count when no estimate applies. Cleared on disable or reload."
 L.DAMAGEESTIMATES_CLEAR = "Clear observed hits"

@@ -15,7 +15,7 @@ local module = ns.NewModule("DamageEstimates", L.DAMAGEESTIMATES_DESC, {
     -- "line", a line of its own; "after" the game's numbers in its description; or "replace", in
     -- place of them. The last two only where the place is certain, else a line of its own.
     place = "line",
-    schoolColors = false, -- the numbers in their damage school's color
+    schoolColors = false, -- the numbers in their damage school's color, a spell's own text too
 })
 -- The classes with no attack the game describes by a percentage of weapon damage or attack power, so
 -- Estimate Placement could never do anything for them.
@@ -586,6 +586,77 @@ local function describe(rule, text, value)
     return text:sub(1, after) .. " (" .. value .. ")" .. text:sub(after + 1)
 end
 
+-- Where the number that ends right at `stop` in `plain` starts, or nil.
+local function numberStart(plain, stop)
+    local first = plain:find("^%d", stop) and plain:sub(1, stop):match("()%d[%d.,]*$")
+    -- "1 234", as some languages group thousands.
+    while first and plain:find("^%d%d%d", first) and plain:find("^%d ", first - 2) do
+        first = plain:sub(1, first - 2):match("()%d[%d.,]*$")
+    end
+    return first
+end
+
+-- `text` up to `stop` without the spaces at its end, and without `ending` before them. Nil when it
+-- doesn't end so.
+local function before(plain, stop, ending)
+    stop = #plain:sub(1, stop):gsub(" +$", "")
+    if plain:sub(stop - #ending + 1, stop) ~= ending then
+        return nil
+    end
+    return #plain:sub(1, stop - #ending):gsub(" +$", "")
+end
+
+-- The damage numbers a spell's text names a damage type for, "14 to 22 Fire damage", from first to
+-- last: where each starts and ends, a range as one, and its school. The language file has the words
+-- (L.DAMAGEESTIMATES_SPELLS), and a number counts only right before them.
+local function spellNumbers(plain, own)
+    local found, between, to = {}, { "" }, {}
+    for kind, words in L.DAMAGEESTIMATES_SPELLS:gmatch("([+~]) ([^\n]+)") do
+        local list = kind == "+" and between or to
+        list[#list + 1] = words
+    end
+    for school, words in L.DAMAGEESTIMATES_SPELLS:gmatch("(%d) ([^\n]+)") do
+        school = tonumber(school)
+        local at = plain:find(words, 1, true)
+        while at do
+            for _, more in ipairs(between) do
+                local stop = before(plain, at - 1, more)
+                local first = stop and numberStart(plain, stop)
+                if first then
+                    for _, word in ipairs(to) do
+                        local low = before(plain, first - 1, word)
+                        low = low and numberStart(plain, low)
+                        if low then
+                            first = low
+                            break
+                        end
+                    end
+                    found[#found + 1] = { first, stop, school == 0 and own or school }
+                    break
+                end
+            end
+            at = plain:find(words, at + #words, true)
+        end
+    end
+    table.sort(found, function(a, b) return a[1] < b[1] end)
+    return found
+end
+
+-- The game's text with its own damage numbers in their damage type's color. The numbers stay as they
+-- are. One with a color code in it, or right before it, already has a color and keeps it.
+local function colorNumbers(text, own)
+    local plain, starts, ends = visible(text)
+    local found = plain and spellNumbers(plain, own) or {}
+    for i = #found, 1, -1 do
+        local first, last = starts[found[i][1]], ends[found[i][2]]
+        local color, shown = ns.Colors.SCHOOLS[found[i][3]], text:sub(first, last)
+        if color and not shown:find("|", 1, true) and not text:sub(1, first - 1):find("|c%x%x%x%x%x%x%x%x$") then
+            text = text:sub(1, first - 1) .. ns.Colors.Text(color, shown) .. text:sub(last + 1)
+        end
+    end
+    return text
+end
+
 -- The value for the estimate's own line, then, when it can go in the description instead, the data
 -- of that line and its rule.
 local function estimate(id, lines)
@@ -674,7 +745,7 @@ end
 
 -- Camelot macro tooltip IDs are not spell IDs. Only the action slot's explicit
 -- spell subtype is usable. Do not fall back to a name, an item ID or macro text.
-local function forTooltip(tooltip, data, macro)
+local function spellOf(tooltip, data, macro)
     local id = data.id
     if macro then
         local owner = object(tooltip:GetOwner())
@@ -687,9 +758,7 @@ local function forTooltip(tooltip, data, macro)
         end
         id = shown
     end
-    if ns.IsNumber(id) then
-        return estimate(id, data.lines)
-    end
+    return ns.IsNumber(id) and id or nil
 end
 
 -- What a line says, whatever its colors and spaces.
@@ -697,23 +766,50 @@ local function words(text)
     return (ns.Text.Plain(text):gsub("%s+", ""))
 end
 
--- Puts the estimate in the tooltip's line for `line`. False when no line says what the game gave us,
--- as when another addon changed it first, or the estimate has no certain place in it. It works on
--- the text as shown, so a color another addon gave it stays.
-local function rewrite(tooltip, line, rule, value)
+-- The tooltip's font string for `line`, and its text as shown. Nil when no line says what the game
+-- gave us, as when another addon changed it first.
+local function shownLine(tooltip, line)
     local wanted = words(line.leftText)
     for i = 2, tooltip:NumLines() do
         local left = ns.Text.LeftLine(tooltip, i)
         local now = left and left:GetText()
         if ns.IsText(now, true) and words(now) == wanted then
-            local text = describe(rule, now, value)
-            if text then
-                left:SetText(text) -- the tooltip sizes itself after its post-calls
-            end
-            return text ~= nil
+            return left, now
         end
     end
-    return false
+end
+
+-- Puts the estimate in the tooltip's line for `line`. False when the line isn't there, or the
+-- estimate has no certain place in it. It works on the text as shown, so a color another addon gave
+-- it stays.
+local function rewrite(tooltip, line, rule, value)
+    local left, now = shownLine(tooltip, line)
+    local text = left and describe(rule, now, value)
+    if text then
+        left:SetText(text) -- the tooltip sizes itself after its post-calls
+    end
+    return text ~= nil
+end
+
+-- Damage Type Colors on the game's own numbers, for a spell we know the damage type of. It needs no
+-- estimate, so it works where one can't be made. An attack Estimate Placement can write in is left
+-- to that.
+local function colorText(tooltip, id, lines)
+    local rule = spells:Get(id)
+    local school = rule and rule.parts[1].school
+    if not rule or school == 1 or canPlace(rule) then
+        return
+    end
+    for i = 2, #object(lines) do
+        local line = object(lines[i])
+        if ns.IsText(line.leftText, true) then
+            local left, now = shownLine(tooltip, line)
+            local text = left and colorNumbers(now, school)
+            if text and text ~= now then
+                left:SetText(text)
+            end
+        end
+    end
 end
 
 local function append(tooltip, data, macro)
@@ -725,8 +821,15 @@ local function append(tooltip, data, macro)
     if not readable(primary) or primary ~= data then
         return
     end
+    local found, id = pcall(spellOf, tooltip, data, macro)
+    if not found or type(id) ~= "number" then
+        return
+    end
+    if module.db.schoolColors then
+        pcall(colorText, tooltip, id, data.lines)
+    end
     -- Restricted stat and aura APIs can refuse the read altogether.
-    local ok, value, line, rule = pcall(forTooltip, tooltip, data, macro)
+    local ok, value, line, rule = pcall(estimate, id, data.lines)
     if ok and value then
         if line then
             local done, placed = pcall(rewrite, tooltip, line, rule, value)
