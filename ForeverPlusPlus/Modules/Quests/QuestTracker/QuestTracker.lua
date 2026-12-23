@@ -8,12 +8,11 @@
 -- and Interact Key buttons to the Quests header, and declares those two game settings' toggles.
 -- ZoneHeaders.lua puts each zone's quests under the zone's name, by anchoring the first quest of
 -- each zone lower and the Quests section's frame taller (see it for why that's safe).
+-- AtLogin.lua starts the tracker collapsed, or as the player left it.
 -- It never calls the tracker's update or layout itself: that would run Blizzard's layout as
 -- addon code and could taint the quest item buttons. A font change the tracker has already laid
 -- out settles at its next update (any quest progress, or collapsing and expanding it).
--- That goes for collapsing it too: 1.8.0 to 1.10.0's At Login called the container's SetCollapsed,
--- which left its fields tainted until a reload, and its next update in combat then errored reading
--- the player's auras and stopped there (docs/forever-api.md). Don't bring it back that way.
+-- That goes for collapsing it too, so At Login only makes the tracker look collapsed (AtLogin.lua).
 -- It writes no field on Blizzard's frames either: what it changes there is a font string's or the
 -- header's alpha and color, through the widget's own setters, which quests are tracked, through
 -- C_QuestLog, and with Zone Headers a quest block's anchor and the Quests section's height.
@@ -66,6 +65,9 @@ local module = ns.NewModule("QuestTracker", L.QUESTTRACKER_DESC, {
     progress = false, -- color a counted objective's text by how far along it is
     difficulty = false, -- Blizzard's own CVar, shown here; nothing of ours is saved
     tooltip = false, -- the quest's tooltip while the mouse is on its title
+    -- How the tracker starts at login and after a reload: "off" (open, as the game starts it),
+    -- "collapse", or "remember" (as the player last left it on this character, in `state`).
+    login = "off", -- (AtLogin.lua)
     buttonOnly = false, -- a collapsed tracker shows only its expand button
     count = false, -- the quest log's count on the Quests header (Header.lua)
     zones = false, -- a click on the Quests header opens a menu of the quest log's zones (Header.lua)
@@ -80,13 +82,15 @@ local module = ns.NewModule("QuestTracker", L.QUESTTRACKER_DESC, {
     -- [questID] = true: quests Hide Completed Quests untracked on this character; false: one the
     -- player tracked again by hand, to leave alone
     done = {},
+    -- collapsed = true: the player last collapsed the tracker with its button, on this character
+    state = {},
 })
 module.title = L.QUESTTRACKER_TITLE
 module.group = "quests"
 module.presets = { developer = { options = {
     sort = "low", completed = true, count = true, dimOpacity = 80, progress = true, tooltip = true, zones = true,
 } } }
-module.perCharacter = { hidden = true, done = true, zoneCollapsed = true }
+module.perCharacter = { hidden = true, done = true, state = true, zoneCollapsed = true }
 module.internal = {} -- what this folder's files share
 local internal = module.internal
 
@@ -114,8 +118,9 @@ ns.Fonts.Follow(module, function(self)
     self:OnOptionChanged("font")
 end)
 
--- With the controller interface on, Only the Button when Collapsed and the Quests header's Zone
--- Menu do nothing, and the header's NPC Names button isn't shown (its key binding still works). And always: tracking and the game settings the header's buttons switch can't
+-- With the controller interface on, At Login, Only the Button when Collapsed, and the Quests
+-- header's Zone Menu do nothing, and the header's NPC Names button isn't shown (its key binding
+-- still works). And always: tracking and the game settings the header's buttons switch can't
 -- change in combat, so those wait for it to end.
 module.notice = {
     ns.Gamepad.LimitedNotice(),
@@ -137,8 +142,7 @@ ns.Migrate(1, function(db)
     end
 end)
 
--- 1.8.0 to 1.9.1 had a Collapse at Login checkbox, which 1.10.0 made At Login's Collapsed. 2.0.0
--- took At Login out (see the top of this file), so the core sets this aside with it.
+-- 1.8.0 to 1.9.1 had a Collapse at Login checkbox; it's now At Login's Collapsed, in every profile.
 ns.Migrate(9, function(db)
     for _, root in ipairs(ns.Store.Roots(db)) do
         local saved = type(root.settings) == "table" and root.settings.QuestTracker
@@ -205,6 +209,19 @@ module.options = ns.Options({
         description = L.QUESTTRACKER_TOOLTIP_DESC,
         section = QUESTS,
         added = "1.9.0",
+    },
+    {
+        key = "login",
+        name = L.QUESTTRACKER_LOGIN,
+        description = L.QUESTTRACKER_LOGIN_DESC,
+        section = QUESTS,
+        added = "1.8.0",
+        changed = "1.10.0",
+        choices = {
+            { "off", L.QUESTTRACKER_LOGIN_OFF },
+            { "collapse", L.QUESTTRACKER_LOGIN_COLLAPSE },
+            { "remember", L.QUESTTRACKER_LOGIN_REMEMBER },
+        },
     },
     {
         key = "buttonOnly",
@@ -1672,7 +1689,8 @@ end
 -- Blizzard sets no alpha of its own on them. The button stays as it is. The sections, and with them
 -- the Quests header's buttons of Header.lua, are hidden by the tracker itself while it's collapsed
 -- (ObjectiveTrackerModuleMixin:EndLayout). Every collapse and expand, by a click or not, goes
--- through the container's SetCollapsed, hooked once the option is first on. Not with the controller
+-- through the container's SetCollapsed, hooked once the option is first on. At Login's look of a
+-- collapsed tracker counts as one, and calls this as it comes and goes. Not with the controller
 -- interface on, which hides that button (InitializeGamepad).
 
 local faint = setmetatable({}, { __mode = "k" }) -- header region -> true while we hold it at 0
@@ -1684,11 +1702,11 @@ function internal.buttonOnly()
     return buttonOnly
 end
 
-local function updateButtonOnly()
+function internal.updateButtonOnly()
     local frame = tracker()
     local header = frame.Header
     local on = module.enabled and module.db.buttonOnly and not ns.Gamepad.On() and frame.IsCollapsed
-        and frame:IsCollapsed() and type(header) == "table" or false
+        and (frame:IsCollapsed() or internal.tucked()) and type(header) == "table" or false
     buttonOnly = on and true or false
     if type(header) ~= "table" then
         return
@@ -1710,9 +1728,9 @@ end
 local function setButtonOnly()
     local frame = tracker()
     if module.enabled and module.db.buttonOnly and frame.SetCollapsed then
-        module:Hook(frame, "SetCollapsed", updateButtonOnly)
+        module:Hook(frame, "SetCollapsed", internal.updateButtonOnly)
     end
-    updateButtonOnly()
+    internal.updateButtonOnly()
 end
 
 -- Quest tooltip -----------------------------------------------------------------------------------
@@ -1868,6 +1886,7 @@ function module:OnEnable()
     internal.updateHeader()
     internal.updateZoneHeaders()
     setTooltip()
+    internal.rememberClicks()
     setButtonOnly()
     onUpdate()
 end
@@ -1875,7 +1894,8 @@ end
 function module:OnDisable()
     internal.updateHeader()
     internal.updateZoneHeaders()
-    updateButtonOnly()
+    internal.untuck(true)
+    internal.updateButtonOnly()
     wipe(turnedIn)
     restoreFonts()
     undim()
@@ -1901,6 +1921,8 @@ function module:OnOptionChanged(key)
         internal.updateHeader()
     elseif key == "tooltip" then
         setTooltip()
+    elseif key == "login" then
+        internal.rememberClicks(true)
     elseif key == "buttonOnly" then
         setButtonOnly()
     elseif key == "font" or key == "outline" or key == "smooth" then

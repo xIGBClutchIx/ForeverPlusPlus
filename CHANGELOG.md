@@ -214,6 +214,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Upgrade Arrows**: Auto (by talents) follows a change between your primary and secondary specialization, where it could stay on the old one's tree until you picked Auto again. The weights page follows too while it's open. Thanks to xh43k for the report.
 - In a battleground, "players have joined the battle" could print every frame with a Lua error, after Chat Filters hid a channel notice or the "Interface action failed because of an AddOn" line was taken out of chat. Lines are now emptied in place instead of removed, which leaves the chat window untainted. Thanks to boktai1000.
 - **XP Bar Text**: Solid Bar keeps the divider lines off after a first login, when they could come back until a reload. The same for Reputation Bar Text.
+- **Quest Tracker**: At Login's Collapsed and As You Left It no longer make the tracker stop updating in combat with an "Auras cannot be accessed" error until you reload. They start it collapsed another way, one that leaves the game's own tracker code alone, and work through a reload in combat too.
 - **Quest Tracker**: Font, Outline, and Smooth Text hold at every Edit Mode Text Size. An odd size, or 19 and 20 for the header, could leave the tracker in the game's own font after a layout was applied.
 - **Chat Window**: Hide Chat Buttons hides a button another module adds after it at login, such as Whisper Window's, at once, and no longer shows one folded into the chat menu. Chat Toggle hides such a button too.
 - Click Cast Exceptions, Hide Bag and Menu Bars, and Layout Visibility each set their frames again once the world has loaded, and Click Cast Exceptions whenever the party frames show, so a first login can't leave them as the game set them.
@@ -247,10 +248,6 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Minimap Button**: The button sits on the minimap's edge in line with other addons' buttons, the same distance out, and on a square minimap where theirs go. It sat a little further out. Its icon shows whole while you hold the button down, as theirs do.
 - **Currency Bar**: Vertical stacks your gold's coins in a column too, lined up at the right, so it changes the box when it shows only your gold. It did nothing until a currency showed beside the gold.
 - Forever++'s frames in Edit Mode snap as the game's own do: edge to edge and corner to corner with the frame beside them, the game's frames too (such as the chat window and the action bars), to the screen's edges and middle, and to the grid while it shows. Red lines show where a frame will go while you drag it, and it snaps when you let go, only while Edit Mode's Enable Snap is checked. They snapped only to each other and to the screen before. The game's frames still don't snap to ours.
-
-### Removed
-
-- **Quest Tracker**: At Login is gone, so the tracker starts open, as the game starts it. Collapsing it for you could make it stop updating in combat, with an "Auras cannot be accessed" error, until you reloaded.
 
 ## 1.10.0 (2026-11-29)
 

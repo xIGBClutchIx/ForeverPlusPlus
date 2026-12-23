@@ -54,6 +54,7 @@ data QuestItemButton.hidden | character
 data QuestPins.hidden | character
 data QuestTracker.done | character
 data QuestTracker.hidden | character
+data QuestTracker.state | character
 data QuestTracker.zoneCollapsed | character
 data Screenshots.cvars | account
 data Screenshots.pending | account
@@ -973,6 +974,7 @@ option QuestTracker.fadeOpacity | slider 30 in 0..80 step 5
 option QuestTracker.font | dropdown "global" of global,default,Fonts\FRIZQT__.TTF,Fonts\ARIALN.TTF,Fonts\skurri.ttf,Fonts\MORPHEUS.TTF
 option QuestTracker.interactKey | checkbox false
 option QuestTracker.interactKeySwap | checkbox false
+option QuestTracker.login | dropdown "off" of off,collapse,remember
 option QuestTracker.npcNames | checkbox false
 option QuestTracker.npcNamesSwap | checkbox false
 option QuestTracker.opacity | slider 40 in 10..100 step 5

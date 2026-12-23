@@ -380,6 +380,7 @@ Modules\Quests\QuestDetails\QuestItemSparkles.lua
 Modules\Quests\QuestTracker\QuestTracker.lua
 Modules\Quests\QuestTracker\Header.lua
 Modules\Quests\QuestTracker\ZoneHeaders.lua
+Modules\Quests\QuestTracker\AtLogin.lua
 Modules\Quests\QuestItemButton.lua
 Modules\Quests\QuestPins\QuestPins.lua
 Modules\Quests\QuestPins\Index.lua

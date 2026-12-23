@@ -859,6 +859,10 @@ ns.changelog = {
                     .. "boktai1000.",
                 { L.XPBARTEXT_TITLE, "Solid Bar keeps the divider lines off after a first login, "
                     .. "when they could come back until a reload. The same for Reputation Bar Text." },
+                { L.QUESTTRACKER_TITLE, "At Login's Collapsed and As You Left It no longer make the "
+                    .. "tracker stop updating in combat with an \"Auras cannot be accessed\" error "
+                    .. "until you reload. They start it collapsed another way, one that leaves the "
+                    .. "game's own tracker code alone, and work through a reload in combat too." },
                 { L.QUESTTRACKER_TITLE, "Font, Outline, and Smooth Text hold at every Edit Mode Text "
                     .. "Size. An odd size, or 19 and 20 for the header, could leave the tracker in the "
                     .. "game's own font after a layout was applied." },
@@ -969,11 +973,6 @@ ns.changelog = {
                     .. "it, and it snaps when you let go, only while Edit Mode's Enable Snap is "
                     .. "checked. They snapped only to each other and to the screen before. The game's "
                     .. "frames still don't snap to ours.",
-            } },
-            { L.CHANGELOG_REMOVED, {
-                { L.QUESTTRACKER_TITLE, "At Login is gone, so the tracker starts open, as the game "
-                    .. "starts it. Collapsing it for you could make it stop updating in combat, with "
-                    .. "an \"Auras cannot be accessed\" error, until you reloaded." },
             } },
         },
     },
