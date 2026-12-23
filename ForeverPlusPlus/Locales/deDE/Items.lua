@@ -813,7 +813,7 @@ L.BAGSLOTCOUNTER_HUD_FREE = "%d von %d frei"
 
 -- BagValue
 L.BAGVALUE_TITLE = "Auktionswert"
-L.BAGVALUE_DESC = "Zeigt den Auktionswert verkäuflicher Gegenstände neben Eurem Geld im "
+L.BAGVALUE_DESC = "Zeigt den Auktionswert verkäuflicher Gegenstände im "
     .. "Taschenfenster an. Ein Bruch oder * kennzeichnet eine Teilsumme."
 L.BAGVALUE_LIMIT = "Die Schätzung nutzt bis zu einen Tag alte Sofortkaufpreise vor Abzug der Gebühren "
     .. "und rundet bei Platzmangel auf ganze Goldstücke."

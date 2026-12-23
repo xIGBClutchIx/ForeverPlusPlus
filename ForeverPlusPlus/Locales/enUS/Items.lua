@@ -795,8 +795,8 @@ L.BAGSLOTCOUNTER_HUD_FREE = "%d of %d free"
 
 -- BagValue
 L.BAGVALUE_TITLE = "Auction Value"
-L.BAGVALUE_DESC = "Show the auction value of sellable items beside your money in the bag window. A "
-    .. "fraction or * marks a partial total."
+L.BAGVALUE_DESC = "Show the auction value of sellable items in the bag window. A fraction or * marks a "
+    .. "partial total."
 L.BAGVALUE_LIMIT = "The estimate uses buyouts up to a day old before fees and rounds to whole gold "
     .. "when space is tight."
 L.BAGVALUE_TOTAL = "AH  %s"

@@ -654,7 +654,7 @@ L.BAGSLOTCOUNTER_HUD_FREE = "%d/%d空格"
 
 -- BagValue
 L.BAGVALUE_TITLE = "拍卖价值"
-L.BAGVALUE_DESC = "在背包窗口的金钱旁显示可拍卖物品的价值。分数或 * 表示仅统计了部分物品。"
+L.BAGVALUE_DESC = "在背包窗口中显示可拍卖物品的价值。分数或 * 表示仅统计了部分物品。"
 L.BAGVALUE_LIMIT = "估值采用最近一天内的一口价，未扣除手续费，空间不足时四舍五入到整金。"
 L.BAGVALUE_TOTAL = "拍卖  %s"
 L.BAGVALUE_PARTIAL = "拍卖  %s（%d/%d组）"

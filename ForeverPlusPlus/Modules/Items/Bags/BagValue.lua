@@ -1,4 +1,5 @@
--- Bags' Auction Value shares the money row in the backpack and combined bags. No searches:
+-- Bags' Auction Value shares the money row in the combined bags, and sits between the title bar
+-- and the search box in the separate backpack, whose money row has no room for it. No searches:
 -- only prices already known to Auction Prices count.
 local _, ns = ...
 
@@ -52,8 +53,8 @@ local function newFooter(parent)
     return footer
 end
 
--- Never cut a price or its partial marker in half. A big wallet can leave almost no room
--- in the separate backpack. Fit our own text again as the coin buttons change width.
+-- Never cut a price or its partial marker in half. Fit our own text again as the coin buttons
+-- change width.
 local function fit(footer)
     local label, width = footer.label, footer:GetWidth()
     label:Hide()
@@ -145,15 +146,43 @@ end)
 -- Forever 1.60.1 (71346), ContainerFrame.lua and MoneyFrame.lua: Blizzard moves MoneyFrame
 -- above watched tokens and lays items out above it. GoldButton stays at the left end of the
 -- right-aligned chain even when hidden. The coin buttons themselves open the currency tab.
-local function addFooter(bag)
+local function inMoneyRow(bag)
     local money = bag and bag.MoneyFrame
     if not (money and money.Border and money.GoldButton and money.SilverButton and money.CopperButton) then
-        return
+        return nil
     end
     local footer = newFooter(money)
-    footer:Hide()
     footer:SetPoint("LEFT", money, "LEFT", 8, 0)
     footer:SetPoint("RIGHT", money.GoldButton, "LEFT", -6, 0)
+    return footer
+end
+
+-- The separate backpack is 178 wide, and its coins left 42 for our text in game (2026-12-23), too
+-- little for most values, and less with more gold. The strip between its title bar (which ends 21
+-- down) and its search box and Clean Up button (from 34 down) is always free, right of the
+-- portrait (57 wide): SharedUIPanelTemplates.xml and ContainerFrame.lua, 1.60.1 (71619).
+local function underTitle(bag)
+    if not bag then
+        return nil
+    end
+    local footer = newFooter(bag)
+    footer:SetPoint("LEFT", bag, "TOPLEFT", 62, -28)
+    footer:SetPoint("RIGHT", bag, "TOPRIGHT", -10, -28)
+    footer.label:ClearAllPoints()
+    footer.label:SetPoint("RIGHT")
+    -- Over the window's border art, which is drawn far above the window's own level.
+    local border = bag.NineSlice
+    if border and border.GetFrameLevel then
+        footer:SetFrameLevel(border:GetFrameLevel() + 1)
+    end
+    return footer
+end
+
+local function addFooter(footer)
+    if not footer then
+        return
+    end
+    footer:Hide()
     footer:SetScript("OnSizeChanged", fit)
     footer:SetScript("OnShow", refresh)
     footer:SetScript("OnHide", function() expiry:Cancel() end)
@@ -163,8 +192,8 @@ end
 function module:OnEnable()
     hadPrices = Prices.Available()
     if #footers == 0 then
-        addFooter(_G.ContainerFrame1)
-        addFooter(_G.ContainerFrameCombinedBags)
+        addFooter(underTitle(_G.ContainerFrame1))
+        addFooter(inMoneyRow(_G.ContainerFrameCombinedBags))
     end
     for _, footer in ipairs(footers) do
         footer:Show()
