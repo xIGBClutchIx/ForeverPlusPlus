@@ -422,7 +422,9 @@ ns.changelog = {
                 { L.COMPATIBLEADDONS_TITLE, "Forever Leveling BiS, a new part, off by default, has Upgrade Arrows judge gear "
                     .. "by that addon's stat weights for your spec, so both addons' arrows agree, and "
                     .. "the arrows change when its weights do. Your own weights stay as you set them for "
-                    .. "when it's off." },
+                    .. "when it's off. While you have that addon, the stat weights page says whose "
+                    .. "weights are in use, with a button to this setting, and greys out your own "
+                    .. "while they aren't used." },
                 { L.CHANGELOG_SETTINGS, "When another addon you have does the same job as a module or part, and both are "
                     .. "on, its page in Settings says so in a gray line, such as \"Leatrix Plus does this "
                     .. "too, so turn one of them off.\" Nothing is turned off for you. It knows Leatrix "

@@ -963,6 +963,10 @@ L.UPGRADEARROWS_LEVELINGBIS_DESC = "Веса характеристик, зад�
 L.UPGRADEARROWS_COMMAND = "открыть страницу модуля «Стрелки улучшений» с ползунком веса для каждой "
     .. "характеристики любого класса и ветки"
 L.UPGRADEARROWS_PAGE_TITLE = "Веса характеристик" -- the part's own page, on the Settings page's Tools tab
+-- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
+L.UPGRADEARROWS_PAGE_LEVELINGBIS = "Снаряжение оценивается по весам характеристик Forever Leveling BiS для вашей специализации. Веса ниже сохраняются, но пока не используются."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "Веса Forever Leveling BiS включены, но аддон их пока не передает."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "Веса Forever Leveling BiS не используются: они выключены в модуле «%s»." -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED ="Сейчас снаряжение оценивается по профилю «%s»." -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "Сейчас снаряжение оценивается по профилю «%s» – вашей ветке с "
     .. "наибольшим числом очков (%d)." -- name, points

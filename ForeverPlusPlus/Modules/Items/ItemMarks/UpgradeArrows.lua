@@ -351,9 +351,9 @@ end
 -- there's no talent data or no points spent, so it's read again when talents change. While
 -- Compatible Addons' Forever Leveling BiS is on and that addon answers, its weights for the
 -- player's spec judge gear in place of the profile's own (`levelingBiS`), so both addons' arrows
--- agree; the weights page still shows and saves the player's own.
+-- agree; the weights page says so, and shows the player's own greyed out.
 local function updateProfile()
-    local wasTank = internal.TankWeights()
+    local wasTank, wasTheirs = internal.TankWeights(), profile ~= nil and profile.levelingBiS == true
     local guess
     profile, guess = internal.ResolveProfile(internal.PlayerClass(), internal.ProfileChoice())
     profile.guess = guess
@@ -364,9 +364,13 @@ local function updateProfile()
     active = internal.ActiveProfiles(profile)
     profilesPending = nil
     readComparisons()
-    -- Tank Damage's row shows only with a tank's own weights.
-    if internal.TankWeights() ~= wasTank and ns.RefreshSetting then
+    -- Tank Damage's row shows only with a tank's own weights, and a notice says whose are used.
+    local isTheirs = profile.levelingBiS == true
+    if (internal.TankWeights() ~= wasTank or isTheirs ~= wasTheirs) and ns.RefreshSetting then
         ns.RefreshSetting(module.name)
+    end
+    if isTheirs ~= wasTheirs and internal.ProfileChanged then
+        internal.ProfileChanged() -- the weights page says it too, while it's open
     end
 end
 
@@ -1208,6 +1212,9 @@ end
 ns.OtherAddons.OnChanged(function(key)
     if key == "levelingBiS" then
         internal.WeightsChanged()
+        if internal.ProfileChanged then
+            internal.ProfileChanged() -- the weights page names the part even before it answers
+        end
     end
 end)
 ns.LevelingBiS.OnChanged(function()

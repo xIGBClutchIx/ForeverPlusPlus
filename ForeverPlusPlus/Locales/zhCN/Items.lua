@@ -798,6 +798,10 @@ L.UPGRADEARROWS_LEVELINGBIS = "装备按Forever Leveling BiS为你的专精设�
 L.UPGRADEARROWS_LEVELINGBIS_DESC = "你在这个部分的页面上设置的属性权重会保留，但暂时不使用。"
 L.UPGRADEARROWS_COMMAND = "打开“升级箭头”的页面，可为任意职业和天赋系的每项属性设置权重滑块"
 L.UPGRADEARROWS_PAGE_TITLE = "属性权重" -- the part's own page, on the Settings page's Tools tab
+-- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
+L.UPGRADEARROWS_PAGE_LEVELINGBIS = "装备按Forever Leveling BiS为你的专精设定的属性权重来判断。下面的权重会保留，但暂时不使用。"
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "已启用Forever Leveling BiS的权重，但该插件尚未提供权重。"
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "未使用Forever Leveling BiS的权重，因为它在“%s”中已关闭。" -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED ="当前按%s判断装备。" -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "当前按%s判断装备，即你点数最多的天赋系（%d）。" -- name, points
 L.UPGRADEARROWS_PAGE_USED_GUESS = "当前按%s判断装备，这是在你分配天赋点数之前的推测。"
