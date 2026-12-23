@@ -795,8 +795,8 @@ L.BAGSLOTCOUNTER_HUD_FREE = "%d of %d free"
 
 -- BagValue
 L.BAGVALUE_TITLE = "Auction Value"
-L.BAGVALUE_DESC = "Show the auction value of sellable items in the bag window. A fraction or * marks a "
-    .. "partial total."
+L.BAGVALUE_DESC = "Show the auction value of sellable items beside your money in the combined bag, or "
+    .. "in a tooltip on your money in separate bags. A fraction or * marks a partial total."
 L.BAGVALUE_LIMIT = "The estimate uses buyouts up to a day old before fees and rounds to whole gold "
     .. "when space is tight."
 L.BAGVALUE_TOTAL = "AH  %s"
@@ -806,6 +806,8 @@ L.BAGVALUE_EMPTY = "Nothing to auction"
 L.BAGVALUE_SHORT_PARTIAL = "AH %s*"
 L.BAGVALUE_SHORT_UNKNOWN = "AH ?"
 L.BAGVALUE_SHORT_EMPTY = "AH -"
+L.BAGVALUE_TIP_STACKS = "(%d/%d stacks)"
+L.BAGVALUE_TIP_UNKNOWN = "No recent prices"
 
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "Bank Snapshot"

@@ -813,8 +813,9 @@ L.BAGSLOTCOUNTER_HUD_FREE = "%d von %d frei"
 
 -- BagValue
 L.BAGVALUE_TITLE = "Auktionswert"
-L.BAGVALUE_DESC = "Zeigt den Auktionswert verkäuflicher Gegenstände im "
-    .. "Taschenfenster an. Ein Bruch oder * kennzeichnet eine Teilsumme."
+L.BAGVALUE_DESC = "Zeigt den Auktionswert verkäuflicher Gegenstände in der kombinierten Tasche neben "
+    .. "Eurem Geld an, bei getrennten Taschen in einem Tooltip an Eurem Geld. Ein Bruch oder * "
+    .. "kennzeichnet eine Teilsumme."
 L.BAGVALUE_LIMIT = "Die Schätzung nutzt bis zu einen Tag alte Sofortkaufpreise vor Abzug der Gebühren "
     .. "und rundet bei Platzmangel auf ganze Goldstücke."
 L.BAGVALUE_TOTAL = "AH  %s"
@@ -824,6 +825,8 @@ L.BAGVALUE_EMPTY = "Nichts zum Versteigern"
 L.BAGVALUE_SHORT_PARTIAL = "AH %s*"
 L.BAGVALUE_SHORT_UNKNOWN = "AH ?"
 L.BAGVALUE_SHORT_EMPTY = "AH -"
+L.BAGVALUE_TIP_STACKS = "(%d/%d Stapel)"
+L.BAGVALUE_TIP_UNKNOWN = "Keine aktuellen Preise"
 
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "Bank-Schnappschuss"

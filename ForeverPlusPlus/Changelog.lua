@@ -49,10 +49,10 @@ ns.changelog = {
                     .. "Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with "
                     .. "either the macro or the key and follows your mouseover casting settings "
                     .. "outside combat. Both options start off." },
-                { L.BAGS_TITLE, "Auction Value, off by default, shows a recent auction estimate in the bag "
-                    .. "window: beside your money in the combined bag, under the title in the separate "
-                    .. "backpack. A fraction or star marks a partial estimate. Your currency controls "
-                    .. "stay clickable." },
+                { L.BAGS_TITLE, "Auction Value, off by default, shows a recent auction estimate beside your "
+                    .. "money in the combined bag, or in a tooltip on your money in separate bags. A "
+                    .. "fraction or star marks a partial estimate. Your currency controls stay "
+                    .. "clickable." },
                 { L.GATHERING_TITLE, "Keep Tracking On can pause in battlegrounds. It leaves your "
                     .. "tracking alone until you leave. Off by default." },
                 { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "

@@ -1,9 +1,10 @@
--- Bags' Auction Value shares the money row in the combined bags, and sits between the title bar
--- and the search box in the separate backpack, whose money row has no room for it. No searches:
--- only prices already known to Auction Prices count.
+-- Bags' Auction Value shares the money row in the combined bags. The separate backpack's money row
+-- has no room for it, so there it's a line in a tooltip on the money. No searches: only prices
+-- already known to Auction Prices count.
 local _, ns = ...
 
-local _G, ipairs, format, time, max, CreateFrame = _G, ipairs, string.format, time, math.max, CreateFrame
+local _G, ipairs, format, time, max = _G, ipairs, string.format, time, math.max
+local CreateFrame, GameTooltip = CreateFrame, GameTooltip
 local L, Frames, Prices = ns.L, ns.Frames, ns.Prices
 
 local module = ns.modules.Bags:NewPart({
@@ -69,15 +70,6 @@ local function fit(footer)
     end
 end
 
--- Puts our text over the parts of Blizzard's it would otherwise share a level with.
-local function above(footer, parts)
-    local level = footer:GetFrameLevel()
-    for _, part in ipairs(parts) do
-        level = max(level, part:GetFrameLevel() + 1)
-    end
-    footer:SetFrameLevel(level)
-end
-
 local function draw(footer, copper, priced, eligible)
     if not eligible then
         footer.full, footer.short = L.AUCTIONPRICES_NEEDED, L.BAGVALUE_SHORT_UNKNOWN
@@ -107,21 +99,12 @@ module.preview = {
     end,
 }
 
-local footers = {}
+local footer -- in the combined bags' money row
 local expiry = Frames.Timer(module)
-
-local function visibleFooter()
-    for _, footer in ipairs(footers) do
-        if footer:IsVisible() then
-            return footer
-        end
-    end
-end
 
 local function refresh()
     expiry:Cancel()
-    local footer = visibleFooter()
-    if not footer then
+    if not footer:IsVisible() then
         return
     end
     local copper, priced, eligible, oldest = Prices.BagValue()
@@ -135,7 +118,7 @@ end
 
 local queue = Frames.Coalesce(refresh, 0.2, module)
 local function changed()
-    if visibleFooter() then
+    if footer and footer:IsVisible() then
         queue()
     end
 end
@@ -154,57 +137,89 @@ end)
 -- Forever 1.60.1 (71346), ContainerFrame.lua and MoneyFrame.lua: Blizzard moves MoneyFrame
 -- above watched tokens and lays items out above it. GoldButton stays at the left end of the
 -- right-aligned chain even when hidden. The coin buttons themselves open the currency tab.
-local function inMoneyRow(bag)
-    local money = bag and bag.MoneyFrame
-    if not (money and money.Border and money.GoldButton and money.SilverButton and money.CopperButton) then
-        return nil
-    end
-    local footer = newFooter(money)
+local function addFooter(money)
+    footer = newFooter(money)
+    footer:Hide()
     footer:SetPoint("LEFT", money, "LEFT", 8, 0)
     footer:SetPoint("RIGHT", money.GoldButton, "LEFT", -6, 0)
     -- The coin box (Border) is a child of the row as our footer is, at the same level with none of
     -- its own in ContainerFrame.xml. The text never showed in game that way, though it was shown,
     -- with 294 px of room (2026-12-23).
-    above(footer, { money.Border, money.GoldButton })
-    return footer
-end
-
--- The separate backpack is 178 wide, and its coins left 42 for our text in game (2026-12-23), too
--- little for most values, and less with more gold. The strip between its title bar (which ends 21
--- down) and its search box and Clean Up button (from 34 down) is always free, right of the
--- portrait (57 wide): SharedUIPanelTemplates.xml and ContainerFrame.lua, 1.60.1 (71619).
-local function underTitle(bag)
-    if not bag then
-        return nil
-    end
-    local footer = newFooter(bag)
-    footer:SetPoint("LEFT", bag, "TOPLEFT", 62, -28)
-    footer:SetPoint("RIGHT", bag, "TOPRIGHT", -10, -28)
-    footer.label:ClearAllPoints()
-    footer.label:SetPoint("RIGHT")
-    -- Over the window's border art, which is drawn far above the window's own level.
-    above(footer, { bag.NineSlice })
-    return footer
-end
-
-local function addFooter(footer)
-    if not footer then
-        return
-    end
-    footer:Hide()
+    footer:SetFrameLevel(max(footer:GetFrameLevel(), money.Border:GetFrameLevel() + 1,
+        money.GoldButton:GetFrameLevel() + 1))
     footer:SetScript("OnSizeChanged", fit)
     footer:SetScript("OnShow", refresh)
     footer:SetScript("OnHide", function() expiry:Cancel() end)
-    footers[#footers + 1] = footer
 end
+
+-- The separate backpack is 178 wide, and its coins left 42 for our text in game (2026-12-23), too
+-- little for most values, and less with more gold. Its value is a tooltip line on the coins.
+local function addLine()
+    local copper, priced, eligible = Prices.BagValue()
+    local value
+    if not eligible then
+        value = L.AUCTIONPRICES_NEEDED
+    elseif eligible == 0 then
+        value = L.BAGVALUE_EMPTY
+    elseif not copper then
+        value = L.BAGVALUE_TIP_UNKNOWN
+    else
+        value = ns.Money(copper)
+        if priced < eligible then
+            value = value .. "  " .. ns.ItemTooltip.ColorText(format(L.BAGVALUE_TIP_STACKS, priced, eligible), "gray")
+        end
+    end
+    GameTooltip:AddDoubleLine(format(L.PRICE_INFO_LINE, L.BAGVALUE_TITLE), value, 1, 1, 1, 1, 1, 1)
+    GameTooltip:Show()
+end
+
+-- The coins can have a tooltip already: the game's when the amount is cut short, always owned by
+-- the copper button (MoneyFrame_OnEnter), or Currency Bar's. Wait for the next frame, once every
+-- OnEnter hook has run, and add our line to it.
+local hover = Frames.Timer(module)
+
+local function hookCoins(money)
+    local function enter(coin)
+        hover:Start(0, function()
+            if not (GameTooltip:IsOwned(coin) or GameTooltip:IsOwned(money.CopperButton)) then
+                GameTooltip:SetOwner(coin, "ANCHOR_TOP")
+            end
+            addLine()
+        end)
+    end
+    local function leave(coin)
+        hover:Cancel()
+        if GameTooltip:IsOwned(coin) then
+            GameTooltip:Hide()
+        end
+    end
+    for _, key in ipairs({ "GoldButton", "SilverButton", "CopperButton" }) do
+        module:HookScript(money[key], "OnEnter", enter)
+        module:HookScript(money[key], "OnLeave", leave)
+    end
+end
+
+local function moneyRow(name)
+    local bag = _G[name]
+    local money = bag and bag.MoneyFrame
+    if money and money.Border and money.GoldButton and money.SilverButton and money.CopperButton then
+        return money
+    end
+end
+
+local hooked
 
 function module:OnEnable()
     hadPrices = Prices.Available()
-    if #footers == 0 then
-        addFooter(underTitle(_G.ContainerFrame1))
-        addFooter(inMoneyRow(_G.ContainerFrameCombinedBags))
+    local combined, separate = moneyRow("ContainerFrameCombinedBags"), moneyRow("ContainerFrame1")
+    if combined and not footer then
+        addFooter(combined)
     end
-    for _, footer in ipairs(footers) do
+    if separate and not hooked then
+        hooked = true
+        hookCoins(separate)
+    end
+    if footer then
         footer:Show()
     end
     self:On("BAG_UPDATE_DELAYED", changed)
@@ -213,7 +228,7 @@ function module:OnEnable()
 end
 
 function module:OnDisable()
-    for _, footer in ipairs(footers) do
+    if footer then
         footer:Hide()
     end
 end
