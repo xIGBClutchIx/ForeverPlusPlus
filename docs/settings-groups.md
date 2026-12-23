@@ -18,7 +18,7 @@ A new account and a blank profile use All Modules Off. The default columns below
 | --- | --- | --- |
 | Group | A tab across the top | 9 |
 | Module | A row in the left list, with a checkbox and "on / total" for its parts | 62 |
-| Part | A checkbox under its module or a dropdown in the band heading | 131 of today's modules, plus the parts some already have |
+| Part | A checkbox under its module and in the band heading | 131 of today's modules, plus the parts some already have |
 | Option | A row under its part, under the part's section headers | as today |
 
 - A module with one source below is today's module, unchanged.
@@ -153,7 +153,7 @@ Forever++ itself, the game client, and the other addons beside it. 8 modules.
 | Error Catcher | itself | on | 2 | none |
 | Controller Mode | itself, with its page | off | 0 | none |
 | Auto Screenshot | itself | off | 15 | none |
-| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 17 | none |
+| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 18 | none |
 | **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
 | **Provide Addon APIs** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
 

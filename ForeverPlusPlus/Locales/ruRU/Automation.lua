@@ -151,6 +151,8 @@ L.SMALLHELPERS_DESC = "Убирать оружие, покидать тело н
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "Отключение звуков существ"
 L.MUTECREATURES_DESC = "Отключить гул мотора механодолгонога, звук суккуба в покое или оба звука."
+L.MUTECREATURES_WHICH = "Отключаемые звуки"
+L.MUTECREATURES_WHICH_DESC = "Выберите, какой звук отключить, или оба."
 L.MUTECREATURES_MECHANOSTRIDER = "Мотор механодолгонога"
 L.MUTECREATURES_SUCCUBUS = "Суккуб в покое"
 L.MUTECREATURES_BOTH = "Оба звука"

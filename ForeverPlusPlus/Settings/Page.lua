@@ -1004,10 +1004,10 @@ function S.NewPage(frame, formName)
         bandsFolded[name][partKey] = fold or nil
     end
 
-    -- A part's band: Blizzard's expand bar (Kit.NewExpandBar) with its checkbox and name in gold
-    -- (a dropdown part's name, and its dropdown in the control column), NEW, and how many options
-    -- are under it toward its right, the undo arrow after it. A click on the bar, not on its
-    -- controls, folds the part's rows away and opens them again, its arrow following.
+    -- A part's band: Blizzard's expand bar (Kit.NewExpandBar) with its checkbox and name in gold,
+    -- NEW, and how many options are under it toward its right, the undo arrow after it. Never a
+    -- dropdown: what a part lets the player pick is a row under the bar. A click on the bar, not on
+    -- its controls, folds the part's rows away and opens them again, its arrow following.
     local function addBand(view, module, row)
         local part, option = row.part, row.part.option
         local band = CreateFrame("Frame", nil, view)
@@ -1035,43 +1035,25 @@ function S.NewPage(frame, formName)
         title:SetText(part.name)
         local count = bar:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
         count:SetPoint("RIGHT", -(bar.capWidth + 4), 0)
-        local box, dropdown
-        local room = viewWidth - 34 - 110
-        if part.dropdown then
-            title:SetPoint("LEFT", 8, 0)
-            room = view.controlLeft - 12
-            dropdown = S.newDropdown(bar, module, option, min(180, form.control - 16))
-            if dropdown then
-                dropdown:SetPoint("LEFT", band, "LEFT", view.controlLeft + 6, -2)
+        -- Smaller than the bar, with room around it: the bar's own height pressed on it.
+        local box = newCheckbox(bar, 20, function(checked)
+            S.setOption(module, option, checked)
+            -- Turned on: the sample shows where the part changes something, as picking it does.
+            if checked and view.ShowPreview then
+                view.ShowPreview(part.key)
             end
-        else
-            -- Smaller than the bar, with room around it: the bar's own height pressed on it.
-            box = newCheckbox(bar, 20, function(checked)
-                S.setOption(module, option, checked)
-                -- Turned on: the sample shows where the part changes something, as picking it does.
-                if checked and view.ShowPreview then
-                    view.ShowPreview(part.key)
-                end
-            end)
-            box:SetPoint("LEFT", 7, 0)
-            title:SetPoint("LEFT", box, "RIGHT", 5, 0)
-            if row.count > 0 then
-                count:SetText(format(ns.Text.Plural(L.SETTINGS_OPTION_COUNT, row.count), row.count))
-            end
+        end)
+        box:SetPoint("LEFT", 7, 0)
+        title:SetPoint("LEFT", box, "RIGHT", 5, 0)
+        if row.count > 0 then
+            count:SetText(format(ns.Text.Plural(L.SETTINGS_OPTION_COUNT, row.count), row.count))
         end
-        local mark = S.newMark(bar, title, room, function() return Model.PartNew(module, part.key) end)
+        local mark = S.newMark(bar, title, viewWidth - 34 - 110, function() return Model.PartNew(module, part.key) end)
         S.addResetButton(view, band, module, option, nil, on)
-        Kit.AddTooltip(bar, part.name, S.optionDescription(option), box or dropdown)
+        Kit.AddTooltip(bar, part.name, S.optionDescription(option), box)
         view.updates[#view.updates + 1] = function()
-            local live = on()
-            if box then
-                box:SetChecked(S.checked(module, part.option))
-                box:SetEnabled(live)
-            end
-            if dropdown then
-                dropdown:GenerateMenu()
-                dropdown:SetEnabled(live)
-            end
+            box:SetChecked(S.checked(module, part.option))
+            box:SetEnabled(on())
             if module.db.enabled and not module.locked and ns.PartOn(module, part.key) then
                 title:SetTextColor((bar.art and gold or HIGHLIGHT_FONT_COLOR):GetRGB())
             else
@@ -1606,24 +1588,17 @@ function S.NewPage(frame, formName)
         text:SetJustifyH("LEFT")
         text:SetWordWrap(false)
         text:SetText(part.name)
-        local box
-        if part.dropdown then
-            text:SetPoint("LEFT", indent + form.part + 2, 0)
-        else
-            box = newCheckbox(row, form.part, function(checked) S.setOption(module, part.option, checked) end)
-            box:SetPoint("LEFT", indent, 0)
-            box:HookScript("OnEnter", function() Kit.Hover(row, true) end)
-            box:HookScript("OnLeave", function() Kit.Hover(row, false) end)
-            text:SetPoint("LEFT", box, "RIGHT", 2, 0)
-        end
+        local box = newCheckbox(row, form.part, function(checked) S.setOption(module, part.option, checked) end)
+        box:SetPoint("LEFT", indent, 0)
+        box:HookScript("OnEnter", function() Kit.Hover(row, true) end)
+        box:HookScript("OnLeave", function() Kit.Hover(row, false) end)
+        text:SetPoint("LEFT", box, "RIGHT", 2, 0)
         local mark = S.newMark(row, text, form.list - indent - form.part - 8,
             function() return Model.PartNew(module, part.key) end)
         Kit.AddTooltip(row, part.name, S.optionDescription(part.option), box)
         S.bind(name, function()
-            if box then
-                box:SetChecked(S.checked(module, part.option))
-                box:SetEnabled(S.optionLive(module, part.option))
-            end
+            box:SetChecked(S.checked(module, part.option))
+            box:SetEnabled(S.optionLive(module, part.option))
             if module.db.enabled and not module.locked and ns.PartOn(module, part.key) then
                 text:SetTextColor(HIGHLIGHT_FONT_COLOR:GetRGB())
             else
@@ -2105,7 +2080,7 @@ function S.NewPage(frame, formName)
         if not tool then
             return
         end
-        local needs, canTurnOn = Model.ToolNeeds(tool)
+        local needs = Model.ToolNeeds(tool)
         if not needs then
             takeTool(tool)
             return
@@ -2113,7 +2088,6 @@ function S.NewPage(frame, formName)
         local off = offFrame()
         off.title:SetText(tool.title)
         off.line:SetText(needs)
-        off.button:SetShown(canTurnOn)
         off:Show()
     end
 

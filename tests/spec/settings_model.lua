@@ -52,8 +52,7 @@ counter.pageTitle = "Counts"
 function counter:BuildPage() end
 bags:NewPart({ key = "junk", name = "Delete Junk", description = "Deletes junk.", section = "Delete Junk" },
     { junk = false })
-local openPart = bags:NewPart({ key = "open", name = "Open", choices = { { "off", "Off" }, { "all", "All" } } },
-    { open = "all" })
+bags:NewPart({ key = "open", name = "Open" })
 
 -- Two that no order names, a tool, one with a category from before 2.0.0, and one with nothing.
 local zed = core.NewModule("Zed", "Zed.", { enabled = false, loud = true })
@@ -97,10 +96,10 @@ eq(Kit.GROUPS[3][2] .. ": " .. Kit.GROUPS[3][3], "Items: Bags, loot, vendors, an
 -- Parts.
 local keys = {}
 for i, part in ipairs(Model.Parts(bags)) do
-    keys[i] = part.key .. (part.dropdown and "*" or "")
+    keys[i] = part.key
 end
-eq(table.concat(keys, " "), "counter junk open*", "parts: in the order they were made, a dropdown marked")
-same({ Model.PartCount(bags) }, { 2, 3 }, "parts: on, of parts, a dropdown on while it isn't Off")
+eq(table.concat(keys, " "), "counter junk open", "parts: in the order they were made")
+same({ Model.PartCount(bags) }, { 2, 3 }, "parts: on, of parts")
 eq(Model.PartCount(zed), nil, "parts: none for a module without parts")
 local pages = Model.Pages(bags)
 eq(#pages .. pages[1].title .. pages[1].part, "1Countscounter", "pages: a part's tool page, by its title")
@@ -133,9 +132,8 @@ do
     eq(#Model.Tools(), 2, "tools: a page whose part is off stays listed")
     eq(Model.ToolToOpen().key, "Old", "tools: the first page that can open, past one that can't")
     local tool = Model.Tool("Bags/counter")
-    local text, canTurnOn = Model.ToolNeeds(tool)
+    local text = Model.ToolNeeds(tool)
     eq(text, "To open this page, turn on Bags > Slot Counter.", "tools: a part that's off is named with its module")
-    eq(canTurnOn, true, "tools: a checkbox part can be turned on")
     Model.TurnOnTool(tool)
     eq(Model.PageOpen(bags, "counter"), true, "tools: Turn On turns the part on")
     core.ResetOption("Bags", "counter")
@@ -209,17 +207,8 @@ do
     eq(old.db.enabled, true, "tools: and ticking turns it on")
     core.ResetOption("Bags", "counter")
     core.SetEnabled("Bags", true)
-    bags.db.enabled, old.db.enabled = nil, nil
-
-    -- A dropdown part's page has no checkbox (it needs a choice); its module is still turned on.
-    function openPart:BuildPage() end
-    local openTool = Model.Tool("Bags/open")
-    eq(openTool.check, false, "tools: no checkbox for a dropdown part's page")
-    core.SetOption("Bags", "open", "off")
-    Model.SetToolOn(openTool, false)
-    eq(bags.db.enabled and bags.db.open, "off", "tools: unticking a dropdown part's page changes nothing")
     core.ResetOption("Bags", "open")
-    openPart.BuildPage = nil
+    bags.db.enabled, old.db.enabled = nil, nil
 end
 
 -- Rows.

@@ -155,6 +155,8 @@ L.SMALLHELPERS_DESC = "Steckt Eure Waffen weg, lässt Euren Geist auf Schlachtfe
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "Kreaturengeräusche stummschalten"
 L.MUTECREATURES_DESC = "Schaltet das Motorgeräusch des Roboschreiters, das Geräusch des untätigen Sukkubus oder beides stumm."
+L.MUTECREATURES_WHICH = "Stummgeschaltete Geräusche"
+L.MUTECREATURES_WHICH_DESC = "Wählt, welches Geräusch stummgeschaltet wird, oder beide."
 L.MUTECREATURES_MECHANOSTRIDER = "Roboschreitermotor"
 L.MUTECREATURES_SUCCUBUS = "Sukkubus in Ruhe"
 L.MUTECREATURES_BOTH = "Beides"

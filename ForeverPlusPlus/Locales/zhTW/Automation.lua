@@ -125,6 +125,8 @@ L.SMALLHELPERS_DESC = "收起武器，在戰場中釋放靈魂，跳過過場動
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "關閉生物音效"
 L.MUTECREATURES_DESC = "關閉機械陸行鳥的引擎聲、魅魔的待機音效，或同時關閉兩者。"
+L.MUTECREATURES_WHICH = "要關閉的音效"
+L.MUTECREATURES_WHICH_DESC = "選擇關閉哪種生物的音效，或兩者都關閉。"
 L.MUTECREATURES_MECHANOSTRIDER = "機械陸行鳥引擎聲"
 L.MUTECREATURES_SUCCUBUS = "魅魔待機音效"
 L.MUTECREATURES_BOTH = "兩者"

@@ -132,9 +132,6 @@ for _, name in ipairs(ns.order or {}) do
         if group ~= nil and not QUICK[group] then
             problem("part %s's quickToggle %s isn't one of the Minimap Button's groups", tostring(part.key), tostring(group))
         end
-        if group ~= nil and part.dropdown then
-            problem("part %s has a quickToggle but a dropdown for a toggle: only a checkbox part is a switch", tostring(part.key))
-        end
     end
 
     local byKey = {}
@@ -157,7 +154,7 @@ for _, name in ipairs(ns.order or {}) do
         if not (text(option.description) or option.toggle) then
             problem("%s has no description", key)
         end
-        if default == nil and not option.cvar and not (option.toggle and option.choices) then
+        if default == nil and not option.cvar then
             problem("%s has no default", key)
         end
         if option.mixedText and not (text(option.mixedText) and option.choices and option.linked) then

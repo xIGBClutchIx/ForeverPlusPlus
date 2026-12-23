@@ -137,6 +137,8 @@ L.SMALLHELPERS_DESC = "무기를 집어넣고, 전장에서 자동으로 이동�
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "생물 소리 끄기"
 L.MUTECREATURES_DESC = "기계타조의 엔진 소리와 서큐버스의 대기 소리 중 하나 또는 둘 다 끕니다."
+L.MUTECREATURES_WHICH = "끌 소리"
+L.MUTECREATURES_WHICH_DESC = "끌 소리를 하나 또는 둘 다 선택합니다."
 L.MUTECREATURES_MECHANOSTRIDER = "기계타조 엔진"
 L.MUTECREATURES_SUCCUBUS = "서큐버스 대기"
 L.MUTECREATURES_BOTH = "둘 다"

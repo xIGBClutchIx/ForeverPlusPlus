@@ -167,6 +167,8 @@ L.SMALLHELPERS_DESC = "Put your weapons away, release in battlegrounds, skip cin
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "Mute Creature Sounds"
 L.MUTECREATURES_DESC = "Mute the Mechanostrider's engine loop, the Succubus's idle sound, or both."
+L.MUTECREATURES_WHICH = "Sounds to Mute"
+L.MUTECREATURES_WHICH_DESC = "Pick which creature's sound to mute, or both."
 L.MUTECREATURES_MECHANOSTRIDER = "Mechanostrider Engine"
 L.MUTECREATURES_SUCCUBUS = "Succubus Idle"
 L.MUTECREATURES_BOTH = "Both"

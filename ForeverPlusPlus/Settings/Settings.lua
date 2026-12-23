@@ -274,7 +274,7 @@ local function setEnabled(name, on)
 end
 S.setEnabled = setEnabled
 
--- Picking a marker or a sound starts just that part, like ticking a part checkbox.
+-- Ticking a part's checkbox starts just that part (ns.PartControl).
 function S.optionSwitch(module, option)
     if option.toggle then
         return ns.PartControl(module, option.key)
@@ -441,7 +441,6 @@ local function newDropdown(parent, module, option, width)
     end
     return dropdown
 end
-S.newDropdown = newDropdown
 
 -- Moves `scroll` so `frame`, in its `content`, is at the top, or under `shelf`, a preview that
 -- stays at the top while the page scrolls past it. With `onlyIfHidden`, only when the frame is
