@@ -294,6 +294,29 @@ L.VENDORS_DESC = "与商人交谈时修理装备、出售垃圾并补充弹药�
 L.VENDORS_SECTION_WINDOW = "商人窗口"
 L.VENDORTINT_TITLE = "在商人处调暗物品"
 L.VENDORTINT_DESC = "在暴雪默认背包中调暗商人不收购的物品和带有任务标记的物品。在“使用已安装的插件”中启用Polestar后，也会调暗它标记为需要的物品。调暗不会阻止出售。"
+-- QuickSell
+L.QUICKSELL_TITLE = "快速出售"
+L.QUICKSELL_DESC = "在商人窗口旁列出你背包中商人出价不低于拍卖所得的物品，每件都有一个出售一组的按钮。"
+L.QUICKSELL_MARGIN = "忽略拍卖收益，最多"
+L.QUICKSELL_MARGIN_DESC = "也列出拍卖所得略高的物品：最多比商人价格高出这么多。设为0%时，只列出商人出价不低于拍卖的物品。"
+L.QUICKSELL_NO_PRICES_DESC = "没有拍卖价格，“快速出售”无法判断商人对哪些物品出价更高，因此列表为空。"
+L.QUICKSELL_LIMITS = "每次点击出售一组，从不自动出售。"
+L.QUICKSELL_LIMITS_DESC = "拍卖按最近24小时内见到的最低价格减去拍卖行的抽成计算。从不列出：任务物品、Polestar标记为需要的物品（在“使用已安装的插件”中启用Polestar时）、灵魂绑定的物品、你的装备方案中的装备或比身上更好的装备、你的法术和追踪的配方所用的材料、工具、背包、配方，以及灰色物品（游戏自带的垃圾按钮会出售它们）。商人会保留你最后出售的12件物品供购回。战斗中不会出售。"
+L.QUICKSELL_SELL = "出售"
+L.QUICKSELL_ROW_INFO = "x%d   %s   %s"
+L.QUICKSELL_SUMMARY = { -- count
+    "%d件物品适合在这里出售",
+}
+L.QUICKSELL_TOTAL = "共%s"
+L.QUICKSELL_EMPTY = "按最近一天见到的价格，你背包中没有在这里卖得不低于拍卖的物品。"
+L.QUICKSELL_EMPTY_STALE = "你物品的拍卖价格已超过一天。打开拍卖行即可重新扫描。"
+L.QUICKSELL_BUYBACK = "购回：%d/%d"
+L.QUICKSELL_STACK = "出售%s x%d。"
+L.QUICKSELL_AUCTION = "拍卖所得（扣除抽成）"
+L.QUICKSELL_BUYBACK_FULL = "购回列表已满。这次出售会挤掉%s，之后将无法购回它。"
+L.QUICKSELL_HINT_SELL = "<点击以出售一组>"
+L.QUICKSELL_COMBAT = "“快速出售”在战斗中不会出售。"
+L.QUICKSELL_CURSOR = "请先放下鼠标上的东西。"
 
 -- Mail
 L.MAIL_TITLE = "邮件"

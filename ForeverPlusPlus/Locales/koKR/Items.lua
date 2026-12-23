@@ -331,6 +331,33 @@ L.VENDORS_SECTION_WINDOW = "상인 창"
 L.VENDORTINT_TITLE = "상인 거래 시 아이템 어둡게 표시"
 L.VENDORTINT_DESC = "블리자드 가방에서 상인이 사지 않는 아이템과 퀘스트 표시가 있는 아이템을 어둡게 표시합니다. ‘설치된 애드온 사용’에서 Polestar를 켜면 "
     .. "Polestar가 필요하다고 표시한 아이템도 어둡게 표시합니다. 판매를 막지는 않습니다."
+-- QuickSell
+L.QUICKSELL_TITLE = "빠른 판매"
+L.QUICKSELL_DESC = "상인 창 옆에, 가방에 든 아이템 중 상인이 경매 수익 이상으로 쳐주는 것을 나열하고 각각 한 묶음을 파는 버튼을 붙입니다."
+L.QUICKSELL_MARGIN = "무시할 경매 이익 한도"
+L.QUICKSELL_MARGIN_DESC = "경매 수익이 조금 더 높은 아이템도 나열합니다. 상인 가격보다 이만큼까지 높아도 됩니다. 0%면 상인이 경매만큼 쳐주는 "
+    .. "아이템만 나열합니다."
+L.QUICKSELL_NO_PRICES_DESC = "경매 가격이 없으면 '빠른 판매'는 상인이 무엇을 더 비싸게 사는지 알 수 없으므로 목록이 비어 있습니다."
+L.QUICKSELL_LIMITS = "클릭 한 번에 한 묶음을 팔며, 저절로 팔지는 않습니다."
+L.QUICKSELL_LIMITS_DESC = "경매는 지난 24시간 동안 본 최저가에서 경매장 수수료를 뺀 값으로 칩니다. 다음은 절대 나열하지 않습니다: 퀘스트 "
+    .. "아이템, Polestar가 필요하다고 표시한 아이템(‘설치된 애드온 사용’에서 Polestar를 켠 경우), 귀속 아이템, 장비 구성에 든 장비나 착용한 "
+    .. "것보다 좋은 장비, 주문과 추적 중인 제조법에 쓰는 재료, 도구, 가방, 제조법, 그리고 게임의 잡동사니 버튼이 파는 회색 아이템. 상인은 마지막으로 판 "
+    .. "아이템 12개를 재매입용으로 보관합니다. 전투 중에는 팔지 않습니다."
+L.QUICKSELL_SELL = "판매"
+L.QUICKSELL_ROW_INFO = "x%d   %s   %s"
+L.QUICKSELL_SUMMARY = { -- count
+    "여기서 팔 만한 아이템: %d개",
+}
+L.QUICKSELL_TOTAL = "합계 %s"
+L.QUICKSELL_EMPTY = "지난 하루 동안 본 가격으로는, 가방에 든 것 중 여기서 경매만큼 받을 수 있는 것이 없습니다."
+L.QUICKSELL_EMPTY_STALE = "가진 아이템의 경매 가격이 하루가 넘었습니다. 경매장을 열어 다시 검색하십시오."
+L.QUICKSELL_BUYBACK = "재매입: %d/%d"
+L.QUICKSELL_STACK = "판매: %s x%d"
+L.QUICKSELL_AUCTION = "경매 수익(수수료 제외)"
+L.QUICKSELL_BUYBACK_FULL = "재매입 목록이 가득 찼습니다. 이번에 팔면 %s 항목이 목록에서 사라져 다시 살 수 없습니다."
+L.QUICKSELL_HINT_SELL = "<클릭하면 한 묶음을 판매>"
+L.QUICKSELL_COMBAT = "'빠른 판매'는 전투 중에 팔지 않습니다."
+L.QUICKSELL_CURSOR = "먼저 커서에 든 것을 내려놓으십시오."
 
 -- Mail
 L.MAIL_TITLE = "우편"

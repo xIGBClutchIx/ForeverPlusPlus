@@ -359,6 +359,41 @@ L.VENDORTINT_TITLE = "Dim Items at Vendors"
 L.VENDORTINT_DESC = "In Blizzard's bags, dim items a vendor won't buy and items marked for "
     .. "quests. With Polestar enabled in Use Installed Addons, also dim items it says "
     .. "you need. This doesn't prevent sales."
+-- QuickSell (Vendors' part). Its Hidden button and hidden items use Quick Post's strings.
+L.QUICKSELL_TITLE = "Quick Sell"
+L.QUICKSELL_DESC = "Beside a vendor's window, list the items in your bags that a vendor pays at "
+    .. "least as much for as an auction would, each with a button that sells a stack."
+L.QUICKSELL_MARGIN = "Ignore Auction Gains Up To"
+L.QUICKSELL_MARGIN_DESC = "Also list an item an auction would pay a little more for: up to this "
+    .. "much over the vendor's price. At 0%, only items a vendor pays as much for."
+L.QUICKSELL_NO_PRICES_DESC = "Without auction prices, Quick Sell can't tell what a vendor pays "
+    .. "more for, so its list stays empty."
+L.QUICKSELL_LIMITS = "Sells one stack a click, and nothing by itself."
+L.QUICKSELL_LIMITS_DESC = "An auction counts as its lowest price seen in the last 24 hours, "
+    .. "less the auction house's cut. Never listed: quest items, items Polestar says you need "
+    .. "(with Polestar on in Use Installed Addons), soulbound items, gear in your equipment "
+    .. "sets or better than what you wear, reagents your spells and tracked recipes use, tools, "
+    .. "bags, recipes, and gray items, which the game's own junk button sells. A vendor keeps "
+    .. "the last 12 items you sold to buy back. It doesn't sell in combat."
+L.QUICKSELL_SELL = "Sell"
+L.QUICKSELL_ROW_INFO = "x%d   %s   %s" -- how many in the bags, what a vendor pays, what an auction would
+L.QUICKSELL_SUMMARY = { -- count
+    "%d item sells as well here",
+    "%d items sell as well here",
+}
+L.QUICKSELL_TOTAL = "%s in all" -- money
+L.QUICKSELL_EMPTY = "Nothing in your bags sells here for as much as at auction, at the prices "
+    .. "seen in the last day."
+L.QUICKSELL_EMPTY_STALE = "The auction prices for your items are over a day old. Open the "
+    .. "auction house to scan again."
+L.QUICKSELL_BUYBACK = "Buyback: %d of %d" -- items on the buyback list, and how many it holds
+L.QUICKSELL_STACK = "Sells %s x%d." -- an item, then how many
+L.QUICKSELL_AUCTION = "Auction, After the Cut"
+-- %s is an item's link
+L.QUICKSELL_BUYBACK_FULL = "Buyback is full. This sale takes %s off it, and you can't buy that back."
+L.QUICKSELL_HINT_SELL = "<Click to sell a stack>"
+L.QUICKSELL_COMBAT = "Quick Sell doesn't sell in combat."
+L.QUICKSELL_CURSOR = "Put down what's on your cursor first."
 
 -- Mail (its parts: Express Clicks, Recipients, Select Mail, Mail Summary, Bank Alt)
 L.MAIL_TITLE = "Mail"

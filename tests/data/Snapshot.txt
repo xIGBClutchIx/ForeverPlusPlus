@@ -63,6 +63,7 @@ data SmallHelpers.seen | account
 data SmallHelpers.talentGearSets | character
 data TalentPlanner.builds | character
 data Trainers.closed | character
+data Vendors.quickSellHidden | character
 data Vendors.restockLast | character
 data Waypoints.hidden | character
 data WhisperWindow.conversations | character
@@ -1142,6 +1143,7 @@ option UnitFrames.textSize | slider 100 in 50..200 step 10 | part partyFrameText
 option Vendors.buybackOnly | checkbox true | part sellJunk
 option Vendors.funds | dropdown "guildFirst" of guildFirst,guild,own | part repair
 option Vendors.minCost | dropdown "0" of 0,100,1000,10000 | part repair
+option Vendors.quickSellMargin | slider 0 in 0..50 step 5 | part quickSell
 option Vendors.repairChat | dropdown "global" of global,off,addon,game | part repair
 option Vendors.repairSkipKey | dropdown "shift" of shift,ctrl,alt,none | part repair
 option Vendors.restockAmmo | checkbox true | part restock
@@ -1444,6 +1446,7 @@ part UnitFrames.partyFrameText | checkbox false
 part UnitFrames.portraitDragons | checkbox false
 part UnitFrames.tallHealthBar | checkbox false
 part Vendors.bulkBuy | checkbox true
+part Vendors.quickSell | checkbox false
 part Vendors.repair | checkbox true
 part Vendors.restock | checkbox false
 part Vendors.sellJunk | checkbox false

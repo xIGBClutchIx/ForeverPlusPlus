@@ -27,6 +27,13 @@ ns.changelog = {
                     .. "Low-Level Quests is off in the world map's filter menu, and shows them faded or as "
                     .. "usual while it's on. It's under Low-Level Quests when that is Show Faded or Show. "
                     .. "Thanks to xh43k for the idea." },
+                { L.VENDORS_TITLE, "Quick Sell, a new part, off by default, opens a panel beside a "
+                    .. "vendor's window with the items in your bags a vendor pays at least as much "
+                    .. "for as an auction would after its cut. Click one to sell a stack, or "
+                    .. "right-click it to keep it off the list. Quest items, items Polestar says you "
+                    .. "need, soulbound items, and gear in your equipment sets are never listed. It "
+                    .. "needs Auction Prices. Ignore Auction Gains Up To also lists items an auction "
+                    .. "pays a little more for." },
                 { L.VENDORS_TITLE, "Dim Items at Vendors, off by default, darkens items you can't sell and items "
                     .. "needed for quests in the game's bags. Turn on Polestar under Use Installed Addons "
                     .. "to include items needed later in your guide. Thanks to xh43k for the suggestion." },

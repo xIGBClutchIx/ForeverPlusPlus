@@ -11,11 +11,11 @@
 -- The layout every view shares is here too, so the views line up: a top row as tall as a list
 -- row with a two-line summary set in from the border and a button in the rows' button column, the
 -- list in Blizzard's sunken box with its scroll bar inside the border, and a bottom row clear of
--- the border.
+-- the border. Mail's Bank Alt and Vendors' Quick Sell lay their own panels out with it.
 local _, ns = ...
 
-local _G, ipairs, format, max, sort, tremove, pcall = _G, ipairs, string.format, math.max, table.sort,
-    table.remove, pcall
+local _G, ipairs, pairs, format, max, sort, tremove, pcall = _G, ipairs, pairs, string.format, math.max,
+    table.sort, table.remove, pcall
 local CreateFrame = CreateFrame
 
 local AuctionPanel = {}
@@ -345,7 +345,7 @@ end
 ---high, which put a total's coins above its digits.
 ---@param content table
 ---@param text string
----@param onClick function
+---@param onClick? function
 ---@return table button
 ---@return function setSummary
 function AuctionPanel.TopRow(content, text, onClick)
@@ -454,4 +454,23 @@ function AuctionPanel.SetInfo(row, text, short, indent)
     if short and row.info:GetStringWidth() > INFO_WIDTH - (indent or 0) then
         row.info:SetText(short)
     end
+end
+
+---The items a player hid from a panel's list, whether or not they're in the bags, by name: each a
+---row's entry with `hidden` true and `count` how many the player has.
+---@param hidden table [itemID] = true
+---@return table[]
+function AuctionPanel.HiddenItems(hidden)
+    local C_Item, list = _G.C_Item, {}
+    for itemID in pairs(hidden) do
+        list[#list + 1] = {
+            itemID = itemID, hidden = true, icon = C_Item.GetItemIconByID(itemID),
+            quality = C_Item.GetItemQualityByID(itemID), count = C_Item.GetItemCount(itemID),
+            name = C_Item.GetItemNameByID(itemID) or format(ns.L.QUICKPOST_ITEM, itemID),
+        }
+    end
+    sort(list, function(a, b)
+        return a.name < b.name
+    end)
+    return list
 end
