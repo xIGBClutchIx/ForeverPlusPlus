@@ -304,7 +304,7 @@ L.QUICKSELL_DESC = "在商人視窗旁列出你背包中商人出價不低於拍
 L.QUICKSELL_MARGIN = "忽略拍賣收益，最多"
 L.QUICKSELL_MARGIN_DESC = "也列出拍賣所得略高的物品：最多比商人價格高出這麼多。設為0%時，只列出商人出價不低於拍賣的物品。"
 L.QUICKSELL_NO_PRICES_DESC = "沒有拍賣價格時，「快速販售」無法判斷商人對哪些物品出價更高，因此清單是空的。"
-L.QUICKSELL_LIMITS = "每次點擊販售一疊，從不自動販售。"
+L.QUICKSELL_LIMITS = "只在你點擊時販售。"
 L.QUICKSELL_LIMITS_DESC = "拍賣按最近24小時內看到的最低價格減去拍賣場的抽成計算。從不列出：任務物品、Polestar標記為需要的物品（在「使用已安裝的插件」中啟用Polestar時）、靈魂綁定的物品、你的裝備設定中的裝備或比身上更好的裝備、你的法術和追蹤的配方所用的材料、工具、背包、配方，以及灰色物品（遊戲內建的垃圾按鈕會賣掉它們）。商人會保留你最後賣出的12件物品供買回。戰鬥中不會販售。"
 L.QUICKSELL_SELL = "賣出"
 L.QUICKSELL_ROW_INFO = "x%d"
@@ -319,6 +319,15 @@ L.QUICKSELL_STACK = "賣出%s x%d。"
 L.QUICKSELL_AUCTION = "拍賣所得（扣除抽成）"
 L.QUICKSELL_BUYBACK_FULL = "買回清單已滿。這次販售會擠掉%s，之後將無法買回它。"
 L.QUICKSELL_HINT_SELL = "<點擊以賣出一疊>"
+L.QUICKSELL_ALL = "全部賣出"
+L.QUICKSELL_ALL_DESC = "先詢問，然後從清單中賣出最多%d疊，價值高的優先。商人最多為你保留這麼多供買回。"
+L.QUICKSELL_ALL_CONFIRM = { -- count, money
+    "賣出%d疊，獲得%s？",
+}
+L.QUICKSELL_ALL_LEFT = { -- count
+    "還有%d疊留在清單中。",
+}
+L.QUICKSELL_ALL_BUYBACK = "你之前賣出的物品會從買回清單中消失。"
 L.QUICKSELL_COMBAT = "「快速販售」在戰鬥中不會販售。"
 L.QUICKSELL_CURSOR = "請先放下游標上的東西。"
 

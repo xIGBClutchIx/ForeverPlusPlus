@@ -338,7 +338,7 @@ L.QUICKSELL_MARGIN = "무시할 경매 이익 한도"
 L.QUICKSELL_MARGIN_DESC = "경매 수익이 조금 더 높은 아이템도 나열합니다. 상인 가격보다 이만큼까지 높아도 됩니다. 0%면 상인이 경매만큼 쳐주는 "
     .. "아이템만 나열합니다."
 L.QUICKSELL_NO_PRICES_DESC = "경매 가격이 없으면 '빠른 판매'는 상인이 무엇을 더 비싸게 사는지 알 수 없으므로 목록이 비어 있습니다."
-L.QUICKSELL_LIMITS = "클릭 한 번에 한 묶음을 팔며, 저절로 팔지는 않습니다."
+L.QUICKSELL_LIMITS = "클릭할 때만 팝니다."
 L.QUICKSELL_LIMITS_DESC = "경매는 지난 24시간 동안 본 최저가에서 경매장 수수료를 뺀 값으로 칩니다. 다음은 절대 나열하지 않습니다: 퀘스트 "
     .. "아이템, Polestar가 필요하다고 표시한 아이템(‘설치된 애드온 사용’에서 Polestar를 켠 경우), 귀속 아이템, 장비 구성에 든 장비나 착용한 "
     .. "것보다 좋은 장비, 주문과 추적 중인 제조법에 쓰는 재료, 도구, 가방, 제조법, 그리고 게임의 잡동사니 버튼이 파는 회색 아이템. 상인은 마지막으로 판 "
@@ -356,6 +356,15 @@ L.QUICKSELL_STACK = "판매: %s x%d"
 L.QUICKSELL_AUCTION = "경매 수익(수수료 제외)"
 L.QUICKSELL_BUYBACK_FULL = "재매입 목록이 가득 찼습니다. 이번에 팔면 %s 항목이 목록에서 사라져 다시 살 수 없습니다."
 L.QUICKSELL_HINT_SELL = "<클릭하면 한 묶음을 판매>"
+L.QUICKSELL_ALL = "모두 판매"
+L.QUICKSELL_ALL_DESC = "먼저 확인한 뒤 목록에서 비싼 것부터 최대 %d묶음을 팝니다. 상인이 재매입용으로 보관하는 만큼입니다."
+L.QUICKSELL_ALL_CONFIRM = { -- count, money
+    "%d묶음을 %s에 팔겠습니까?",
+}
+L.QUICKSELL_ALL_LEFT = { -- count
+    "목록에 %d묶음이 더 남습니다.",
+}
+L.QUICKSELL_ALL_BUYBACK = "앞서 판 아이템은 재매입 목록에서 사라집니다."
 L.QUICKSELL_COMBAT = "'빠른 판매'는 전투 중에 팔지 않습니다."
 L.QUICKSELL_CURSOR = "먼저 커서에 든 것을 내려놓으십시오."
 

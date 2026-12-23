@@ -30,7 +30,8 @@ ns.changelog = {
                 { L.VENDORS_TITLE, "Quick Sell, a new part, off by default, opens a panel beside a "
                     .. "vendor's window with the items in your bags a vendor pays at least as much "
                     .. "for as an auction would after its cut. Click one to sell a stack, or "
-                    .. "right-click it to keep it off the list. Quest items, items Polestar says you "
+                    .. "right-click it to keep it off the list. Sell All asks first, then sells up to "
+                    .. "12 stacks, as many as you can buy back. Quest items, items Polestar says you "
                     .. "need, soulbound items, and gear in your equipment sets are never listed. It "
                     .. "needs Auction Prices. Ignore Auction Gains Up To also lists items an auction "
                     .. "pays a little more for." },

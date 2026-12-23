@@ -173,3 +173,18 @@ slots[1].isLocked, set[1] = nil, true
 eq(internal.StillThere(stack, 1), false, "sell: not one put in a set since")
 set[1] = nil
 eq(internal.StillThere({ bag = 0, slot = 99, count = 1 }, 1), false, "sell: not an empty slot")
+
+-- Sell All ---------------------------------------------------------------------------------------
+local function entry(id, vendor, ...)
+    local stacks = {}
+    for i, count in ipairs({ ... }) do
+        stacks[i] = { bag = 0, slot = i, count = count }
+    end
+    return { itemID = id, name = "Item " .. id, vendor = vendor, stacks = stacks }
+end
+local plan, total, left = internal.PlanSellAll({ entry(1, 10, 20, 5), entry(2, 7, 1) })
+same({ #plan, total, left }, { 3, 257, 0 }, "sell all: every stack, and what they bring")
+same({ plan[2].itemID, plan[2].stack.count, plan[3].itemID }, { 1, 5, 2 }, "sell all: in the list's order")
+plan, total, left = internal.PlanSellAll({ entry(1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), entry(2, 1, 1, 1, 1, 1, 1) })
+same({ #plan, total, left }, { 12, 22, 3 }, "sell all: no more than can be bought back, and how many are left")
+eq(#(internal.PlanSellAll({})), 0, "sell all: nothing from an empty list")

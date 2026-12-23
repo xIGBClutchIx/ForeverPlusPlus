@@ -374,7 +374,7 @@ L.QUICKSELL_MARGIN_DESC = "Listet auch Gegenstände, die bei einer Auktion etwas
     .. "Händler genauso viel zahlt."
 L.QUICKSELL_NO_PRICES_DESC = "Ohne Auktionspreise kann Schnellverkauf nicht erkennen, wofür ein "
     .. "Händler mehr zahlt, daher bleibt seine Liste leer."
-L.QUICKSELL_LIMITS = "Verkauft einen Stapel pro Klick und nichts von selbst."
+L.QUICKSELL_LIMITS = "Verkauft nur auf Euren Klick."
 L.QUICKSELL_LIMITS_DESC = "Eine Auktion zählt mit dem niedrigsten Preis der letzten 24 Stunden, "
     .. "abzüglich des Anteils des Auktionshauses. Nie gelistet werden: Questgegenstände, "
     .. "Gegenstände, die Ihr laut Polestar braucht (wenn Polestar unter „Installierte Addons "
@@ -394,12 +394,24 @@ L.QUICKSELL_EMPTY = "Nichts in Euren Taschen bringt hier so viel ein wie bei ein
     .. "den Preisen des letzten Tages."
 L.QUICKSELL_EMPTY_STALE = "Die Auktionspreise Eurer Gegenstände sind über einen Tag alt. Öffnet "
     .. "das Auktionshaus, um neu zu scannen."
-L.QUICKSELL_BUYBACK = "Rückkauf: %d von %d"
+L.QUICKSELL_BUYBACK = "Rückkauf: %d/%d"
 L.QUICKSELL_STACK = "Verkauft %s x%d."
 L.QUICKSELL_AUCTION = "Auktion, nach Abzug"
 L.QUICKSELL_BUYBACK_FULL = "Rückkauf ist voll. Dieser Verkauf verdrängt %s, und das könnt Ihr "
     .. "dann nicht mehr zurückkaufen."
 L.QUICKSELL_HINT_SELL = "<Klicken, um einen Stapel zu verkaufen>"
+L.QUICKSELL_ALL = "Alles verkaufen"
+L.QUICKSELL_ALL_DESC = "Fragt zuerst und verkauft dann bis zu %d Stapel aus der Liste, "
+    .. "die wertvollsten zuerst. So viele behält ein Händler zum Rückkauf."
+L.QUICKSELL_ALL_CONFIRM = { -- count, money
+    "%d Stapel für %s verkaufen?",
+    "%d Stapel für %s verkaufen?",
+}
+L.QUICKSELL_ALL_LEFT = { -- count
+    "%d weiterer Stapel bleibt in der Liste.",
+    "%d weitere Stapel bleiben in der Liste.",
+}
+L.QUICKSELL_ALL_BUYBACK = "Früher Verkauftes fällt aus der Rückkaufliste."
 L.QUICKSELL_COMBAT = "Schnellverkauf verkauft nicht im Kampf."
 L.QUICKSELL_CURSOR = "Legt zuerst ab, was Ihr am Mauszeiger habt."
 

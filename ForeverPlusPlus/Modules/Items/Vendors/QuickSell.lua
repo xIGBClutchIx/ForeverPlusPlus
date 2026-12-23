@@ -2,16 +2,17 @@
 -- house (the layout Lib/AuctionPanel.lua keeps), listing the items in the bags a vendor pays at
 -- least as much for as an auction would (QuickSellRules.lua). A row's click, or its Sell button,
 -- sells one stack of the item; a right click hides the item for this character, and the Hidden
--- button at the bottom lists those to bring one back.
+-- button at the bottom lists those to bring one back. Sell All, at the bottom under the Sell
+-- buttons, asks first, naming what it will sell and for how much, and sells at most as many stacks
+-- as the vendor's buyback list holds, so all of them can be bought back.
 --
 -- Selling is what Blizzard's own right click on a bag item does at a vendor
--- (C_Container.UseContainerItem while the Merchant tab shows), as Auto Sell Junk's is, one stack a
--- click and never by itself. The slot is read again first, so a stack that moved is never sold in
+-- (C_Container.UseContainerItem while the Merchant tab shows), as Auto Sell Junk's is, and never by itself. The slot is read again first, so a stack that moved is never sold in
 -- another's place, and a click just after a sale sells nothing when another item has moved under
 -- the mouse. Whether the game lets an addon sell in combat is Unverified, so it doesn't then.
 local _, ns = ...
 
-local _G, pairs, ipairs, format = _G, pairs, ipairs, string.format
+local _G, pairs, ipairs, format, concat = _G, pairs, ipairs, string.format, table.concat
 local CreateFrame, GameTooltip, GetTime, InCombatLockdown = CreateFrame, GameTooltip, GetTime, InCombatLockdown
 local C_Container, C_Item, time = C_Container, C_Item, time
 
@@ -64,7 +65,10 @@ local parts = {} -- its summary, list, and bottom row
 local closed = false -- the player closed it for this visit
 local showingHidden = false -- the panel lists the hidden items
 local queueRefresh
-local soldID, soldAt -- the item last sold, and when
+local soldID, soldAt -- the item last sold (nil after Sell All), and when
+local items = {} -- the items to sell the list shows, none while it shows the hidden ones
+local CONFIRM = "QUICKSELL_ALL"
+local asking = false -- Sell All's question was asked this visit
 
 -- Selling --------------------------------------------------------------------------------------
 
@@ -99,6 +103,49 @@ local function sell(entry)
     soldID, soldAt = entry.itemID, now
     C_Container.UseContainerItem(stack.bag, stack.slot)
     queueRefresh()
+end
+
+-- Sells what the player said yes to, each stack read again first. What was hidden, moved, or put in
+-- a set while the question was up stays.
+local function sellPlan(plan)
+    asking = false
+    if not module.enabled or sellBlocked() or not ItemButtons.MerchantShown() then
+        return
+    end
+    local hidden = module.db.quickSellHidden
+    soldID, soldAt = nil, GetTime()
+    for _, each in ipairs(plan) do
+        if not hidden[each.itemID] and internal.StillThere(each.stack, each.itemID) then
+            C_Container.UseContainerItem(each.stack.bag, each.stack.slot)
+        end
+    end
+    queueRefresh()
+end
+
+-- Sell All's click: asks, naming every stack and what they bring together.
+local function askSellAll()
+    local plan, total, left = internal.PlanSellAll(items)
+    if #plan == 0 or sellBlocked() then
+        return
+    end
+    local lines = { format(ns.Text.Plural(L.QUICKSELL_ALL_CONFIRM, #plan), #plan, ns.Money(total)), "" }
+    for _, each in ipairs(plan) do
+        lines[#lines + 1] = format(L.MAIL_ITEM_COUNT, each.name, each.stack.count)
+    end
+    if left > 0 then
+        lines[#lines + 1] = ""
+        lines[#lines + 1] = format(ns.Text.Plural(L.QUICKSELL_ALL_LEFT, left), left)
+    end
+    local sold = _G.GetNumBuybackItems and _G.GetNumBuybackItems() or 0
+    if sold + #plan > internal.BUYBACK_SLOTS then
+        lines[#lines + 1] = ""
+        lines[#lines + 1] = L.QUICKSELL_ALL_BUYBACK
+    end
+    asking = true
+    -- The whole question as the argument: a name in it is never read as a format.
+    ns.Confirm(CONFIRM, "%s", function()
+        sellPlan(plan)
+    end, concat(lines, "\n"))
 end
 
 local function toggleHidden(entry)
@@ -278,11 +325,24 @@ local function drawTexts(into, list, stale, hiddenCount, buyback)
     into.empty:SetText(#list == 0 and empty or "")
     AuctionPanel.FitButton(into.toggle, into.showingHidden and L.QUICKPOST_BACK
         or format(L.QUICKPOST_HIDDEN, hiddenCount), 80)
+    AuctionPanel.FitButton(into.sellAll, L.QUICKSELL_ALL, AuctionPanel.BUTTON_WIDTH)
     into.buyback:SetText(format(L.QUICKSELL_BUYBACK, buyback, internal.BUYBACK_SLOTS))
+end
+
+local function showSellAllTooltip(button)
+    GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+    GameTooltip:SetText(L.QUICKSELL_ALL)
+    GameTooltip:AddLine(format(L.QUICKSELL_ALL_DESC, internal.BUYBACK_SLOTS), 1, 1, 1, true)
+    local blocked = sellBlocked()
+    if blocked then
+        red(blocked)
+    end
+    GameTooltip:Show()
 end
 
 local function refreshButtons()
     if panel and panel:IsShown() then
+        parts.sellAll:SetEnabled(#items > 0 and not sellBlocked())
         parts.scrollBox:ForEachFrame(updateRow)
     end
 end
@@ -308,13 +368,15 @@ local function refresh()
         count = count + 1
     end
     parts.showingHidden = showingHidden
+    items = showingHidden and {} or list
     drawTexts(parts, list, stale, count, _G.GetNumBuybackItems and _G.GetNumBuybackItems() or 0)
+    refreshButtons()
 end
 queueRefresh = ns.Frames.Coalesce(refresh, 0.1, module)
 
 -- The panel's content, for the real panel and the Settings page's sample (its buttons do nothing).
 local function buildContent(content, into, sample)
-    -- No button in the top row: selling everything listed at once is left out on purpose.
+    -- No button in the top row: Sell All is at the bottom, away from the window's close button.
     local button, setSummary = AuctionPanel.TopRow(content, "")
     button:Hide()
     into.setSummary = setSummary
@@ -325,8 +387,20 @@ local function buildContent(content, into, sample)
     end or nil)
     toggle:SetPoint("BOTTOMLEFT", 11, 7)
     into.toggle = toggle
+    local sellAll = ns.Frames.Button(content, nil, AuctionPanel.BUTTON_WIDTH, not sample and askSellAll or nil)
+    sellAll:SetPoint("BOTTOMRIGHT", BUTTONS_RIGHT, 7)
+    sellAll:SetMotionScriptsWhileDisabled(true)
+    if not sample then
+        sellAll:SetScript("OnEnter", showSellAllTooltip)
+        sellAll:SetScript("OnLeave", _G.GameTooltip_Hide)
+    end
+    into.sellAll = sellAll
+    -- The buyback count, in the middle of what's left between the two buttons.
     into.buyback = content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    into.buyback:SetPoint("RIGHT", content, "BOTTOMRIGHT", BUTTONS_RIGHT, 18) -- level with the Hidden button
+    into.buyback:SetPoint("LEFT", toggle, "RIGHT", 6, 0)
+    into.buyback:SetPoint("RIGHT", sellAll, "LEFT", -6, 0)
+    into.buyback:SetJustifyH("CENTER")
+    into.buyback:SetWordWrap(false)
 end
 
 local function newShell(at, into, sample)
@@ -409,7 +483,11 @@ local function update()
 end
 
 local function onClosed()
-    closed, showingHidden, soldAt = false, false, nil
+    closed, showingHidden, soldAt, items = false, false, nil, {}
+    if asking then
+        asking = false
+        ns.ClosePopup("FOREVERPLUSPLUS_" .. CONFIRM)
+    end
     if panel and listening then
         panel:Hide()
     end

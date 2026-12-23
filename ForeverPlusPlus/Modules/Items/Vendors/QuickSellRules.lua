@@ -145,6 +145,27 @@ function internal.ToSell(hidden, margin)
     return list, #stale
 end
 
+---What one press of Sell All sells: the listed stacks in the list's order, no more than the buyback
+---list holds, so all of it can be bought back.
+---@param list table[] internal.ToSell's
+---@return table[] plan { itemID, name, stack } each
+---@return number total what the vendor pays for them, in copper
+---@return number left stacks on the list beyond those
+function internal.PlanSellAll(list)
+    local plan, total, left = {}, 0, 0
+    for _, entry in ipairs(list) do
+        for _, stack in ipairs(entry.stacks) do
+            if #plan < internal.BUYBACK_SLOTS then
+                plan[#plan + 1] = { itemID = entry.itemID, name = entry.name, stack = stack }
+                total = total + entry.vendor * stack.count
+            else
+                left = left + 1
+            end
+        end
+    end
+    return plan, total, left
+end
+
 ---Whether a stack can be sold as it was listed: the slot still holds that item, as many of it, not
 ---bound or locked, and it still isn't one to keep.
 ---@param stack table { bag, slot, count }

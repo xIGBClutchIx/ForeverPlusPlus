@@ -368,7 +368,7 @@ L.QUICKSELL_MARGIN_DESC = "Also list an item an auction would pay a little more 
     .. "much over the vendor's price. At 0%, only items a vendor pays as much for."
 L.QUICKSELL_NO_PRICES_DESC = "Without auction prices, Quick Sell can't tell what a vendor pays "
     .. "more for, so its list stays empty."
-L.QUICKSELL_LIMITS = "Sells one stack a click, and nothing by itself."
+L.QUICKSELL_LIMITS = "Sells only on your click."
 L.QUICKSELL_LIMITS_DESC = "An auction counts as its lowest price seen in the last 24 hours, "
     .. "less the auction house's cut. Never listed: quest items, items Polestar says you need "
     .. "(with Polestar on in Use Installed Addons), soulbound items, gear in your equipment "
@@ -386,12 +386,24 @@ L.QUICKSELL_EMPTY = "Nothing in your bags sells here for as much as at auction, 
     .. "seen in the last day."
 L.QUICKSELL_EMPTY_STALE = "The auction prices for your items are over a day old. Open the "
     .. "auction house to scan again."
-L.QUICKSELL_BUYBACK = "Buyback: %d of %d" -- items on the buyback list, and how many it holds
+L.QUICKSELL_BUYBACK = "Buyback: %d/%d" -- items on the buyback list, and how many it holds
 L.QUICKSELL_STACK = "Sells %s x%d." -- an item, then how many
 L.QUICKSELL_AUCTION = "Auction, After the Cut"
 -- %s is an item's link
 L.QUICKSELL_BUYBACK_FULL = "Buyback is full. This sale takes %s off it, and you can't buy that back."
 L.QUICKSELL_HINT_SELL = "<Click to sell a stack>"
+L.QUICKSELL_ALL = "Sell All"
+L.QUICKSELL_ALL_DESC = "Asks first, then sells up to %d stacks from the list, most "
+    .. "money first. That's as many as a vendor keeps for you to buy back."
+L.QUICKSELL_ALL_CONFIRM = { -- count, money
+    "Sell %d stack for %s?",
+    "Sell %d stacks for %s?",
+}
+L.QUICKSELL_ALL_LEFT = { -- count
+    "%d more stack stays on the list.",
+    "%d more stacks stay on the list.",
+}
+L.QUICKSELL_ALL_BUYBACK = "Items you sold earlier will drop off the buyback list."
 L.QUICKSELL_COMBAT = "Quick Sell doesn't sell in combat."
 L.QUICKSELL_CURSOR = "Put down what's on your cursor first."
 
