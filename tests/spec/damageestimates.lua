@@ -10,7 +10,7 @@ eq(generator.Build({}, nil, "tools/datagen/generate.lua", "."), T.Read(generator
 local tip, post, clear, calls, lines = {}, nil, nil, 0, {}
 local secret = "<secret>"
 game.secret = secret
-local build, known, rank, primary = "71542", true, 1, nil
+local build, known, rank, primary = "71619", true, 1, nil
 local main, off, ranged, ap, physical, aura = 41, 19, 91, 140, 1, nil
 local durability, forbidden, restricted = 20, false, false
 local macroPost, subtype, shown, slot = nil, "spell", 14251, 4
@@ -105,7 +105,7 @@ eq(warning.shown(), true, "damage: explain why estimates cannot run on this buil
 toggle()
 eq(calls, 0, "damage: no hook for an unreviewed build")
 toggle()
-build = "71542"
+build = "71619"
 eq(warning.shown(), false, "damage: no build warning on supported clients")
 toggle()
 eq(calls, 1, "damage: registered after opt-in")
@@ -281,11 +281,11 @@ eq(hover(15407, "Pain"), "135 (total)", "damage: geometric Mind Flay ramp")
 points[135355] = secret
 eq(hover(15407, "Pain"), nil, "damage: secret trait rank")
 points[135355] = 0
-eq(hover(133, "Fireball"), "50 - 77 (total)", "damage: capped level, school power, direct and burn")
+eq(hover(133, "Fireball"), "52 - 80 (total)", "damage: capped level, school power, direct and burn")
 level = 1
-eq(hover(133, "Fireball"), "49 - 76 (total)", "damage: low level")
+eq(hover(133, "Fireball"), "51 - 79 (total)", "damage: low level")
 level = 60
-eq(hover(1326079, "5%"), "255 - 313", "damage: additional SP from mana")
+eq(hover(1326079, "5%"), "279 - 341", "damage: additional SP from mana")
 mana = secret
 eq(hover(1326079, "5%"), nil, "damage: secret maximum mana")
 mana = 1000

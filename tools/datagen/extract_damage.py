@@ -11,11 +11,13 @@ from collections import Counter, defaultdict, namedtuple
 from pathlib import Path
 from urllib.request import urlopen
 
-REV = "bffddd91c65ad94948a769573ef28150a7c17c8e"
+REV = "02d9755f85d1b8a43d3654b834d8d5e54265e2fa"
 URL = f"https://raw.githubusercontent.com/wowsims/forever/{REV}/assets/db_inputs/spell_store_inputs.json"
-SHA256 = "420d102629a407bedd82caa54743015b00390cde5437a90e5f927fa2cc6a9053"
+SHA256 = "8cd245017c62d742f236467a7e77752a41f09b754875690e2ca413ea7487e360"
 ROOT = Path(__file__).resolve().parents[2]
-BUILD, PUSH = "1.60.1.71542", 115195
+# The client the rules are reviewed for, and the build the class groups in the dump came from.
+# 71619 changed no field used here that the dump did not already have from the hotfix.
+BUILD, SOURCE, PUSH = "1.60.1.71619", "1.60.1.71542", 115255
 CLASSES = "druid hunter mage paladin priest rogue shaman warlock warrior".split()
 TRAINERS = "d8abd7c264d4fb1bcadd2b006813935f690135db0e85f76ef8c64ca1aa5a0817"
 WEAPON = (17, 31, 58, 121)
@@ -84,7 +86,7 @@ def read_inputs(path):
         raise ValueError("Unreviewed client snapshot")
     db = json.loads(gzip.decompress(raw))
     for c in CLASSES:
-        assert (db["Builds"][c], db["Hotfixes"][c]) == (BUILD, PUSH)
+        assert (db["Builds"][c], db["Hotfixes"][c]) == (SOURCE, PUSH)
     return db
 
 

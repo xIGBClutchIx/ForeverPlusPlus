@@ -13,7 +13,7 @@ local reads, amounts, available, sid, sessions = 0, 0, true, 7, { { sessionID = 
 local sources, spells, total
 Enum.TooltipDataType = { Spell = 1, Macro = 25 }
 Enum.DamageMeterType = { DamageDone = 0 }
-GetBuildInfo = function() return "1.60.1", "71542" end
+GetBuildInfo = function() return "1.60.1", "71619" end
 UnitAffectingCombat = function() return c.inCombat end
 IsInGroup = function() return group end
 ns.Instances = { InWorld = function() return outside end }
