@@ -461,7 +461,9 @@ ns.changelog = {
                     .. "you deleted." },
                 { L.CURRENCYBAR_TITLE, "All Characters, off by default, lists each of your "
                     .. "characters' gold in the tooltip, with their total. A character shows once it "
-                    .. "has logged in with it on, and Forget Character drops one you deleted." },
+                    .. "has logged in with it on, and Forget Character drops one you deleted. Show "
+                    .. "On puts the tooltip on the money in Blizzard's bags, beside the bar or "
+                    .. "instead of it." },
                 { L.MAIL_TITLE, "A new module in Items, off by default with each of its four "
                     .. "parts. Express Clicks: Shift+click a mail to take everything in it, "
                     .. "Ctrl+click to send it back, and Alt+click an item in your bags to attach "

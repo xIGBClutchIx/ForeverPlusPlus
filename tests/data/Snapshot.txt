@@ -347,6 +347,7 @@ option CurrencyBar.scale | slider 120 in 50..200 step 10
 option CurrencyBar.session | checkbox true
 option CurrencyBar.smooth | dropdown "global" of global,on,off
 option CurrencyBar.tooltip | checkbox true
+option CurrencyBar.tooltipOn | dropdown "bar" of bar,bags,both
 option CurrencyBar.vertical | checkbox false
 option DamageEstimates.schoolColors | checkbox false
 option EditMode.byProfile | checkbox false | part sharedLayout
