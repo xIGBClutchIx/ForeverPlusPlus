@@ -935,6 +935,7 @@ option QuestPins.hideHigh | checkbox true
 option QuestPins.highGap | slider 5 in 3..14 step 1
 option QuestPins.holiday | checkbox false
 option QuestPins.low | dropdown "hide" of hide,fade,off
+option QuestPins.lowFollow | checkbox false
 option QuestPins.lowGap | slider 6 in 3..15 step 1
 option QuestPins.minimap | checkbox false
 option QuestPins.normal | checkbox true

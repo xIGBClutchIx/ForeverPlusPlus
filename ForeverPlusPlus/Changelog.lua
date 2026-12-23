@@ -23,6 +23,10 @@ ns.changelog = {
                 { L.QUESTPINS_TITLE, "Only Quests That Give XP, off by default, shows available quests with a "
                     .. "positive XP estimate at your level. Turn it on in Quest Pins or the world map "
                     .. "filter menu. Turn-ins and objective areas stay visible." },
+                { L.QUESTPINS_TITLE, "Follow the Game's Map Filter, off by default, hides low-level quests while "
+                    .. "Low-Level Quests is off in the world map's filter menu, and shows them faded or as "
+                    .. "usual while it's on. It's under Low-Level Quests when that is Show Faded or Show. "
+                    .. "Thanks to xh43k for the idea." },
                 { L.VENDORS_TITLE, "Dim Items at Vendors, off by default, darkens items you can't sell and items "
                     .. "needed for quests in the game's bags. Turn on Polestar under Use Installed Addons "
                     .. "to include items needed later in your guide. Thanks to xh43k for the suggestion." },
