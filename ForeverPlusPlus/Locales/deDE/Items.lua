@@ -360,6 +360,9 @@ L.VENDORTINT_DESC = "Dunkelt in Blizzards Taschen Gegenstände ab, die ein Händ
     .. "oder die für Quests markiert sind. Ist Polestar unter „Installierte Addons nutzen“ "
     .. "aktiv, gilt das auch für Gegenstände, die Ihr laut Polestar braucht. Der "
     .. "Verkauf wird dadurch nicht verhindert."
+L.VENDORTINT_STRENGTH = "Stärke der Abdunklung"
+L.VENDORTINT_STRENGTH_DESC = "Wie dunkel abgedunkelte Gegenstände sind. 80 % ist so dunkel wie "
+    .. "Gegenstände, die nicht zur Taschensuche passen."
 -- QuickSell
 L.QUICKSELL_TITLE = "Schnellverkauf"
 L.QUICKSELL_DESC = "Listet neben dem Händlerfenster die Gegenstände in Euren Taschen, für die "

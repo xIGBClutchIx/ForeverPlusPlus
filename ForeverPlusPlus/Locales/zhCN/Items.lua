@@ -292,6 +292,8 @@ L.VENDORS_DESC = "与商人交谈时修理装备、出售垃圾并补充弹药�
 L.VENDORS_SECTION_WINDOW = "商人窗口"
 L.VENDORTINT_TITLE = "在商人处调暗物品"
 L.VENDORTINT_DESC = "在暴雪默认背包中调暗商人不收购的物品和带有任务标记的物品。在“使用已安装的插件”中启用Polestar后，也会调暗它标记为需要的物品。调暗不会阻止出售。"
+L.VENDORTINT_STRENGTH = "调暗强度"
+L.VENDORTINT_STRENGTH_DESC = "调暗的物品有多暗。80%与不符合背包搜索的物品一样暗。"
 -- QuickSell
 L.QUICKSELL_TITLE = "快速出售"
 L.QUICKSELL_DESC = "在商人窗口旁列出你背包中商人出价不低于拍卖所得的物品，每件都有一个出售一组的按钮。"

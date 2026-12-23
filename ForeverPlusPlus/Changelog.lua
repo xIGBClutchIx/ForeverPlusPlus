@@ -36,8 +36,9 @@ ns.changelog = {
                     .. "needs Auction Prices. Ignore Auction Gains Up To also lists items an auction "
                     .. "pays a little more for." },
                 { L.VENDORS_TITLE, "Dim Items at Vendors, off by default, darkens items you can't sell and items "
-                    .. "needed for quests in the game's bags. Turn on Polestar under Use Installed Addons "
-                    .. "to include items needed later in your guide. Thanks to xh43k for the suggestion." },
+                    .. "needed for quests in the game's bags. Dimming Strength sets how dark they get. "
+                    .. "Turn on Polestar under Use Installed Addons to include items needed later in your "
+                    .. "guide. Thanks to xh43k for the suggestion." },
                 { L.PROFESSIONS_TITLE, "Vendor Cost on Reagents, off by default, shows what a vendor charges on reagent "
                     .. "tooltips in the professions window. Visit a vendor with Crafting Costs on to learn "
                     .. "prices. Total Cost and Estimated Profit always use the lower known price for each "

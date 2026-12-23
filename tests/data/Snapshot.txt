@@ -1157,6 +1157,7 @@ option Vendors.restockSkipKey | dropdown "shift" of shift,ctrl,alt,none | part r
 option Vendors.restockStacks | slider 1 in 1..5 step 1 | part restock
 option Vendors.sellJunkChat | dropdown "global" of global,off,addon,game | part sellJunk
 option Vendors.sellJunkSkipKey | dropdown "shift" of shift,ctrl,alt,none | part sellJunk
+option Vendors.vendorTintStrength | slider 80 in 10..95 step 5 | part vendorTint
 option Waypoints.arriveYards | slider 10 in 5..100 step 5
 option Waypoints.arrow | checkbox true
 option Waypoints.clearOnArrival | checkbox true

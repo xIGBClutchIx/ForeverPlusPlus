@@ -354,6 +354,8 @@ L.VENDORTINT_TITLE = "Dim Items at Vendors"
 L.VENDORTINT_DESC = "In Blizzard's bags, dim items a vendor won't buy and items marked for "
     .. "quests. With Polestar enabled in Use Installed Addons, also dim items it says "
     .. "you need. This doesn't prevent sales."
+L.VENDORTINT_STRENGTH = "Dimming Strength"
+L.VENDORTINT_STRENGTH_DESC = "How dark dimmed items are. 80% is as dark as items your bag search leaves out."
 -- QuickSell (Vendors' part). Its Hidden button and hidden items use Quick Post's strings.
 L.QUICKSELL_TITLE = "Quick Sell"
 L.QUICKSELL_DESC = "Beside a vendor's window, list the items in your bags that a vendor pays at "

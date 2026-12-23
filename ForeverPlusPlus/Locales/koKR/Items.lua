@@ -329,6 +329,8 @@ L.VENDORS_SECTION_WINDOW = "상인 창"
 L.VENDORTINT_TITLE = "상인 거래 시 아이템 어둡게 표시"
 L.VENDORTINT_DESC = "블리자드 가방에서 상인이 사지 않는 아이템과 퀘스트 표시가 있는 아이템을 어둡게 표시합니다. ‘설치된 애드온 사용’에서 Polestar를 켜면 "
     .. "Polestar가 필요하다고 표시한 아이템도 어둡게 표시합니다. 판매를 막지는 않습니다."
+L.VENDORTINT_STRENGTH = "어둡기 강도"
+L.VENDORTINT_STRENGTH_DESC = "어둡게 표시한 아이템이 얼마나 어두운지 정합니다. 80%는 가방 검색에 맞지 않는 아이템과 같은 어둡기입니다."
 -- QuickSell
 L.QUICKSELL_TITLE = "빠른 판매"
 L.QUICKSELL_DESC = "상인 창 옆에, 가방에 든 아이템 중 상인이 경매 수익 이상으로 쳐주는 것을 나열하고 각각 한 묶음을 파는 버튼을 붙입니다."
