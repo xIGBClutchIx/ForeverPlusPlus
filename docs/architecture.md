@@ -791,6 +791,7 @@ What each module is, in the code's terms (what it does for players is in `README
 ## CI and releases (`check.yml`)
 
 - On every push, checks Lua 5.1 syntax, runs `tests/run.lua`, checks ASCII and that the TOC and the files match, runs wowlua-ls (pinned, Forever flavor) and fails on any finding not in `tests/wowlua-baseline.txt`, then uploads the addon folder as a zip artifact.
+- What ships is a copy without the code's comments (`tools/strip.lua`, in the package job), which takes about a third off the download. Every newline stays, so a line number in a player's error is the line here, and the job stops unless each file compiles to the same bytecode, line numbers included, before and after.
 - Pushing a `v*` tag also makes a GitHub release with the zip and uploads it to CurseForge (secret `CF_API_KEY`, variables `CF_PROJECT_ID` and `CF_GAME_VERSION_IDS`).
 - Bump `## Version` in the TOC to match first, and add the release's notes to `CHANGELOG.md` and `Changelog.lua` (the release stops if any of those is missing).
 - A tag with a suffix (`v1.2.0-beta.1`) is a pre-release on GitHub and a beta on CurseForge.

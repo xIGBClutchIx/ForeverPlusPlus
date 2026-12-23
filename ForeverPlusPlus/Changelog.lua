@@ -730,6 +730,7 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                "The download is about a third smaller, with the code's comments taken out.",
                 "Logging in, big guild rosters, Compass Bar, Gathering Map's minimap icons, and "
                     .. "profiles based on a preset take less work, so Forever++ uses less of the game's "
                     .. "time.",

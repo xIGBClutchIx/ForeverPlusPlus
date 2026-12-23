@@ -31,7 +31,7 @@ A World of Warcraft addon for **WoW: Forever** that adds to and changes the defa
 
 ## Project map
 
-There is no build step or library folder. Plain Lua, loaded straight from the TOC; CI only zips the folder.
+There is no build step or library folder. Plain Lua, loaded straight from the TOC; CI only takes the comments out of a copy and zips it.
 
 ### Repository
 
@@ -55,6 +55,7 @@ There is no build step or library folder. Plain Lua, loaded straight from the TO
 | `tests/` | Offline tests (see Verification and `tests/README.md`). |
 | `tools/datagen/` | Generates data files from the client's database tables (see Generated data). Not shipped. |
 | `tools/board/` | The Forever++ Board, a private Claude artifact: `index.html` is its page, and `build.mjs` (Node) writes its data from git, the release notes and TOC, GitHub, CurseForge, and the inbox task's state into `out/`, which git ignores. Its header says how to run and publish it. Not shipped. |
+| `tools/strip.lua` | Takes the comments out of the copy of the addon that ships (`check.yml`'s package job), and stops unless every file is the same code without them, line numbers included. Not shipped. |
 | `tools/check.sh` | What CI checks, run locally: the offline tests (with CI's syntax, ASCII, and TOC steps in them), and wowlua-ls (the version `check.yml` pins, downloaded once into `tools/check-cache/`, which git ignores) against its baseline. Not shipped. |
 | `.githooks/pre-commit` | Runs `tools/check.sh` before every commit. Turned on once per clone, for all its worktrees: `git config core.hooksPath .githooks`. |
 | `.github/workflows/check.yml` | CI and releases (see Releases). |
@@ -254,7 +255,7 @@ Rules the Lib files carry, for code anywhere:
 
 ### Releases
 
-`check.yml` checks every push (Lua 5.1 syntax, `tests/run.lua`, ASCII, the TOC against the files, and wowlua-ls against `tests/wowlua-baseline.txt`) and uploads the addon folder as a zip artifact. Pushing a `v*` tag also makes a GitHub release and a CurseForge upload, and Wago imports the GitHub release by itself. [docs/architecture.md](docs/architecture.md#ci-and-releases-checkyml) has the jobs, their secrets, and pre-releases.
+`check.yml` checks every push (Lua 5.1 syntax, `tests/run.lua`, ASCII, the TOC against the files, and wowlua-ls against `tests/wowlua-baseline.txt`) and uploads the addon folder, without its comments (`tools/strip.lua`), as a zip artifact. Pushing a `v*` tag also makes a GitHub release and a CurseForge upload, and Wago imports the GitHub release by itself. [docs/architecture.md](docs/architecture.md#ci-and-releases-checkyml) has the jobs, their secrets, and pre-releases.
 
 - Before tagging, bump `## Version` in the TOC to match, and add the release's notes to `CHANGELOG.md` and `Changelog.lua`. The release stops if any of those is missing.
 - Re-running the release job replaces the zip and notes. Re-run the CurseForge job only when it failed, or CurseForge gets a second file.
