@@ -41,7 +41,6 @@ local function newFooter(parent)
     local footer = CreateFrame("Frame", nil, parent)
     footer:SetHeight(HEIGHT)
     footer:EnableMouse(false)
-    footer:SetClipsChildren(true)
     footer.label = footer:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     footer.label:SetPoint("LEFT")
     footer.label:SetWordWrap(false)
@@ -68,6 +67,15 @@ local function fit(footer)
     if label:GetStringWidth() <= width then
         label:Show()
     end
+end
+
+-- Puts our text over the parts of Blizzard's it would otherwise share a level with.
+local function above(footer, parts)
+    local level = footer:GetFrameLevel()
+    for _, part in ipairs(parts) do
+        level = max(level, part:GetFrameLevel() + 1)
+    end
+    footer:SetFrameLevel(level)
 end
 
 local function draw(footer, copper, priced, eligible)
@@ -154,6 +162,10 @@ local function inMoneyRow(bag)
     local footer = newFooter(money)
     footer:SetPoint("LEFT", money, "LEFT", 8, 0)
     footer:SetPoint("RIGHT", money.GoldButton, "LEFT", -6, 0)
+    -- The coin box (Border) is a child of the row as our footer is, at the same level with none of
+    -- its own in ContainerFrame.xml. The text never showed in game that way, though it was shown,
+    -- with 294 px of room (2026-12-23).
+    above(footer, { money.Border, money.GoldButton })
     return footer
 end
 
@@ -171,10 +183,7 @@ local function underTitle(bag)
     footer.label:ClearAllPoints()
     footer.label:SetPoint("RIGHT")
     -- Over the window's border art, which is drawn far above the window's own level.
-    local border = bag.NineSlice
-    if border and border.GetFrameLevel then
-        footer:SetFrameLevel(border:GetFrameLevel() + 1)
-    end
+    above(footer, { bag.NineSlice })
     return footer
 end
 
