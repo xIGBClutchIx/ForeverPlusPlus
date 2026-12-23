@@ -442,7 +442,9 @@ local function hitContext(scale, live)
     end
     local kinds = ns.HitCap.Kinds(class, style, scale.index, dual)
     local kind = ns.HitCap.ScoreKind(kinds, caps)
-    local key = kind and ns.HitCap.STAT[kind]
+    -- Forever Leveling BiS prices gear's one hit once, as HIT: a caster's spell hit too, which our
+    -- own weights price as SPELLHIT (Lib/LevelingBiS.lua). The cap and the hit read stay the kind's.
+    local key = kind and (scale.levelingBiS and "HIT" or ns.HitCap.STAT[kind])
     local weight = key and scale.weights[key]
     if not (weight and weight > 0) then
         return nil
