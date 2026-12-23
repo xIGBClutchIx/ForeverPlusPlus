@@ -51,8 +51,12 @@ module.notice = {
     ns.Gamepad.LimitedNotice(), -- hiding an item is a right click
 }
 
-local WIDTH = 320 -- wider than the auction house's panel: a row has two prices
-local EXTRA = WIDTH - AuctionPanel.WIDTH
+local WIDTH = 360 -- wider than the auction house's panel: a row has two prices
+-- A row's info line in columns: how many, what the vendor pays, and at the line's end the auction.
+local VENDOR_LEFT, PRICE_GAP = 34, 8
+local PRICES_WIDTH = AuctionPanel.INFO_WIDTH + WIDTH - AuctionPanel.WIDTH - VENDOR_LEFT - PRICE_GAP
+-- The Sell buttons' right edge, from the panel's: the list's border and scroll bar (AuctionPanel.List).
+local BUTTONS_RIGHT = -32
 local SAME_PLACE = 0.5 -- seconds after a sale in which a click on another item sells nothing
 
 local panel -- the panel beside the vendor's window, once it's built
@@ -202,9 +206,17 @@ local function updateRow(row)
     end
 end
 
-local function rowInfo(entry, money)
-    return format(L.QUICKSELL_ROW_INFO, entry.count, money(entry.vendor * entry.count),
-        "|cff9d9d9d" .. L.AUCTIONPRICES_LINE .. "|r " .. money(entry.price * entry.count))
+local function buildPrices(row)
+    row.vendor = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    row.vendor:SetPoint("LEFT", row.info, "LEFT", VENDOR_LEFT, 0)
+    row.auction = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    row.auction:SetPoint("RIGHT", row.info, "RIGHT")
+end
+
+local function setPrices(row, entry, money)
+    row.vendor:SetText(money(entry.vendor * entry.count))
+    row.auction:SetText("|cff9d9d9d" .. L.AUCTIONPRICES_LINE .. "|r " .. money(entry.price * entry.count))
+    return row.vendor:GetStringWidth() + row.auction:GetStringWidth() <= PRICES_WIDTH
 end
 
 local function initRow(row, entry)
@@ -214,6 +226,7 @@ local function initRow(row, entry)
         row:SetScript("OnEnter", onRowEnter)
         row:SetScript("OnLeave", _G.GameTooltip_Hide)
         AuctionPanel.BuildRow(row, L.QUICKSELL_SELL)
+        buildPrices(row)
         row.button:SetScript("OnClick", onSellClick)
         row.button:SetScript("OnEnter", showSellTooltip)
         row.button:SetScript("OnLeave", _G.GameTooltip_Hide)
@@ -225,9 +238,14 @@ local function initRow(row, entry)
     row.name:SetTextColor(color.r, color.g, color.b)
     if entry.hidden then
         row.info:SetText(format(L.QUICKPOST_HIDDEN_INFO, entry.count or 0))
+        row.vendor:SetText("")
+        row.auction:SetText("")
         row.button:SetText(L.QUICKPOST_UNHIDE)
     else
-        AuctionPanel.SetInfo(row, rowInfo(entry, ns.Money), rowInfo(entry, ns.MoneyShort), -EXTRA)
+        row.info:SetText(format(L.QUICKSELL_ROW_INFO, entry.count))
+        if not setPrices(row, entry, ns.Money) then
+            setPrices(row, entry, ns.MoneyShort)
+        end
         row.button:SetText(L.QUICKSELL_SELL)
     end
     updateRow(row)
@@ -308,7 +326,7 @@ local function buildContent(content, into, sample)
     toggle:SetPoint("BOTTOMLEFT", 11, 7)
     into.toggle = toggle
     into.buyback = content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    into.buyback:SetPoint("RIGHT", content, "BOTTOMRIGHT", -14, 18)
+    into.buyback:SetPoint("RIGHT", content, "BOTTOMRIGHT", BUTTONS_RIGHT, 18) -- level with the Hidden button
 end
 
 local function newShell(at, into, sample)

@@ -344,7 +344,7 @@ L.QUICKSELL_LIMITS_DESC = "경매는 지난 24시간 동안 본 최저가에서 
     .. "것보다 좋은 장비, 주문과 추적 중인 제조법에 쓰는 재료, 도구, 가방, 제조법, 그리고 게임의 잡동사니 버튼이 파는 회색 아이템. 상인은 마지막으로 판 "
     .. "아이템 12개를 재매입용으로 보관합니다. 전투 중에는 팔지 않습니다."
 L.QUICKSELL_SELL = "판매"
-L.QUICKSELL_ROW_INFO = "x%d   %s   %s"
+L.QUICKSELL_ROW_INFO = "x%d"
 L.QUICKSELL_SUMMARY = { -- count
     "여기서 팔 만한 아이템: %d개",
 }

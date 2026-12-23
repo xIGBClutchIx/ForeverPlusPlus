@@ -376,7 +376,7 @@ L.QUICKSELL_LIMITS_DESC = "An auction counts as its lowest price seen in the las
     .. "bags, recipes, and gray items, which the game's own junk button sells. A vendor keeps "
     .. "the last 12 items you sold to buy back. It doesn't sell in combat."
 L.QUICKSELL_SELL = "Sell"
-L.QUICKSELL_ROW_INFO = "x%d   %s   %s" -- how many in the bags, what a vendor pays, what an auction would
+L.QUICKSELL_ROW_INFO = "x%d" -- how many in the bags
 L.QUICKSELL_SUMMARY = { -- count
     "%d item sells as well here",
     "%d items sell as well here",

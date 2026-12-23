@@ -439,7 +439,7 @@ end
 -- The room a row's info line has: the list's width (the panel less the inset's 4 and 6 px, the
 -- scroll box's 3 and 22) less the icon's side and the button's. Worked out, not read from the
 -- row, which a scroll box may not have laid out yet when it draws one.
-local INFO_WIDTH = AuctionPanel.WIDTH - 35 - (7 + AuctionPanel.ROW_HEIGHT - 8 + 6)
+AuctionPanel.INFO_WIDTH = AuctionPanel.WIDTH - 35 - (7 + AuctionPanel.ROW_HEIGHT - 8 + 6)
     - (4 + AuctionPanel.BUTTON_WIDTH + 6)
 
 ---Sets a row's info line, or `short` in its place when the whole text wouldn't fit: a price in
@@ -451,7 +451,7 @@ local INFO_WIDTH = AuctionPanel.WIDTH - 35 - (7 + AuctionPanel.ROW_HEIGHT - 8 + 
 ---@param indent? number
 function AuctionPanel.SetInfo(row, text, short, indent)
     row.info:SetText(text)
-    if short and row.info:GetStringWidth() > INFO_WIDTH - (indent or 0) then
+    if short and row.info:GetStringWidth() > AuctionPanel.INFO_WIDTH - (indent or 0) then
         row.info:SetText(short)
     end
 end

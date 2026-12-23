@@ -307,7 +307,7 @@ L.QUICKSELL_NO_PRICES_DESC = "沒有拍賣價格時，「快速販售」無法�
 L.QUICKSELL_LIMITS = "每次點擊販售一疊，從不自動販售。"
 L.QUICKSELL_LIMITS_DESC = "拍賣按最近24小時內看到的最低價格減去拍賣場的抽成計算。從不列出：任務物品、Polestar標記為需要的物品（在「使用已安裝的插件」中啟用Polestar時）、靈魂綁定的物品、你的裝備設定中的裝備或比身上更好的裝備、你的法術和追蹤的配方所用的材料、工具、背包、配方，以及灰色物品（遊戲內建的垃圾按鈕會賣掉它們）。商人會保留你最後賣出的12件物品供買回。戰鬥中不會販售。"
 L.QUICKSELL_SELL = "賣出"
-L.QUICKSELL_ROW_INFO = "x%d   %s   %s"
+L.QUICKSELL_ROW_INFO = "x%d"
 L.QUICKSELL_SUMMARY = { -- count
     "%d件物品適合在這裡賣出",
 }

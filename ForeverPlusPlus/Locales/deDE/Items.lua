@@ -384,7 +384,7 @@ L.QUICKSELL_LIMITS_DESC = "Eine Auktion zählt mit dem niedrigsten Preis der let
     .. "verkauft. Ein Händler behält die letzten 12 verkauften Gegenstände zum Rückkauf. Im "
     .. "Kampf wird nichts verkauft."
 L.QUICKSELL_SELL = "Verkaufen"
-L.QUICKSELL_ROW_INFO = "x%d   %s   %s"
+L.QUICKSELL_ROW_INFO = "x%d"
 L.QUICKSELL_SUMMARY = { -- count
     "%d Gegenstand bringt hier genauso viel",
     "%d Gegenstände bringen hier genauso viel",
