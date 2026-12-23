@@ -20,7 +20,8 @@
 --       inventory = { [guid] = { name, realm, class, level, money, seen, bags, bank } },
 --                                                     -- this account's characters' gold and items,
 --                                                     -- kept by Lib/Characters.lua while a module uses it
---       seenVersion, seenModules, seenUnreleased, hideExamples, foldedCategories, welcome, pickPreset, changelogByModule, selfTest, ...
+--       seenVersion, seenModules, seenUnreleased, hideExamples, foldedCategories, welcome, pickPreset, changelogByModule, selfTest,
+--       playersPruned, ...
 --                                                     -- the core's own
 --       held = { [kind] = { [module] = { [key] = { value, at } } } },
 --                                                     -- what no module has now, set aside a while (see
@@ -1240,8 +1241,13 @@ function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
             if value == nil then
                 -- Not set: the profile's preset, then the default. A profile on no preset has
                 -- no `preset`, so this costs it one field.
-                if root.preset ~= nil then
-                    return Store.Base(db, Store.profile, name, key, defaults)
+                -- Presets.Value remembers what it found, since this runs on every read; what's
+                -- data or kept elsewhere never gets here.
+                if root.preset ~= nil and ns.Presets then
+                    value = ns.Presets.Value(root.preset, name, key)
+                    if value ~= nil then
+                        return value
+                    end
                 end
                 return defaults[key]
             end

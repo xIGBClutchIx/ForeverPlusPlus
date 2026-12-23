@@ -166,6 +166,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- Logging in, big guild rosters, Compass Bar, Gathering Map's minimap icons, and profiles based on a preset take less work, so Forever++ uses less of the game's time.
 - **Professions**: With Show Learned off, a profession opens on a recipe the list has, not on a blank page, and a learned recipe opened from the quest tracker or a link shows.
 - **Whisper Window**: New Whisper to a full name no longer opens the conversation with someone else who has the same first name.
 - **Smart Macros**: Smart Buff no longer replaces your own Mage Armor, or a Paladin's other Blessings (Protection, Freedom, Sacrifice, and more), with a buff of its own.

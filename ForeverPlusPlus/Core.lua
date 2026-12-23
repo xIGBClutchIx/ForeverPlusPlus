@@ -1115,6 +1115,7 @@ local function joinPart(module, part, withProblem)
             module[field][#module[field] + 1] = action
         end
     end
+    ns.Presets.Forget(module) -- what it says is about to grow
     for preset, says in pairs(type(part.presets) == "table" and part.presets or {}) do
         if type(says) == "table" then
             module.presets = module.presets or {}
@@ -1507,7 +1508,7 @@ function ns.Start()
     -- The profile this character uses, before any module reads its settings.
     ns.Profiles.Login(freshCharacter)
     ns.GameData.Prune(ns.db)
-    ns.Players.Prune(ns.playersDB)
+    ns.Players.PruneDaily(ns.db, ns.playersDB)
     -- Before the game writes the saved variables, drop what's empty so the file holds only what
     -- was saved. module.db makes it again if a module saves at logout after this.
     ns.On("PLAYER_LOGOUT", function()
