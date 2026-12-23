@@ -22,6 +22,9 @@ eq(#fixture.modules > 100, true, "fixture: the 1.10.0 file is there")
 
 -- Settings 1.10.0 had that are gone on purpose, with nothing to read them back from.
 local DROPPED = {
+    -- At Login collapsed the tracker with Blizzard's own SetCollapsed, which tainted it for the
+    -- session (docs/forever-api.md). There's no other way to do it, so 2.0.0 took it out.
+    ["QuestTracker.login"] = true,
 }
 
 -- Settings that are read back with another value on purpose (a checkbox that became a dropdown),

@@ -11,7 +11,9 @@
 -- It never calls the tracker's update or layout itself: that would run Blizzard's layout as
 -- addon code and could taint the quest item buttons. A font change the tracker has already laid
 -- out settles at its next update (any quest progress, or collapsing and expanding it).
--- The one exception is At Login's collapse, off by default, which has no other way (see it below).
+-- That goes for collapsing it too: 1.8.0 to 1.10.0's At Login called the container's SetCollapsed,
+-- which left its fields tainted until a reload, and its next update in combat then errored reading
+-- the player's auras and stopped there (docs/forever-api.md). Don't bring it back that way.
 -- It writes no field on Blizzard's frames either: what it changes there is a font string's or the
 -- header's alpha and color, through the widget's own setters, which quests are tracked, through
 -- C_QuestLog, and with Zone Headers a quest block's anchor and the Quests section's height.
@@ -64,9 +66,6 @@ local module = ns.NewModule("QuestTracker", L.QUESTTRACKER_DESC, {
     progress = false, -- color a counted objective's text by how far along it is
     difficulty = false, -- Blizzard's own CVar, shown here; nothing of ours is saved
     tooltip = false, -- the quest's tooltip while the mouse is on its title
-    -- How the tracker starts at login and after a reload: "off" (open, as the game starts it),
-    -- "collapse", or "remember" (as the player last left it on this character, in `state`).
-    login = "off",
     buttonOnly = false, -- a collapsed tracker shows only its expand button
     count = false, -- the quest log's count on the Quests header (Header.lua)
     zones = false, -- a click on the Quests header opens a menu of the quest log's zones (Header.lua)
@@ -81,15 +80,13 @@ local module = ns.NewModule("QuestTracker", L.QUESTTRACKER_DESC, {
     -- [questID] = true: quests Hide Completed Quests untracked on this character; false: one the
     -- player tracked again by hand, to leave alone
     done = {},
-    -- collapsed = true: the player last collapsed the tracker with its button, on this character
-    state = {},
 })
 module.title = L.QUESTTRACKER_TITLE
 module.group = "quests"
 module.presets = { developer = { options = {
     sort = "low", completed = true, count = true, dimOpacity = 80, progress = true, tooltip = true, zones = true,
 } } }
-module.perCharacter = { hidden = true, done = true, state = true, zoneCollapsed = true }
+module.perCharacter = { hidden = true, done = true, zoneCollapsed = true }
 module.internal = {} -- what this folder's files share
 local internal = module.internal
 
@@ -117,9 +114,8 @@ ns.Fonts.Follow(module, function(self)
     self:OnOptionChanged("font")
 end)
 
--- With the controller interface on, At Login, Only the Button when Collapsed, and the Quests
--- header's Zone Menu do nothing, and the header's NPC Names button isn't shown (its key binding
--- still works). And always: tracking and the game settings the header's buttons switch can't
+-- With the controller interface on, Only the Button when Collapsed and the Quests header's Zone
+-- Menu do nothing, and the header's NPC Names button isn't shown (its key binding still works). And always: tracking and the game settings the header's buttons switch can't
 -- change in combat, so those wait for it to end.
 module.notice = {
     ns.Gamepad.LimitedNotice(),
@@ -141,7 +137,8 @@ ns.Migrate(1, function(db)
     end
 end)
 
--- 1.8.0 to 1.9.1 had a Collapse at Login checkbox; it's now At Login's Collapsed, in every profile.
+-- 1.8.0 to 1.9.1 had a Collapse at Login checkbox, which 1.10.0 made At Login's Collapsed. 2.0.0
+-- took At Login out (see the top of this file), so the core sets this aside with it.
 ns.Migrate(9, function(db)
     for _, root in ipairs(ns.Store.Roots(db)) do
         local saved = type(root.settings) == "table" and root.settings.QuestTracker
@@ -208,19 +205,6 @@ module.options = ns.Options({
         description = L.QUESTTRACKER_TOOLTIP_DESC,
         section = QUESTS,
         added = "1.9.0",
-    },
-    {
-        key = "login",
-        name = L.QUESTTRACKER_LOGIN,
-        description = L.QUESTTRACKER_LOGIN_DESC,
-        section = QUESTS,
-        added = "1.8.0",
-        changed = "1.10.0",
-        choices = {
-            { "off", L.QUESTTRACKER_LOGIN_OFF },
-            { "collapse", L.QUESTTRACKER_LOGIN_COLLAPSE },
-            { "remember", L.QUESTTRACKER_LOGIN_REMEMBER },
-        },
     },
     {
         key = "buttonOnly",
@@ -1679,78 +1663,6 @@ local function setDoneFilter(on)
     end
 end
 
--- At login ----------------------------------------------------------------------------------------
--- The tracker starts every session expanded and keeps no setting for it (the container's
--- `isCollapsed` is a plain field, false as it loads, and no CVar or saved variable holds it), so
--- the only way to start collapsed is its own SetCollapsed, as its header button calls and as other
--- addons do (Quest Log Collapse, MinimizeAllObjectives). That runs one tracker update as addon
--- code, the thing the rest of this file avoids, so it's off by default, runs only at login and
--- after a reload (not on other loading screens), and waits out combat. Idea from afrayedknot1337
--- on CurseForge; As You Left It from a player on Discord, who collapses it while a leveling guide
--- addon shows the way.
--- As You Left It saves what the player's own clicks on the collapse button leave it at, heard on
--- the button's OnClick (which the controller's Minimize also clicks). Everything else that opens
--- or closes the tracker goes through SetCollapsed without a click (a scenario's ForceExpand, this
--- module at login, another addon), so none of it is saved.
-
----Whether the tracker should start collapsed, by At Login.
----@return boolean
-local function startCollapsed()
-    local db = module.db
-    if db.login == "collapse" then
-        return true
-    end
-    return db.login == "remember" and db.state.collapsed == true
-end
-
-local function collapseAtLogin(_, isLogin, isReload)
-    -- Not with the controller interface on: the tracker's update also steers the controller's
-    -- cursor then (Blizzard_ObjectiveTracker.lua), which refuses a call from addon code.
-    if not (isLogin or isReload) or ns.Gamepad.On() or not startCollapsed() then
-        return
-    end
-    ns.AfterCombat(function()
-        local frame = tracker()
-        if module.enabled and startCollapsed() and frame.SetCollapsed and frame.IsCollapsed
-            and not frame:IsCollapsed() then
-            frame:SetCollapsed(true)
-        end
-    end)
-end
-
-module:OnWhile(function(db) return db.login ~= "off" end, { PLAYER_ENTERING_WORLD = collapseAtLogin })
-
--- The container's collapse button, or nil on a client whose tracker isn't built this way.
-local function minimizeButton()
-    local header = tracker().Header
-    local button = type(header) == "table" and header.MinimizeButton
-    return type(button) == "table" and button.HookScript and button or nil
-end
-
--- Saves where the player's click left the tracker, on this character.
-local function onMinimizeClick()
-    local frame = tracker()
-    if module.db.login == "remember" and frame.IsCollapsed then
-        module.db.state.collapsed = frame:IsCollapsed() and true or nil
-    end
-end
-
--- Listens for the button's clicks once As You Left It is first chosen. With `chosen` (the player
--- just picked it) it also saves the state the tracker is in now, so choosing it keeps the tracker
--- as it is. Never as the module turns on at login: the tracker always starts the session expanded,
--- and saving that would forget the collapse At Login is about to put back.
----@param chosen boolean?
-local function setRemember(chosen)
-    local button = minimizeButton()
-    if module.db.login ~= "remember" or not button then
-        return
-    end
-    module:HookScript(button, "OnClick", onMinimizeClick)
-    if chosen then
-        onMinimizeClick()
-    end
-end
-
 -- Only the button when collapsed --------------------------------------------------------------------
 -- The collapsed container's header is the "All Objectives" title (Header.Text), the bar behind it
 -- (Header.Background, the atlas ui-questtracker-primary-objective-header), and the expand button
@@ -1956,7 +1868,6 @@ function module:OnEnable()
     internal.updateHeader()
     internal.updateZoneHeaders()
     setTooltip()
-    setRemember()
     setButtonOnly()
     onUpdate()
 end
@@ -1990,8 +1901,6 @@ function module:OnOptionChanged(key)
         internal.updateHeader()
     elseif key == "tooltip" then
         setTooltip()
-    elseif key == "login" then
-        setRemember(true)
     elseif key == "buttonOnly" then
         setButtonOnly()
     elseif key == "font" or key == "outline" or key == "smooth" then

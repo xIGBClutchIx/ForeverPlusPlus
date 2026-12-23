@@ -453,7 +453,7 @@ do
 end
 
 -- Quest Tracker's Collapse at Login was a checkbox; from layout 9 it's At Login's Collapsed, in
--- every profile.
+-- every profile. 2.0.0 took At Login out, so nothing reads it, but the step still runs.
 do
     local db = { version = 8,
         settings = { QuestTracker = { collapse = true, sort = "low" } },
@@ -463,13 +463,12 @@ do
         },
     }
     login(db, { version = 8 })
-    eq(read(db, "QuestTracker").login, "collapse", "1.9.1: Collapse at Login on is Collapsed")
+    eq(raw(db, "QuestTracker").login, "collapse", "1.9.1: Collapse at Login on is Collapsed")
     eq(raw(db, "QuestTracker").collapse, nil, "1.9.1: and the checkbox is gone")
+    eq(db.profiles.solo.settings.QuestTracker.login, "collapse", "1.9.1: on in a profile is Collapsed there")
     eq(read(db, "QuestTracker").sort, "low", "1.9.1: the tracker's other settings stay")
     eq(db.profiles.raid.settings.QuestTracker.login, nil, "1.9.1: off saves no choice, so it reads the default")
     eq(db.profiles.raid.settings.QuestTracker.collapse, nil, "1.9.1: and its checkbox is gone too")
-    eq(db.profiles.solo.settings.QuestTracker.login, "collapse", "1.9.1: on in a profile is Collapsed there")
-    eq(read(db, "QuestTracker").state.collapsed, nil, "1.9.1: nothing is remembered yet")
 end
 
 -- 1.10.0's Smooth Text checkboxes are dropdowns from layout 11: on is On and off Off, so a choice

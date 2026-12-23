@@ -968,6 +968,11 @@ ns.changelog = {
                     .. "checked. They snapped only to each other and to the screen before. The game's "
                     .. "frames still don't snap to ours.",
             } },
+            { L.CHANGELOG_REMOVED, {
+                { L.QUESTTRACKER_TITLE, "At Login is gone, so the tracker starts open, as the game "
+                    .. "starts it. Collapsing it for you could make it stop updating in combat, with "
+                    .. "an \"Auras cannot be accessed\" error, until you reloaded." },
+            } },
         },
     },
     {

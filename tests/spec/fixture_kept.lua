@@ -25,6 +25,8 @@ eq(type(fixture.others) == "table" and type(fixture.data) == "table", true,
 
 -- Data a step takes apart on purpose, so no one table of it is left to find.
 local TAKEN_APART = {
+    -- What As You Left It remembered: 2.0.0 took Quest Tracker's At Login out (fixture spec).
+    ["QuestTracker.state"] = true,
     -- Layout 15 adds the CVar values Fishing Cast kept to Fishing's own `saved`, one by one.
     ["FishingCast.saved"] = true,
     -- Layout 46 takes Item Count's bank counts into the account's list of characters, by GUID
