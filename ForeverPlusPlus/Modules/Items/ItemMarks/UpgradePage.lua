@@ -12,7 +12,7 @@
 local _, ns = ...
 
 local ipairs, pairs, format, tonumber, abs, floor, type = ipairs, pairs, string.format, tonumber, math.abs, math.floor, type
-local _G, CreateFrame = _G, CreateFrame
+local _G, CreateFrame, GetTime, max = _G, CreateFrame, GetTime, math.max
 
 local L = ns.L
 local Kit = ns.SettingsKit
@@ -308,17 +308,19 @@ local function newTankRow(parent)
     return row
 end
 
+-- Greyed out with the tree's weights, unless a named tank profile that's compared uses it too.
 local function refreshTank()
     local row = ui.tank
+    local unused = ui.unused and not internal.TankWeights()
     ui.loading = true
     if row.slider then
         row.slider:SetValue(module.db[TANK])
-        row.slider:SetEnabled(not ui.unused)
+        row.slider:SetEnabled(not unused)
     end
     ui.loading = false
-    row.name:SetFontObject(ui.unused and "GameFontDisable" or "GameFontNormal")
+    row.name:SetFontObject(unused and "GameFontDisable" or "GameFontNormal")
     if row.reset then
-        row.reset:SetShown(not ui.unused and module.db[TANK] ~= ns.BaseValue(ns.modules.ItemMarks, TANK))
+        row.reset:SetShown(not unused and module.db[TANK] ~= ns.BaseValue(ns.modules.ItemMarks, TANK))
     end
 end
 
@@ -370,6 +372,7 @@ local function refreshRow(stat)
         row.slider:SetEnabled(not ui.unused)
     elseif row.value then
         row.value:SetText(weightText(value))
+        row.value:SetFontObject(ui.unused and "GameFontDisable" or "GameFontHighlight")
     end
     ui.loading = false
     row.name:SetFontObject(ui.unused and "GameFontDisable" or "GameFontHighlight")
@@ -390,8 +393,10 @@ local function refreshSource(guess)
         text = text .. "\n" .. THEIR_TEXT[state]
     end
     ui.used:SetText(text)
+    -- White while it says why the sliders under it are grey, else as gray as the notes.
+    ui.used:SetFontObject(ui.unused and "GameFontHighlightSmall" or "GameFontDisableSmall")
     ui.source:SetShown(state ~= nil)
-    local right = state and -(ui.source:GetWidth() + 32) or -40
+    local right = state and -(ui.source:GetWidth() + 24) or -40
     ui.used:SetPoint("RIGHT", right, 0)
     ui.note:SetPoint("RIGHT", right, 0)
     ui.reset:SetEnabled(not ui.unused)
@@ -689,7 +694,9 @@ function module:BuildPage(frame)
     ui.source = Kit.NewButton(frame, format(L.SETTINGS_CONFLICT_GO, "Forever Leveling BiS"), 210, function()
         ns.OpenSettings("CompatibleAddons", "levelingBiS")
     end)
-    ui.source:SetPoint("TOPRIGHT", -20, -116)
+    ui.source:SetWidth(max(210, ui.source:GetTextWidth() + 40)) -- 40: Blizzard's own padding for it
+    ui.source:SetPoint("TOPRIGHT", -12, -116)
+    Kit.AddTooltip(ui.source, L.COMPATIBLEADDONS_TITLE, L.COMPATIBLEADDONS_LEVELINGBIS_DESC)
 
     -- That the arrows are an estimate, a paragraph of its own.
     local guide = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
@@ -737,8 +744,14 @@ function module:BuildPage(frame)
         end
     end
 
+    -- Settings hides the page and shows it again as it redraws, all in one frame (GetTime is the
+    -- frame's): only opening the page returns to the primary tree.
+    local hidden
+    frame:HookScript("OnHide", function() hidden = GetTime() end)
     frame:HookScript("OnShow", function()
-        editingClass, selected = playerClass(), nil -- return to the primary tree
+        if hidden ~= GetTime() then
+            editingClass, selected = playerClass(), nil
+        end
         refresh()
     end)
     -- Talents moved the character's profile while the page is open (a change of specialization).

@@ -809,7 +809,7 @@ L.UPGRADEARROWS_PAGE_TITLE = "屬性權重" -- the part's own page, on the Setti
 -- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
 L.UPGRADEARROWS_PAGE_LEVELINGBIS = "裝備依Forever Leveling BiS為你的專精設定的屬性權重來判斷。下面的權重會保留，但暫時不使用。"
 L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "已啟用Forever Leveling BiS的權重，但該插件尚未提供權重。"
-L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "未使用Forever Leveling BiS的權重，因為它在「%s」中已關閉。" -- the module, Use Installed Addons
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "「%s」中的Forever Leveling BiS已關閉，因此不使用它的權重。" -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED ="目前以%s評估裝備。" -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "目前以%s評估裝備，也就是你點數最多的天賦樹（%d點）。" -- name, points
 L.UPGRADEARROWS_PAGE_USED_GUESS = "目前以%s評估裝備，在你分配天賦點數之前只是推測。"

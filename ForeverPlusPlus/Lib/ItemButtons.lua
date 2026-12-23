@@ -1325,7 +1325,8 @@ function ItemButtons.Walk(module, mark, opts)
     -- another slot then.
     local function updateAddonBags(view)
         local enabled = ns.OtherAddons.On("bagAddons") and (not opts or not opts.addonBags or opts.addonBags())
-        local on = { bags = enabled and shows("bags"), bank = enabled and shows("bank") }
+        -- Only the places this mark has: another has no setting to read (Already Known's bank).
+        local on = { bags = enabled and has.bags and shows("bags"), bank = enabled and has.bank and shows("bank") }
         local linkOf = _G.C_Container.GetContainerItemLink
         if not view then
             -- A single mark, including a settings change, needs no per-button storage.

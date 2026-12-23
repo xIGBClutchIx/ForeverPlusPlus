@@ -364,7 +364,7 @@ local function updateProfile()
     active = internal.ActiveProfiles(profile)
     profilesPending = nil
     readComparisons()
-    -- Tank Damage's row shows only with a tank's own weights, and a notice says whose are used.
+    -- Tank Damage's row is greyed out but for a tank's own weights, and a notice says whose are used.
     local isTheirs = profile.levelingBiS == true
     if (internal.TankWeights() ~= wasTank or isTheirs ~= wasTheirs) and ns.RefreshSetting then
         ns.RefreshSetting(module.name)
@@ -380,18 +380,26 @@ function internal.CurrentProfile()
     return profile
 end
 
----Whether a tank's own weights judge gear (Protection, or a Druid's Bear profile), not Forever
----Leveling BiS's, for Tank Damage's row. Worked out from the tree choice while the part is off.
+---Whether a tank's own weights judge gear (Protection, or a Druid's Bear profile), for Tank
+---Damage's row: the tree's, unless Forever Leveling BiS's are used in their place, or those of a
+---named profile that's compared. Worked out from the tree choice while the part is off.
 ---@return boolean
 function internal.TankWeights()
-    local current = profile
+    local class, current = internal.PlayerClass(), profile
+    local theirs = current and current.levelingBiS
     if not current then
-        if ns.LevelingBiS.Weights() then
-            return false
-        end
-        current = internal.ResolveProfile(internal.PlayerClass(), internal.ProfileChoice())
+        theirs = ns.LevelingBiS.Weights() ~= nil
+        current = internal.ResolveProfile(class, internal.ProfileChoice())
     end
-    return internal.TANK[current.template] == true and not current.levelingBiS
+    if internal.TANK[current.template] and not theirs then
+        return true
+    end
+    for _, record in ipairs(internal.NamedProfiles()) do
+        if record.enabled and internal.TANK[internal.Profile(class, record.index, record.bear, record).template] then
+            return true
+        end
+    end
+    return false
 end
 
 -- Scores ----------------------------------------------------------------------------------------

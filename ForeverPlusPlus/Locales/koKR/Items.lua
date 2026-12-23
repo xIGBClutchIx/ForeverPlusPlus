@@ -896,8 +896,8 @@ L.UPGRADEARROWS_COMMAND = "모든 직업과 계열의 능력치별 가중치 슬
 L.UPGRADEARROWS_PAGE_TITLE = "능력치 가중치" -- the part's own page, on the Settings page's Tools tab
 -- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
 L.UPGRADEARROWS_PAGE_LEVELINGBIS = "전문화에 맞춘 Forever Leveling BiS의 능력치 가중치로 장비를 판단합니다. 아래 가중치는 남아 있지만 그동안 쓰이지 않습니다."
-L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "Forever Leveling BiS의 가중치를 쓰도록 켜져 있지만 아직 애드온에서 가중치를 받지 못했습니다."
-L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "Forever Leveling BiS의 가중치는 쓰이지 않습니다. 다음 모듈에서 꺼져 있습니다: %s." -- the module, Use Installed Addons
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "Forever Leveling BiS의 가중치가 켜져 있지만 아직 애드온에서 가중치를 받지 못했습니다."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "%s에서 Forever Leveling BiS가 꺼져 있어 해당 가중치가 쓰이지 않습니다." -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED ="현재 판단 기준: %s." -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "현재 판단 기준: %s. 포인트가 가장 많은 계열입니다 (%d)." -- name, points
 L.UPGRADEARROWS_PAGE_USED_GUESS = "현재 판단 기준: %s. 특성 포인트를 쓰기 전까지는 추측입니다."

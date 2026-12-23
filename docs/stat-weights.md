@@ -195,7 +195,7 @@ Examples for a Protection Warrior, with Strength and Agility at the level 60 rat
 | 100% | 0.25 | 6 | 3 | 4 | 2 | 0.52 | 0.63 | unchanged |
 | 200% | 0.5 | 12 | 6 | 8 | 4 | 1.01 | 0.78 | unchanged |
 
-The slider shows only while a tank profile's own weights judge gear. While Compatible Addons' Forever Leveling BiS part is on, that addon's weights are used, and it has a damage and survival slider of its own.
+In Settings the slider is greyed out unless a tank's own weights judge gear: the current tree's, or those of a named profile that's compared. The stat weights page shows it over any tank tree's weights, greyed out for the same reason while Forever Leveling BiS's are used in place of the current tree's. That addon has a damage and survival slider of its own.
 
 The idea came from Forever Leveling BiS's damage and survival tuner (its `Weights.lua`, read 2026-12-07). That tuner reweights a modelled survival part of each weight by a threat share from 20% to 80%. We don't have that model. Our weights already keep threat stats and survival stats apart, so ours scales the threat stats and nothing else. Neither the code nor the numbers were taken from that addon.
 

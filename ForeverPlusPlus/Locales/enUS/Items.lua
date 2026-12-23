@@ -960,7 +960,7 @@ L.UPGRADEARROWS_PAGE_TITLE = "Stat Weights" -- the part's own page, on the Setti
 -- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
 L.UPGRADEARROWS_PAGE_LEVELINGBIS = "Gear is judged by Forever Leveling BiS's stat weights for your spec. The weights below are kept, but not used meanwhile."
 L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "Forever Leveling BiS's weights are turned on, but the addon gives none yet."
-L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "Forever Leveling BiS's weights aren't used, since it's off in %s." -- the module, Use Installed Addons
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "Forever Leveling BiS is off under %s, so its weights aren't used." -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED = "Judging gear by %s now." -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "Judging gear by %s now, your tree with the most points (%d)." -- name, points
 L.UPGRADEARROWS_PAGE_USED_GUESS = "Judging gear by %s now, a guess until you spend talent points."

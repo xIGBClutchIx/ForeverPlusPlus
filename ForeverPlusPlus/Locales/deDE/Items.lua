@@ -982,7 +982,7 @@ L.UPGRADEARROWS_PAGE_TITLE = "Wertegewichtung" -- the part's own page, on the Se
 -- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
 L.UPGRADEARROWS_PAGE_LEVELINGBIS = "Ausrüstung wird nach der Wertegewichtung von Forever Leveling BiS für Eure Spezialisierung beurteilt. Die Gewichte unten bleiben erhalten, werden aber so lange nicht genutzt."
 L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "Die Gewichte von Forever Leveling BiS sind aktiviert, aber das Addon liefert noch keine."
-L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "Die Gewichte von Forever Leveling BiS werden nicht genutzt, da es unter „%s“ deaktiviert ist." -- the module, Use Installed Addons
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "Forever Leveling BiS ist unter „%s“ aus, daher werden die zugehörigen Gewichte nicht genutzt." -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED ="Ausrüstung wird jetzt bewertet nach: %s" -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "Ausrüstung wird jetzt bewertet nach: %s, Euer Baum mit den meisten "
     .. "Punkten (%d)." -- name, points
