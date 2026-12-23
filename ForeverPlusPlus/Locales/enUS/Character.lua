@@ -279,6 +279,11 @@ L.MACROS_SMARTBUFF_RECAST_FORMAT = "%d%%"
 L.MACROS_SMARTBUFF_MOUSEOVER = "Buff on Mouseover"
 L.MACROS_SMARTBUFF_MOUSEOVER_DESC = "Out of combat, Smart Buff prioritizes a friendly unit under the mouse. Both the "
     .. "macro and the bound key use the game's mouseover casting setting and modifier."
+-- A gray row under the option, with a button. [quotes: ENABLE_MOUSEOVER_CAST]
+L.MACROS_SMARTBUFF_MOUSEOVER_OFF = "Blizzard's Mouseover Cast is off."
+-- [quotes: ENABLE_MOUSEOVER_CAST]
+L.MACROS_SMARTBUFF_MOUSEOVER_OFF_DESC = "Blizzard's Mouseover Cast is off, so Smart Buff ignores who "
+    .. "is under the mouse. On, it works for the spells on your action bars too."
 L.MACROS_SMARTBUFF_NPCS = "Buff NPCs and Pets"
 L.MACROS_SMARTBUFF_NPCS_DESC = "Buff a friendly NPC or pet you target as you would a player. Off, "
     .. "they count as no target."

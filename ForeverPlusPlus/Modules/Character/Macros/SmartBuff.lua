@@ -191,12 +191,27 @@ local function hasPowerBuffs()
     return false
 end
 
--- Such a buff waits for combat, and the button can only dim there: said where a Warrior sees it.
 module.notice = {
-    text = L.MACROS_SMARTBUFF_RAGE_NOTICE,
-    description = L.MACROS_SMARTBUFF_RAGE_NOTICE_DESC,
-    shown = hasPowerBuffs,
+    -- Such a buff waits for combat, and the button can only dim there: said where a Warrior sees it.
+    {
+        text = L.MACROS_SMARTBUFF_RAGE_NOTICE,
+        description = L.MACROS_SMARTBUFF_RAGE_NOTICE_DESC,
+        shown = hasPowerBuffs,
+    },
 }
+
+-- Buff on Mouseover follows the game's own Mouseover Cast: while that's off, a press goes on to
+-- you, or to the sleeping bag, whoever is under the mouse. Said under the option, with a button.
+do
+    local notice = ns.CVars.OffNotice(module, "enableMouseoverCast", L.MACROS_SMARTBUFF_MOUSEOVER_OFF,
+        L.MACROS_SMARTBUFF_MOUSEOVER_OFF_DESC)
+    local isOff = notice.shown
+    notice.option = "smartBuffMouseover"
+    notice.shown = function()
+        return module.db.smartBuffMouseover and givesOthers() and isOff()
+    end
+    module.notice[2] = notice
+end
 
 -- Kept for each character: another's pet isn't yours.
 macros.perCharacter = macros.perCharacter or {}
@@ -1778,7 +1793,8 @@ function mouse.buff(members, wideFor)
     if not (module.db.smartBuffMouseover and givesOthers() and GetCVarBool("enableMouseoverCast")
         and isTrue(UnitExists(unit)) and isTrue(UnitIsFriend("player", unit))
         and isTrue(UnitCanAssist("player", unit)) and not ns.IsTrueOrSecret(UnitIsDeadOrGhost(unit))
-        and not ns.IsTrueOrSecret(UnitIsUnit(unit, "player"))
+        -- Unread, it may be someone else: a buff on you by mistake beats none on them.
+        and not isTrue(UnitIsUnit(unit, "player"))
         and internal.BuffsTarget(isPlayer(unit), module.db.smartBuffNPCs)) then
         return
     end

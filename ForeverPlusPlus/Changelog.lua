@@ -49,7 +49,8 @@ ns.changelog = {
                 { L.SMARTMACROS_TITLE, "Select Key Only before enabling Smart Buff to skip creating a macro. Bind "
                     .. "Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with "
                     .. "either the macro or the key and follows your mouseover casting settings "
-                    .. "outside combat. Both options start off." },
+                    .. "outside combat. While the game's Mouseover Cast is off, a row under the option "
+                    .. "says so and turns it on. Both options start off." },
                 { L.BAGS_TITLE, "Auction Value, off by default, shows a recent auction estimate beside your "
                     .. "money in the combined bag, or in a tooltip on your money in separate bags. A "
                     .. "fraction or star marks a partial estimate. Your currency controls stay "

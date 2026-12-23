@@ -6,6 +6,7 @@ local spell = "Arcane Intellect"
 local hover, modifier, enabled, combat = true, "NONE", true, false
 local friendly, dead, npc, self, unreadable = true, false, false, false, false
 local buffs, events, timers = {}, {}, {}
+local SECRET = {} -- stands for a value the client keeps from addons
 local secure
 local ns = T.Whole(function(env)
     local create = env.CreateFrame
@@ -25,6 +26,7 @@ local ns = T.Whole(function(env)
         return secure
     end
     env.GetCVarBool = function(name) return name == "enableMouseoverCast" and enabled end
+    env.C_CVar.GetCVar = function(name) return name == "enableMouseoverCast" and enabled and "1" or "0" end
     env.GetModifiedClick = function(name) return name == "MOUSEOVERCAST" and modifier end
     env.InCombatLockdown = function() return combat end
     env.UnitClass = function() return "Mage", "MAGE" end
@@ -36,6 +38,7 @@ local ns = T.Whole(function(env)
     env.UnitIsFriend = env.UnitCanAssist
     env.UnitIsDeadOrGhost = function(unit) return unit == "mouseover" and dead end
     env.GetTime = function() return 100 end
+    env.issecretvalue = function(value) return value == SECRET end
     env.strlenutf8 = string.len -- the spells here are ASCII
     env.C_Spell = { GetSpellName = function(id) return id == 1459 and spell or nil end }
     env.C_Timer = { NewTimer = function(_, run)
@@ -153,6 +156,29 @@ spell = "Arcane Intellect"
 events.SPELLS_CHANGED()
 tick()
 buffs.target, buffs.player = true, true
+-- The sleeping bag (an item with no slot) never goes ahead of the player under the mouse.
+internal.ItemChoice = function() return { item = 41 }, math.huge end
+local bag = "[nocombat] item:41"
+eq(update(), prefix .. first .. low .. "; " .. bag, "hover comes before the sleeping bag")
+self = SECRET
+eq(update(), prefix .. first .. low .. "; " .. bag, "a hover that may be you is still buffed")
+self = false
+local function castOffNotice()
+    for _, notice in ipairs(macros.notice) do
+        if notice.option == "smartBuffMouseover" then
+            return notice.shown() and true or false
+        end
+    end
+end
+part.db.enabled, macros.db.enabled, macros.db.smartBuff = true, true, true
+eq(castOffNotice(), false, "no notice while the game's Mouseover Cast is on")
+enabled = false
+events.CVAR_UPDATE("CVAR_UPDATE", "enableMouseoverCast")
+eq(text, prefix .. bag, "game setting off: the press goes on to the bag")
+eq(castOffNotice(), true, "and Settings says so")
+part.db.smartBuffMouseover = false
+eq(castOffNotice(), false, "not while the option is off")
+part.db.smartBuffMouseover, enabled = true, true
 internal.ItemChoice = function() return { item = 42, slot = 16 }, math.huge end
 eq(update(), prefix .. first .. low, "a mouseover cast cannot also use the weapon")
 combat = true
