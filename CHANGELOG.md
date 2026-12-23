@@ -166,6 +166,9 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- If part of Forever++ fails to load, such as after an interrupted update, its settings and data are kept for 60 days and come back once it loads again. They were cleared at that login.
+- Updating to a new version keeps a copy of your settings from before the update for 90 days in the saved variables file, so a mistake in an update can be put right. A problem in one profile no longer stops the others from being updated.
+- A problem with one module's saved settings, or with a bag addon's own code, no longer stops the rest of Forever++ from starting.
 - **Item Tooltips**: Short Stat Text and Stat Colors now leave the original stat lines in Pawn's private tooltip. Thanks to sam-sly for the report.
 - **Small Helpers**: Talent Gear Sets follows renamed sets and waits for the game to identify your active talents before changing equipment.
 - **Mounts**: Mount Speed Gear now searches your bags once for the trinket, gloves and boots together when you mount, and once for your original gear when you dismount. This reduces the work done during each switch.

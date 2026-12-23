@@ -446,9 +446,12 @@ end
 -- settings back into their range.
 local function checkValues(module)
     for _, option in pairs(module.options or {}) do
-        local value = module.db[option.key]
-        -- A `linked` value isn't ours to mend: a reset would write wherever it's kept.
+        -- A `linked` value isn't ours to mend (a reset would write wherever it's kept), nor read.
         local kind = not option.linked and ns.OptionKind(option)
+        local value
+        if kind == "dropdown" or kind == "slider" then
+            value = module.db[option.key]
+        end
         if kind == "dropdown" then
             if not ns.IsChoice(option, value) then
                 module.db[option.key] = nil -- back to the default: the choice is gone
@@ -1425,6 +1428,40 @@ local function cvarOptions(module)
     return linked
 end
 
+-- Reads a module's saved settings and gets it ready to turn on, at login.
+local function loadModule(module)
+    -- A module declares one notice or a list of them (`module.notice`); from here on it's
+    -- always a list, so nothing that reads it has to ask.
+    if type(module.notice) == "table" and module.notice[1] == nil then
+        module.notice = { module.notice }
+    end
+    module.db = ns.Store.Load(ns.db, ns.charDB, module.name, module.defaults, module.perCharacter,
+        cvarOptions(module), module.perProfile)
+    for _, part in ipairs(module.parts or {}) do
+        part.db = module.db
+    end
+    call(checkValues, module)
+    if module.OnLoad then
+        call(module.OnLoad, module)
+    end
+    for _, part in ipairs(module.parts or {}) do
+        if part.OnLoad then
+            call(part.OnLoad, part)
+        end
+        -- As a module's below: a part only for some clients stays off and out of sight.
+        part.unavailable = part.IsAvailable and not call(part.IsAvailable, part) or nil
+        if part.unavailable then
+            dropPart(module, part)
+        end
+    end
+    if module.alwaysOn then
+        module.db.enabled = not module.defaults.enabled or nil -- on, without saving the default
+    end
+    -- A module only for some clients (IsAvailable false) stays off and out of sight. Through
+    -- `call`: one that errors is reported and counts as not available.
+    module.unavailable = module.IsAvailable and not call(module.IsAvailable, module) or nil
+end
+
 ---Loads the saved settings and enables every module that is on (called once, at PLAYER_LOGIN).
 function ns.Start()
     local Store = ns.Store
@@ -1438,6 +1475,7 @@ function ns.Start()
     addCoreSteps()
     ns.JoinParts()
     local freshCharacter = next(ns.charDB) == nil
+    Store.Restore(ns.db, ns.charDB) -- first: a step may have a use for what was set aside
     local fresh = Store.Upgrade(ns.db, ns.charDB)
     -- The last version whose Modules page the player has seen all of, and the version each module
     -- clicked since was seen in; Settings/Settings.lua marks what's added or changed after them as
@@ -1480,37 +1518,17 @@ function ns.Start()
     end)
     for _, name in ipairs(ns.order) do
         local module = ns.modules[name]
-        -- A module declares one notice or a list of them (`module.notice`); from here on it's
-        -- always a list, so nothing that reads it has to ask.
-        if type(module.notice) == "table" and module.notice[1] == nil then
-            module.notice = { module.notice }
-        end
-        module.db = Store.Load(ns.db, ns.charDB, name, module.defaults, module.perCharacter,
-            cvarOptions(module), module.perProfile)
-        for _, part in ipairs(module.parts or {}) do
-            part.db = module.db
-        end
-        checkValues(module)
-        if module.OnLoad then
-            call(module.OnLoad, module)
-        end
-        for _, part in ipairs(module.parts or {}) do
-            if part.OnLoad then
-                call(part.OnLoad, part)
+        -- Through `call`: an error with one module's saved values leaves the others.
+        call(loadModule, module)
+        if not module.db then
+            -- Its settings can't be read: on its defaults, which aren't saved, and off, out of
+            -- sight. What was saved stays as it is.
+            module.db = setmetatable({}, { __index = module.defaults })
+            for _, part in ipairs(module.parts or {}) do
+                part.db = module.db
             end
-            -- As a module's below: a part only for some clients stays off and out of sight.
-            part.unavailable = part.IsAvailable and not call(part.IsAvailable, part) or nil
-            if part.unavailable then
-                dropPart(module, part)
-            end
+            module.unavailable = true
         end
-        if module.alwaysOn then
-            module.db.enabled = not module.defaults.enabled or nil -- on, without saving the default
-        end
-        -- A module only for some clients (IsAvailable false) stays off and out of sight.
-        -- Through `call`: one that errors is reported and counts as not available, and the
-        -- modules after it still start.
-        module.unavailable = module.IsAvailable and not call(module.IsAvailable, module) or nil
     end
     -- Every module has its settings before any turns on: a module's OnEnable may ask another for
     -- something that reads its settings (Quest Tracker's header asks Waypoints' quick toggle for
@@ -1557,7 +1575,7 @@ function ns.ChangeProfile(swap)
     call(swap)
     for _, name in ipairs(ns.order) do
         local module = ns.modules[name]
-        checkValues(module)
+        call(checkValues, module)
         if module.alwaysOn then
             module.db.enabled = not module.defaults.enabled or nil -- as at login
             for key, value in pairs(values[name]) do

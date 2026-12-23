@@ -84,7 +84,9 @@ function c.count(key)
     return function() c.heard[key] = (c.heard[key] or 0) + 1 end
 end
 
-securecallfunction = function(fn, ...) return fn(...) end -- errors fail the run
+-- What Core calls handlers through. An error fails the run, unless a spec sets another `c.call`.
+function c.call(fn, ...) return fn(...) end
+securecallfunction = function(fn, ...) return c.call(fn, ...) end
 hooksecurefunc = function() end
 InCombatLockdown = function() return c.inCombat end
 C_CVar = {

@@ -730,6 +730,14 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                "If part of Forever++ fails to load, such as after an interrupted update, its "
+                    .. "settings and data are kept for 60 days and come back once it loads again. They "
+                    .. "were cleared at that login.",
+                "Updating to a new version keeps a copy of your settings from before the update for "
+                    .. "90 days in the saved variables file, so a mistake in an update can be put right. A "
+                    .. "problem in one profile no longer stops the others from being updated.",
+                "A problem with one module's saved settings, or with a bag addon's own code, no "
+                    .. "longer stops the rest of Forever++ from starting.",
                 { L.ITEMTOOLTIPS_TITLE, "Short Stat Text and Stat Colors now leave the original stat lines "
                     .. "in Pawn's private tooltip. Thanks to sam-sly for the report." },
                 { L.SMALLHELPERS_TITLE, "Talent Gear Sets follows renamed sets and waits for the game to "
