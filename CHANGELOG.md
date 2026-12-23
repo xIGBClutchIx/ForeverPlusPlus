@@ -166,6 +166,12 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- **Professions**: With Show Learned off, a profession opens on a recipe the list has, not on a blank page, and a learned recipe opened from the quest tracker or a link shows.
+- **Whisper Window**: New Whisper to a full name no longer opens the conversation with someone else who has the same first name.
+- **Smart Macros**: Smart Buff no longer replaces your own Mage Armor, or a Paladin's other Blessings (Protection, Freedom, Sacrifice, and more), with a buff of its own.
+- **Waypoints**: /way finds a zone by its name in Russian and Chinese too.
+- **Vendors**: Keep Everything Buyable Back no longer lets junk push an item you sold just before off the buyback list.
+- **Small Helpers**: Follow Sound Device keeps working after an in-game movie ends or is skipped.
 - If part of Forever++ fails to load, such as after an interrupted update, its settings and data are kept for 60 days and come back once it loads again. They were cleared at that login.
 - Updating to a new version keeps a copy of your settings from before the update for 90 days in the saved variables file, so a mistake in an update can be put right. A problem in one profile no longer stops the others from being updated.
 - A problem with one module's saved settings, or with a bag addon's own code, no longer stops the rest of Forever++ from starting.

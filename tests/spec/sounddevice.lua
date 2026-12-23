@@ -157,3 +157,24 @@ headphones.isSystemDefault, speakers.isSystemDefault = false, true
 c.fire(list)
 wait(2)
 eq(restarts, 12, "a confirmed switch during startup is not discarded")
+
+-- With Blizzard's movie window there, a movie lasts as long as the window shows, whether or not
+-- STOP_MOVIE ever comes.
+do
+    local scripts = {}
+    MovieFrame = { HookScript = function(_, script, fn) scripts[script] = fn end }
+    missing = false
+    wait(20)
+    c.ns.SetEnabled("SmallHelpers", false)
+    c.ns.SetEnabled("SmallHelpers", true)
+    wait(20)
+    local before = restarts
+    scripts.OnShow(MovieFrame)
+    c.fire(active)
+    wait(3)
+    eq(restarts, before, "no restart while a movie plays")
+    scripts.OnHide(MovieFrame)
+    wait(1)
+    eq(restarts, before + 1, "a movie that ends by itself lets the restart through")
+    MovieFrame = nil
+end

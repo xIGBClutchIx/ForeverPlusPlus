@@ -233,9 +233,10 @@ end
 local AZEROTH = ns.GameData.Map(947, "Azeroth")
 WorldMap.AZEROTH = AZEROTH
 
--- A name made easy to compare: lowercase letters and digits only.
+-- A name made easy to compare: lowercase, with no spaces or punctuation. Those are taken out, not
+-- letters kept: %w knows only A to Z, which left nothing of a Russian or Chinese name.
 local function plain(text)
-    return (text:lower():gsub("[^%w]", ""))
+    return (ns.Text.Lower(text):gsub("[%s%p]", ""))
 end
 
 ---The map called `name`: a zone before any other kind of map with that name, then the first

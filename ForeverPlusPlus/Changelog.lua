@@ -730,6 +730,16 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                { L.PROFESSIONS_TITLE, "With Show Learned off, a profession opens on a recipe the list has, not on a blank "
+                    .. "page, and a learned recipe opened from the quest tracker or a link shows." },
+                { L.WHISPERWINDOW_TITLE, "New Whisper to a full name no longer opens the conversation with someone else who "
+                    .. "has the same first name." },
+                { L.SMARTMACROS_TITLE, "Smart Buff no longer replaces your own Mage Armor, or a Paladin's other Blessings "
+                    .. "(Protection, Freedom, Sacrifice, and more), with a buff of its own." },
+                { L.WAYPOINTS_TITLE, "/way finds a zone by its name in Russian and Chinese too." },
+                { L.VENDORS_TITLE, "Keep Everything Buyable Back no longer lets junk push an item you sold just before "
+                    .. "off the buyback list." },
+                { L.SMALLHELPERS_TITLE, "Follow Sound Device keeps working after an in-game movie ends or is skipped." },
                 "If part of Forever++ fails to load, such as after an interrupted update, its "
                     .. "settings and data are kept for 60 days and come back once it loads again. They "
                     .. "were cleared at that login.",

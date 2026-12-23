@@ -736,6 +736,7 @@ local function pick(unit, isSelf, auras, trace, skip)
             end
         end
     end
+    soonest = min(soonest, internal.HoldGroups(full, playerClass, auras, nameOf) or huge)
     -- The buffs that suit them first. Nothing that suits them: a buff they may not use, but never
     -- one that would replace one of yours (a full group), and never a mana buff for someone
     -- without mana. A caster with Wisdom from another Paladin gets your Might; a Rogue never gets

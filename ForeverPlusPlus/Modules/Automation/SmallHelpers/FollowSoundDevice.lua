@@ -247,6 +247,11 @@ local function setBusy(kind, on)
     end
 end
 
+-- A movie, by Blizzard's window for one: STOP_MOVIE is the server asking for it to stop, and one
+-- that ends by itself, is skipped, or can't play only hides the window (MovieFrameMixin).
+local function movieShown() setBusy("movie", true) end
+local function movieHidden() setBusy("movie", false) end
+
 function module:OnEnable()
     enabledAt, restartedAt = GetTime(), nil
     syncOutput()
@@ -257,8 +262,13 @@ function module:OnEnable()
     end
     self:On("CINEMATIC_START", function() setBusy("cinematic", true) end)
     self:On("CINEMATIC_STOP", function() setBusy("cinematic", false) end)
-    self:On("PLAY_MOVIE", function() setBusy("movie", true) end)
-    self:On("STOP_MOVIE", function() setBusy("movie", false) end)
+    if MovieFrame then
+        self:HookScript(MovieFrame, "OnShow", movieShown)
+        self:HookScript(MovieFrame, "OnHide", movieHidden)
+    else
+        self:On("PLAY_MOVIE", movieShown)
+        self:On("STOP_MOVIE", movieHidden)
+    end
     self:On("LOADING_SCREEN_ENABLED", function() setBusy("loading", true) end)
     self:On("LOADING_SCREEN_DISABLED", function() setBusy("loading", false) end)
     -- The notice follows the Output Device as the player changes it.
