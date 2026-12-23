@@ -218,7 +218,7 @@ local function shipped(text)
     return lines == ""
 end
 for _, macro in ipairs(MACROS) do
-    internal.Shipped(macro.name, shipped)
+    internal.Shipped(macro.name, shipped, true)
 end
 
 local function refresh()

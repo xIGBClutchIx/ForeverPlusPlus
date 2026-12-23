@@ -91,7 +91,7 @@ local edited = {
     "", "#showtooltip", "/cast [@player] Thorns", ours[3] .. "\n/say Buffed!", "/startattack\n" .. ours[3],
     ours[3] .. "; [@focus] Thorns", "#showtooltip" .. CLICK .. "\n/cast [@focus] Thorns",
     "#showtooltip" .. CLICK .. "\n/cast [@target,help,nodead] Thorns; [@mouseover] Thorns",
-    "#showtooltip" .. CLICK .. "\n/cast [mod:shift,@player] Thorns", ours[3] .. "\n",
+    "#showtooltip" .. CLICK .. "\n/cast [mod:shift,@player] Thorns", ours[3] .. "\n/dance",
 }
 local function try(macro, body)
     name, list[1], list[121], m.db.managed = macro, nil, nil, {}
@@ -112,6 +112,14 @@ m.db.managed = { ["Buff - F++"] = "written since" }
 a.Want("Buff - F++")
 eq(a.Write("Buff - F++", "new"), false, "one with a record is never taken over by its shape")
 
+-- After a relog the game may give the text back with a line break at its end.
+for _, ending in ipairs({ "\n", "\r\n", " \n" }) do
+    list[1], m.db.managed = "ours" .. ending, { [name] = "ours" }
+    eq(a.Managed(name), true, "still ours after a relog")
+    eq(a.Write(name, "new") and list[1], "new", "and goes on updating")
+    eq(try("Buff - F++", ours[3] .. ending), true, "an old release's too")
+end
+
 local use = "#showtooltip\n/use "
 for i, body in ipairs({ "#showtooltip", use .. "[combat] item:1; item:2", use .. "[combat] item:1",
     use .. "[nocombat] item:2", use .. "[combat] item:1; item:2\n/use [combat] item:3",
@@ -122,6 +130,8 @@ for i, body in ipairs({ "#showtooltip", use .. "[combat] item:1; item:2", use ..
     use .. "[combat] item:1; Conjure Food(Rank 7)\n/use [combat] item:2",
     use .. "[nocombat] Conjure Food" }) do
     eq(try("Health - F++", body), true, "Health's old macro " .. i .. " goes on updating")
+    list[1], m.db.managed = body .. "\n", { [name] = "behind" }
+    eq(a.Write(name, "new"), true, "with a record that's behind too " .. i)
     eq(try("Mana - F++", body), true, "and Mana's " .. i)
 end
 for i, body in ipairs({ "", use .. "Healing Potion", use .. "[combat] item:1\n/say Ouch",

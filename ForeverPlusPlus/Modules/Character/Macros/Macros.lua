@@ -8,7 +8,7 @@
 local _, ns = ...
 
 local ipairs, pcall, format = ipairs, pcall, string.format
-local InCombatLockdown = InCombatLockdown
+local InCombatLockdown, GetTime = InCombatLockdown, GetTime
 local CreateMacro, EditMacro, GetMacroInfo, GetNumMacros = CreateMacro, EditMacro, GetMacroInfo, GetNumMacros
 local GetMacroIndexByName, GetMacroBody, PickupMacro = GetMacroIndexByName, GetMacroBody, PickupMacro
 
@@ -47,6 +47,11 @@ local STALE_ATLAS, STALE_FILE = "services-icon-warning", "Interface\\DialogFrame
 local inWorld = false
 local wanted = {} -- macro name -> token for this period of maintenance
 
+-- For this long after login, a macro we made before that isn't in the list yet is waited for, not
+-- made again: the list may still be loading, and a second one would clash with the first.
+local SETTLE = 5
+local settledAt -- GetTime() when that's over
+
 -- Only a unique general macro can be managed. Blizzard indexes character macros after
 -- MAX_ACCOUNT_MACROS, even when general slots are empty (Blizzard_MacroUI.lua).
 -- Rebuild the name index on demand after UPDATE_MACROS, and before any actual edit.
@@ -79,35 +84,50 @@ local function lookup(name, refresh)
     return index
 end
 
+-- A macro's text without what saving can change: the client keeps macros a line at a time, and may
+-- give one back after a relog with a line break at its end that we didn't write.
+local function clean(body)
+    return (body:gsub("\r", ""):gsub("%s+$", ""))
+end
+
+-- Whether macro `index` holds `body`.
+local function holds(index, body)
+    local text = GetMacroBody(index)
+    return type(text) == "string" and type(body) == "string" and clean(text) == clean(body)
+end
+
 -- The name or index alone cannot establish ownership. Always re-read the body.
 function internal.Managed(name)
     if not wanted[name] then
         return false
     end
     local index = lookup(name)
-    local body = module.db.managed[name]
-    return index and index > 0 and type(body) == "string" and GetMacroBody(index) == body or false
+    return index and index > 0 and holds(index, module.db.managed[name]) or false
 end
 local states = {} -- macro name -> "none" or "stale" while its buttons are marked
 local saidFailed = false
 
 -- Releases up to 1.10.0 kept no record of the macros they wrote, so without one, a macro that
 -- reads exactly as they wrote it is taken over and goes on updating. Any other text is the
--- player's, and a macro we have a record of never comes here, so an edit made since stays.
+-- player's, and a macro we have a record of never comes here, so an edit made since stays. A
+-- macro marked `always` comes here with a record too: its text can hold nothing of the player's,
+-- and the record can be behind it (the game crashed, or another computer wrote the macro since).
 local shipped = {} -- macro name -> fn(body): whether an old release wrote that text
+local always = {} -- macro name -> true
 
 ---Says how to tell the text releases up to 1.10.0 wrote in macro `name`.
 ---@param name string
 ---@param fn fun(body: string): boolean
-function internal.Shipped(name, fn)
-    shipped[name] = fn
+---@param anyRecord? boolean take the macro over even when our record of it says something else
+function internal.Shipped(name, fn, anyRecord)
+    shipped[name], always[name] = fn, anyRecord
 end
 
 local function adoptShipped(name, index)
     local managed = module.db.managed
-    if index and index > 0 and managed[name] == nil and shipped[name] then
+    if index and index > 0 and shipped[name] and (managed[name] == nil or always[name]) then
         local body = GetMacroBody(index)
-        if type(body) == "string" and shipped[name](body) then
+        if type(body) == "string" and shipped[name](clean(body)) then
             managed[name] = body
         end
     end
@@ -159,6 +179,17 @@ function internal.Ready()
     return inWorld and not InCombatLockdown()
 end
 
+-- Tells the parts that are on to look at their macros again.
+local function partsReady()
+    for _, part in ipairs(module.parts or {}) do
+        if part.enabled and part.OnReady then
+            part:OnReady()
+        end
+    end
+end
+
+local settle = Frames.Timer(module)
+
 ---Makes the general macro `name` with `body`, or changes it when it holds something else. Only
 ---while `internal.Ready()`; returns whether the macro holds `body` now.
 ---@param name string
@@ -176,15 +207,20 @@ function internal.Write(name, body, icon)
     local managed = module.db.managed
     adoptShipped(name, index)
     if not index or (index > 0 and not internal.Managed(name)) then
-        local holds = index and GetMacroBody(index) or ""
-        if module.db.left[name] ~= holds then
-            module.db.left[name] = holds
+        local text = index and GetMacroBody(index) or ""
+        if module.db.left[name] ~= text then
+            module.db.left[name] = text
             Frames.ErrorMessage(format(L.MACROS_CONFLICT, name))
         end
         return false
     end
     module.db.left[name] = nil
     if index == 0 then
+        local wait = managed[name] and settledAt and settledAt - GetTime() or 0
+        if wait > 0 then
+            settle:Start(wait, partsReady)
+            return false
+        end
         managed[name] = nil
         if lookup(name, true) ~= 0 then
             return false
@@ -201,7 +237,7 @@ function internal.Write(name, body, icon)
         end
         saidFailed = false
         index = lookup(name, true)
-        if index ~= made or not index or index <= 0 or GetMacroBody(index) ~= body then
+        if index ~= made or not index or index <= 0 or not holds(index, body) then
             return false
         end
         managed[name] = body
@@ -211,7 +247,7 @@ function internal.Write(name, body, icon)
             return false
         end
         local ok = pcall(EditMacro, index, nil, nil, body) -- the icon is the player's to change
-        if not ok or GetMacroBody(index) ~= body then
+        if not ok or not holds(index, body) then
             return false
         end
         managed[name] = body
@@ -256,7 +292,7 @@ function internal.Pickup(name, make)
         Frames.ErrorMessage(format(L.MACROS_MISSING, name))
         return
     end
-    inWorld = true
+    inWorld, settledAt = true, nil
     local index = lookup(name, true)
     adoptShipped(name, index)
     local function refresh()
@@ -288,20 +324,11 @@ function internal.Pickup(name, make)
     end
 end
 
--- Parts that are on, told when macros can first be made.
-local function partsReady()
-    for _, part in ipairs(module.parts or {}) do
-        if part.enabled and part.OnReady then
-            part:OnReady()
-        end
-    end
-end
-
 function module:OnLoad()
     local function entered()
         ns.Off("PLAYER_ENTERING_WORLD", entered)
         ns.Off("UPDATE_MACROS", entered)
-        inWorld = true
+        inWorld, settledAt = true, GetTime() + SETTLE
         partsReady()
     end
     ns.On("PLAYER_ENTERING_WORLD", entered)
