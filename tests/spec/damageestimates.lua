@@ -21,6 +21,7 @@ GetActionInfo = function(action)
 end
 function tip:GetOwner() return { action = slot } end
 BreakUpLargeNumbers = tostring
+INT_SPELL_DURATION_SEC = "%d sec"
 GetBuildInfo = function() return "1.60.1", build, "", 16001 end
 C_Spell = { GetSpellSubtext = function() return "Rank " .. rank end }
 C_SpellBook = { IsSpellKnown = function() return known end }
@@ -575,6 +576,38 @@ do
     db.place = "replace"
     eq(select(2, numbers(133, text .. " Then " .. math.floor(mean) .. " Fire damage.")), 1,
         "damage: a number more than we have parts")
+end
+-- Damage per Tick: a total over time in the game's text written for each tick.
+do
+    local saved = points
+    points = {}
+    db.place, db.ticks = "line", true
+    local function ticks(id, text, want, message)
+        rank = ns.TableData.damageEstimates[id].rank
+        local now, rows = described(id, text)
+        eq(now, want, "damage per tick: " .. message)
+        eq(rows, 1, "damage per tick: " .. message .. ", the line keeps the total")
+    end
+    local PAIN = "causes %s Shadow damage over %s."
+    ticks(589, PAIN:format("30", "18 sec"), "causes 5 Shadow damage every 3 sec over 18 sec.", "each of the ticks")
+    ticks(589, PAIN:format("32", "18 sec"), "causes 5 Shadow damage every 3 sec over 18 sec.", "rounded")
+    ticks(589, PAIN:format("30", "24 sec"), PAIN:format("30", "24 sec"), "another duration leaves the total")
+    ticks(589, PAIN:format("300", "18 sec"), PAIN:format("300", "18 sec"), "a number that isn't ours stays")
+    ticks(589, "over 18 sec it takes 30 Shadow damage.", "over 18 sec it takes 30 Shadow damage.", "unknown words stay")
+    ticks(589, "causes 30 |cffff0000Shadow|r damage over 18 sec.", "causes 30 |cffff0000Shadow|r damage over 18 sec.",
+        "a color in the words leaves them")
+    ticks(980, "causing 84 Shadow damage over 24 sec.", "causing 84 Shadow damage over 24 sec.", "ticks that grow stay a total")
+    db.schoolColors = true
+    ticks(589, PAIN:format("30", "18 sec"), "causes " .. ns.Colors.Text(ns.Colors.SCHOOLS[6], "5 Shadow damage")
+        .. " every 3 sec over 18 sec.", "in its color")
+    db.schoolColors = nil
+    db.place, rank = "after", 1
+    eq((described(589, PAIN:format("30", "18 sec"))), "causes 5 (|cffffffff5|r) Shadow damage every 3 sec over 18 sec.",
+        "damage per tick: the estimate is for a tick too")
+    db.place = "replace"
+    eq((described(589, PAIN:format("30", "18 sec"))), "causes |cffffffff5|r Shadow damage every 3 sec over 18 sec.",
+        "damage per tick: and in its place")
+    db.ticks, points = nil, saved
 end
 -- Missiles say what each one does, ours is all of them.
 rank = ns.TableData.damageEstimates[5143].rank

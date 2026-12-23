@@ -600,6 +600,18 @@ L.DAMAGEESTIMATES_HEALS = "Heals a friendly target for {n}\n"
     .. "Health for {n}\n"
     .. "heal the Paladin for {n}\n"
     .. "healing the attacker for {n}"
+L.DAMAGEESTIMATES_TICK = "Damage per Tick"
+L.DAMAGEESTIMATES_TICK_DESC = "Write over-time damage in the game's own text for each tick, such as 3 every 2 sec over 8 sec "
+    .. "instead of 12 over 8 sec. The estimate's own line keeps the total."
+-- How often a tick comes, "3 Fire damage every 2 sec over 8 sec": %s is the seconds as the game writes
+-- them, "2 sec". The other one is for a tick each second.
+L.DAMAGEESTIMATES_EVERY = "every %s"
+L.DAMAGEESTIMATES_EACH = "every second"
+-- How the game words a total over time, then ours per tick, "what it says => what we say": a line for
+-- each, in the client's own words (Spell.db2, Description_lang) in each language, so the lines differ in
+-- number. {n} is the number with its damage type, {d} the duration, and {e} one of the two above. A word
+-- for "in total" goes. The first line that fits is used.
+L.DAMAGEESTIMATES_TICKS = "{n} over {d} => {n} {e} over {d}"
 L.DAMAGEESTIMATES_COLORS = "Damage Type Colors"
 L.DAMAGEESTIMATES_COLORS_DESC = "Color damage by its type, such as orange for Fire, and healing green, in the estimate and in the "
     .. "game's own text for spells. Damage of two types stays as it is."

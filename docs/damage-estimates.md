@@ -3,7 +3,7 @@
 Enable **Units → Damage Estimates** in `/fpp`. The default is off. Hover a learned spell in
 the spellbook or on an action bar. A white row estimates one noncritical hit on one target,
 before armor, resistance, absorbs and other target effects. The spell description stays intact unless **Estimate
-Placement** or **Damage Type Colors** changes it.
+Placement**, **Damage per Tick**, or **Damage Type Colors** changes it.
 For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89** before mitigation.
 
 - **Total** includes the initial hit and full duration, assuming constant stats and no misses.
@@ -85,6 +85,28 @@ levels, and coefficient, the one amount of spell damage that gives both is 27, a
 game's range without it. The client adds it as a fixed amount and spreads only the base, where logged
 hits spread both (WoWSims Forever's evidence), so our range is wider. That's one spell and one
 player, so `fits` allows for either.
+
+**Damage per Tick** (off by default) writes a total over time in the game's text for each tick:
+"3 Fire damage every 2 sec over 8 sec" for "12 Fire damage over 8 sec". It works with every Estimate
+Placement and with Damage Type Colors: the game's number is divided, and so is an estimate beside it or
+in its place. An estimate on its own line stays the total.
+
+- How often a spell ticks is `EffectAuraPeriod` in SpellEffect (build 71619), of the damage effect or,
+  for a ground effect, of the spell's own periodic trigger. `tools/datagen/damage-ticks.csv` has it for
+  each part, and `damage.lua` writes it as `period`. The number of ticks is the estimate's.
+- `L.DAMAGEESTIMATES_TICKS` lists how each language's client words a total over time, and ours for it.
+- The total stays unless its number is the one we work out (`fits`), the words are ones we list, and
+  the duration shown is exactly the number of ticks times how often they come. So where a talent or haste
+  changes one of them and not the others, nothing is divided. None of these spells has the client's
+  flags for ticks that speed up with haste (SpellMisc, attributes 5 and 8).
+- A tick is rounded to a whole number, so ticks times the number can be a little off the total.
+- Left as a total: Bane of Agony, whose ticks grow, and Lacerate, which has weapon damage in the
+  same sentence. Spells that already say one tick (Arcane Missiles, Volley, Hurricane) don't change.
+  Healing over time doesn't either: we have no healing amounts to check its number against.
+
+Checked offline on the same descriptions with the client's durations and no talents: 158 ranks of 27
+spells show per tick in English, Korean, and both Chinese, 157 in German (not the one Consecration
+above), and 145 in Russian (not Rend, Rake, or Frostfire Bolt).
 
 **Damage Type Colors** (off by default) writes the numbers in the game's own combat log color for
 their school. Damage of two schools (Frostfire) stays white, as it does there.
@@ -243,7 +265,7 @@ script. It enumerates IDs before classifying them, follows effect and descriptio
 applies the reviewed exceptions, then reconciles IDs, classes, ranks and counts. The optional
 audit is a review artifact. The Lua generator reads the effect records in `tools/datagen/damage.csv`
 and the independent eligibility list in `tools/datagen/damage-singles.csv`,
-and the healing spells in `tools/datagen/damage-heals.csv`. Regular generation also uses these local inputs. A daily update of
+the healing spells in `tools/datagen/damage-heals.csv`, and how often each spell ticks in `tools/datagen/damage-ticks.csv`. Regular generation also uses these local inputs. A daily update of
 `tools/datagen/BUILD` cannot certify a new build. Refresh both pins, review exceptions, binding
 masks, counts, talent curves and tests, and regenerate before enabling a newer client.
 The runtime version check cannot identify a same-build server hotfix.

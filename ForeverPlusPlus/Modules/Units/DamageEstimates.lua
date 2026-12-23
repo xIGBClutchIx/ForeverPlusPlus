@@ -17,6 +17,7 @@ local module = ns.NewModule("DamageEstimates", L.DAMAGEESTIMATES_DESC, {
     -- place of them. The last two only where the place is certain, else a line of its own, as is
     -- what doesn't fit there (a proc, a bonus against some targets).
     place = "line",
+    ticks = false, -- over-time damage in the game's text per tick instead of in total
     schoolColors = false, -- the numbers in their damage school's color, a spell's own text too
 })
 module.title = L.DAMAGEESTIMATES_TITLE
@@ -34,6 +35,7 @@ module.options = {
             { "replace", L.DAMAGEESTIMATES_PLACE_REPLACE },
         },
     },
+    { key = "ticks", name = L.DAMAGEESTIMATES_TICK, description = L.DAMAGEESTIMATES_TICK_DESC },
     { key = "schoolColors", name = L.DAMAGEESTIMATES_COLORS, description = L.DAMAGEESTIMATES_COLORS_DESC },
 }
 
@@ -698,10 +700,46 @@ local function healNumbers(plain, found)
     end
 end
 
+-- A number as the game writes it, "1,234", "1.234", "1 234", or "0,5".
+local function parse(text)
+    text = text:gsub("[., ](%d%d%d)%f[%D]", "%1"):gsub(",", ".")
+    return tonumber(text)
+end
+
+-- The lowest and highest of a number or range `spellNumbers` found.
+local function bounds(plain, n)
+    local text = plain:sub(n[1], n[2])
+    local high = numberStart(text, #text)
+    return parse(text:match("^%d[%d.,]*%d") or text:match("^%d")), parse(text:sub(high))
+end
+
+-- Where `n`'s words for a total go from and to in `plain`, "12 Fire damage over 8 sec", and what goes
+-- before and after the number and its damage type instead, "3 Fire damage every 2 sec over 8 sec". The
+-- language file lists each way the client words it and ours (L.DAMAGEESTIMATES_TICKS): {n} is the
+-- number with its type, {d} the duration, and {e} how often. The duration has to be the ticks' own, so
+-- anything that changed one of them leaves the total. `from` is where the number before it ends.
+local function perTick(plain, n, from)
+    local seconds = n.period / 1000
+    local lasts = INT_SPELL_DURATION_SEC:format(seconds * n.ticks)
+    local with = {
+        d = lasts,
+        e = seconds == 1 and L.DAMAGEESTIMATES_EACH
+            or L.DAMAGEESTIMATES_EVERY:format(INT_SPELL_DURATION_SEC:format(seconds)),
+    }
+    for theirs, ours in L.DAMAGEESTIMATES_TICKS:gmatch("([^\n]+) => ([^\n]+)") do
+        local left, right = theirs:gsub("{([de])}", with):match("^(.*){n}(.*)$")
+        local first, last = n[1] - #left, n[4] + #right
+        if first > from and plain:sub(first, n[1] - 1) == left and plain:sub(n[4] + 1, last) == right
+            and not (first > 1 and plain:find("^%d", first) and plain:find("^[%d.,]", first - 1)) then
+            return first, last, ours:gsub("{([de])}", with):match("^(.*){n}(.*)$")
+        end
+    end
+end
+
 -- The game's text with its own damage numbers and their damage type in that type's color, and healing
--- in its own, with Damage Type Colors on. A number with an estimate (`value`) gets that too. One with a
--- color code in it, or right before it, already has a color and keeps it. Nil when an estimate can't
--- go in its place.
+-- in its own, with Damage Type Colors on. A number with an estimate (`low` to `high`) gets that too, by
+-- Estimate Placement, and one that's the total of `ticks` is written per tick. One with a color code in
+-- it, or right before it, already has a color and keeps it. Nil when an estimate can't go in its place.
 local function dress(id, text, plain, starts, ends, found)
     if module.db.schoolColors and heals:Get(id) then
         healNumbers(plain, found)
@@ -709,9 +747,23 @@ local function dress(id, text, plain, starts, ends, found)
     end
     for i = #found, 1, -1 do
         local n = found[i]
-        local value = n.value
+        local ticks, from, to, left, right = 1, nil, nil, nil, nil
+        if n.ticks then
+            from, to, left, right = perTick(plain, n, i > 1 and found[i - 1][4] or 0)
+            if from and not text:sub(starts[from], ends[to]):find("|", 1, true) then
+                ticks = n.ticks
+            end
+        end
+        local value = n.low and module.db.place ~= "line" and range(n.low / ticks, n.high / ticks)
         local first, last, stop = starts[n[1]], ends[n[2]], ends[n[4]]
         local shown, rest = text:sub(first, last), text:sub(last + 1, stop)
+        if ticks > 1 then
+            local low, high = bounds(plain, n)
+            shown = range(low / ticks, high / ticks)
+            first, stop = starts[from], ends[to]
+        else
+            left, right = "", ""
+        end
         local color = module.db.schoolColors and (value or n[3] ~= 1)
             and (n[3] == "heal" and ns.Colors.HEALING or ns.Colors.SCHOOLS[n[3]])
         local bare = not text:sub(first, stop):find("|", 1, true)
@@ -721,7 +773,13 @@ local function dress(id, text, plain, starts, ends, found)
             if value then
                 shown = replace and value or shown .. " (" .. value .. ")"
             end
-            text = text:sub(1, first - 1) .. ns.Colors.Text(color, shown .. rest) .. text:sub(stop + 1)
+            text = text:sub(1, first - 1) .. left .. ns.Colors.Text(color, shown .. rest) .. right .. text:sub(stop + 1)
+        elseif ticks > 1 then
+            if value then
+                value = color and ns.Colors.Text(color, value) or "|cffffffff" .. value .. "|r"
+                shown = replace and value or shown .. " (" .. value .. ")"
+            end
+            text = text:sub(1, first - 1) .. left .. shown .. rest .. right .. text:sub(stop + 1)
         elseif value then
             value = color and ns.Colors.Text(color, value) or "|cffffffff" .. value .. "|r"
             if replace then
@@ -737,19 +795,6 @@ local function dress(id, text, plain, starts, ends, found)
         end
     end
     return text
-end
-
--- A number as the game writes it, "1,234", "1.234", "1 234", or "0,5".
-local function parse(text)
-    text = text:gsub("[., ](%d%d%d)%f[%D]", "%1"):gsub(",", ".")
-    return tonumber(text)
-end
-
--- The lowest and highest of a number or range `spellNumbers` found.
-local function bounds(plain, n)
-    local text = plain:sub(n[1], n[2])
-    local high = numberStart(text, #text)
-    return parse(text:match("^%d[%d.,]*%d") or text:match("^%d")), parse(text:sub(high))
 end
 
 -- What the game's number `low` to `high` is of an estimated part: 1 for all of it, or how many ticks
@@ -782,8 +827,18 @@ local function fits(id, item, low, high, ticks)
     end
 end
 
--- Gives each estimate to the game's number it goes with, as its `value`. False unless every one has a
--- number of its own.
+-- Tells `n`, a total, how many ticks it's of and how long each takes, when Damage per Tick is on. Not
+-- where they grow (a ramp isn't a whole number of them), or one would show as nothing.
+local function split(n, plain, item, ticks)
+    local low = bounds(plain, n)
+    if module.db.ticks and item.part.period and ticks and ticks > 1 and ticks == floor(ticks)
+        and low and low / ticks >= 0.5 and (not n.low or n.low / ticks >= 0.5) then
+        n.ticks, n.period = ticks, item.part.period
+    end
+end
+
+-- Gives each estimate to the game's number it goes with, as its `low` and `high`. False unless every
+-- one has a number of its own.
 local function places(id, items, plain, found)
     local only = items[1]
     if #items == 1 and only.part.combo then
@@ -799,7 +854,12 @@ local function places(id, items, plain, found)
         if #found ~= 5 then
             return false
         end
-        found[number(GetComboPoints("player", "target"))].value = range(only.low, only.high)
+        local points = number(GetComboPoints("player", "target"))
+        found[points].low, found[points].high = only.low, only.high
+        for i = 1, #found do
+            -- Rupture has one more tick for each point.
+            split(found[i], plain, only, only.count and only.count + (only.part.model == "rupture" and i - points or 0))
+        end
         return true
     end
     if #items > 1 and #found ~= #items then
@@ -828,7 +888,10 @@ local function places(id, items, plain, found)
                 return false
             end
         end
-        found[at].value = range(item.low / count, item.high / count)
+        found[at].low, found[at].high = item.low / count, item.high / count
+        if count == 1 then
+            split(found[at], plain, item, item.count)
+        end
     end
     return true
 end
@@ -870,13 +933,13 @@ local function estimate(id, lines)
             end
         elseif not judge or buff(p.extra) then
             assert(not judge or not selected)
-            local a, b = component(id, p)
+            local a, b, count = component(id, p)
             if p.model == "command" then
                 a, b, bonus = a / 2, b / 2, 100
             end
             low, high = low + a, high + (b or a)
             selected = true
-            items[#items + 1] = { part = p, low = a, high = b or a }
+            items[#items + 1] = { part = p, low = a, high = b or a, count = count }
             numbered = numbered and NUMBERED[p.model] or false
         end
     end
@@ -885,10 +948,10 @@ local function estimate(id, lines)
     end
     local value = colored(low, high, school)
     local place
-    if module.db.place ~= "line" and rule.tag ~= "limit" then
+    if rule.tag ~= "limit" then
         if inWords(rule) then
-            place = { rule = rule, words = value }
-        elseif numbered then
+            place = module.db.place ~= "line" and { rule = rule, words = value } or nil
+        elseif numbered and (module.db.place ~= "line" or module.db.ticks) then
             place = { items = items, school = school }
         end
     end
@@ -1043,7 +1106,9 @@ local function append(tooltip, data, macro)
         done, placed = pcall(putInText, tooltip, id, data.lines, place)
     end
     if done and placed then
-        value = place.rest
+        if module.db.place ~= "line" then
+            value = place.rest
+        end
         added = true
     elseif module.db.schoolColors then
         pcall(colorText, tooltip, id, data.lines)
