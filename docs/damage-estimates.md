@@ -2,8 +2,8 @@
 
 Enable **Units → Damage Estimates** in `/fpp`. The default is off. Hover a learned spell in
 the spellbook or on an action bar. A white row estimates one noncritical hit on one target,
-before armor, resistance, absorbs and other target effects. The spell description stays intact unless **In the
-Description** is on.
+before armor, resistance, absorbs and other target effects. The spell description stays intact unless **Estimate
+Placement** puts it there.
 For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89** before mitigation.
 
 - **Total** includes the initial hit and full duration, assuming constant stats and no misses.
@@ -23,17 +23,30 @@ For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89**
   for Ice Lance, Incinerate, Mutilate and Spearing Strike. Judgement of Command shows the
   incapacitated alternative. These are scenarios, not assertions about the current enemy.
 
-**In the Description** (off by default) puts the estimate in the game's own text, after the last
-number it's worked out from: `150% (62 - 89) weapon damage`, `150% weapon damage plus 15 (90 - 120)`.
-The game's numbers all stay, and the estimate is the white one in parentheses. It's only for direct
-attacks the text gives as a percentage (60 ranks of 17 spells, such as Backstab, Mortal Strike, Hemorrhage and
-Riposte), found by the numbers alone, never by words: the reviewed percentage must be there exactly
-once, and the next number must be the rank's flat damage. Anything else keeps its own line: a total,
-proc, or conditional bonus needs its label, a spell's text already has its numbers, and "weapon
-damage plus 15" has no percentage to go by. So does a line another addon changed first. Checked
-offline against build 71619's descriptions with their base values put in: all 60 ranks match in
-enUS, deDE, koKR, and zhTW. The game's own mistakes in ruRU (Claw's numbers in each other's places) and zhCN
-(Ravage without its percent sign) already kept those ranks from having any estimate.
+**Estimate Placement** says where the estimate goes for direct attacks the text gives as a percentage
+(60 ranks of 17 spells, such as Backstab, Mortal Strike, Hemorrhage and Riposte):
+
+- **Its Own Line** (the default): the row above, and the game's text untouched.
+- **After the Game's Numbers**: `150% (62 - 89) weapon damage`, `150% weapon damage plus 15 (90 - 120)`.
+- **Replace the Game's Numbers**: `62 - 89 damage`, `90 - 120 damage`. A weapon's second percentage
+  (Hemorrhage with a dagger) goes too, since the estimate already goes by the weapon equipped.
+
+The estimate stays white, or its damage type's color, in the game's gold text. The place is found by
+the numbers: the reviewed percentage must be there exactly once, and the next number must be the
+rank's flat damage. Replacing also needs the client's whole phrase, since a number swapped alone
+would leave "90 - 120 weapon damage plus 15". Each language file lists those phrases and ours for
+them (`L.DAMAGEESTIMATES_PHRASES`), so in a language we don't ship nothing is replaced. When any of it
+isn't as expected, or another addon changed the line first, the estimate keeps its own line.
+
+Every other estimate keeps its own line in all three. A total, proc, or conditional bonus needs its
+label, and "weapon damage plus 15" has no percentage to go by. A spell's text already has a damage
+number (`$s1`). Nothing we have shows whether the client has put spell damage into it, so whether
+ours is the better number isn't known, and it stays.
+
+Checked offline against build 71619's descriptions with their base values put in: all 60 ranks match
+and read as whole sentences in enUS, deDE, koKR, and zhTW. The game's own mistakes in ruRU (Claw's
+numbers in each other's places) and zhCN (Ravage without its percent sign) already kept those ranks
+from having any estimate.
 
 **Damage Type Colors** (off by default) writes the numbers in the game's own combat log color for
 their school. Damage of two schools (Frostfire) stays white, as it does there.

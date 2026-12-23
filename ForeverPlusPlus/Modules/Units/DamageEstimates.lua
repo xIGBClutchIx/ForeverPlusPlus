@@ -12,7 +12,9 @@ local spells = ns.GameData.New("damageEstimates", ns.TableData.damageEstimates, 
 
 local module = ns.NewModule("DamageEstimates", L.DAMAGEESTIMATES_DESC, {
     enabled = false,
-    inline = false, -- in the game's description where its place there is certain, not on a line of its own
+    -- "line", a line of its own; "after" the game's numbers in its description; or "replace", in
+    -- place of them. The last two only where the place is certain, else a line of its own.
+    place = "line",
     schoolColors = false, -- the numbers in their damage school's color
 })
 module.title = L.DAMAGEESTIMATES_TITLE
@@ -20,7 +22,16 @@ module.group = "units"
 module.hasBaseFeature = true -- formulas work without the optional damage meter listener
 module.added = "2.0.0"
 module.options = {
-    { key = "inline", name = L.DAMAGEESTIMATES_INLINE, description = L.DAMAGEESTIMATES_INLINE_DESC },
+    {
+        key = "place",
+        name = L.DAMAGEESTIMATES_PLACE,
+        description = L.DAMAGEESTIMATES_PLACE_DESC,
+        choices = {
+            { "line", L.DAMAGEESTIMATES_PLACE_LINE },
+            { "after", L.DAMAGEESTIMATES_PLACE_AFTER },
+            { "replace", L.DAMAGEESTIMATES_PLACE_REPLACE },
+        },
+    },
     { key = "schoolColors", name = L.DAMAGEESTIMATES_COLORS, description = L.DAMAGEESTIMATES_COLORS_DESC },
 }
 
@@ -444,16 +455,38 @@ local function percentEnd(text, wanted)
     end
 end
 
--- The game's description with the estimate in it, after the last number it's worked out from: the
--- percentage, or the flat damage added to it. By the numbers alone, so it's the same in every
--- language. Nil when any of it isn't as expected, and the estimate gets its own line.
+-- `text` with `value` in place of the words that give the damage, "150% weapon damage plus 15".
+-- Only the whole phrase can go: with just the number swapped, "90 - 120 weapon damage plus 15" would
+-- be wrong. So the language file lists each way the client words it, "what it says => what we say".
+-- {p} is the percentage, {d} the one with a dagger, {f} the flat damage, and {v} the estimate.
+-- Nil when none of them is there exactly once, as in a language we have no phrases for.
+local function replace(p, check, text, flat, value)
+    local with = { p = check .. "%", d = p.dagger and p.dagger .. "%", f = flat }
+    for from, to in L.DAMAGEESTIMATES_PHRASES:gmatch("([^\n]+) => ([^\n]+)") do
+        -- A phrase without the flat or dagger number the attack has is another attack's.
+        if (from:find("{f}", 1, true) ~= nil) == (flat ~= nil)
+            and (from:find("{d}", 1, true) ~= nil) == (p.dagger ~= nil) then
+            local phrase = from:gsub("{(%a)}", with)
+            local first, last = text:find(phrase, 1, true)
+            if first and not text:find("^%d", last + 1) and not text:sub(1, first - 1):find("[%d.,]$")
+                and not text:find(phrase, last + 1, true) then
+                return text:sub(1, first - 1) .. to:gsub("{v}", function() return value end) .. text:sub(last + 1)
+            end
+        end
+    end
+end
+
+-- The game's description with the estimate in it: after the last number it's worked out from (the
+-- percentage, or the flat damage added to it), or in place of those words. The place is found by
+-- the numbers alone, so it's the same in every language. Nil when any of it isn't as expected, and
+-- the estimate gets its own line.
 local function describe(rule, text, value)
     local p = rule.parts[1]
     if not rule.check or rule.tag or rule.bonus or rule.parts[2] or not INLINE[p.model] or text:find("|", 1, true) then
         return nil
     end
     local percent = p.dagger and gear(16, p) == 15 and p.dagger or rule.check
-    local at = percentEnd(text, percent)
+    local at, added = percentEnd(text, percent), nil
     if at and p.base then
         local _, last, shown = text:find("(%d+)", at + 1)
         -- A decimal, a thousand, or another percentage isn't the flat damage.
@@ -462,18 +495,21 @@ local function describe(rule, text, value)
         end
         local level = number(UnitLevel("player"))
         local flat = p.base + max(0, min(p.cap or level, level) - (p.start or 0)) * (p.gain or 0)
-        shown = tonumber(shown)
+        local n = tonumber(shown)
         -- Ambush's text has its flat damage with the percentage already on it.
-        if math.abs(shown - flat) >= 1 and math.abs(shown - flat * percent / 100) >= 1 then
+        if math.abs(n - flat) >= 1 and math.abs(n - flat * percent / 100) >= 1 then
             return nil
         end
-        at = last
+        at, added = last, shown
     end
     if not at then
         return nil
     end
     if not value:find("|c", 1, true) then
         value = "|cffffffff" .. value .. "|r"
+    end
+    if module.db.place == "replace" then
+        return replace(p, rule.check, text, added, value)
     end
     return text:sub(1, at) .. " (" .. value .. ")" .. text:sub(at + 1)
 end
@@ -541,7 +577,7 @@ local function estimate(id, lines)
     elseif rule.tag == "first" then
         return value .. " " .. L.DAMAGEESTIMATES_FIRST
     end
-    local text = module.db.inline and line and describe(rule, line.leftText, value)
+    local text = module.db.place ~= "line" and line and describe(rule, line.leftText, value)
     if text then
         return value, line, text
     end

@@ -439,7 +439,7 @@ ns.modules.DamageEstimates.db.schoolColors = true
 eq(macro(), "|cffffff0062 - 89|r", "damage: Physical in the combat log's yellow")
 ns.modules.DamageEstimates.db.schoolColors = nil
 
--- In the Description: the estimate after the numbers it comes from, or its own line when unsure.
+-- Estimate Placement: after the numbers it comes from, or in their place, or its own line when unsure.
 local shownText
 local font = { GetText = function() return shownText end, SetText = function(_, text) shownText = text end }
 _G.TestTipTextLeft2 = font
@@ -465,7 +465,7 @@ local function apart(id, text, why, changed)
 end
 rank = 1
 apart(14251, riposte, "the option off")
-db.inline = true
+db.place = "after"
 within(14251, riposte, "Deals 150% (|cffffffff62 - 89|r) weapon damage.", "a percentage alone")
 within(14251, "150\194\160% Waffenschaden", "150\194\160% (|cffffffff62 - 89|r) Waffenschaden", "a no-break space")
 apart(14251, "Deals 150% weapon damage, or 150% more.", "the percentage twice")
@@ -484,7 +484,17 @@ apart(53, with(base .. "%"), "a percentage where the flat damage would be")
 apart(53, with(base .. ".5"), "a decimal where the flat damage would be")
 db.schoolColors = true
 within(14251, riposte, "Deals 150% (|cffffff0062 - 89|r) weapon damage.", "in its damage type's color")
-db.schoolColors, db.inline = nil, nil
+db.schoolColors = nil
+db.place = "replace"
+within(14251, riposte, "Deals |cffffffff62 - 89|r damage.", "replacing a percentage alone")
+eq(described(53, with(base)):match("^Causing |cffffffff%d+ %- %d+|r damage to the target%.") ~= nil, true,
+    "damage: the flat damage goes too")
+within(14278, "Deals 125% (180% if a Dagger is equipped in your Main Hand) weapon damage, and more.",
+    "Deals |cffffffff68 - 100|r damage, and more.", "replacing both weapons' percentages")
+apart(14251, "Deals 150% of a weapon's damage.", "words we don't know")
+apart(53, "Causing 150% weapon damage, then " .. base .. " more.", "a flat damage apart from the percentage")
+apart(53, with(base + 3), "replacing, with a flat damage we don't expect")
+db.place = nil
 for id, rule in pairs(ns.TableData.damageEstimates) do
     for _, p in ipairs(rule.parts) do
         eq(p.school, rule.parts[1].school, "damage: one school, so one color, for " .. id)
