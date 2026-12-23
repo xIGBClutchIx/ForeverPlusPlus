@@ -616,6 +616,7 @@ option ItemTooltips.align | dropdown "right" of right,inline
 option ItemTooltips.bank | checkbox true | part itemCount
 option ItemTooltips.craftedCompareFor | dropdown "usable" of usable,professions | part craftedCompare
 option ItemTooltips.disenchantEnchanter | checkbox false | part disenchant
+option ItemTooltips.disenchantKey | dropdown "none" of shift,ctrl,alt,none | part disenchant
 option ItemTooltips.labels | dropdown "icons" of icons,words | part itemCount
 option ItemTooltips.mode | dropdown "stack" of stack,one
 option ItemTooltips.others | checkbox false | part itemCount

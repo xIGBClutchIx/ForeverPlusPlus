@@ -6,6 +6,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Added
 
+- **Item Tooltips**: Show While Holding, a new choice under Disenchant, shows the Disenchant line only while you hold Shift, Ctrl, or Alt. By default, no key is required.
 - **Upgrade Arrows**: Create or duplicate named stat weight profiles in /fpp weights. Compare several builds at once against equipped gear, the best gear worn for each profile, or saved equipment sets. Thanks to sam-sly for the suggestion.
 - **Windows**: All Characters by Default opens the AddOns List on All outside combat. The option starts off. Thanks to xh43k for the suggestion.
 - **Quest Pins**: Only Quests That Give XP, off by default, shows available quests with a positive XP estimate at your level. Turn it on in Quest Pins or the world map filter menu. Turn-ins and objective areas stay visible.
@@ -171,6 +172,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you disenchant, such as the quest item Enchanted Moonstalker Cloak.
 - **Trainers**: Train All keeps going until it has learned everything you can afford. It could stop after a few spells and need another click.
 - **Townsfolk**: Quest marks are drawn over townsfolk icons on the map.
 - **Townsfolk**: With the OpenMap addon, townsfolk show on the zoomed out map only while On Continent Maps is on.

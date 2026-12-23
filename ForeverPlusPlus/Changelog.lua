@@ -13,6 +13,8 @@ ns.changelog = {
         version = L.CHANGELOG_UNRELEASED,
         sections = {
             { L.CHANGELOG_ADDED, {
+                { L.ITEMTOOLTIPS_TITLE, "Show While Holding, a new choice under Disenchant, shows the Disenchant "
+                    .. "line only while you hold Shift, Ctrl, or Alt. By default, no key is required." },
                 { L.UPGRADEARROWS_TITLE, "Create or duplicate named stat weight profiles in /fpp weights. "
                     .. "Compare several builds at once against equipped gear, the best gear worn for each "
                     .. "profile, or saved equipment sets. Thanks to sam-sly for the suggestion." },
@@ -747,6 +749,8 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "
+                    .. "disenchant, such as the quest item Enchanted Moonstalker Cloak.",
                 { L.TRAINERS_TITLE, "Train All keeps going until it has learned everything you can afford. It could "
                     .. "stop after a few spells and need another click." },
                 { L.TOWNSFOLK_TITLE, "Quest marks are drawn over townsfolk icons on the map." },
