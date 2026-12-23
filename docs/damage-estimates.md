@@ -3,7 +3,7 @@
 Enable **Units → Damage Estimates** in `/fpp`. The default is off. Hover a learned spell in
 the spellbook or on an action bar. A white row estimates one noncritical hit on one target,
 before armor, resistance, absorbs and other target effects. The spell description stays intact unless **Estimate
-Placement** puts it there.
+Placement** or **Damage Type Colors** changes it.
 For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89** before mitigation.
 
 - **Total** includes the initial hit and full duration, assuming constant stats and no misses.
@@ -23,49 +23,87 @@ For instance, Riposte at 150% with a main hand showing 41–59 gives **62–89**
   for Ice Lance, Incinerate, Mutilate and Spearing Strike. Judgement of Command shows the
   incapacitated alternative. These are scenarios, not assertions about the current enemy.
 
-**Estimate Placement** says where the estimate goes for direct attacks the text gives as a percentage
-(60 ranks of 17 spells, such as Backstab, Mortal Strike, Hemorrhage and Riposte):
+**Estimate Placement** says where the estimate goes, for every class:
 
 - **Its Own Line** (the default): the row above, and the game's text untouched.
-- **After the Game's Numbers**: `150% (62 - 89) weapon damage`, `150% weapon damage plus 15 (90 - 120)`.
-- **Replace the Game's Numbers**: `62 - 89 damage`, `90 - 120 damage`. A weapon's second percentage
-  (Hemorrhage with a dagger) goes too, since the estimate already goes by the weapon equipped.
+- **After the Game's Numbers**: `150% (62 - 89) weapon damage`, `59 to 68 (50 - 78) Fire damage`.
+- **Replace the Game's Numbers**: `62 - 89 damage`, `50 - 78 Fire damage`.
 
 The estimate stays white, or its damage type's color, in the game's gold text. The place is found in
-the line as the tooltip shows it, past any color codes. The reviewed percentage must be there exactly
-once, and the client's whole phrase around it, since a number swapped alone would leave "90 - 120
-weapon damage plus 15". Each language file lists those phrases and ours for them
-(`L.DAMAGEESTIMATES_PHRASES`). The flat damage can be any number or range: the tables say what it
-starts from, not what the client makes of it with talents, level, or spell damage (Holy Strike's has a
-spread and a coefficient). In a language we don't ship nothing is replaced, and After needs the flat
-damage to be the rank's base. When any of it isn't as expected, or another addon changed the words
-first, the estimate keeps its own line.
+the line as the tooltip shows it, past any color codes. When it isn't certain, or another addon
+changed the words first, the estimate keeps its own line. Anything that doesn't fit in the sentence
+(a possible proc, the bonus against some targets) keeps that line too.
 
-A mage, priest, or warlock has none of these attacks, so the option is greyed out for them.
+**Weapon attacks.** The text gives a percentage ("150% weapon damage plus 15"), or only what's added
+("weapon damage plus 15"). The client's whole phrase has to be there exactly once, since a number
+swapped alone would leave "90 - 120 weapon damage plus 15". Each language file lists those phrases and
+ours for them (`L.DAMAGEESTIMATES_PHRASES`). The flat damage can be any number or range: the tables
+say what it starts from, not what the client makes of it. In a language we don't ship nothing is
+replaced, and After needs the reviewed percentage and the rank's own flat damage.
 
-Every other estimate keeps its own line in all three. A total, proc, or conditional bonus needs its
-label, and "weapon damage plus 15" has no percentage to go by. A spell's text already has a damage
-number (`$s1`). Nothing we have shows whether the client has put spell damage into it, so whether
-ours is the better number isn't known, and it stays.
+**Everything else** has its damage as numbers. `L.DAMAGEESTIMATES_SPELLS` finds each one by the words
+that name it, and each is compared with the part of the estimate it should be (`fits`):
 
-Checked offline against build 71619's descriptions with their base values put in, with another flat
-number, and with a range, each with the combo point text's plural escape (`|4point:points;`): all 60 ranks match
-and read as whole sentences in enUS, deDE, koKR, and zhTW. The game's own mistakes in ruRU (Claw's
-numbers in each other's places) and zhCN (Ravage without its percent sign) already kept those ranks
-from having any estimate.
+- The game's number already has spell damage in it (below), so ours takes its place. Nothing is added
+  to it, and spell damage never counts twice.
+- A number has to be about what we work out for that part, with or without what the client may leave
+  out (spell damage or attack power, and talents). Otherwise it's something else.
+- Direct and over-time damage each get their own number, in order: there must be as many as parts.
+- Where the text says one tick or missile ("56 Arcane damage each second"), so does ours.
+- A finisher's list has a row for each combo point. Only the row for the points on the target changes.
+- Two numbers about as big, only one of them ours, leave both alone (Hellfire's to the warlock).
+
+Checked offline by writing build 71619's descriptions out with the tables' numbers for all 653 ranks,
+once with spell damage in them and once without, in the six languages. 589 ranks go in the text in
+English, Korean, and Traditional Chinese, 585 in German and Simplified Chinese, and 574 in Russian.
+Every rank placed in more than one language got the same numbers in each. Per class, in English:
+
+| Class | Ranks | In the text | Its own line, or no estimate |
+| --- | --- | --- | --- |
+| Druid | 97 | 87 | Ferocious Bite (5), Lacerate (5) |
+| Hunter | 49 | 47 | Auto Shot, Multi-Shot |
+| Mage | 103 | 103 | |
+| Paladin | 58 | 52 | Seal of Righteousness (3), Judgement, Reckoning, Eye for an Eye |
+| Priest | 93 | 83 | Mana Burn (5), Feedback (5) |
+| Rogue | 35 | 31 | Mutilate (3), Hack and Slash |
+| Shaman | 76 | 69 | Windfury Weapon (4), Windfury Totem (3) |
+| Warlock | 81 | 68 | Drain Life (6), Siphon Life (4), Hellfire (3) |
+| Warrior | 59 | 49 | Execute (5), Deep Wounds, Retaliation, Whirlwind, Spearing Strike, Weaponmaster |
+| Racial | 2 | 0 | Touch of the Grave (2) |
+
+Those left out have no damage number in the text (Auto Shot, Windfury, Judgement), a price for each
+point of mana, rage, or energy, health instead of damage, or more than one weapon or part in one
+phrase. Seal of Righteousness gives the range from the fastest to the slowest weapon. Its three were
+outside it with the test's weapon, and depend on the one worn. The other languages also leave out what
+theirs words another way or has wrong: Rend and Rake (health lost) and Claw (its numbers in each
+other's places) in Russian, Ravage (no percent sign) in Simplified Chinese, and the other three ranks
+of Seal of Righteousness and one of Consecration in German.
+
+**The game's own number includes spell damage.** From one player's level 22 or higher mage
+(2026-12-23): Fireball Rank 4 read 100 to 129, ours 108 to 144 in total. With this build's base, spread,
+levels, and coefficient, the one amount of spell damage that gives both is 27, and none gives the
+game's range without it. The client adds it as a fixed amount and spreads only the base, where logged
+hits spread both (WoWSims Forever's evidence), so our range is wider. That's one spell and one
+player, so `fits` allows for either.
 
 **Damage Type Colors** (off by default) writes the numbers in the game's own combat log color for
 their school. Damage of two schools (Frostfire) stays white, as it does there.
 
-It colors the game's own numbers in a spell's text too, without changing them, for every spell above
-that isn't Physical, even where no estimate can be made. A number counts only right before the words
-that name its damage ("14 to 22 Fire damage"), which each language file lists
-(`L.DAMAGEESTIMATES_SPELLS`). Words with no type ("an additional 8 damage", and many Chinese ones)
-take the spell's own. Checked offline against build 71619's descriptions in the six languages: it
-finds nothing to color in Frostfire Bolt (two types, left alone), Drain Life, Siphon Life, the
-Windfury spells, and Judgement, whose text gives no damage number, nor in a few whose translation
-words it another way (Feedback in German and Chinese, Mana Burn in German and Korean, Seal of Command
-in Russian). Percentages, durations, health, and absorbs stay as they are.
+It colors the game's own numbers in a spell's text too, with the words that name their type ("14 to 22
+Fire damage"), for every spell above that isn't Physical, even where no estimate can be made. Words
+with no type ("an additional 8 damage", and many Chinese ones) take the spell's own. Checked offline
+against build 71619's descriptions in the six languages: it finds nothing to color in Frostfire Bolt
+(two types, left alone), Drain Life, Siphon Life, the Windfury spells, and Judgement, whose text gives
+no damage number, nor in a few whose translation words it another way (Feedback in German and Chinese,
+Mana Burn in German and Korean, Seal of Command in Russian). Percentages, durations, health, and
+absorbs stay as they are.
+
+Healing is green, as in the game's floating combat text. The same words can mean a totem's health or
+what Life Tap costs, so only spells whose own effects heal are looked at: the 165 trainer spells and
+ranks in `tools/datagen/damage-heals.csv` (SpellEffect's effects 10, 67, 75, and 136, and auras 8 and
+20, named in the description). `L.DAMAGEESTIMATES_HEALS` lists how each language words them. Checked
+offline: every healing number of all 165 in the six languages is found, and nothing else is. There are
+no healing estimates.
 
 Estimates exclude unmodeled set bonuses, creature-specific damage, target debuffs, PvP rules,
 future resources, stacked or refreshed effects and damage transferred from other spells.
@@ -204,8 +242,8 @@ To run offline supply a local copy of the original gzip as the first argument to
 script. It enumerates IDs before classifying them, follows effect and description references,
 applies the reviewed exceptions, then reconciles IDs, classes, ranks and counts. The optional
 audit is a review artifact. The Lua generator reads the effect records in `tools/datagen/damage.csv`
-and the independent eligibility list in `tools/datagen/damage-singles.csv`. Regular generation
-also uses these local inputs. A daily update of
+and the independent eligibility list in `tools/datagen/damage-singles.csv`,
+and the healing spells in `tools/datagen/damage-heals.csv`. Regular generation also uses these local inputs. A daily update of
 `tools/datagen/BUILD` cannot certify a new build. Refresh both pins, review exceptions, binding
 masks, counts, talent curves and tests, and regenerate before enabling a newer client.
 The runtime version check cannot identify a same-build server hotfix.

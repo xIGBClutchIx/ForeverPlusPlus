@@ -17,6 +17,10 @@ function M.Entry(line)
     if single then
         return "single " .. single, line
     end
+    local heal = line:match("^    %[(%d+)%] = true")
+    if heal then
+        return "heal " .. heal, line
+    end
     local id = line:match("^    %[(%d+)%] = ")
     if id then
         return "spell " .. id, line
@@ -110,6 +114,20 @@ function M.Build(_, _, script, root)
         last = id
     end
     assert(#records == 22)
+    out[#out + 1] = "}"
+    local healing = assert(io.open(root .. "/tools/datagen/damage-heals.csv", "rb"))
+    records = CSV.Records(healing:read("*a"), "damage-heals.csv", { "Build", "Push", "ID", "Name" })
+    healing:close()
+    out[#out + 1] = ""
+    out[#out + 1] = "-- Class spells whose text says how much they heal, for coloring those numbers."
+    out[#out + 1] = "ns.TableData.healSpells = {"
+    last = 0
+    for _, row in ipairs(records) do
+        local id = CSV.Int(row.ID)
+        assert(row.Build == BUILD and row.Push == PUSH and id > last)
+        out[#out + 1] = ("    [%d] = true, -- %s"):format(id, Lua.Comment(row.Name))
+        last = id
+    end
     out[#out + 1] = "}"
     return table.concat(out, "\n") .. "\n"
 end

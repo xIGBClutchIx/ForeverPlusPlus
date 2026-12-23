@@ -62,11 +62,12 @@ ns.changelog = {
                     .. "damage is a separate checkbox, also off by default. It remembers recent "
                     .. "single hits from solo fights for up to 30 minutes. A change of gear, "
                     .. "talents, level, group, or zone clears them. Damage Type Colors, off by "
-                    .. "default, colors the numbers by damage type, in the estimate and in the "
-                    .. "game's own text for spells. Estimate Placement can put "
-                    .. "the estimate in the game's own text for attacks it describes by a percentage, "
-                    .. "after its numbers, as in 150% (62 - 89) weapon damage, or in place of them, "
-                    .. "as in 62 - 89 damage. Thanks to xh43k for the idea." },
+                    .. "default, colors damage by its type and healing green, in the estimate "
+                    .. "and in the game's own text for spells. Estimate Placement can put the "
+                    .. "estimate in the game's own text, for spells and attacks of every class, "
+                    .. "after its numbers, as in 150% (62 - 89) weapon damage, or in place of "
+                    .. "them, as in 62 - 89 damage. Where its place isn't certain it keeps its "
+                    .. "own line. Thanks to xh43k for the idea." },
                 { L.AUTOCOMPANION_TITLE, "A new part of Small Helpers, off by default, that brings out a "
                     .. "companion pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "
