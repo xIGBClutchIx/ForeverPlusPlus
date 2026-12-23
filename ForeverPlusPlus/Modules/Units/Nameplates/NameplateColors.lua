@@ -15,7 +15,8 @@
 --
 -- Keep Neutral Mobs' Color leaves a neutral mob's bar to Blizzard too, whatever kind it is, and
 -- Reaction Color on Names colors the same plates' names as the tooltip colors them, painted over
--- Blizzard's (CompactUnitFrame_UpdateName, SetVertexColor) and put back in the same way.
+-- Blizzard's (CompactUnitFrame_UpdateName, SetVertexColor) and put back in the same way. A dead
+-- mob's gray and the yellow of the name under the mouse (in the plate styles that have it) stay.
 --
 -- What a mob is comes from UnitClassification, UnitIsBossMob and UnitHasPowerType, none of which
 -- the client's API notes mark as secret; each is still read through ns.IsReadable, and a plate
@@ -27,7 +28,7 @@ local UnitIsPlayer, UnitCanAttack, UnitIsTapDenied, UnitExists = UnitIsPlayer, U
 local UnitInParty, UnitThreatSituation, UnitThreatLeadSituation = UnitInParty, UnitThreatSituation, UnitThreatLeadSituation
 local C_NamePlate = C_NamePlate
 local UnitClassification, UnitIsBossMob, UnitHasPowerType = UnitClassification, UnitIsBossMob, UnitHasPowerType
-local UnitReaction = UnitReaction
+local UnitReaction, UnitIsDead, UnitIsUnit = UnitReaction, UnitIsDead, UnitIsUnit
 
 local L = ns.L
 local readable = ns.IsReadable
@@ -246,9 +247,10 @@ local function onColored(bar, r, g, b)
     paint(bar)
 end
 
--- Reaction Color on Names. A mob that isn't one of ours, is tapped by another, or whose reaction
+-- Reaction Color on Names. A mob that isn't one of ours, is tapped or dead, or whose reaction
 -- can't be read keeps Blizzard's color.
 local nameUnit = setmetatable({}, weak) -- name -> the unit its plate shows
+local nameFrame = setmetatable({}, weak) -- name -> its plate's UnitFrame
 local nameColor = setmetatable({}, weak) -- name -> { r, g, b } as Blizzard last set it
 local namePainted = setmetatable({}, weak) -- name -> true while it shows ours
 
@@ -262,12 +264,22 @@ local function restoreName(name)
     end
 end
 
+-- Whether Blizzard's color on a name says more than ours: tapped, dead, or under the mouse, asked in
+-- the order CompactUnitFrame_UpdateName asks. What can't be read counts as one, but the mouse.
+local function nameSaysMore(name, unit)
+    if read(UnitIsTapDenied(unit)) ~= false or read(UnitIsDead(unit)) ~= false then
+        return true
+    end
+    local options = nameFrame[name] and nameFrame[name].optionTable
+    return options and options.nameMouseoverColor and read(UnitIsUnit(unit, "mouseover")) == true
+end
+
 local function paintName(name)
     local unit = nameUnit[name]
     if not unit then
         return
     end
-    local color = settings.names and isEnemyNpc(unit) and read(UnitIsTapDenied(unit)) == false
+    local color = settings.names and isEnemyNpc(unit) and not nameSaysMore(name, unit)
         and ns.Colors.Reaction(unit)
     if not color then
         if namePainted[name] then
@@ -315,7 +327,7 @@ local handlers = {
         end
         local name = nameOf(frame)
         if name then
-            nameUnit[name] = unit
+            nameUnit[name], nameFrame[name] = unit, frame
             module:Hook(name, "SetVertexColor", onNameColored)
             paintName(name)
         end
@@ -334,7 +346,7 @@ local handlers = {
             if namePainted[name] then
                 restoreName(name)
             end
-            nameUnit[name], nameColor[name] = nil, nil
+            nameUnit[name], nameFrame[name], nameColor[name] = nil, nil, nil
         end
     end,
 }
