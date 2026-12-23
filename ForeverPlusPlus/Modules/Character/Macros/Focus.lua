@@ -40,6 +40,7 @@ module:AddOptions({
 local KEY_BUTTON = "ForeverPlusPlusFocusMarkButton"
 local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
 _G["BINDING_NAME_" .. BINDING] = L.MACROS_FOCUS
+module.keys = { { binding = BINDING, name = L.MACROS_FOCUS } }
 local keyButton
 
 -- Out of combat only: the button is secure. It acts on one edge of the key (ActionButtonUseKeyDown).

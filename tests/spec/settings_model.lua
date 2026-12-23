@@ -545,3 +545,63 @@ same({ Model.Resolve("OldBags") }, { "Bags" }, "resolve: a module renamed")
 same({ Model.Resolve("Zed", "quiet") }, { "Bags", nil, "deep" }, "resolve: an option that moved out")
 same({ Model.Resolve("Tool") }, {}, "resolve: nowhere for a tool that isn't on the page")
 same({ Model.Resolve("Nope") }, {}, "resolve: nor for a name that never was")
+
+-- Key bindings: a row first in its section or band, the search, and the state that lists them all.
+do
+    local c3 = T.Core()
+    local ns3 = c3.ns
+    T.load("Lib/OtherAddons", ns3)
+    T.load("Lib/SettingsKit", ns3)
+    T.load("Settings/Model", ns3)
+    local Model3 = ns3.SettingsModel
+    local ready = false
+    local marks = ns3.NewModule("Marks", "Marks.", { enabled = false, big = false, late = false })
+    marks.title, marks.group = "Marks", "items"
+    marks.options = {
+        { key = "big", name = "Big" }, { key = "late", name = "Late", section = "Later" },
+    }
+    marks.keys = {
+        { binding = "RING", name = "Ring" },
+        { binding = "LATER", name = "Switch Late", section = "Later", always = true },
+    }
+    local pets = marks:NewPart({ key = "pets", name = "Pets", description = "Pets." }, { pets = true })
+    pets.keys = { { binding = "PET", name = "Call Pet", available = function() return ready end } }
+    local gone = marks:NewPart({ key = "gone", name = "Gone", description = "Gone." }, { gone = true })
+    gone.keys = { { binding = "GONE", name = "Gone Key" } }
+    function gone:IsAvailable() return false end
+    ns3.NewModule("Plain", "Plain.", { enabled = true }).group = "items"
+    c3.Login()
+
+    local shape = {}
+    for i, row in ipairs(Model3.Rows(marks)) do
+        shape[i] = row.kind .. ":" .. (row.entry and row.entry.binding or row.option and row.option.key
+            or row.part and row.part.key or row.text)
+    end
+    same(shape, { "header:" .. ns3.L.SETTINGS_OPTIONS, "key:RING", "option:big", "header:Later", "key:LATER",
+        "option:late", "band:pets", "text:Pets.", "key:PET" }, "keys: first under their header, and in their band")
+
+    local function names(results)
+        local out = {}
+        for i, result in ipairs(results) do
+            out[i] = result.kind .. ":" .. result.key
+        end
+        return out
+    end
+    same(names(Model3.Search("", "keys")), { "key:RING", "key:LATER", "key:PET" },
+        "keys: the state lists each, on or off, but an unavailable part's")
+    same(names(Model3.Search("call", "keys")), { "key:PET" }, "keys: narrowed by text")
+    eq(#Model3.Search("marks", "keys"), 3, "keys: or by the module's name")
+    same(names(Model3.Search("call pet")), { "key:PET" }, "keys: a plain search finds one by name")
+    eq(#Model3.Search("call pet", "new"), 0, "keys: never as new or changed")
+
+    local ring, later, pet = marks.keys[1], marks.keys[2], marks.keys[3]
+    eq(Model3.KeyOn(marks, ring), false, "keys: greyed with the module")
+    eq(Model3.KeyOn(marks, later), true, "keys: not one that works with it off")
+    ns3.SetEnabled("Marks", true)
+    eq(Model3.KeyOn(marks, ring), true, "keys: live with it on")
+    eq(Model3.KeyOn(marks, pet), false, "keys: greyed while what it needs isn't there")
+    ready = true
+    eq(Model3.KeyOn(marks, pet), true, "keys: live once it is")
+    ns3.SetOption("Marks", "pets", false)
+    eq(Model3.KeyOn(marks, pet), false, "keys: greyed with the part")
+end

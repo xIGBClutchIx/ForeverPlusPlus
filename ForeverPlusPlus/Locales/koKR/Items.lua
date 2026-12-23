@@ -174,8 +174,6 @@ L.QUICKDISENCHANT_TITLE = "빠른 마력 추출"
 L.QUICKDISENCHANT_DESC = "단축키 설정의 Forever++ 항목에서 정한 키 하나로 가방에서 가리킨 아이템의 "
     .. "마력을 추출합니다."
 L.QUICKDISENCHANT_BINDING = "마우스 아래 아이템 마력 추출" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "아직 지정된 키가 없습니다." -- a gray row atop the module, with a button
-L.QUICKDISENCHANT_NO_KEY_DESC = "아이템은 단축키 설정의 Forever++ 항목에서 고른 키로 마력을 추출합니다."
 L.QUICKDISENCHANT_COMBAT = "전투 중이 아닐 때, 가방 안에서만 됩니다."
 L.QUICKDISENCHANT_COMBAT_DESC = "게임은 전투 중이 아닐 때만 키가 가리킬 아이템을 바꿀 수 있게 하므로, "
     .. "전투 중에는 키가 아무것도 하지 않습니다. 은행에 있는 아이템과 착용한 장비는 추출하지 않습니다."

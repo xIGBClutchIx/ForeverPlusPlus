@@ -608,7 +608,7 @@ end
 -- do a module that isn't available. What's saved for it stays.
 local function dropPart(module, part)
     local key = part.key
-    for _, field in ipairs({ "options", "notice", "actions", "debugActions" }) do
+    for _, field in ipairs({ "options", "notice", "actions", "debugActions", "keys" }) do
         local list = module[field]
         if type(list) == "table" then
             for i = #list, 1, -1 do
@@ -1022,7 +1022,8 @@ end
 ---`part.debugActions` (greyed out while it's off; an action goes under the part's section unless
 ---it names one), `part.presets` ({ preset = { enabled, options } }: `enabled` is the part's
 ---checkbox there, and true turns the module on in that preset too), `part.perCharacter` and
----`part.perProfile`, `part.added` (its checkbox's NEW mark), `part:IsAvailable()` (false at login
+---`part.perProfile`, `part.keys` (its key bindings, first in its band), `part.added` (its
+---checkbox's NEW mark), `part:IsAvailable()` (false at login
 ---keeps it off and takes its checkbox, options, notices, and buttons out of Settings and `/fpp`
 ---on this client), `part.locked` (kept off, its notices still shown),
 ---`part:Problem()` (the module's name shows red while the part is on and it's true),
@@ -1114,6 +1115,11 @@ local function joinPart(module, part, withProblem)
             module[field] = module[field] or {}
             module[field][#module[field] + 1] = action
         end
+    end
+    for _, entry in ipairs(part.keys or {}) do
+        entry.part = key
+        module.keys = module.keys or {}
+        module.keys[#module.keys + 1] = entry
     end
     ns.Presets.Forget(module) -- what it says is about to grow
     for preset, says in pairs(type(part.presets) == "table" and part.presets or {}) do

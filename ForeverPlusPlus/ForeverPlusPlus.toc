@@ -113,6 +113,7 @@ Lib\Menus.lua
 Lib\Money.lua
 Lib\Fonts.lua
 Lib\Keys.lua
+Lib\Bindings.lua
 Lib\Sounds.lua
 Lib\Confirm.lua
 Lib\CVars.lua

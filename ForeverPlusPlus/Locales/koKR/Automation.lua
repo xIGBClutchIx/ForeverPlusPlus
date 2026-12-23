@@ -400,10 +400,6 @@ L.FISHINGSOUND_MUSIC_DESC = "낚시하는 동안 음악이 나오는 크기입�
 L.FISHINGKEY_TITLE = "낚시 키"
 L.FISHINGKEY_DESC = "단축키 설정의 Forever++에서 모드 전환 키를 설정하세요. 낚시 모드에서만 임시로 던지기 키를 사용합니다."
 L.FISHINGKEY_BINDING = "낚시 모드" -- in Blizzard's Key Bindings, and the button's tooltip
-L.FISHINGKEY_TOGGLE = "모드 전환 (저장된 단축키)"
-L.FISHINGKEY_NO_KEY = "아직 지정된 키가 없습니다." -- a gray row atop the module, with a button
-L.FISHINGKEY_NO_KEY_DESC = "낚시 모드는 단축키 설정의 Forever++ 항목에서 고른 키로 켜고 끄며, 화면 버튼이 "
-    .. "화면에 띄우는 버튼으로도 켜고 끌 수 있습니다."
 L.FISHINGKEY_SAME_KEY = "낚시 모드가 던지기 키에 지정되어 있습니다." -- a gray row atop the module, with a button
 L.FISHINGKEY_SAME_KEY_DESC = "단축키 설정의 낚시 모드 키가 여기서 고른 던지기·줍기 키와 같아서, 낚시 모드는 "
     .. "그 키를 건드리지 않습니다. 그러지 않으면 모드를 끄는 키를 차지하게 됩니다. 여기서 다른 키를 고르거나 "

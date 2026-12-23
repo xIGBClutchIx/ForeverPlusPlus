@@ -612,6 +612,11 @@ ns.changelog = {
                 { L.ITEMMARKS_TITLE, "Unusable Items Tint, Already Known, Appearance Icons, Item Levels, Disenchant "
                     .. "Icons, Bind on Equip Marks, and Upgrade Arrows mark the items in the guild "
                     .. "bank too. Each follows its Bank checkbox, Already Known its Bags." },
+                { L.CHANGELOG_SETTINGS, "Set Forever++'s keys right on its Settings page. A module with a key shows it "
+                    .. "on its page, and the new Key Bindings button lists them all in one place. "
+                    .. "Click a key and press a new one, or right-click to clear it. If something else "
+                    .. "uses that key, you're asked first. The keys are still in the game's Key "
+                    .. "Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.ITEMTOOLTIPS_TITLE, "The auction price is always right under the sell price. Disenchant and "

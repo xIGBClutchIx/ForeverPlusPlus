@@ -187,9 +187,6 @@ L.QUICKDISENCHANT_TITLE = "Schnelles Entzaubern"
 L.QUICKDISENCHANT_DESC = "Entzaubert den Gegenstand in Euren Taschen unter dem Mauszeiger mit einer "
     .. "Taste, festgelegt in der „Tastaturbelegung“ unter Forever++."
 L.QUICKDISENCHANT_BINDING = "Gegenstand unter der Maus entzaubern" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "Noch keine Taste belegt." -- a gray row atop the module, with a button
-L.QUICKDISENCHANT_NO_KEY_DESC = "Gegenstände werden mit einer Taste entzaubert, die Ihr in der "
-    .. "„Tastaturbelegung“ unter Forever++ wählt."
 L.QUICKDISENCHANT_COMBAT = "Nur außerhalb des Kampfes und nur in Euren Taschen."
 L.QUICKDISENCHANT_COMBAT_DESC = "Das Spiel lässt nur außerhalb des Kampfes ändern, für welchen "
     .. "Gegenstand die Taste ist, also tut sie im Kampf nichts. Gegenstände in der Bank und getragene "

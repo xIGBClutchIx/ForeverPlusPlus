@@ -187,11 +187,6 @@ L.QUICKDISENCHANT_TITLE = "Quick Disenchant"
 L.QUICKDISENCHANT_DESC = "Disenchant the item in your bags under the mouse with one key, set in Key "
     .. "Bindings under Forever++."
 L.QUICKDISENCHANT_BINDING = "Disenchant Item Under Mouse" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "No key is bound yet." -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.QUICKDISENCHANT_NO_KEY_DESC = "Items are disenchanted with a key you choose in Key Bindings, under "
-    .. "Forever++."
-L.QUICKDISENCHANT_BIND = "Key Bindings" -- [game: KEY_BINDINGS]
 L.QUICKDISENCHANT_COMBAT = "Only out of combat, and only in your bags."
 L.QUICKDISENCHANT_COMBAT_DESC = "The game lets the key change which item it's for only out of "
     .. "combat, so in combat it does nothing. Items in the bank aren't disenchanted, nor gear you "

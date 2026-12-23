@@ -153,8 +153,6 @@ L.ENCHANTING_DESC = "用一个按键分解鼠标指向的物品，并替你回�
 L.QUICKDISENCHANT_TITLE = "快速分解"
 L.QUICKDISENCHANT_DESC = "用一个按键分解背包中鼠标指向的物品，按键在“按键设置”中Forever++分类下设置。"
 L.QUICKDISENCHANT_BINDING = "分解鼠标指向的物品" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "尚未绑定按键。" -- a gray row atop the module, with a button
-L.QUICKDISENCHANT_NO_KEY_DESC = "物品由你在“按键设置”中Forever++分类下选择的按键分解。"
 L.QUICKDISENCHANT_COMBAT = "仅在非战斗状态下，且仅限背包中的物品。"
 L.QUICKDISENCHANT_COMBAT_DESC = "游戏只允许在非战斗状态下更改按键对应的物品，因此战斗中按键不起作用。"
     .. "银行中的物品和身上穿着的装备不会被分解。"

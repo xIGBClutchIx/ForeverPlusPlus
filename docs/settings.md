@@ -138,6 +138,8 @@ Every rule and behavior of the Settings pages, in full. `AGENTS.md` has the shor
   - The line is built by the same function the module prints with, its own translated format strings with made-up values: where a handler built it inline, that is a small local function both call. Never a second copy of the format, and never a string of its own for the example.
   - It must be safe to call at any time: it does nothing (sells, sets, prints nothing), reads no game state that can be secret, and works with the module off. Names in it are ones the locale files already have, or `ns.Previews.SPEAKERS` for a player.
   - A module that says nothing in chat by itself declares nothing; its description says what it does.
+- A module's key bindings go in `module.keys`, a list of `{ binding = "CLICK <button>:LeftButton", name = L.X_BINDING }`, one for each of its keys in `Bindings.xml` (the `modules` spec holds the two together). Each is a row on its page: first under Options, or under the header its `section` names. The row's label is "Key Binding", or the key's own `name` with `named = true`, for one that does something other than what the module (or part) is for. `always = true` keeps it live with the module off, for a key that works then (`ns.GameToggles`); `available` and `needs` work as an option's. A click waits for a key, a right click takes it off, and a key something else uses is asked about first, never taken silently.
+- The Key Bindings button (in the strip beside the window's search box, under the list in the panel) lists every key of ours in the page's place, by module: the search narrowed to the state "keys" with no text, so typing in the search box narrows it further. A plain search finds a key by its name too. So a module has no "No key is bound" notice and no button to Blizzard's Key Bindings.
 - Buttons go in `module.actions`, after the options.
 - One with a `section` sits at the top of that section instead, under its header (a part's buttons, as under Parts below).
 - Buttons that work on what a module has collected, more than a row or two of them, belong on its own page instead (Gathering Map's Remembered Nodes: share, add, and clear nodes, and forget learned herbs and veins).
@@ -201,6 +203,7 @@ A part declares what a module declares, on itself, in its own file, and it joins
 | --- | --- |
 | `part.notice` (one or a list) | Joins `module.notice` after the module's own, with `part` set. Shown only while the part is on (and its own `shown` holds). A locked part's show regardless, to say why. |
 | `part.actions` | Joins `module.actions`, under the part's section unless the button names one, greyed out while the part is off. |
+| `part.keys` | Joins `module.keys`; its rows are first in the part's band, greyed out while the part is off. |
 | `part.debugActions` | Joins `module.debugActions`. |
 | `part.presets = { developer = { enabled, options } }` | `enabled` is the part's checkbox in that preset, and true turns the module on there too; `options` join the module's. |
 | `part.perCharacter`, `part.perProfile` | Join the module's. |

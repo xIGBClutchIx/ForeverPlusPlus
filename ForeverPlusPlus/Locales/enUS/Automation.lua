@@ -479,12 +479,6 @@ L.FISHINGKEY_TITLE = "Fishing Key"
 -- [quotes: KEY_BINDINGS]
 L.FISHINGKEY_DESC = "Set the mode toggle in Key Bindings under Forever++. The cast key is temporary while fishing mode is active."
 L.FISHINGKEY_BINDING = "Fishing Mode" -- in Blizzard's Key Bindings, and the button's tooltip
-L.FISHINGKEY_TOGGLE = "Toggle Mode (Saved Binding)"
-L.FISHINGKEY_NO_KEY = "No key is bound yet." -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.FISHINGKEY_NO_KEY_DESC = "Fishing mode turns on and off with a key you choose in Key Bindings, "
-    .. "under Forever++, or with the button Button on Screen puts on your screen."
-L.FISHINGKEY_BIND = "Key Bindings" -- [game: KEY_BINDINGS]
 L.FISHINGKEY_SAME_KEY = "Fishing Mode is bound to the cast key." -- a gray row atop the module, with a button
 -- [quotes: KEY_BINDINGS]
 L.FISHINGKEY_SAME_KEY_DESC = "Fishing Mode's key in Key Bindings is the key picked here to cast and "

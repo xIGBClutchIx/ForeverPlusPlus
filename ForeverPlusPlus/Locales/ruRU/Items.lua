@@ -184,9 +184,6 @@ L.QUICKDISENCHANT_TITLE = "Быстрое распыление"
 L.QUICKDISENCHANT_DESC = "Распылять предмет в сумках под курсором одной клавишей, назначенной в меню "
     .. "«Назначение клавиш», в разделе Forever++."
 L.QUICKDISENCHANT_BINDING = "Распылить предмет под курсором" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "Клавиша еще не назначена." -- a gray row atop the module, with a button
-L.QUICKDISENCHANT_NO_KEY_DESC = "Предметы распыляются клавишей, которую вы выберете в меню "
-    .. "«Назначение клавиш», в разделе Forever++."
 L.QUICKDISENCHANT_COMBAT = "Только вне боя и только в сумках."
 L.QUICKDISENCHANT_COMBAT_DESC = "Игра позволяет менять предмет клавиши только вне боя, поэтому в бою "
     .. "она ничего не делает. Предметы в банке и надетая экипировка не распыляются."

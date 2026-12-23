@@ -443,6 +443,11 @@ do
     local KEY_BUTTON = "ForeverPlusPlusSmartBuffKeyButton"
     local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
     _G["BINDING_NAME_" .. BINDING] = L.MACROS_SMARTBUFF
+    module.keys = { {
+        binding = BINDING, name = L.MACROS_SMARTBUFF,
+        available = function() return module.db.smartBuffKeyOnly and true or false end, -- its button is made then
+        needs = format(L.SETTINGS_KEY_NEEDS, L.MACROS_SMARTBUFF_KEY_ONLY),
+    } }
     internal.buffBinding = BINDING
     local keyButton
 

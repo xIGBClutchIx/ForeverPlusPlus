@@ -437,11 +437,6 @@ L.FISHINGSOUND_MUSIC_DESC = "Wie laut die Musik spielt, während Ihr angelt. Ist
 L.FISHINGKEY_TITLE = "Angeltaste"
 L.FISHINGKEY_DESC = "Legt die Modustaste in der Tastaturbelegung unter Forever++ fest. Die Auswurftaste gilt nur im Angelmodus."
 L.FISHINGKEY_BINDING = "Angelmodus" -- in Blizzard's Key Bindings, and the button's tooltip
-L.FISHINGKEY_TOGGLE = "Modus wechseln (gespeicherte Taste)"
-L.FISHINGKEY_NO_KEY = "Noch keine Taste belegt." -- a gray row atop the module, with a button
-L.FISHINGKEY_NO_KEY_DESC = "Der Angelmodus wird mit einer Taste ein- und ausgeschaltet, die Ihr in "
-    .. "der „Tastaturbelegung“ unter Forever++ wählt, oder mit der Schaltfläche, die „Schaltfläche "
-    .. "auf dem Bildschirm“ auf Euren Bildschirm bringt."
 L.FISHINGKEY_SAME_KEY = "Angelmodus liegt auf der Wurftaste." -- a gray row atop the module, with a button
 L.FISHINGKEY_SAME_KEY_DESC = "Die Taste des Angelmodus in der „Tastaturbelegung“ ist die hier zum "
     .. "Auswerfen und Plündern gewählte Taste, daher lässt der Angelmodus sie in Ruhe: Sonst würde er "

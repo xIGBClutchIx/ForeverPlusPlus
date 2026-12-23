@@ -122,6 +122,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Nameplates**: Nameplate Colors has two new options, both off by default. Keep Neutral Mobs' Color leaves a neutral mob's health bar in the game's own color, and Reaction Color on Names colors enemy NPCs' names red for hostile and yellow for neutral.
 - **Tooltips**: Away and Busy, off by default, shows after a player's name when they are away or busy, on your own tooltip too.
 - **Item Marks**: Unusable Items Tint, Already Known, Appearance Icons, Item Levels, Disenchant Icons, Bind on Equip Marks, and Upgrade Arrows mark the items in the guild bank too. Each follows its Bank checkbox, Already Known its Bags.
+- **Settings**: Set Forever++'s keys right on its Settings page. A module with a key shows it on its page, and the new Key Bindings button lists them all in one place. Click a key and press a new one, or right-click to clear it. If something else uses that key, you're asked first. The keys are still in the game's Key Bindings too.
 
 ### Changed
 

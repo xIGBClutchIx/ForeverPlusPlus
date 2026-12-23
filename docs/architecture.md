@@ -157,9 +157,14 @@ ns.Store.ModuleMoved("HideChatTabs", { module = "ChatWindow", part = "hideTabs",
 ### `Keys.lua`
 
 - `ns.Keys`: the Skip Key dropdown and whether its key is held (`IsDown`). A module that needs the keys another way takes `Choices(opts)`, a copy without None (`none = false`, for a row with an Off of its own) or with an Off of its own name last (`off`), as Square Minimap's sun and Zone Info's detail key do, and `Name(key)` for a key's name as the dropdown shows it (the Minimap Button's click hints). With the controller interface on, a held trigger stands in for the key (`Gamepad.TriggerHeld`), and `Detail()` says whether what shows only with Shift shows now: Shift, or always with the controller interface on.
-- `OpenBindings()` opens Blizzard's Key Bindings, for the button of a module's "No key is bound yet" notice (Target Markers, Quest Item Button, Fishing).
 - `Short(binding)` is a key binding as the game stores it ("SHIFT-C", "CTRL-BUTTON4") in short for a label on a small button ("SC", "CM4"), built from the binding's own key names and each language's letters, never from the game's localized text; nil for a controller button.
 - `Label(label, height)` makes a font string a key label on one of our own buttons (Fishing Mode's, Quest Item Button's, Smart Buff's Reminder Button): its size, outline, and Slug read from Keybind Text's `keybindText` provider while it's on, else Text Style's look (`Fonts.Apply` with Global), and its height raised with the size as Keybind Text raises Blizzard's. Restyled out of combat whenever either changes.
+
+### `Bindings.lua`
+
+- `ns.Bindings`: the addon's own keys (`Bindings.xml`), set from Settings as Blizzard's Key Bindings sets them, in the same place: the binding set the player uses, account or character. `Text(binding)` is its first key as the game writes it, `UsedBy(key, binding)` the name of what else has a key, `Set(binding, key)` puts a key in place of the first (a second stays; a key the game refuses puts everything back), and `Clear(binding)` takes the first off. Neither does anything in combat.
+- `Wait(binding, onKey, onStop)` waits for the player to press a key, mouse button, or the wheel, on a clear frame of our own over the screen, and binds nothing itself; Escape, a plain click, combat, or `Stop()` ends it. `Waiting()` is the binding it's for. It never calls Blizzard's `KeybindListener`, which keeps what it waits for on itself, so our call would taint it.
+- `Settings.lua`'s `S.addKeyRow` draws a row for each of `module.keys` and asks before taking a key something else uses.
 
 ### `Gamepad.lua`
 
