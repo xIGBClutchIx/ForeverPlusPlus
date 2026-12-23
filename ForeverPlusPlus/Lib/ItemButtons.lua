@@ -418,7 +418,9 @@ end
 function ItemButtons.HookAddonBags(module, update)
     local queue = addonBagUpdates[update]
     if not queue then
-        flush = flush or ns.Frames.Coalesce(redrawAddonBags)
+        -- Charged to shared code: with two marks on, the walk over the buttons runs outside both.
+        flush = flush or ns.Frames.Coalesce(ns.Profiler.Wrap(ns.Profiler.SHARED, redrawAddonBags,
+            ns.Profiler.SOURCE_DELAYED))
         local draw = ns.Profiler.Wrap(module, update, ns.Profiler.SOURCE_DELAYED)
         queue = function()
             pending[draw] = module
