@@ -358,6 +358,10 @@ L.NAMEPLATECOLORS_ELITE = "精英"
 L.NAMEPLATECOLORS_ELITE_DESC = "精英怪物的颜色。地下城首领在游戏中也属于精英。"
 L.NAMEPLATECOLORS_CASTER = "施法者"
 L.NAMEPLATECOLORS_CASTER_DESC = "不属于以上类型且有法力值的怪物的颜色。有些只进行近战的怪物也有法力值。"
+L.NAMEPLATECOLORS_NEUTRAL = "保留中立怪物的颜色"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "无论中立怪物属于哪种类型，都让其生命条保持游戏自身的颜色。"
+L.NAMEPLATECOLORS_NAMES = "名字按态度着色"
+L.NAMEPLATECOLORS_NAMES_DESC = "按敌对NPC对你的态度为其名字着色，与鼠标提示相同：敌对为红色，中立为黄色。"
 L.NAMEPLATECOLORS_OFF = "无" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "浅蓝色"
 -- A gray row atop the module

@@ -8,7 +8,7 @@
 -- character's named profile to edit, manages its inclusion and chooses comparison gear.
 local _, ns = ...
 
-local ipairs, pairs, format, tonumber, abs, type = ipairs, pairs, string.format, tonumber, math.abs, type
+local ipairs, pairs, format, tonumber, abs, floor, type = ipairs, pairs, string.format, tonumber, math.abs, math.floor, type
 local _G, CreateFrame = _G, CreateFrame
 
 local L = ns.L
@@ -237,6 +237,63 @@ local function newRow(parent, stat)
     return row
 end
 
+-- Tank Damage, the module's own option, over a tank's weights: they show at once what it changes.
+local TANK = "upgradeTankDamage"
+
+local function tankShown()
+    return editing ~= nil and internal.TANK[editing.template] == true and not editing.levelingBiS
+end
+
+local function setTank(value)
+    value = value and floor(value + 0.5)
+    if ui.loading or value == module.db[TANK] then
+        return
+    end
+    if value then
+        ns.SetOption("ItemMarks", TANK, value)
+    else
+        ns.ResetOption("ItemMarks", TANK)
+    end
+    if not module.enabled then
+        ui.refresh() -- while it's on, the module does it
+    end
+end
+
+local function newTankRow(parent)
+    local row = CreateFrame("Frame", nil, parent)
+    row:SetSize(parent:GetWidth(), ROW_HEIGHT)
+    local name = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    name:SetPoint("LEFT", 8, 0)
+    name:SetWidth(NAME_WIDTH - 12)
+    name:SetJustifyH("LEFT")
+    name:SetText(L.UPGRADEARROWS_TANKDAMAGE)
+    Kit.AddTooltip(row, L.UPGRADEARROWS_TANKDAMAGE, L.UPGRADEARROWS_TANKDAMAGE_DESC)
+    local scale = ns.Frames.SCALE
+    row.slider = Kit.NewSlider(row, SLIDER_WIDTH, { min = scale.min, max = scale.max, step = scale.step,
+        format = scale.format }, function()
+        return module.db[TANK]
+    end, setTank)
+    if row.slider then
+        row.slider:SetPoint("LEFT", NAME_WIDTH, 0)
+    end
+    row.reset = Kit.NewResetButton(row, RESET_SIZE, function()
+        setTank(nil)
+    end)
+    return row
+end
+
+local function refreshTank()
+    local row = ui.tank
+    ui.loading = true
+    if row.slider then
+        row.slider:SetValue(module.db[TANK])
+    end
+    ui.loading = false
+    if row.reset then
+        row.reset:SetShown(module.db[TANK] ~= ns.BaseValue(ns.modules.ItemMarks, TANK))
+    end
+end
+
 local function newHeader(parent, text)
     local header = CreateFrame("Frame", nil, parent)
     header:SetSize(parent:GetWidth(), HEADER_HEIGHT)
@@ -314,6 +371,7 @@ local function refresh()
     if ui.profileText then
         ui.profileText:SetText(selected and selected.name or L.UPGRADEARROWS_PRIMARY)
     end
+    refreshTank()
     for stat in pairs(ui.rows) do
         refreshRow(stat)
     end
@@ -593,6 +651,8 @@ function module:BuildPage(frame)
         ui.content:SetWidth(w)
     end)
 
+    ui.tank = newTankRow(ui.content)
+    Kit.AddEntry(ui.content, ui.tank, tankShown, 8)
     for _, group in ipairs(GROUPS) do
         local stats = group[2]
         local header = newHeader(ui.content, group[1])

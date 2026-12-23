@@ -146,15 +146,14 @@ end
 internal.visibleKind = visibleKind
 
 -- The maps whose townsfolk show on a map: its own, and on a continent's map, with On Continent
--- Maps, those of every zone under it. With the OpenMap addon's stitched map up, a continent's
--- always: zoomed out, the map under its view is a continent, and the icons would be gone. The
--- world map never: it's too wide for them.
+-- Maps, those of every zone under it. The OpenMap addon's stitched map is a continent's too once
+-- it's zoomed out, so the same option decides there. The world map never: it's too wide for them.
 local function mapsFor(mapID, db)
     local maps = { mapID }
     local info = C_Map.GetMapInfo and C_Map.GetMapInfo(mapID)
     local types = Enum.UIMapType
     if info and types and info.mapType == types.Continent
-        and (db.continents or ns.WorldMap.Stitched()) and C_Map.GetMapChildrenInfo then
+        and db.continents and C_Map.GetMapChildrenInfo then
         for _, child in ipairs(C_Map.GetMapChildrenInfo(mapID, nil, true) or {}) do
             maps[#maps + 1] = child.mapID
         end
@@ -164,7 +163,8 @@ end
 
 -- An entry's icon as its kind draws it, at Icon Size and Opacity, with its tooltip: the name, its
 -- kind at the right unless that's the name (a mailbox), and its title under it when that says
--- more (a trainer's "Expert Blacksmith"; an innkeeper's title is only "Innkeeper").
+-- more (a trainer's "Expert Blacksmith"; an innkeeper's title is only "Innkeeper"). Under our
+-- other icons: a quest giver's mark is never covered by the vendor it stands on.
 local function infoFor(entry, kind)
     local db = module.db
     local name, title = entry.name or kind.name, entry.title
@@ -172,7 +172,7 @@ local function infoFor(entry, kind)
         atlas = atlasOf(kind), size = PIXELS * db.size / 100, alpha = db.alpha / 100, title = name,
         kind = name ~= kind.name and kind.name or nil,
         lines = title and title ~= kind.name and { MapTooltip.Detail(title) } or nil,
-        waypoint = true,
+        waypoint = true, below = true,
     }
 end
 

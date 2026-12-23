@@ -18,6 +18,9 @@ local Frames, ActionButtons = ns.Frames, ns.ActionButtons
 local module = ns.NewModule("Macros", L.MACROS_DESC, {
     enabled = false,
     managed = {}, -- general macro name -> last body written or explicitly adopted, account-wide
+    -- General macro name -> the text it held (or "" with more than one of the name) when we said
+    -- we leave it alone, so that's said once and not at every login.
+    left = {},
 })
 module.title = L.SMARTMACROS_TITLE
 module.group = "character"
@@ -43,7 +46,6 @@ local STALE_ATLAS, STALE_FILE = "services-icon-warning", "Interface\\DialogFrame
 -- changed), and a macro looked up too early would be made twice.
 local inWorld = false
 local wanted = {} -- macro name -> token for this period of maintenance
-local warned = {}
 
 -- Only a unique general macro can be managed. Blizzard indexes character macros after
 -- MAX_ACCOUNT_MACROS, even when general slots are empty (Blizzard_MacroUI.lua).
@@ -161,9 +163,9 @@ end
 ---while `internal.Ready()`; returns whether the macro holds `body` now.
 ---@param name string
 ---@param body string
----@param icons? table<string, string> default icon by generated body
+---@param icon? number its icon when it's made (a file in Interface\\Icons), else the question mark
 ---@return boolean
-function internal.Write(name, body, icons)
+function internal.Write(name, body, icon)
     if not internal.Ready() then
         return false
     end
@@ -174,19 +176,20 @@ function internal.Write(name, body, icons)
     local managed = module.db.managed
     adoptShipped(name, index)
     if not index or (index > 0 and not internal.Managed(name)) then
-        if not warned[name] then
-            warned[name] = true
+        local holds = index and GetMacroBody(index) or ""
+        if module.db.left[name] ~= holds then
+            module.db.left[name] = holds
             Frames.ErrorMessage(format(L.MACROS_CONFLICT, name))
         end
         return false
     end
-    warned[name] = nil
+    module.db.left[name] = nil
     if index == 0 then
         managed[name] = nil
         if lookup(name, true) ~= 0 then
             return false
         end
-        local ok, made = pcall(CreateMacro, name, icons and icons[body] or ICON, body)
+        local ok, made = pcall(CreateMacro, name, icon or ICON, body)
         if not (ok and made) then
             -- Said once on screen, like the game's own errors, with the game's reason when it gave one.
             if not saidFailed then
@@ -207,16 +210,7 @@ function internal.Write(name, body, icons)
         if lookup(name, true) ~= index or not internal.Managed(name) then
             return false
         end
-        -- Only advance a generated icon that still matches the previous marker.
-        local previous = icons and icons[managed[name]]
-        local icon
-        if previous then
-            local _, current = GetMacroInfo(index)
-            if current == previous or (current and GetFileIDFromPath and current == GetFileIDFromPath(previous)) then
-                icon = icons[body]
-            end
-        end
-        local ok = pcall(EditMacro, index, nil, icon, body)
+        local ok = pcall(EditMacro, index, nil, nil, body) -- the icon is the player's to change
         if not ok or GetMacroBody(index) ~= body then
             return false
         end
@@ -235,7 +229,8 @@ end
 
 -- Off only stops maintenance. Removing a general macro would empty slots on other characters.
 function internal.Release(name)
-    wanted[name], states[name], warned[name] = nil, nil, nil
+    wanted[name], states[name] = nil, nil
+    module.db.left[name] = nil
     queueMarks()
 end
 

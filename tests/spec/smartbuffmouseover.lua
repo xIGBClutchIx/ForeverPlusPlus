@@ -46,6 +46,7 @@ local ns = T.Whole(function(env)
 end)
 local macros = ns.modules.Macros
 local part, internal = macros.partsByKey.smartBuff, macros.internal
+macros.db = { left = {} }
 local text, writes = nil, 0
 internal.Ready = function() return true end
 internal.Mark = function() end

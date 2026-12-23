@@ -33,6 +33,7 @@ data HideAndFade.layouts | profile
 data ItemMarks.gearProfiles | character
 data ItemMarks.trees | character
 data ItemMarks.weights | account
+data Macros.left | account
 data Macros.managed | account
 data Macros.smartBuffPetState | character
 data Mail.bankAltKept | character
@@ -673,6 +674,7 @@ option Loot.timer | checkbox true | part lootRolls
 option Loot.total | checkbox false | part lootLog
 option Loot.value | dropdown "off" of off,vendor,auction | part lootLog
 option Loot.width | slider 300 in 150..500 step 10 | part lootLog
+option Macros.focusMarkKeyOnly | checkbox false | part focusMark
 option Macros.restoreConjure | checkbox false | part restore
 option Macros.restoreConjured | checkbox true | part restore
 option Macros.restoreHealth | checkbox true | part restore
@@ -688,10 +690,14 @@ option Macros.smartBuffBorderStyle | dropdown "hud" of hud,tooltip | part smartB
 option Macros.smartBuffCombat | checkbox false | part smartBuff
 option Macros.smartBuffDismiss | slider 5 in 1..31 step 1 | part smartBuff
 option Macros.smartBuffElixirs | checkbox false | part smartBuff
+option Macros.smartBuffFeedback | checkbox false | part smartBuff
 option Macros.smartBuffFood | checkbox false | part smartBuff
 option Macros.smartBuffFoodLeveling | checkbox true | part smartBuff
 option Macros.smartBuffGlow | dropdown "none" of none,edge,alert | part smartBuff
 option Macros.smartBuffGroup | checkbox false | part smartBuff
+option Macros.smartBuffHideMounted | checkbox false | part smartBuff
+option Macros.smartBuffHideMoving | checkbox false | part smartBuff
+option Macros.smartBuffHideResting | checkbox false | part smartBuff
 option Macros.smartBuffIconStyle | dropdown "action" of action,cropped,plain | part smartBuff
 option Macros.smartBuffKey | checkbox true | part smartBuff
 option Macros.smartBuffKeyOnly | checkbox false | part smartBuff
@@ -706,6 +712,7 @@ option Macros.smartBuffReminderWhen | dropdown "always" of always,group,solo | p
 option Macros.smartBuffScale | slider 100 in 50..200 step 10 | part smartBuff
 option Macros.smartBuffSmooth | dropdown "global" of global,on,off | part smartBuff
 option Macros.smartBuffTanks | dropdown "tanksOrYou" of tanksOrYou,tanksAndYou,you,everyone | part smartBuff
+option Macros.smartBuffTextWidth | slider 210 in 60..210 step 10 | part smartBuff
 option Macros.smartBuffWide | checkbox true | part smartBuff
 option Macros.smartBuffWideMin | slider 3 in 2..10 step 1 | part smartBuff
 option Mail.bankAltQuest | checkbox false | part bankAlt
@@ -746,6 +753,8 @@ option Mounts.unshift | checkbox false | part autoDismount
 option Nameplates.colorBoss | dropdown "purple" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
 option Nameplates.colorCaster | dropdown "blue" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
 option Nameplates.colorElite | dropdown "orange" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
+option Nameplates.colorNames | checkbox false | part colors
+option Nameplates.colorNeutral | checkbox false | part colors
 option Nameplates.colorPreview | dropdown "off" of off,boss,rare,elite,caster | part colors | debug
 option Nameplates.colorRare | dropdown "lightblue" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
 option Nameplates.comboIcon | dropdown "classic" of classic,rogue,rogueBlue,red,yellow,green | part comboPoints
@@ -1026,6 +1035,7 @@ option TextStyle.font | dropdown "default" of default,Fonts\FRIZQT__.TTF,Fonts\A
 option TextStyle.outline | dropdown "default" of default,,OUTLINE,THICKOUTLINE
 option TextStyle.smooth | checkbox false
 option Tooltips.anchorCursor | checkbox false
+option Tooltips.away | checkbox false
 option Tooltips.border | dropdown "class" of class,reaction,off
 option Tooltips.classColor | checkbox true
 option Tooltips.classSide | checkbox true

@@ -69,9 +69,10 @@ ns.modules.Macros.actions[1].fn()
 T.eq(picked, 1, "Pick Up puts the macro on the cursor")
 for i = 8, 1, -1 do
     selectMarker(tostring(i))
-    T.eq(body, "/focus [@target,exists,nodead]\n/tm [@target,exists,nodead] !" .. i, "living target only")
+    T.eq(body, "/focus [@target,exists,nodead]\n/tm [@target,exists,nodead] !" .. i
+        .. "; [@target,exists]; [@focus,exists] 0\n/clearfocus [@target,noexists]", "focus and mark, or clear both")
     T.eq(key.type == "macro" and key.macrotext, body, "the key does the same")
-    T.eq(icon, "Interface\\TargetingFrame\\UI-RaidTargetingIcon_" .. i, "matching icon")
+    T.eq(icon, 132212, "an icon a macro can have")
     c.fire("UPDATE_MACROS")
     c.wait(0)
 end
@@ -84,19 +85,19 @@ c.inCombat = false
 c.fire("PLAYER_REGEN_ENABLED")
 c.wait(0)
 T.eq(deletes, 0, "turning back on in combat keeps the slot")
-T.eq(body:sub(-2), "!6", "last choice wins")
+T.eq(body:match("!%d"), "!6", "last choice wins")
 selectMarker("off")
 T.eq(deletes, 0, "Off leaves the macro on the bar")
-T.eq(body:sub(-2), "!6", "Off preserves the last choice")
+T.eq(body:match("!%d"), "!6", "Off preserves the last choice")
 icon = "custom"
 selectMarker("4")
 T.eq(icon, "custom", "changing markers preserves the player's icon")
-T.eq(body:sub(-2), "!4", "re-enabling updates a managed macro")
+T.eq(body:match("!%d"), "!4", "re-enabling updates a managed macro")
 body = "player edit"
 ns.Frames.ErrorMessage = function() end
 selectMarker("3")
 T.eq(body, "player edit", "changing markers leaves edited macros alone")
-T.eq(key.macrotext:sub(-2), "!3", "but the key follows the marker")
+T.eq(key.macrotext:match("!%d"), "!3", "but the key follows the marker")
 
 -- The Minimap Button's submenu.
 local binding = "CLICK ForeverPlusPlusFocusMarkButton:LeftButton"
@@ -108,13 +109,24 @@ T.eq(#focus.choices, 9, "eight markers and Off")
 focus.Pick("5")
 c.wait(0)
 T.eq(focus.Picked(), "5", "a pick is the option's")
-T.eq(key.macrotext:sub(-2), "!5", "and the key's")
+T.eq(key.macrotext:match("!%d"), "!5", "and the key's")
 c.inCombat = true
 focus.Pick("off")
-T.eq(key.macrotext:sub(-2), "!5", "the key waits for combat to end")
+T.eq(key.macrotext:match("!%d"), "!5", "the key waits for combat to end")
 c.inCombat = false
 c.fire("PLAYER_REGEN_ENABLED")
 c.wait(0)
 T.eq(key.macrotext, nil, "Off clears the key")
+
+-- Key Only: the key without a macro.
+name, body = nil, nil
+c.fire("UPDATE_MACROS")
+SlashCmdList.FOREVERPLUSPLUS("set Macros focusMarkKeyOnly on")
+selectMarker("7")
+T.eq(name, nil, "Key Only makes no macro")
+T.eq(key.macrotext:match("!%d"), "!7", "but arms the key")
+SlashCmdList.FOREVERPLUSPLUS("set Macros focusMarkKeyOnly off")
+c.wait(0)
+T.eq(body and body:match("!%d"), "!7", "turned off, the macro is made")
 SlashCmdList.FOREVERPLUSPLUS("set Macros enabled off")
 T.eq(ns.Providers.Get("focusMarker"), nil, "nothing offered while Smart Macros is off")

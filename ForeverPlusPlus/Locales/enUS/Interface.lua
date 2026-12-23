@@ -62,6 +62,8 @@ L.TOOLTIPS_FRIENDS_DESC = "Color a friend's tooltip in the friends list the same
     .. "character's name, level, class, and side, as the options above are set."
 L.TOOLTIPS_PLAYER_TITLE = "Player Titles" -- [game: SHOW_PLAYER_TITLES]
 L.TOOLTIPS_PLAYER_TITLE_DESC = "Show a player's title with their name."
+L.TOOLTIPS_AWAY = "Away and Busy"
+L.TOOLTIPS_AWAY_DESC = "Show after a player's name when they are away or busy, in the game's own words."
 L.TOOLTIPS_TARGET = "Target"
 L.TOOLTIPS_TARGET_DESC = "Add a line with who the unit is targeting, colored by class or "
     .. "reaction, or \"You\" in red when it's you."

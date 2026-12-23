@@ -399,6 +399,10 @@ L.NAMEPLATECOLORS_ELITE_DESC = "정예 몬스터의 색상입니다. 던전 우�
 L.NAMEPLATECOLORS_CASTER = "주문 시전자"
 L.NAMEPLATECOLORS_CASTER_DESC = "위 유형에 속하지 않으면서 마나가 있는 몬스터의 색상입니다. 근접 공격만 하는 몬스터 중에도 "
     .. "마나가 있는 경우가 있습니다."
+L.NAMEPLATECOLORS_NEUTRAL = "중립 몬스터 색상 유지"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "중립 몬스터의 생명력 막대는 유형과 관계없이 게임의 색상으로 둡니다."
+L.NAMEPLATECOLORS_NAMES = "이름에 우호도 색상"
+L.NAMEPLATECOLORS_NAMES_DESC = "적대적인 NPC의 이름을 툴팁처럼 나에 대한 우호도에 따라 색칠합니다. 적대적이면 붉은색, 중립이면 노란색입니다."
 L.NAMEPLATECOLORS_OFF = "없음" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "하늘색"
 -- A gray row atop the module

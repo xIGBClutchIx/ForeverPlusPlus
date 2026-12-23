@@ -1,25 +1,41 @@
--- Focus and Mark: the dropdown picks the marker and turns the macro on or off. Both lines
--- check the current target so a failed focus never puts a marker on an old focus. Its key in Key
--- Bindings does the same without the macro on a bar.
+-- Focus and Mark: the dropdown picks the marker and turns the macro on or off. With a living target
+-- it focuses and marks it: both lines check the target, so a failed focus never puts a marker on an
+-- old focus. With no target it takes the focus's marker off and clears the focus, as the game's own
+-- Focus Target key clears it; a dead target changes nothing. Its key in Key Bindings does the same
+-- without the macro on a bar, and with Key Only no macro is made at all.
 local _, ns = ...
 
 local L = ns.L
 local internal = ns.modules.Macros.internal
 local name = L.MACROS_FOCUS_MACRO
 local choices = { { "off", L.SETTINGS_STATE_OFF } }
-local icons, bodies = {}, {}
+local bodies = {}
+-- Hunter's Mark's icon. The markers' own art isn't in Interface\Icons, where a macro's icon has to
+-- be, and a macro given it has no icon at all (a player's report, 2026-12-23).
+local ICON = 132212
+local BODY = "/focus [@target,exists,nodead]\n/tm [@target,exists,nodead] !%s; [@target,exists]; [@focus,exists] 0"
+    .. "\n/clearfocus [@target,noexists]"
 for i = 1, 8 do
     local key = tostring(i)
     local icon = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_" .. key
-    bodies[key] = "/focus [@target,exists,nodead]\n/tm [@target,exists,nodead] !" .. key
-    icons[bodies[key]] = icon
+    bodies[key] = BODY:format(key)
     choices[#choices + 1] = { key, "|T" .. icon .. ":16|t " .. (_G["RAID_TARGET_" .. key] or key) }
 end
 
 local module = ns.modules.Macros:NewPart({
     key = "focusMark", name = L.MACROS_FOCUS, description = L.MACROS_FOCUS_DESC,
     section = L.MACROS_FOCUS, choices = choices, added = "2.0.0",
-}, { focusMark = "off" })
+}, {
+    focusMark = "off",
+    focusMarkKeyOnly = false, -- the key alone: no macro is made or changed
+})
+
+module:AddOptions({
+    {
+        key = "focusMarkKeyOnly", name = L.MACROS_FOCUS_KEY_ONLY,
+        description = L.MACROS_FOCUS_KEY_ONLY_DESC, prepare = true, added = "2.0.0",
+    },
+})
 
 local KEY_BUTTON = "ForeverPlusPlusFocusMarkButton"
 local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
@@ -51,8 +67,12 @@ local function refresh()
     -- Forever's /tm keeps a matching marker in place with ! before the number.
     if internal.Ready() then
         arm(body)
-        internal.Write(name, body, icons)
+        if not module.db.focusMarkKeyOnly then
+            internal.Write(name, body, ICON)
+        end
         internal.Mark(name, nil)
+    elseif module.db.focusMarkKeyOnly then
+        return
     elseif InCombatLockdown() then
         internal.Mark(name, not internal.Holds(name, body) and "stale" or nil)
     end
@@ -61,7 +81,9 @@ end
 local queue = ns.Frames.Coalesce(refresh, 0, module)
 
 function module:OnEnable()
-    internal.Want(name)
+    if not self.db.focusMarkKeyOnly then
+        internal.Want(name)
+    end
     self:On("UPDATE_MACROS", queue)
     self:On("PLAYER_REGEN_ENABLED", queue)
     queue()
@@ -71,7 +93,14 @@ function module:OnReady()
     queue()
 end
 
-function module:OnOptionChanged()
+function module:OnOptionChanged(key)
+    if key == "focusMarkKeyOnly" and self.enabled then
+        if self.db.focusMarkKeyOnly then
+            internal.Release(name)
+        else
+            internal.Want(name)
+        end
+    end
     queue()
 end
 
@@ -90,5 +119,6 @@ internal.focusMarker = {
 
 module.actions = {
     { name = name, button = L.MACROS_PICKUP_BUTTON, description = L.MACROS_FOCUS_PICKUP_DESC,
+        shown = function(db) return not db.focusMarkKeyOnly end,
         fn = function() internal.Pickup(name, refresh) end },
 }

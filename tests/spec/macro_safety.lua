@@ -15,13 +15,15 @@ local ns, _, broken = T.Whole(function(e)
     e.DeleteMacro = function() deleted = deleted + 1 end
     e.PickupMacro = function() picked = picked + 1 end
     e.StaticPopupDialogs, e.StaticPopup_Show = {}, function() end
+    e.C_Spell.GetSpellName = function(id) return id == 587 and "Conjure Food" or "Conjure Water" end
     e.C_Timer.NewTimer = function() return { Cancel = function() end } end
 end)
 assert(#broken == 0, table.concat(broken))
 local m = ns.modules.Macros
 local a, accept = m.internal
-m.enabled, m.db = true, { managed = {} }
-ns.Frames.ErrorMessage = function() end
+m.enabled, m.db = true, { managed = {}, left = {} }
+local said = 0
+ns.Frames.ErrorMessage = function() said = said + 1 end
 ns.Confirm = function(_, _, fn) accept = fn end
 a.Want(name)
 local function make() a.Write(name, "first") end
@@ -31,7 +33,15 @@ eq(picked, 1, "picks up the managed macro")
 eq(a.Write(name, "second"), true, "managed macro updates")
 eq(edits, 1, "one edit")
 list[1] = "player edit"
+said = 0
 eq(a.Write(name, "third"), false, "rejects external changes")
+a.Write(name, "fourth")
+eq(said, 1, "says so once")
+eq(m.db.left[name], "player edit", "and remembers which text, for the next login")
+list[1] = "another edit"
+a.Write(name, "third")
+eq(said, 2, "a new edit is said again")
+list[1] = "player edit"
 a.Pickup(name, make)
 eq(picked, 1, "no pickup before adoption")
 list[1] = "changed during confirmation"
@@ -105,13 +115,20 @@ eq(a.Write("Buff - F++", "new"), false, "one with a record is never taken over b
 local use = "#showtooltip\n/use "
 for i, body in ipairs({ "#showtooltip", use .. "[combat] item:1; item:2", use .. "[combat] item:1",
     use .. "[nocombat] item:2", use .. "[combat] item:1; item:2\n/use [combat] item:3",
-    use .. "[combat] item:1\n/use [combat] item:3" }) do
+    use .. "[combat] item:1\n/use [combat] item:3",
+    "#showtooltip\n/castsequence [combat] reset=combat item:1, item:2",
+    "#showtooltip\n/castsequence [combat] reset=combat item:1, item:2\n/use [nocombat] item:3",
+    "#showtooltip\n/castsequence [combat] reset=combat item:1, item:2\n/use [nocombat] Conjure Water(Rank 7)",
+    use .. "[combat] item:1; Conjure Food(Rank 7)\n/use [combat] item:2",
+    use .. "[nocombat] Conjure Food" }) do
     eq(try("Health - F++", body), true, "Health's old macro " .. i .. " goes on updating")
     eq(try("Mana - F++", body), true, "and Mana's " .. i)
 end
 for i, body in ipairs({ "", use .. "Healing Potion", use .. "[combat] item:1\n/say Ouch",
     use .. "item:1", use .. "[combat] item:1; item:2; item:3", use .. "[mod:shift] item:1",
-    use .. "[nocombat] item:2\n/use [combat] item:3", "/stopcasting\n" .. use .. "[combat] item:1" }) do
+    use .. "[nocombat] item:2\n/use [combat] item:3", use .. "[nocombat] Conjure Food(Rank 7), item:1",
+    use .. "[nocombat] Healing Potion", use .. "[nocombat] Conjure Foodstuffs",
+    "#showtooltip\n/castsequence [combat] reset=combat item:1, item:2, item:3", "/stopcasting\n" .. use .. "[combat] item:1" }) do
     eq(try("Health - F++", body), false, "an edited Health macro doesn't " .. i)
     eq(list[1], body, "and keeps its text too " .. i)
 end

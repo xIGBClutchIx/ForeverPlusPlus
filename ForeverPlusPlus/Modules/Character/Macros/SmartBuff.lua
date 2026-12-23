@@ -64,16 +64,14 @@
 -- clicked off, or runs out mid-fight, shows it again. No macro condition reads power or auras, so
 -- a press short of rage gets the game's own error, and a press while it's unseen casts it again.
 --
--- With Elixirs and Stones on, once nobody needs a buff from you, the macro drinks the best elixir
+-- With Sleeping Bag on, once nobody needs a buff from you, the macro unrolls your sleeping bag while
+-- you're leveling without its Well-Rested bonus. With Elixirs and Stones on, after that it drinks the best elixir
 -- in your bags that raises something none of yours does now, then puts the best sharpening stone
 -- or weightstone on a weapon without a temporary buff (a second line, `/use [nocombat] 16`, puts
 -- it on). With Food Buff on, after those it eats the best food in your bags that makes you Well
--- Fed while you aren't, and with Sleeping Bag on, after that it unrolls your sleeping bag while
--- you're leveling without its Well-Rested bonus (SmartBuffItems.lua says when). Each is one
--- `[nocombat] item:ID` clause after the buffs: a buff or elixir is a moment's cast, a stone a few
--- seconds, food 10 seconds sitting that a cast would cut short, and the bag a minute's rest
--- anything else ends, so the shortest goes first and nothing undoes the one before. The Reminder
--- Button shows it too, never in combat.
+-- Fed while you aren't (SmartBuffItems.lua says when). Each is one `[nocombat] item:ID` clause after
+-- the buffs, and none is offered while you eat or rest in the bag, which it would end. The Reminder
+-- Button shows it too, never in combat. SmartBuffFace.lua has what the button's own options add.
 local _, ns = ...
 
 local ipairs, pairs, format, huge = ipairs, pairs, string.format, math.huge
@@ -125,6 +123,11 @@ local module = macros:NewPart({
     smartBuffWideMin = 3, -- how many
     smartBuffReminder = false, -- a button showing what the macro casts next
     smartBuffReminderWhen = "always", -- or "group" / "solo": when the button may show
+    smartBuffHideMoving = false, -- hidden while you move with an item on it
+    smartBuffHideResting = false, -- in cities and inns
+    smartBuffHideMounted = false, -- mounted, on a flight, or in a vehicle
+    smartBuffFeedback = false, -- its cooldown, and a pressed look
+    smartBuffTextWidth = 210, -- px its text is cut off at; 210 (Face.FULL) never
     smartBuffBackground = true, -- the button in a tooltip's box
     smartBuffBorder = true, -- that box's thin border
     smartBuffBorderStyle = "hud", -- the player frame's bronze rim, or "tooltip"
@@ -240,7 +243,7 @@ module:AddOptions({
         description = L.MACROS_SMARTBUFF_COMBAT_DESC, available = hasCombatBuffs, needs = L.SETTINGS_NEEDS_CLASS,
         added = "2.0.0",
     },
-    -- After the buffs, in the order the macro uses them: elixirs and stones, food, the sleeping bag.
+    -- After the buffs: the macro uses the sleeping bag first, then elixirs and stones, then food.
     {
         key = "smartBuffElixirs", name = L.MACROS_SMARTBUFF_ELIXIRS,
         description = L.MACROS_SMARTBUFF_ELIXIRS_DESC, added = "2.0.0",
@@ -296,6 +299,26 @@ module:AddOptions({
         },
     },
     {
+        key = "smartBuffHideMoving", name = L.MACROS_SMARTBUFF_HIDE_MOVING,
+        description = L.MACROS_SMARTBUFF_HIDE_MOVING_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
+        key = "smartBuffHideResting", name = L.MACROS_SMARTBUFF_HIDE_RESTING,
+        description = L.MACROS_SMARTBUFF_HIDE_RESTING_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
+        key = "smartBuffHideMounted", name = L.MACROS_SMARTBUFF_HIDE_MOUNTED,
+        description = L.MACROS_SMARTBUFF_HIDE_MOUNTED_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
+        key = "smartBuffFeedback", name = L.MACROS_SMARTBUFF_FEEDBACK,
+        description = L.MACROS_SMARTBUFF_FEEDBACK_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
         key = "smartBuffKey", name = L.MACROS_SMARTBUFF_KEY,
         description = L.MACROS_SMARTBUFF_KEY_DESC, requires = "smartBuffReminder",
         section = L.MACROS_SMARTBUFF_REMINDER, added = "1.10.0",
@@ -313,6 +336,15 @@ module:AddOptions({
     -- The Reminder Button's frame, last under its own Frame header: its scale (Edit Mode's
     -- slider too), its icon's look, and its box.
     ns.EditMode.ScaleOption("smartBuffScale", { requires = "smartBuffReminder", section = L.EDITMODE_SECTION }),
+    {
+        key = "smartBuffTextWidth", name = L.MACROS_SMARTBUFF_TEXT_WIDTH,
+        description = L.MACROS_SMARTBUFF_TEXT_WIDTH_DESC, requires = "smartBuffReminder",
+        min = 60, max = internal.Face.FULL, step = 10, section = L.EDITMODE_SECTION, added = "2.0.0",
+        format = function(width)
+            return width >= internal.Face.FULL and L.MACROS_SMARTBUFF_TEXT_WIDTH_FULL
+                or format(L.ICONMARK_PIXELS, width)
+        end,
+    },
     ns.Fonts.TextOptions("smartBuff", {
         requires = "smartBuffReminder", section = L.EDITMODE_SECTION, added = "2.0.0",
     }),
@@ -1097,6 +1129,7 @@ local function explain()
     if not module.enabled then
         return
     end
+    internal.Face.Flash()
     if written and written.mouseover and not inFight()
         and ns.IsText(SecureCmdOptionParse(written.mouseover), true) then
         return -- the first clause wins, whatever the selected target already has
@@ -1234,7 +1267,6 @@ local function drawContent(frame, choice)
         icon = C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(choice.id)
     end
     face.icon:SetTexture(readable(icon) and icon or SAMPLE_ICON)
-    face.who:SetText(choice and unitText(choice.unit) or L.MACROS_SMARTBUFF_YOU)
     local what
     if choice and choice.item then
         -- While the game hasn't loaded the item: the option that chose it.
@@ -1243,9 +1275,11 @@ local function drawContent(frame, choice)
     else
         what = choice and nameOf(choice.id) or L.MACROS_SMARTBUFF
     end
-    face.spell:SetText(what)
     face.key:SetText(keyText())
-    return max(face.who:GetStringWidth(), face.spell:GetStringWidth())
+    internal.Face.DrawCooldown(frame, module.db.smartBuffFeedback, choice)
+    local most = module.db.smartBuffTextWidth
+    return max(internal.Face.SetText(face.who, choice and unitText(choice.unit) or L.MACROS_SMARTBUFF_YOU, most),
+        internal.Face.SetText(face.spell, what, most))
 end
 
 -- The button's look, as its options say: the text's, the icon's, and with Background on, the
@@ -1346,6 +1380,7 @@ local function buildReminder()
     dressReminder(reminder)
     reminder:SetScript("OnEnter", onReminderEnter)
     reminder:SetScript("OnLeave", onReminderLeave)
+    internal.Face.Watch(reminder, module)
     reminder:Hide()
 end
 
@@ -1379,6 +1414,10 @@ function dressReminder(reminder)
     face.spell = face:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     face.spell:SetPoint("BOTTOMLEFT", face.icon, "BOTTOMRIGHT", GAP, 2)
     face.spell:SetTextColor(unpack(ns.Colors.GRAY))
+    for _, text in ipairs({ face.who, face.spell }) do -- cut off at Text Width
+        text:SetJustifyH("LEFT")
+        text:SetWordWrap(false)
+    end
 end
 
 -- Smart Buff's preview, in its band: its Reminder Button, with what it would cast or use now, or
@@ -1425,6 +1464,9 @@ local function syncReminder()
         end
         local on = reminderOn()
         local choice = on and shown or nil
+        if choice and not editing and internal.Face.Held(module.db, choice) then
+            choice = nil
+        end
         local fight = on and fightShown or nil
         local clauses = {}
         if fight then
@@ -1443,6 +1485,7 @@ local function syncReminder()
         reminder:SetAttribute("macrotext", text)
         drawLook(reminder)
         setFaceAlpha(reminder, 1)
+        internal.Face.DrawCooldown(reminder, module.db.smartBuffFeedback, nil, true) -- made here, out of combat
         local width = fight and drawContent(reminder, fight) or 0
         width = max(width, drawContent(reminder, choice))
         fitWidth(reminder, width)
@@ -1450,6 +1493,45 @@ local function syncReminder()
         drive(on and (editing or choice ~= nil and wanted), not editing and fight ~= nil and wanted)
         reminder:SetShown(on and (editing or wanted and (choice ~= nil or fight ~= nil)))
     end)
+end
+
+-- What the button's own options follow: moving, rest areas, mounts, and cooldowns. Out of combat only
+-- but the cooldown: once combat ends, onCombatEnd looks again.
+do
+    local settle = Frames.Timer(module)
+    local function look()
+        if reminder and not inFight() then
+            syncReminder()
+        end
+    end
+    module:OnWhile("smartBuffHideMoving", {
+        PLAYER_STARTED_MOVING = function()
+            settle:Cancel()
+            internal.Face.SeeMoving(true)
+            look()
+        end,
+        -- A moment later, so a short stop doesn't flash the button.
+        PLAYER_STOPPED_MOVING = function()
+            settle:Start(0.5, function()
+                internal.Face.SeeMoving(false)
+                look()
+            end)
+        end,
+    })
+    module:OnWhile("smartBuffHideResting", { PLAYER_UPDATE_RESTING = look })
+    module:OnWhile("smartBuffHideMounted", {
+        PLAYER_MOUNT_DISPLAY_CHANGED = look,
+        PLAYER_CONTROL_LOST = look, -- a flight takes off, and lands
+        PLAYER_CONTROL_GAINED = look,
+        UNIT_ENTERED_VEHICLE = look,
+        UNIT_EXITED_VEHICLE = look,
+    })
+    local function cooldown()
+        if reminder then
+            internal.Face.DrawCooldown(reminder, true, inFight() and fightShown or not inFight() and shown or nil)
+        end
+    end
+    module:OnWhile("smartBuffFeedback", { SPELL_UPDATE_COOLDOWN = cooldown, BAG_UPDATE_COOLDOWN = cooldown })
 end
 
 -- Text Style's change restyles the button's text, and its width follows (out of combat).
@@ -2127,6 +2209,7 @@ function module:OnEnable()
         button = CreateFrame("Button", BUTTON_NAME)
         button:SetScript("OnClick", explain)
     end
+    internal.Face.SeeMoving()
     self:On("PLAYER_TARGET_CHANGED", onTarget)
     local units = { "player", "target" }
     self:OnUnit("UNIT_AURA", units, onAura)
@@ -2187,8 +2270,13 @@ function module:OnOptionChanged(key)
     elseif key == "smartBuffBackground" or key == "smartBuffBorder" or key == "smartBuffOpacity"
         or key == "smartBuffBorderStyle" or key == "smartBuffBorderSize"
         or key == "smartBuffKey" or key == "smartBuffReminderWhen"
+        or key == "smartBuffHideMoving" or key == "smartBuffHideResting" or key == "smartBuffHideMounted"
+        or key == "smartBuffFeedback" or key == "smartBuffTextWidth"
         or key == "smartBuffIconStyle" or key == "smartBuffGlow"
         or key == "smartBuffOutline" or key == "smartBuffSmooth" then
+        if key == "smartBuffHideMoving" then
+            internal.Face.SeeMoving() -- its events weren't heard while it was off
+        end
         if reminder then
             syncReminder()
         end

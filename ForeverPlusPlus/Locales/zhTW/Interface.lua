@@ -55,6 +55,8 @@ L.TOOLTIPS_FACTION_COLOR_DESC = "像世界地圖一樣，將單位的部落或�
 L.TOOLTIPS_FRIENDS_DESC = "以相同方式為好友名單中好友的提示資訊著色：依上方選項的設定，"
     .. "為其角色名字、等級、職業和陣營著色。"
 L.TOOLTIPS_PLAYER_TITLE_DESC = "在玩家名字旁顯示其頭銜。"
+L.TOOLTIPS_AWAY = "暫離和忙碌"
+L.TOOLTIPS_AWAY_DESC = "玩家暫離或忙碌時，在其名字後以遊戲本身的文字標示。"
 L.TOOLTIPS_TARGET = "目標"
 L.TOOLTIPS_TARGET_DESC = "加入一行，顯示該單位正在選取的目標，並依職業或態度著色；"
     .. "若目標是你，則以紅色顯示「你」。"

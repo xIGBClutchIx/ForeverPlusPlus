@@ -2,7 +2,9 @@
 -- afford, one after another. Its tooltip says how many and what they cost together.
 --
 -- The game takes one purchase at a time and the list's rows move after each, so each is bought
--- once the trainer has answered the one before (TRAINER_UPDATE), looking the list over again. A
+-- once the list shows the one before learned, looking the list over again: PLAYER_MONEY comes first,
+-- with the old rows still there, and buying on it would ask for the same skill twice. It goes on
+-- until nothing is left to buy, so a rank the last one opened up is learned too. A
 -- new profession is never bought: that asks first (Blizzard's CONFIRM_PROFESSION) and is the
 -- player's to choose. Nor a hunter's pet skills, which cost training points, not money.
 --
@@ -10,7 +12,7 @@
 -- forever branch). **Unverified** in game: whether the client takes it once a click has passed.
 local _, ns = ...
 
-local _G, format, pcall = _G, string.format, pcall
+local _G, format, pcall, concat, tostring = _G, string.format, pcall, table.concat, tostring
 local GetNumTrainerServices, GetTrainerServiceInfo = GetNumTrainerServices, GetTrainerServiceInfo
 local GetTrainerServiceCost, BuyTrainerService = GetTrainerServiceCost, BuyTrainerService
 local GetMoney, GameTooltip, C_Trainer, Enum = GetMoney, GameTooltip, C_Trainer, Enum
@@ -31,7 +33,8 @@ local SETTLE = 0.1 -- seconds after the trainer answers before the next is bough
 local GIVE_UP = 3 -- seconds to wait for an answer before stopping
 
 local button -- ours, made when the trainer window first loads
-local left = 0 -- how many are still to buy; 0 while not training
+local training = false
+local before -- the list as it was at the last purchase, until the trainer answers it
 local timer = ns.Frames.Timer(module)
 
 -- A pet trainer's skills cost training points.
@@ -62,36 +65,51 @@ local function buyable()
     return count, total, first
 end
 
+-- The rows as text, to tell when the list has changed.
+local function listed()
+    local rows = {}
+    for index = 1, GetNumTrainerServices() do
+        local name, kind = GetTrainerServiceInfo(index)
+        rows[index] = tostring(name) .. ":" .. tostring(kind) .. ":" .. tostring((GetTrainerServiceCost(index)))
+    end
+    return concat(rows, "\n")
+end
+
 local function refresh()
     if button then
         button:SetShown(module.enabled and not petTrainer())
-        button:SetEnabled(left == 0 and buyable() > 0)
+        button:SetEnabled(not training and buyable() > 0)
     end
 end
 
 local function stop()
-    left = 0
+    training, before = false, nil
     timer:Cancel()
     refresh()
 end
 
 local function buyNext()
     local _, _, first = buyable()
-    if left <= 0 or not first then
+    if not training or not first then
         stop()
         return
     end
-    left = left - 1
+    before = listed()
     if not pcall(BuyTrainerService, first) then
         stop()
         return
     end
-    timer:Start(GIVE_UP, stop) -- the trainer's answer starts the next one sooner
+    timer:Start(GIVE_UP, stop) -- the list changing starts the next one sooner
 end
 
 local function onUpdate()
-    if left > 0 then
-        timer:Start(SETTLE, buyNext)
+    if training then
+        if before and listed() ~= before then
+            before = nil
+        end
+        if not before then
+            timer:Start(SETTLE, buyNext)
+        end
     else
         refresh()
     end
@@ -116,7 +134,7 @@ local function build()
         return
     end
     button = ns.Frames.Button(_G.ClassTrainerFrame, L.TRAINALL_BUTTON, WIDTH, function()
-        left = buyable()
+        training = true
         refresh()
         buyNext()
     end)

@@ -304,7 +304,7 @@ local walk = ItemButtons.Walk(module, function(icon, link, place, a)
         placeBorder(border, icon, color)
     end
 end, {
-    places = { "bags", "bank", "snapshot", "auction", "loot" },
+    places = { "bags", "bank", "snapshot", "guildbank", "auction", "loot" },
     shows = function(place)
         local db = module.db
         return db[ItemButtons.Key(PREFIX, place)] and (knowsEnchanting or not db.disenchantEnchanter)

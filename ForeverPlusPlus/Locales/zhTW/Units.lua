@@ -359,6 +359,10 @@ L.NAMEPLATECOLORS_ELITE = "精英"
 L.NAMEPLATECOLORS_ELITE_DESC = "精英怪物的顏色。地城首領在遊戲中也屬於精英。"
 L.NAMEPLATECOLORS_CASTER = "施法者"
 L.NAMEPLATECOLORS_CASTER_DESC = "不屬於以上類型且有法力的怪物的顏色。有些只進行近戰的怪物也有法力。"
+L.NAMEPLATECOLORS_NEUTRAL = "保留中立怪物的顏色"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "無論中立怪物屬於哪種類型，都讓其生命條保持遊戲本身的顏色。"
+L.NAMEPLATECOLORS_NAMES = "名字依態度上色"
+L.NAMEPLATECOLORS_NAMES_DESC = "依敵對NPC對你的態度為其名字上色，與滑鼠提示相同：敵對為紅色，中立為黃色。"
 L.NAMEPLATECOLORS_OFF = "無" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "淺藍色"
 -- A gray row atop the module

@@ -84,6 +84,7 @@ local module = ns.NewModule("Tooltips", L.TOOLTIPS_DESC, {
     nameIcon = true, -- an item's or spell's icon before its name
     classSide = true, -- a player's class and side on one row
     levelLine = "game", -- a player's level line: "game", "race" (no "(Player)"), "class" (and the class)
+    away = false, -- the game's <Away> or <Busy> after a player's name
     sideIcon = false, -- a player's side as an emblem after the name, in place of its line
     hideClass = false, -- leave a player's class line out
     questCounts = false, -- a quest objective's count at the right edge
@@ -168,6 +169,8 @@ module.options = ns.Options({
         section = L.TOOLTIPS_SECTION_TEXT, added = "1.0.2" },
     { key = "title", name = L.TOOLTIPS_PLAYER_TITLE, description = L.TOOLTIPS_PLAYER_TITLE_DESC,
         section = L.TOOLTIPS_SECTION_LINES },
+    { key = "away", name = L.TOOLTIPS_AWAY, description = L.TOOLTIPS_AWAY_DESC,
+        section = L.TOOLTIPS_SECTION_LINES, added = "2.0.0" },
     { key = "target", name = L.TOOLTIPS_TARGET, description = L.TOOLTIPS_TARGET_DESC,
         section = L.TOOLTIPS_SECTION_LINES },
     { key = "targetedBy", name = L.TOOLTIPS_TARGETED_BY, description = L.TOOLTIPS_TARGETED_BY_DESC,
@@ -525,6 +528,15 @@ local function addTitle(tooltip, data, unit)
         end
     end
     return shown
+end
+
+-- The game's own "<Away>" or "<Busy>" (what chat puts before the name) for a player who is, in
+-- gray, or nil. Nothing while the client won't say.
+local function awayText(unit)
+    local flag = ns.IsTrue(UnitIsAFK(unit)) and CHAT_FLAG_AFK or ns.IsTrue(UnitIsDND(unit)) and CHAT_FLAG_DND
+    if ns.IsText(flag, true) then
+        return ns.Colors.Code(GRAY[1], GRAY[2], GRAY[3]) .. flag .. "|r"
+    end
 end
 
 -- The <Guild> line's text with the rank on it, as Rank Style and Rank Color say. "same" has no
@@ -1354,6 +1366,12 @@ local function onUnit(tooltip, data)
     local nameText = lines and lineText(data, 1)
     if lines and db.title then
         nameText = addTitle(tooltip, data, unit)
+    end
+    local away = db.away and nameText and awayText(unit)
+    local awayLine = away and leftLine(tooltip, 1)
+    if awayLine then
+        nameText = nameText .. " " .. away
+        awayLine:SetText(nameText)
     end
     local layout = lines and playerLayout(data)
     -- Side Icon by Name: the side's emblem after the name, its line left out as it was added.

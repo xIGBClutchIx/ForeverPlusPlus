@@ -140,3 +140,45 @@ notify()
 a.enabled, b.enabled = false, false
 nextFrame()
 eq(scans, before, "bag addon: skip the whole view if all queued marks are disabled")
+
+-- The guild bank: marked by the Bank checkbox, or the Bags one for a mark without a bank.
+do
+    local loaded
+    core.AddOns = { WhenLoaded = function(_, fn) loaded = fn end, Cancel = function() loaded = nil end }
+    local function button(id)
+        return { icon = "slot" .. id, GetID = function() return id end }
+    end
+    local shown = true
+    GuildBankFrame = { mode = "bank", IsShown = function() return shown end,
+        Columns = { { Buttons = { button(1), button(2) } }, { Buttons = { button(15) } } } }
+    GetCurrentGuildBankTab = function() return 3 end
+    GetGuildBankItemLink = function(tab, id) return id ~= 2 and "item:" .. tab .. id or nil end
+    local function guildMark(places, db)
+        local part = { enabled = true, db = db, seen = {} }
+        function part:Hook(_, method, fn) self.hooked, self.draw = method, fn end
+        local guildWalk = ItemButtons.Walk(part, function(icon, link)
+            part.seen[icon] = tostring(link)
+        end, { places = places })
+        guildWalk:Hook()
+        return part, guildWalk
+    end
+    local part, guildWalk = guildMark({ "guildbank", "bank" }, { bank = true })
+    eq(next(part.seen), nil, "guild bank: nothing until its addon loads")
+    loaded()
+    eq(part.hooked, "Update", "guild bank: follows Blizzard's redraw")
+    eq(part.seen.slot1, "item:31", "guild bank: the shown tab's slot")
+    eq(part.seen.slot2, "nil", "guild bank: an empty slot clears")
+    eq(part.seen.slot15, "item:315", "guild bank: every column")
+    part.db.bank = false
+    part.draw()
+    eq(part.seen.slot1, "false", "guild bank: off with the Bank checkbox")
+    part.seen, GuildBankFrame.mode = {}, "log"
+    part.draw()
+    eq(next(part.seen), nil, "guild bank: a log marks nothing")
+    GuildBankFrame.mode = "bank"
+    guildWalk:Stop()
+    eq(loaded, nil, "guild bank: stops waiting")
+    local known = guildMark({ "guildbank", "bags" }, { bags = true })
+    loaded()
+    eq(known.seen.slot1, "item:31", "guild bank: by Bags for a mark without a bank")
+end

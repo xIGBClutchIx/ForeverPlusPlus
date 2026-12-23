@@ -54,6 +54,8 @@ L.TOOLTIPS_FACTION_COLOR_DESC = "像世界地图上那样，将单位的部落�
 L.TOOLTIPS_FRIENDS_DESC = "以同样的方式为好友名单中好友的提示信息着色：按上面选项的设置显示其角色的名字、"
     .. "等级、职业和阵营。"
 L.TOOLTIPS_PLAYER_TITLE_DESC = "在玩家名字旁显示其头衔。"
+L.TOOLTIPS_AWAY = "离开和忙碌"
+L.TOOLTIPS_AWAY_DESC = "玩家离开或忙碌时，在其名字后以游戏自身的文字标明。"
 L.TOOLTIPS_TARGET = "目标"
 L.TOOLTIPS_TARGET_DESC = "加一行显示该单位正在以谁为目标，按职业或态度着色；目标是你时显示红色的“你”。"
 L.TOOLTIPS_TARGETED_BY = "以你为目标的队友"

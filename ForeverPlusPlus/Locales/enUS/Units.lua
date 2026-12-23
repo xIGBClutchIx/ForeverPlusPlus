@@ -450,6 +450,12 @@ L.NAMEPLATECOLORS_ELITE_DESC = "The color for elite mobs. A dungeon's bosses are
 L.NAMEPLATECOLORS_CASTER = "Casters"
 L.NAMEPLATECOLORS_CASTER_DESC = "The color for mobs with mana that are none of the above. Some that only "
     .. "fight in melee have mana too."
+L.NAMEPLATECOLORS_NEUTRAL = "Keep Neutral Mobs' Color"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "Leave a neutral mob's health bar in the game's own "
+    .. "color, whatever kind it is."
+L.NAMEPLATECOLORS_NAMES = "Reaction Color on Names"
+L.NAMEPLATECOLORS_NAMES_DESC = "Color enemy NPCs' names by their reaction to you, as "
+    .. "their tooltips do: red for hostile, yellow for neutral."
 L.NAMEPLATECOLORS_OFF = "None" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "Light Blue"
 -- A gray row atop the module

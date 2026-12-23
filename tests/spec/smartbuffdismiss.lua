@@ -72,6 +72,7 @@ key.SetAttribute = function(self, k, v) assert(not combat) self[k] = v end
 part.On = function(_, event, fn) events[event] = fn end
 part.OnUnit = function() end
 part.enabled = true
+macros.db = { left = {} }
 part.db = { smartBuffReminder = true, smartBuffReminderWhen = "always", smartBuffScale = 100,
     smartBuffDismiss = 1, smartBuffElixirs = true, smartBuffFood = true }
 part:OnEnable()

@@ -424,6 +424,12 @@ L.NAMEPLATECOLORS_ELITE_DESC = "Цвет для элитных существ. �
 L.NAMEPLATECOLORS_CASTER = "Заклинатели"
 L.NAMEPLATECOLORS_CASTER_DESC = "Цвет для существ с маной, не попавших ни в одну из групп выше. Мана "
     .. "бывает и у тех, кто сражается только в ближнем бою."
+L.NAMEPLATECOLORS_NEUTRAL = "Не перекрашивать нейтральных существ"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "Оставлять полосу здоровья нейтрального существа в цвете "
+    .. "игры, к какому бы типу оно ни относилось."
+L.NAMEPLATECOLORS_NAMES = "Цвет имён по отношению"
+L.NAMEPLATECOLORS_NAMES_DESC = "Окрашивать имена враждебных NPC по их отношению к вам, "
+    .. "как в подсказках: красным – враждебные, жёлтым – нейтральные."
 L.NAMEPLATECOLORS_OFF = "Нет" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "Голубой"
 -- A gray row atop the module

@@ -443,6 +443,12 @@ L.NAMEPLATECOLORS_ELITE_DESC = "Die Farbe für Elitegegner. Dungeonbosse sind f�
 L.NAMEPLATECOLORS_CASTER = "Zauberwirker"
 L.NAMEPLATECOLORS_CASTER_DESC = "Die Farbe für Gegner mit Mana, die zu keiner der Gruppen oben gehören. Auch "
     .. "manche reinen Nahkämpfer haben Mana."
+L.NAMEPLATECOLORS_NEUTRAL = "Farbe neutraler Gegner beibehalten"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "Lässt die Gesundheitsleiste eines neutralen Gegners in "
+    .. "der Farbe des Spiels, egal zu welcher Gruppe er gehört."
+L.NAMEPLATECOLORS_NAMES = "Namen nach Haltung färben"
+L.NAMEPLATECOLORS_NAMES_DESC = "Färbt die Namen feindlicher NSCs nach ihrer Haltung Euch "
+    .. "gegenüber, wie in ihren Tooltips: Rot für feindlich, Gelb für neutral."
 L.NAMEPLATECOLORS_OFF = "Keine" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "Hellblau"
 -- A gray row atop the module

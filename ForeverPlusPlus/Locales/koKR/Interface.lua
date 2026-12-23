@@ -58,6 +58,8 @@ L.TOOLTIPS_FACTION_COLOR_DESC = "세계 지도처럼, 개체 툴팁의 호드 �
 L.TOOLTIPS_FRIENDS_DESC = "친구 목록에서 친구의 툴팁도 같은 방식으로 칠합니다. 캐릭터 이름, 레벨, 직업, 진영을 "
     .. "위 옵션에 맞춰 칠합니다."
 L.TOOLTIPS_PLAYER_TITLE_DESC = "플레이어의 칭호를 이름과 함께 표시합니다."
+L.TOOLTIPS_AWAY = "자리 비움과 다른 용무 중"
+L.TOOLTIPS_AWAY_DESC = "플레이어가 자리를 비웠거나 다른 용무 중이면 이름 뒤에 게임의 표현으로 표시합니다."
 L.TOOLTIPS_TARGET = "대상"
 L.TOOLTIPS_TARGET_DESC = "개체가 노리는 대상을 직업이나 우호도에 따라 칠한 줄을 더하며, 대상이 나라면 붉은색 "
     .. "\"당신\"으로 표시합니다."

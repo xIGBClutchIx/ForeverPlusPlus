@@ -43,12 +43,13 @@ ns.changelog = {
                 { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "
                     .. "Mechanostrider's engine loop, the Succubus's idle sound, or both. Other "
                     .. "creatures that use those sounds lose them too." },
-                { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, doubles the height of your "
-                    .. "health bar and moves your name above it." },
-                { L.SMARTMACROS_TITLE, "Focus and Mark, off by default, makes a macro that sets "
-                    .. "your living target as your focus and marks it when permitted. Pick "
-                    .. "a marker, then put the macro on an action bar, or bind Focus and Mark "
-                    .. "under Forever++ in Key Bindings." },
+                { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, makes your health bar more than twice as "
+                    .. "tall, up to the frame's top edge, and moves your name above it." },
+                { L.SMARTMACROS_TITLE, "Focus and Mark, off by default, makes a macro that sets your living target as "
+                    .. "your focus and marks it when permitted. With no target, it takes the mark off "
+                    .. "your focus and clears it. Pick a marker, then put the macro on an action bar, "
+                    .. "or bind Focus and Mark under Forever++ in Key Bindings. Key Only skips the "
+                    .. "macro." },
                 { L.DAMAGEESTIMATES_TITLE, "A new module, off by default, that adds a line for "
                     .. "estimated damage before mitigation to supported ability tooltips across "
                     .. "all nine classes. The original wording stays in place. Learn observed "
@@ -76,25 +77,24 @@ ns.changelog = {
                     .. "Button cast: Call Pet, Revive Pet once the pet is dead, or the demon you "
                     .. "summoned last (the Imp when you have no Soul Shard). It never asks while "
                     .. "you're mounted or flying, or after you dismissed the pet yourself." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Food Buff and Sleeping Bag, off by default, put "
-                    .. "your food and sleeping bag in the Smart Buff macro and its Reminder Button, "
-                    .. "after the buffs, so one key does it all out of combat. Once nobody needs a buff "
-                    .. "from you, Food Buff eats the best food in your bags for your level that makes "
-                    .. "you Well Fed while you aren't, for the extra experience while leveling (Only "
-                    .. "While Leveling, on, leaves it out at the highest level). After that, Sleeping "
-                    .. "Bag unrolls your sleeping bag while you're leveling and don't have its "
-                    .. "experience bonus, and with Until Fully Rested, until the bonus has stacked 3 "
-                    .. "times. Buffs come first, as a moment's cast, then the food's 10 seconds, then "
-                    .. "the bag's minute of rest, so nothing cuts short the one before. Thanks to "
-                    .. "xh43k for the idea." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Elixirs and Stones, off by default, puts your "
-                    .. "elixirs and sharpening stones or weightstones in the Smart Buff macro and its "
-                    .. "Reminder Button, out of combat, before the food. Once nobody needs a buff from "
-                    .. "you, it drinks the best elixir in your bags for your level that raises something "
-                    .. "none of your elixirs raises now, so one still running is never wasted, and puts "
-                    .. "the best stone that fits on a weapon with no temporary buff. Warriors and Rogues "
-                    .. "skip elixirs only casters want, and Mages, Priests, and Warlocks those only "
-                    .. "fighters want. Thanks to the tester who asked." },
+                { L.SMARTMACROS_TITLE, "Smart Buff's Food Buff and Sleeping Bag, off by default, put your food and "
+                    .. "sleeping bag in the Smart Buff macro and its Reminder Button, after the buffs, "
+                    .. "so one key does it all out of combat. Once nobody needs a buff from you, "
+                    .. "Sleeping Bag unrolls your sleeping bag while you're leveling and don't have "
+                    .. "its experience bonus, and with Until Fully Rested, until the bonus has stacked "
+                    .. "3 times. After that, Food Buff eats the best food in your bags for your level "
+                    .. "that makes you Well Fed while you aren't, for the extra experience while "
+                    .. "leveling (Only While Leveling, on, leaves it out at the highest level). "
+                    .. "Nothing else is offered while you eat, drink, or rest in the bag, so nothing "
+                    .. "cuts it short. Thanks to xh43k for the idea." },
+                { L.SMARTMACROS_TITLE, "Smart Buff's Elixirs and Stones, off by default, puts your elixirs and "
+                    .. "sharpening stones or weightstones in the Smart Buff macro and its Reminder "
+                    .. "Button, out of combat, after the sleeping bag and before the food. Once nobody "
+                    .. "needs a buff from you, it drinks the best elixir in your bags for your level "
+                    .. "that raises something none of your elixirs raises now, so one still running is "
+                    .. "never wasted, and puts the best stone that fits on a weapon with no temporary "
+                    .. "buff. Warriors and Rogues skip elixirs only casters want, and Mages, Priests, "
+                    .. "and Warlocks those only fighters want. Thanks to the tester who asked." },
                 { L.BANKSNAPSHOT_TITLE, "A new part of the Bags module, off by default, that adds a "
                     .. "small bank button to the title bar of your bag window. It opens a window of "
                     .. "your bank as you last saw it, from anywhere: every slot of the bank and its "
@@ -531,13 +531,14 @@ ns.changelog = {
                     .. "another character's too, with made-up counts when you have none of the "
                     .. "item. Upgrade Arrows' sample shows a downgrade while Show Downgrades is on. "
                     .. "Thanks to xh43k for the ideas." },
-                { L.ITEMMARKS_TITLE, "Upgrade Arrows' Tank Damage leans a Protection Warrior's, "
-                    .. "Protection Paladin's, or Bear Druid's stat weights toward damage or survival: "
-                    .. "from 50% to 200%, it scales attack power, hit, crit, expertise, and weapon "
-                    .. "damage, and leaves Stamina, armor, Defense, dodge, parry, and block as they "
-                    .. "are. At 100%, the default, the weights are as before. It's greyed out on a "
-                    .. "character that isn't a tank, and while Forever Leveling BiS's weights are in "
-                    .. "use. Thanks to xh43k for the idea." },
+                { L.ITEMMARKS_TITLE, "Upgrade Arrows' Tank Damage leans a Protection Warrior's, Protection "
+                    .. "Paladin's, or Bear Druid's stat weights toward damage or survival: from 50% to "
+                    .. "200%, it scales attack power, hit, crit, expertise, and weapon damage, and "
+                    .. "leaves Stamina, armor, Defense, dodge, parry, and block as they are. At 100%, "
+                    .. "the default, the weights are as before. It's on the stat weights page too, "
+                    .. "over the weights it changes. It's greyed out on a character that isn't a tank, "
+                    .. "and while Forever Leveling BiS's weights are in use. Thanks to xh43k for the "
+                    .. "idea." },
                 { L.TOOLTIPS_TITLE, "Quest Lines can Hide Group Members' Progress: your own "
                     .. "objectives stay, and your group members' names and progress are left out. "
                     .. "Thanks to xh43k for the idea." },
@@ -569,6 +570,22 @@ ns.changelog = {
                     .. "yourself, which it keeps. Off stays each module's own. Global is Forever++ Style "
                     .. "until you turn Text Style on and pick Game Style, so nothing changes until you "
                     .. "do. Thanks to the CurseForge tester who asked for it." },
+                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button has Action Button Feedback, off by default: its "
+                    .. "icon shows the cooldown, the global cooldown too, and presses in when you "
+                    .. "click it or use the macro or key. Text Width cuts off long names, so the "
+                    .. "button stays narrow." },
+                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button can hide in cities and inns, while you're "
+                    .. "mounted, and, for elixirs, stones, food, and the sleeping bag, while you move. "
+                    .. "All three are off by default." },
+                { L.NAMEPLATES_TITLE, "Nameplate Colors has two new options, both off by default. Keep Neutral Mobs' "
+                    .. "Color leaves a neutral mob's health bar in the game's own color, and Reaction "
+                    .. "Color on Names colors enemy NPCs' names red for hostile and yellow for "
+                    .. "neutral." },
+                { L.TOOLTIPS_TITLE, "Away and Busy, off by default, shows after a player's name when they are away "
+                    .. "or busy, on your own tooltip too." },
+                { L.ITEMMARKS_TITLE, "Unusable Items Tint, Already Known, Appearance Icons, Item Levels, Disenchant "
+                    .. "Icons, Bind on Equip Marks, and Upgrade Arrows mark the items in the guild "
+                    .. "bank too. Each follows its Bank checkbox, Already Known its Bags." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.SMARTMACROS_TITLE, "Turning off a macro stops updates and leaves it on your bars. Macros "
@@ -730,6 +747,11 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                { L.TRAINERS_TITLE, "Train All keeps going until it has learned everything you can afford. It could "
+                    .. "stop after a few spells and need another click." },
+                { L.TOWNSFOLK_TITLE, "Quest marks are drawn over townsfolk icons on the map." },
+                { L.TOWNSFOLK_TITLE, "With the OpenMap addon, townsfolk show on the zoomed out map only while On "
+                    .. "Continent Maps is on." },
                 "The download is about a third smaller, with the code's comments taken out.",
                 "Logging in, big guild rosters, Compass Bar, Gathering Map's minimap icons, and "
                     .. "profiles based on a preset take less work, so Forever++ uses less of the game's "
