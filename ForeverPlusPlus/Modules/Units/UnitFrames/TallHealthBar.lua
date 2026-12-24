@@ -67,7 +67,8 @@ local function atlasInfo(name)
         and info or nil
 end
 
--- Shows on `texture` the part of an atlas between two points of it, in its own units.
+-- Shows on `texture`, which has the atlas's file (SetTexture), the part of the atlas between two
+-- points of it, in its own units.
 local function crop(texture, info, left, top, right, bottom)
     local across = (info.rightTexCoord - info.leftTexCoord) / info.width
     local down = (info.bottomTexCoord - info.topTexCoord) / info.height
@@ -118,18 +119,20 @@ local function hideArt(container)
 end
 
 -- Cuts Blizzard's glows, or puts them back as Camelot's PlayerFrame.lua sets them. Blizzard's own
--- SetAtlas on every art swap undoes the cut too.
+-- SetAtlas on every art swap undoes the cut too. These keep their atlas, so SetTexCoord counts from 0
+-- to 1 across the atlas, not the file, as Blizzard's BuilderSpenderFrame.lua uses it.
 local function cutGlows(container, main, tall)
     local ours, flash, status = drawn[container], container.FrameFlash, main.StatusTexture
     local name = ours.power and POWER_FLASH or FLASH
     local info = flash and atlasInfo(name)
     if info then
         flash:SetAtlas(name, true)
+        flash:SetTexCoord(0, 1, 0, 1)
         flash:SetPoint("CENTER", container, "CENTER", 0, 0)
         if tall then
             local left, top = CENTER_X - info.width / 2, CENTER_Y - info.height / 2
             local right = left + info.width
-            crop(flash, info, 0, 0, FLASH_CUT - left, info.height)
+            flash:SetTexCoord(0, (FLASH_CUT - left) / info.width, 0, 1)
             flash:SetWidth(FLASH_CUT - left)
             flash:SetPoint("CENTER", container, "CENTER", (left + FLASH_CUT) / 2 - CENTER_X, 0)
             local glow = ours.glow
@@ -143,8 +146,9 @@ local function cutGlows(container, main, tall)
     info = status and atlasInfo(STATUS)
     if info then
         status:SetAtlas(STATUS, true)
+        status:SetTexCoord(0, 1, 0, 1)
         if tall then
-            crop(status, info, 0, 0, STATUS_CUT - ART_X, info.height)
+            status:SetTexCoord(0, (STATUS_CUT - ART_X) / info.width, 0, 1)
             status:SetWidth(STATUS_CUT - ART_X)
         end
     end
@@ -273,8 +277,22 @@ local function queue()
     end
 end
 
+-- Blizzard has just set its glows' atlases and sizes, so each shows whole again until ours is laid
+-- out, which in combat isn't until it ends.
+local function onArt()
+    local frame = _G.PlayerFrame
+    local container = frame and frame.PlayerFrameContainer
+    if container and drawn[container] then
+        local status = frame.PlayerFrameContent.PlayerFrameContentMain.StatusTexture
+        for _, glow in ipairs({ container.FrameFlash, status }) do
+            glow:SetTexCoord(0, 1, 0, 1)
+        end
+    end
+    queue()
+end
+
 function module:OnEnable()
-    self:Hook("PlayerFrame_UpdateArt", queue)
+    self:Hook("PlayerFrame_UpdateArt", onArt)
     local container = _G.PlayerFrame and _G.PlayerFrame.PlayerFrameContainer
     local flash = container and container.FrameFlash
     self:Hook(flash, "Show", onFlashShow)
