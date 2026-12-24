@@ -381,16 +381,18 @@ end
 
 ---The list under the top row: Blizzard's sunken box, a scroll box of rows `ROW_HEIGHT` high made
 ---by `initRow(row, entry)`, its scroll bar inside the box's border, and a gray line in the middle
----for when it's empty. The bottom row has the 34 px under it.
+---for when it's empty. The bottom row has the 34 px under it, or `bottom`.
 ---@param content table
 ---@param initRow function
+---@param rowHeight? number for rows taller than `ROW_HEIGHT` (Quick Sell's)
+---@param bottom? number
 ---@return table scrollBox
 ---@return table empty a font string
-function AuctionPanel.List(content, initRow)
+function AuctionPanel.List(content, initRow, rowHeight, bottom)
     local inset = ns.Frames.Inset(content)
     inset:ClearAllPoints()
     inset:SetPoint("TOPLEFT", 4, -AuctionPanel.TOP - AuctionPanel.ROW_HEIGHT - 2)
-    inset:SetPoint("BOTTOMRIGHT", -6, 34)
+    inset:SetPoint("BOTTOMRIGHT", -6, bottom or 34)
 
     local scrollBox = CreateFrame("Frame", nil, inset, "WowScrollBoxList")
     scrollBox:SetPoint("TOPLEFT", 3, -3)
@@ -399,7 +401,7 @@ function AuctionPanel.List(content, initRow)
     scrollBar:SetPoint("TOPLEFT", scrollBox, "TOPRIGHT", 5, -4)
     scrollBar:SetPoint("BOTTOMLEFT", scrollBox, "BOTTOMRIGHT", 5, 4)
     local view = _G.CreateScrollBoxListLinearView()
-    view:SetElementExtent(AuctionPanel.ROW_HEIGHT)
+    view:SetElementExtent(rowHeight or AuctionPanel.ROW_HEIGHT)
     view:SetElementInitializer("Button", initRow)
     _G.ScrollUtil.InitScrollBoxListWithScrollBar(scrollBox, scrollBar, view)
 

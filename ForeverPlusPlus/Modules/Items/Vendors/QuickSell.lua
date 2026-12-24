@@ -7,9 +7,10 @@
 -- as the vendor's buyback list holds, so all of them can be bought back.
 --
 -- Selling is what Blizzard's own right click on a bag item does at a vendor
--- (C_Container.UseContainerItem while the Merchant tab shows), as Auto Sell Junk's is, and never by itself. The slot is read again first, so a stack that moved is never sold in
--- another's place, and a click just after a sale sells nothing when another item has moved under
--- the mouse. Whether the game lets an addon sell in combat is Unverified, so it doesn't then.
+-- (C_Container.UseContainerItem while the Merchant tab shows), as Auto Sell Junk's is, and never by
+-- itself. The slot is read again first, so a stack that moved is never sold in another's place, and
+-- a click just after a sale sells nothing when another item has moved under the mouse. Whether the
+-- game lets an addon sell in combat is Unverified, so it doesn't then.
 local _, ns = ...
 
 local _G, pairs, ipairs, format, concat = _G, pairs, ipairs, string.format, table.concat
@@ -52,12 +53,18 @@ module.notice = {
     ns.Gamepad.LimitedNotice(), -- hiding an item is a right click
 }
 
-local WIDTH = 360 -- wider than the auction house's panel: a row has two prices
--- A row's info line in columns: how many, what the vendor pays, and at the line's end the auction.
-local VENDOR_LEFT, PRICE_GAP = 34, 8
-local PRICES_WIDTH = AuctionPanel.INFO_WIDTH + WIDTH - AuctionPanel.WIDTH - VENDOR_LEFT - PRICE_GAP
+-- As wide as the auction house's panel, so a row is taller than its rows: the name across the whole
+-- row, then a line for each price, how many and "Auction" at their left and the prices in a column.
+local ROW_HEIGHT = 50
+local TEXT_LEFT = 7 + AuctionPanel.ROW_HEIGHT - 8 + 6 -- past the icon, as AuctionPanel.BuildRow sets it
+local PRICE_RIGHT = -4 - AuctionPanel.BUTTON_WIDTH - 6 -- before the button
+local VENDOR_Y, AUCTION_Y = 18, 5 -- the two lines, from the row's bottom
+local PRICE_GAP = 6 -- least room between a line's label and its price
+local BOTTOM = 50 -- the buyback count's line and the two buttons under it
 -- The Sell buttons' right edge, from the panel's: the list's border and scroll bar (AuctionPanel.List).
 local BUTTONS_RIGHT = -32
+local TOGGLE_LEFT = 11
+local BUTTONS_ROOM = AuctionPanel.WIDTH - TOGGLE_LEFT + BUTTONS_RIGHT - 6 -- for the bottom row's two
 local SAME_PLACE = 0.5 -- seconds after a sale in which a click on another item sells nothing
 
 local panel -- the panel beside the vendor's window, once it's built
@@ -253,17 +260,30 @@ local function updateRow(row)
     end
 end
 
-local function buildPrices(row)
+-- Lays out Quick Post's row (AuctionPanel.BuildRow) for two prices.
+local function layoutRow(row)
+    row.button:ClearAllPoints()
+    row.button:SetPoint("BOTTOMRIGHT", -4, 5)
+    row.name:ClearAllPoints()
+    row.name:SetPoint("TOPLEFT", TEXT_LEFT, -5)
+    row.name:SetPoint("RIGHT", -6, 0)
+    row.info:ClearAllPoints()
+    row.info:SetPoint("BOTTOMLEFT", TEXT_LEFT, VENDOR_Y)
+    row.auctionLabel = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    row.auctionLabel:SetPoint("BOTTOMLEFT", TEXT_LEFT, AUCTION_Y)
     row.vendor = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    row.vendor:SetPoint("LEFT", row.info, "LEFT", VENDOR_LEFT, 0)
+    row.vendor:SetPoint("BOTTOMRIGHT", PRICE_RIGHT, VENDOR_Y)
     row.auction = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    row.auction:SetPoint("RIGHT", row.info, "RIGHT")
+    row.auction:SetPoint("BOTTOMRIGHT", PRICE_RIGHT, AUCTION_Y)
 end
 
+-- Both prices in full, or both short when either would run into its label.
 local function setPrices(row, entry, money)
     row.vendor:SetText(money(entry.vendor * entry.count))
-    row.auction:SetText("|cff9d9d9d" .. L.AUCTIONPRICES_LINE .. "|r " .. money(entry.price * entry.count))
-    return row.vendor:GetStringWidth() + row.auction:GetStringWidth() <= PRICES_WIDTH
+    row.auction:SetText(money(entry.price * entry.count))
+    local room = AuctionPanel.INFO_WIDTH - PRICE_GAP
+    return row.info:GetStringWidth() + row.vendor:GetStringWidth() <= room
+        and row.auctionLabel:GetStringWidth() + row.auction:GetStringWidth() <= room
 end
 
 local function initRow(row, entry)
@@ -273,7 +293,7 @@ local function initRow(row, entry)
         row:SetScript("OnEnter", onRowEnter)
         row:SetScript("OnLeave", _G.GameTooltip_Hide)
         AuctionPanel.BuildRow(row, L.QUICKSELL_SELL)
-        buildPrices(row)
+        layoutRow(row)
         row.button:SetScript("OnClick", onSellClick)
         row.button:SetScript("OnEnter", showSellTooltip)
         row.button:SetScript("OnLeave", _G.GameTooltip_Hide)
@@ -287,9 +307,11 @@ local function initRow(row, entry)
         row.info:SetText(format(L.QUICKPOST_HIDDEN_INFO, entry.count or 0))
         row.vendor:SetText("")
         row.auction:SetText("")
+        row.auctionLabel:SetText("")
         row.button:SetText(L.QUICKPOST_UNHIDE)
     else
         row.info:SetText(format(L.QUICKSELL_ROW_INFO, entry.count))
+        row.auctionLabel:SetText(L.AUCTIONPRICES_LINE)
         if not setPrices(row, entry, ns.Money) then
             setPrices(row, entry, ns.MoneyShort)
         end
@@ -323,9 +345,14 @@ local function drawTexts(into, list, stale, hiddenCount, buyback)
             or stale > 0 and L.QUICKSELL_EMPTY_STALE or L.QUICKSELL_EMPTY
     end
     into.empty:SetText(#list == 0 and empty or "")
-    AuctionPanel.FitButton(into.toggle, into.showingHidden and L.QUICKPOST_BACK
+    local toggle = AuctionPanel.FitButton(into.toggle, into.showingHidden and L.QUICKPOST_BACK
         or format(L.QUICKPOST_HIDDEN, hiddenCount), 80)
-    AuctionPanel.FitButton(into.sellAll, L.QUICKSELL_ALL, AuctionPanel.BUTTON_WIDTH)
+    local sellAll = AuctionPanel.FitButton(into.sellAll, L.QUICKSELL_ALL, AuctionPanel.BUTTON_WIDTH)
+    local over = toggle + sellAll - BUTTONS_ROOM
+    if over > 0 then -- German's two: each gives up some of the air round its text
+        into.toggle:SetWidth(toggle - over / 2)
+        into.sellAll:SetWidth(sellAll - over / 2)
+    end
     into.buyback:SetText(format(L.QUICKSELL_BUYBACK, buyback, internal.BUYBACK_SLOTS))
 end
 
@@ -379,13 +406,14 @@ local function buildContent(content, into, sample)
     -- No button in the top row: Sell All is at the bottom, away from the window's close button.
     local button, setSummary = AuctionPanel.TopRow(content, "")
     button:Hide()
+    button:SetWidth(1) -- the summary runs up to it
     into.setSummary = setSummary
-    into.scrollBox, into.empty = AuctionPanel.List(content, initRow)
+    into.scrollBox, into.empty = AuctionPanel.List(content, initRow, ROW_HEIGHT, BOTTOM)
     local toggle = ns.Frames.Button(content, nil, 80, not sample and function()
         showingHidden = not showingHidden
         refresh()
     end or nil)
-    toggle:SetPoint("BOTTOMLEFT", 11, 7)
+    toggle:SetPoint("BOTTOMLEFT", TOGGLE_LEFT, 7)
     into.toggle = toggle
     local sellAll = ns.Frames.Button(content, nil, AuctionPanel.BUTTON_WIDTH, not sample and askSellAll or nil)
     sellAll:SetPoint("BOTTOMRIGHT", BUTTONS_RIGHT, 7)
@@ -395,17 +423,13 @@ local function buildContent(content, into, sample)
         sellAll:SetScript("OnLeave", _G.GameTooltip_Hide)
     end
     into.sellAll = sellAll
-    -- The buyback count, in the middle of what's left between the two buttons.
+    -- The buyback count, on a line of its own: beside the buttons a longer language has no room.
     into.buyback = content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    into.buyback:SetPoint("LEFT", toggle, "RIGHT", 6, 0)
-    into.buyback:SetPoint("RIGHT", sellAll, "LEFT", -6, 0)
-    into.buyback:SetJustifyH("CENTER")
-    into.buyback:SetWordWrap(false)
+    into.buyback:SetPoint("BOTTOMRIGHT", BUTTONS_RIGHT, 34)
 end
 
 local function newShell(at, into, sample)
     local shell = AuctionPanel.NewShell(at)
-    shell:SetWidth(WIDTH)
     AuctionPanel.SetTitle(shell, L.QUICKSELL_TITLE)
     local content = CreateFrame("Frame", nil, shell)
     content:SetAllPoints(shell)
@@ -548,9 +572,8 @@ module.preview = {
     build = function(at)
         local into = {}
         local shell = newShell(at, into, true)
-        local ROW = AuctionPanel.ROW_HEIGHT
         -- As tall as the top row, SAMPLE_ROWS rows, and the bottom row (AuctionPanel.List).
-        shell:SetHeight(AuctionPanel.TOP + ROW * (SAMPLE_ROWS + 1) + 2 + 6 + 34)
+        shell:SetHeight(AuctionPanel.TOP + AuctionPanel.ROW_HEIGHT + ROW_HEIGHT * SAMPLE_ROWS + 2 + 6 + BOTTOM)
         if shell.CloseButton then
             shell.CloseButton:EnableMouse(false) -- it would hide the sample
         end
