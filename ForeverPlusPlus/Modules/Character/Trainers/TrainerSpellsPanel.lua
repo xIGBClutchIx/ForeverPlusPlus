@@ -49,18 +49,20 @@ local DIM = 0.6 -- what the spellbook fades an unlearned spell's text to (unlear
 -- page left a dark band under the title. The paper runs from 13 (the spine side) to 792 (the curled
 -- outer edge) across and from 64 to 673 down, its curled outline included (read pixel by pixel:
 -- above 64 the cover's dark blue shows between the curls);
--- the panel shows a strip of it as tall as the paper, taken from the curled edge, so nothing is
--- stretched out of shape.
+-- the panel shows a strip of it, taken from the curled edge, so nothing is stretched out of shape.
+-- It starts above the paper, at SHOWN_TOP, for a trim of the book over the page: the end of the
+-- tab bar, its edge (51 to 54), and the cover behind the paper.
 local ATLAS_WIDTH, ATLAS_HEIGHT = 810, 682
-local PAPER_LEFT, PAPER_RIGHT, PAPER_TOP, PAPER_BOTTOM = 13, 792, 64, 673
+local PAPER_LEFT, PAPER_RIGHT, PAPER_BOTTOM = 13, 792, 673
+local SHOWN_TOP = 37
 
 local WIDTH = 320
 -- Inside the frame: Bg's own inset (ButtonFrameBaseTemplate: 2 at the sides, 21 under the title,
--- 2 at the bottom). The list starts under the paper's curled top (about 17 px at this size) with
--- some air, so the first header isn't cut by it, and ends just over its curled bottom; its scroll
--- bar sits inside the curled side.
+-- 2 at the bottom). The list starts under the book's trim and the paper's curled top (72 in the
+-- atlas, 47 px down the page at the window's height), and ends just over its curled bottom; its
+-- scroll bar sits inside the curled side.
 local PAGE_LEFT, PAGE_TOP, PAGE_RIGHT, PAGE_BOTTOM = 2, -21, -2, 2
-local LIST_LEFT, LIST_TOP, LIST_RIGHT, LIST_BOTTOM = 16, -58, -30, 10
+local LIST_LEFT, LIST_TOP, LIST_RIGHT, LIST_BOTTOM = 16, -68, -30, 10
 local BAR_GAP = 8 -- the scroll bar's gap from the list, which leaves it inside the page's edge
 
 local HEADER_INSET = 4 -- headers' text from the list's left
@@ -387,8 +389,8 @@ local function initRow(row, element)
     end
 end
 
--- The strip of paper the page shows: as tall as the paper, as wide as the panel's shape asks,
--- from the curled outer edge (mirrored when the panel is on the window's left, so the curl is on
+-- The strip of the art the page shows: the paper and the trim over it, as wide as the
+-- panel's shape asks, from the curled outer edge (mirrored when the panel is on the window's left, so the curl is on
 -- the outside there too). On an atlas texture, coordinates count from 0 to 1 across the atlas, not
 -- its file (docs/forever-api.md).
 local function fitTexture(texture, mirrored)
@@ -396,7 +398,7 @@ local function fitTexture(texture, mirrored)
     if not (width and height and width > 0 and height > 0) then
         return
     end
-    local scale = height / (PAPER_BOTTOM - PAPER_TOP)
+    local scale = height / (PAPER_BOTTOM - SHOWN_TOP)
     local span = width / scale
     if span > PAPER_RIGHT - PAPER_LEFT then
         span = PAPER_RIGHT - PAPER_LEFT
@@ -405,7 +407,7 @@ local function fitTexture(texture, mirrored)
     if mirrored then
         left, right = right, left
     end
-    texture:SetTexCoord(left, right, PAPER_TOP / ATLAS_HEIGHT, PAPER_BOTTOM / ATLAS_HEIGHT)
+    texture:SetTexCoord(left, right, SHOWN_TOP / ATLAS_HEIGHT, PAPER_BOTTOM / ATLAS_HEIGHT)
 end
 
 local function fitPage()
