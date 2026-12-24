@@ -389,11 +389,11 @@ end
 
 -- The strip of paper the page shows: as tall as the paper, as wide as the panel's shape asks,
 -- from the curled outer edge (mirrored when the panel is on the window's left, so the curl is on
--- the outside there too). Coordinates are the atlas file's, from its place in the file.
+-- the outside there too). On an atlas texture, coordinates count from 0 to 1 across the atlas, not
+-- its file (docs/forever-api.md).
 local function fitTexture(texture, mirrored)
-    local info = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(PAGE)
     local width, height = texture:GetSize()
-    if not (info and info.leftTexCoord and width and height and width > 0 and height > 0) then
+    if not (width and height and width > 0 and height > 0) then
         return
     end
     local scale = height / (PAPER_BOTTOM - PAPER_TOP)
@@ -401,18 +401,11 @@ local function fitTexture(texture, mirrored)
     if span > PAPER_RIGHT - PAPER_LEFT then
         span = PAPER_RIGHT - PAPER_LEFT
     end
-    local l, r, t, b = info.leftTexCoord, info.rightTexCoord, info.topTexCoord, info.bottomTexCoord
-    local function u(x)
-        return l + (r - l) * x / ATLAS_WIDTH
-    end
-    local function v(y)
-        return t + (b - t) * y / ATLAS_HEIGHT
-    end
-    local left, right = u(PAPER_RIGHT - span), u(PAPER_RIGHT)
+    local left, right = (PAPER_RIGHT - span) / ATLAS_WIDTH, PAPER_RIGHT / ATLAS_WIDTH
     if mirrored then
         left, right = right, left
     end
-    texture:SetTexCoord(left, right, v(PAPER_TOP), v(PAPER_BOTTOM))
+    texture:SetTexCoord(left, right, PAPER_TOP / ATLAS_HEIGHT, PAPER_BOTTOM / ATLAS_HEIGHT)
 end
 
 local function fitPage()
@@ -478,10 +471,10 @@ local function setTabArt(texture, atlas, y, hanging)
     texture:SetAtlas(atlas, true)
     texture:ClearAllPoints()
     if hanging then
-        local ulx, uly, llx, lly, urx, ury, lrx, lry = texture:GetTexCoord()
-        texture:SetTexCoord(llx, lly, ulx, uly, lrx, lry, urx, ury)
+        texture:SetTexCoord(0, 1, 1, 0)
         texture:SetPoint("TOP", 0, -y)
     else
+        texture:SetTexCoord(0, 1, 0, 1) -- SetAtlas keeps the flip
         texture:SetPoint("BOTTOM", 0, y)
     end
 end
@@ -613,10 +606,7 @@ local function pageTexture(frame)
     local texture = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
     texture:SetPoint("TOPLEFT", PAGE_LEFT, PAGE_TOP)
     texture:SetPoint("BOTTOMRIGHT", PAGE_RIGHT, PAGE_BOTTOM)
-    if HasAtlas(PAGE) and C_Texture and C_Texture.GetAtlasInfo then
-        -- The atlas for its file, then coordinates of our own within that file (fitTexture): an
-        -- atlas texture takes file coordinates from SetTexCoord, as What's Training's mirrored
-        -- tabs rely on.
+    if HasAtlas(PAGE) then
         texture:SetAtlas(PAGE)
         return texture, true
     end
