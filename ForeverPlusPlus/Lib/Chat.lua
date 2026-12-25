@@ -47,7 +47,8 @@ function Chat.FramesFor(group)
     for _, frame in ipairs(Chat.Frames()) do
         local groups = frame.messageTypeList
         if type(groups) == "table" then
-            for _, each in ipairs(groups) do
+            -- Not ipairs: a kind the player unticks leaves a hole (ChatFrameMixin:RemoveMessageGroup).
+            for _, each in pairs(groups) do
                 if each == group then
                     frames[#frames + 1] = frame
                     break

@@ -1001,6 +1001,10 @@ ns.changelog = {
                     .. "is closed, a small hitch as you gathered or a quest updated.",
                 "A long list of players seen no longer causes short freezes in crowded "
                     .. "places or after logging in.",
+                { L.CHATWINDOW_TITLE, "Chat Font no longer stays on the guild and community chat "
+                    .. "after you turn it off or pick another font." },
+                "Forever++'s Game Style chat lines still show in a chat window after you take "
+                    .. "one of its other message types out in the chat settings.",
             } },
         },
     },

@@ -255,6 +255,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Nameplates**: Friendly nameplates are no longer all redrawn each time your target or the unit under your mouse changes, so crowded places run smoother.
 - Forever++'s icons on the world map are no longer redrawn while the map is closed, a small hitch as you gathered or a quest updated.
 - A long list of players seen no longer causes short freezes in crowded places or after logging in.
+- **Chat Window**: Chat Font no longer stays on the guild and community chat after you turn it off or pick another font.
+- Forever++'s Game Style chat lines still show in a chat window after you take one of its other message types out in the chat settings.
 
 ## 1.10.0 (2026-11-29)
 
