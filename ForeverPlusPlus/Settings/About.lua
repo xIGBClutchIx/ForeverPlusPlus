@@ -350,7 +350,7 @@ local function buildCommands(frame, pageWidth, lay)
     end
 
     local function matches(line)
-        return query == "" or (line[1] .. " " .. line[2]):lower():find(query, 1, true)
+        return query == "" or ns.Text.Lower(line[1] .. " " .. line[2]):find(query, 1, true)
     end
 
     local function draw()
@@ -416,7 +416,7 @@ local function buildCommands(frame, pageWidth, lay)
 
     -- On the heading's row, its right edge the column's.
     local box = ns.SettingsKit.AddSearchBox(frame, nil, L.HOME_COMMANDS_SEARCH, function(text)
-        query = text:lower()
+        query = ns.Text.Lower(text)
         draw()
     end)
     if box then

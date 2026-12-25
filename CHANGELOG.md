@@ -265,6 +265,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Auction House**: Quick Post never posts at the price from before a check that has just come back. Recipe Shopping's buy box shows the number its price is for, and one for an item sold an auction at a time.
 - **Professions**: A sorted recipe list keeps your recipe highlighted and your folded categories folded when prices change.
 - **Whisper Window**: A whisper to a typed first name that failed because they were offline no longer splits the conversation in two when they whisper back.
+- **Gathering Map**: With Show Nodes As at Hidden Near You, a hidden node no longer shows a tooltip on the minimap or takes a Shift+right-click.
+- Searching in Gathering Map, Professions, the AddOns window, the Changelog, and About ignores capitals in Russian and other languages too.
 
 ## 1.10.0 (2026-11-29)
 

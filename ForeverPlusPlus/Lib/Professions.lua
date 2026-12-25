@@ -698,7 +698,7 @@ function Professions.MatchesSearch(name, text)
     if not text or text == "" then
         return true
     end
-    return name:lower():find(text:lower(), 1, true) ~= nil
+    return ns.Text.Lower(name):find(ns.Text.Lower(text), 1, true) ~= nil
 end
 
 -- Names the game's data gives test, placeholder, and retired recipes (as it does items: "[DNT]

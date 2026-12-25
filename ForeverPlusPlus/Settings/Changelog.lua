@@ -43,7 +43,7 @@ local function entryMatches(entry, search)
         return true
     end
     local text = type(entry) == "table" and format("%s: %s", entry[1], entry[2]) or entry
-    return strlower(text):find(search, 1, true) ~= nil
+    return ns.Text.Lower(text):find(search, 1, true) ~= nil
 end
 
 -- How many of a release's entries the search finds (all of them without one).
@@ -359,7 +359,7 @@ function S.BuildChangelog(frame, shape)
     -- Our window has Defaults in the strip under its title, for every tab.
     local defaults = not shape and S.addPageDefaults(frame) or nil
     local searchBox = Kit.AddSearchBox(frame, defaults, L.CHANGELOG_SEARCH, function(text)
-        search = text ~= "" and strlower(text) or nil
+        search = text ~= "" and ns.Text.Lower(text) or nil
         empty.text:SetText(format(L.CHANGELOG_NO_MATCH, text))
         layoutStack(split.list)
         if shown and matches(shown) then

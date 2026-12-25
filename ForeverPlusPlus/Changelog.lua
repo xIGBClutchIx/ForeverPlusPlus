@@ -1025,6 +1025,10 @@ ns.changelog = {
                 { L.WHISPERWINDOW_TITLE, "A whisper to a typed first name that failed because "
                     .. "they were offline no longer splits the conversation in two when they "
                     .. "whisper back." },
+                { L.GATHERINGMAP_TITLE, "With Show Nodes As at Hidden Near You, a hidden node no "
+                    .. "longer shows a tooltip on the minimap or takes a Shift+right-click." },
+                "Searching in Gathering Map, Professions, the AddOns window, the Changelog, and "
+                    .. "About ignores capitals in Russian and other languages too.",
             } },
         },
     },
