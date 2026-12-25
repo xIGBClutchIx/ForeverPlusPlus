@@ -874,9 +874,12 @@ function Layer:Disable()
     self:Release()
 end
 
----Redraws the pins, after something that decides them changed (a setting).
+---Redraws the pins, after something that decides them changed (a setting), while the map is open.
+---A closed one asks every layer to draw as it opens (MapCanvasMixin:OnShow), so drawing it before
+---then is work nobody sees. IsShown, not IsVisible: with the whole interface hidden an open map
+---still counts as open, as Blizzard's own SetMapID has it, and it's drawn again when that comes back.
 function Layer:Refresh()
-    if self.attached then
+    if self.attached and worldMap():IsShown() then
         self:Draw()
     end
 end
