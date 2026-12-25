@@ -408,6 +408,16 @@ L.PRESETS_DEVELOPER_DESC = "Die Standardwerte, dazu die Module und Optionen, die
 L.PRESETS_OFF = "Alle Module aus" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Jedes Modul aus. Forever++ ändert nichts, bis du Module einschaltest."
 L.PRESETS_WELCOME = "Willkommen bei Forever++. Alle Module sind aus. Empfohlene Einstellungen aktivieren automatische Aktionen und ändern Blizzards UI. Mit /fpp könnt Ihr einzelne Module auswählen."
+L.WELCOME_TITLE = "Willkommen" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "Wähle, was eingeschaltet wird"
+L.WELCOME_OFF = "Nichts ändert sich, bis du es einschaltest. Am besten neben einem kompletten "
+    .. "UI-Ersatz wie ElvUI. „Los“ öffnet die Einstellungen, wo du Module einzeln auswählst." -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "Die Module, die die meisten Spieler wollen. Einige handeln von selbst, "
+    .. "etwa beim Reparieren bei Händlern, und einige ändern Blizzards eigenen Chat, Tooltips "
+    .. "und Einheitenfenster." -- on the Recommended Defaults card
+L.WELCOME_MORE = { "und %d weiteres", "und %d weitere" } -- after a card's few module names
+L.WELCOME_LATER = "Jederzeit in den Einstellungen änderbar: /fpp"
+L.WELCOME_START = "Los" -- the welcome window's button
 L.PROFILES_COPY_OF = "Kopie von %s" -- a profile
 L.PROFILES_FROM_DEFAULTS = "Empfohlene Einstellungen"
 L.PROFILES_IN_USE = "Von diesem Charakter verwendet"

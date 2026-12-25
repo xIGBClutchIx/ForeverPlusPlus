@@ -24,11 +24,11 @@ Type `/fpp` or click the Minimap Button for the Forever++ window, or open Game M
 - **Changelog**: what changed in each release.
 - **About**: the version, links, and the language Forever++'s text is in.
 
-A setting you change stays changed, even if a later update changes its default; its undo arrow, or the Defaults button for everything, puts it back. The Defaults button also offers All Modules Off, for starting from nothing beside a UI replacement such as ElvUI or a unit frame addon, and Developer's Defaults. When a module needs one of Blizzard's own settings on, its options say so with a Turn On button.
+A setting you change stays changed, even if a later update changes its default; its undo arrow, or Reset on the Profiles page for everything, puts it back. Reset also offers All Modules Off, for starting from nothing beside a UI replacement such as ElvUI or a unit frame addon, and Developer's Defaults. When a module needs one of Blizzard's own settings on, its options say so with a Turn On button.
 
 ## Modules
 
-**First login starts with All Modules Off.** Escape keeps everything off. Open Settings with `/fpp` at any time, even without the minimap button. Choose **Recommended Defaults** only if you want the standard set, including automatic actions. References to defaults below describe that set.
+**First login starts with All Modules Off** and a small window to pick a preset from. Escape keeps everything off. Open Settings with `/fpp` at any time, even without the minimap button. Choose **Recommended Defaults** only if you want the standard set, including automatic actions. References to defaults below describe that set.
 
 Choose an individual feature to start it on its own. If you previously enabled other features in that module, choose whether to resume them together or turn the others off. Cancel leaves your setup intact. In Profiles, choose **Presets → All Modules Off** for a blank profile, **Copy** to keep another profile's choices, or **Recommended Defaults** for the standard set.
 

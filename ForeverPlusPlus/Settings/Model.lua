@@ -71,6 +71,64 @@ function Model.Modules(group)
     return names
 end
 
+-- The welcome window (Settings/Welcome.lua) ---------------------------------------------------------
+
+local NAMED = 4 -- how many modules a card names
+
+---What each card of the welcome window says, in order: All Modules Off, Recommended Defaults, and
+---every other preset. A card names the first module it turns on in each group, up to NAMED; one
+---that adds to Recommended Defaults names only what it adds. `preset` is nil for Recommended.
+---@return { preset: string?, recommended: boolean, title: string, text: string, on: number, total: number, names: string[], more: string? }[]
+function Model.WelcomeCards()
+    local Presets = ns.Presets
+    local function isOn(preset, module)
+        if module.locked then
+            return false
+        end
+        local on = preset and Presets.Enabled(preset, module.name)
+        if on == nil then
+            on = module.defaults.enabled
+        end
+        return on and true or false
+    end
+    local function newCard(preset, title, text)
+        local card = { preset = preset, recommended = not preset, title = title, text = text, on = 0, total = 0,
+            names = {} }
+        local named, left = {}, 0
+        for _, group in ipairs(Kit.GROUPS) do
+            for _, name in ipairs(Model.Modules(group[1])) do
+                local module = ns.modules[name]
+                card.total = card.total + 1
+                if isOn(preset, module) then
+                    card.on = card.on + 1
+                    if preset and isOn(nil, module) then -- in Recommended Defaults already
+                        named[name] = false
+                    elseif not named[group] and #card.names < NAMED then
+                        named[group] = true
+                        card.names[#card.names + 1] = module.title or name
+                    else
+                        left = left + 1
+                    end
+                end
+            end
+        end
+        if left > 0 then
+            card.more = format(ns.Text.Plural(L.WELCOME_MORE, left), left)
+        end
+        return card
+    end
+    local cards = {
+        newCard("off", Presets.Title("off"), L.WELCOME_OFF),
+        newCard(nil, L.DEFAULTS_RECOMMENDED, L.WELCOME_RECOMMENDED),
+    }
+    for _, name in ipairs(Presets.List()) do
+        if name ~= "off" then
+            cards[#cards + 1] = newCard(name, Presets.Title(name), Presets.Description(name) or "")
+        end
+    end
+    return cards
+end
+
 ---Every module on the page, group by group, in the order of the tabs and their lists.
 ---@return string[] names
 function Model.All()

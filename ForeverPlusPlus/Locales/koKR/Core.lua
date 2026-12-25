@@ -390,6 +390,15 @@ L.PRESETS_DEVELOPER_DESC = "기본값에 개발자가 사용하는 모듈과 옵
 L.PRESETS_OFF = "모든 모듈 끄기" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "모든 모듈이 꺼집니다. 모듈을 켜기 전까지 Forever++는 아무것도 바꾸지 않습니다."
 L.PRESETS_WELCOME = "Forever++에 오신 것을 환영합니다. 모든 모듈이 꺼져 있습니다. 권장 기본값은 자동 동작을 켜고 블리자드 UI를 변경합니다. /fpp 설정에서 모듈을 개별적으로 선택할 수도 있습니다."
+L.WELCOME_TITLE = "환영합니다" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "무엇을 켤지 선택하세요"
+L.WELCOME_OFF = "직접 켜기 전까지 아무것도 바뀌지 않습니다. ElvUI 같은 전체 UI 대체 애드온과 "
+    .. "함께 쓸 때 좋습니다. 시작을 누르면 설정이 열려 모듈을 하나씩 고를 수 있습니다." -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "대부분의 플레이어가 원하는 모듈입니다. 일부는 상인에게서 수리하는 "
+    .. "것처럼 스스로 동작하고, 일부는 블리자드 기본 대화창, 툴팁, 유닛 프레임을 바꿉니다." -- on the Recommended Defaults card
+L.WELCOME_MORE = { "외 %d개" } -- after a card's few module names
+L.WELCOME_LATER = "설정에서 언제든지 바꿀 수 있습니다: /fpp"
+L.WELCOME_START = "시작" -- the welcome window's button
 L.PROFILES_COPY_OF = "%s 복사본" -- a profile
 L.PROFILES_FROM_DEFAULTS = "권장 기본값"
 L.PROFILES_IN_USE = "이 캐릭터가 사용 중"

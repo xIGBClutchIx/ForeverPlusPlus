@@ -401,6 +401,17 @@ L.PRESETS_DEVELOPER_DESC = "Настройки по умолчанию плюс 
 L.PRESETS_OFF = "Все модули выключены" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Все модули выключены. Forever++ ничего не меняет, пока вы не включите модули."
 L.PRESETS_WELCOME = "Добро пожаловать в Forever++. Все модули выключены. Рекомендуемые настройки включают автоматические действия и меняют интерфейс Blizzard. Выбрать отдельные модули можно через /fpp."
+L.WELCOME_TITLE = "Добро пожаловать" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "Выберите, что включить"
+L.WELCOME_OFF = "Ничего не меняется, пока вы сами не включите. Лучше всего рядом с полной "
+    .. "заменой интерфейса, такой как ElvUI. «Начать» откроет настройки, где модули выбираются "
+    .. "по одному." -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "Модули, которые нужны большинству игроков. Некоторые действуют сами, "
+    .. "например чинят вещи у торговцев, а некоторые меняют чат, подсказки и рамки юнитов "
+    .. "Blizzard." -- on the Recommended Defaults card
+L.WELCOME_MORE = { "и ещё %d", "и ещё %d", "и ещё %d" } -- after a card's few module names
+L.WELCOME_LATER = "Изменить можно в любой момент в настройках: /fpp"
+L.WELCOME_START = "Начать" -- the welcome window's button
 L.PROFILES_COPY_OF = "Копия: %s" -- a profile
 L.PROFILES_FROM_DEFAULTS = "Рекомендуемые настройки"
 L.PROFILES_IN_USE = "Используется этим персонажем"

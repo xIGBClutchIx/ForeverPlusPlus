@@ -19,7 +19,7 @@ A World of Warcraft addon for **WoW: Forever** that adds to and changes the defa
 - It enhances Blizzard's UI. It is **not** a UI replacement: no new unit frames, action bars, or skins of the whole interface.
 - Every change should look like Blizzard shipped it: Blizzard fonts, atlases, templates, colors, and spacing. A player should not be able to tell where Blizzard stops and Forever++ starts.
 - Every change should be seamless: no setup, no popups at login, sensible defaults, and nothing that breaks when a module is off.
-  - The one exception is a fresh install's first login, which asks once which preset to start from (`ns.OfferPresets`), so a player with a UI replacement can start with nothing on. Cancel keeps All Modules Off. Never add another.
+  - The one exception is a fresh install's first login, which asks once which preset to start from (`ns.OfferPresets`, the window in `Settings/Welcome.lua`), so a player with a UI replacement can start with nothing on. Closing it keeps All Modules Off. Never add another.
 
 | What | Value |
 | --- | --- |
@@ -81,7 +81,7 @@ Load order is the TOC's: `Core.lua`, `Commands.lua`, `Locales/`, `Data/`, `Lib/`
 | `Modules/<Category>/` | One change each. |
 | `API.lua` | The public API, `ForeverPlusPlusAPI.v1`. |
 | `Changelog.lua` | The release notes as data (`ns.changelog`) for the Changelog page. An entry is `{ name, text }`, `name` a module's title (or `L.CHANGELOG_SETTINGS`, `L.CHANGELOG_COMMANDS`); a plain line goes under General. |
-| `Settings/` | The Settings pages: `Model.lua` (what the Settings page shows, with no frames: `ns.SettingsModel`), `Settings.lua` (what the pages share as `ns.SettingsUI`, and opening at a place), `Page.lua` (the Settings page: group tabs, the list, a module's page), `Window.lua` (the same page in a window of our own, which `/fpp` opens), `Profiles.lua`, `Debug.lua`, `Changelog.lua`, `About.lua`. |
+| `Settings/` | The Settings pages: `Model.lua` (what the Settings page shows, with no frames: `ns.SettingsModel`), `Settings.lua` (what the pages share as `ns.SettingsUI`, and opening at a place), `Page.lua` (the Settings page: group tabs, the list, a module's page), `Window.lua` (the same page in a window of our own, which `/fpp` opens), `Welcome.lua` (the window a fresh install sees once), `Profiles.lua`, `Debug.lua`, `Changelog.lua`, `About.lua`. |
 | `Init.lua` | Loaded last; calls `ns.Start()` at `PLAYER_LOGIN`. |
 | `Media/Icon.tga` | The addon icon (64x64, 32-bit uncompressed TGA), made from `docs/project-icon.png`. |
 
@@ -353,7 +353,7 @@ When unsure whether an API exists, check it in game (`/dump C_Foo`, `/api`) or f
 | `SLASH_FOREVERPLUSPLUS*`, `SlashCmdList.FOREVERPLUSPLUS*` | `/fpp`, and commands a module adds only while its option is on (`/way`, `/rl`). |
 | `ForeverPlusPlusScreenshotButton`, `ForeverPlusPlusSmartBuffButton`, `ForeverPlusPlusSmartBuffKeyButton`, `ForeverPlusPlusFocusMarkButton`, `ForeverPlusPlusMarkerButton`, `ForeverPlusPlusQuestItemButton`, `ForeverPlusPlusFishingButton`, `ForeverPlusPlusNPCNamesButton`, `ForeverPlusPlusInteractKeyButton`, `ForeverPlusPlusNPCPlatesButton`, `ForeverPlusPlusWaypointsButton`, `ForeverPlusPlusChatToggleButton`, `ForeverPlusPlusDisenchantButton`, `ForeverPlusPlusBankSnapshotButton` | Buttons a key binding or `/click` needs by name. |
 | `BINDING_HEADER_FOREVERPLUSPLUS`, `BINDING_NAME_CLICK ...` | Blizzard's Key Bindings reads them. |
-| `ForeverPlusPlusErrorCatcher`, `ForeverPlusPlusChatCopy`, `ForeverPlusPlusWhisperWindow`, `ForeverPlusPlusSettings`, `ForeverPlusPlusBankSnapshot` | Windows Escape closes; `UISpecialFrames` holds names (`ns.Frames.CloseOnEscape`). |
+| `ForeverPlusPlusErrorCatcher`, `ForeverPlusPlusChatCopy`, `ForeverPlusPlusWhisperWindow`, `ForeverPlusPlusSettings`, `ForeverPlusPlusWelcome`, `ForeverPlusPlusBankSnapshot` | Windows Escape closes; `UISpecialFrames` holds names (`ns.Frames.CloseOnEscape`). |
 | `ForeverPlusPlusUnitPreview`, `ForeverPlusPlusItemPreview` | The preview tooltips (`Lib/Previews.lua`); a tooltip's lines are found by its name. |
 | `GetMinimapShape` | Set by Square Minimap only while it squares the minimap and no other addon defines it. |
 | `Auctionator` | Auctionator's, set by API Compatibility's Auctionator only while it's on and Auctionator isn't installed (`ns.StandIns`), so addons made for Auctionator read our prices. |

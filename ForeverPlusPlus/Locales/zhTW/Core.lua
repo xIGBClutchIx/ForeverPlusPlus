@@ -385,6 +385,15 @@ L.PRESETS_DEVELOPER_DESC = "在預設值之上，加上開發者自己使用的�
 L.PRESETS_OFF = "關閉所有模組" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "所有模組都關閉。在你開啟模組之前，Forever++不做任何變更。"
 L.PRESETS_WELCOME = "歡迎使用 Forever++。所有模組已關閉。建議預設值會啟用自動操作並變更暴雪介面。也可輸入 /fpp 在設定中個別選擇模組。"
+L.WELCOME_TITLE = "歡迎" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "選擇要開啟的內容"
+L.WELCOME_OFF = "在你開啟之前，什麼都不會改變。適合搭配ElvUI這類完整的介面替換插件。點擊「開始」"
+    .. "會打開設定，可逐一選擇模組。" -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "大多數玩家需要的模組。其中一些會自動執行動作，例如在商人處修理，另一些"
+    .. "會變更暴雪本身的聊天、浮動提示和單位框架。" -- on the Recommended Defaults card
+L.WELCOME_MORE = { "以及另外%d個" } -- after a card's few module names
+L.WELCOME_LATER = "可隨時在設定中更改：/fpp"
+L.WELCOME_START = "開始" -- the welcome window's button
 L.PROFILES_COPY_OF = "%s的複本" -- a profile
 L.PROFILES_FROM_DEFAULTS = "建議預設值"
 L.PROFILES_IN_USE = "此角色正在使用"

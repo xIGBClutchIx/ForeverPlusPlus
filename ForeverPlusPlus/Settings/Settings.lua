@@ -109,21 +109,6 @@ function S.AskDefaults()
     })
 end
 
----The off base is already in effect. Escape or dismissing the welcome keeps it.
----Called at login (Init.lua), after ns.Start marks the install fresh (`ns.db.pickPreset`).
-function ns.OfferPresets()
-    if not (ns.db and ns.db.pickPreset) then
-        return
-    end
-    ns.db.pickPreset = nil -- asked once, whatever the answer
-    ns.AfterCombat(function()
-        ns.ConfirmButtons("PRESETS_WELCOME", L.PRESETS_WELCOME, {
-            { text = L.DEFAULTS_RECOMMENDED, fn = function() ns.ApplyPreset() end },
-            ns.Presets.MenuButton(ns.UsePreset),
-        }, L.PRESETS_OFF)
-    end)
-end
-
 -- NEW labels ----------------------------------------------------------------------------------
 -- What's marked NEW is the model's to say (Model.MarkNew, Model.IsNew, Model.Mark). The word goes
 -- once, after the name of the thing that is new: a module, a part, or an option. What only has

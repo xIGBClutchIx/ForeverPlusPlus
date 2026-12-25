@@ -475,9 +475,9 @@ ns.changelog = {
                 { L.CHANGELOG_SETTINGS, "Color settings show a small swatch of each color in their "
                     .. "dropdown, and a new Custom... choice opens the game's color picker to "
                     .. "choose any color." },
-                { L.CHANGELOG_SETTINGS, "A fresh install starts with All Modules Off. At first login you can choose "
-                    .. "Recommended Defaults or keep everything off. Closing the prompt keeps "
-                    .. "everything off. Updates preserve your choices." },
+                { L.CHANGELOG_SETTINGS, "A fresh install starts with All Modules Off. At first login a small window "
+                    .. "shows the presets side by side, each with what it does and how many modules "
+                    .. "it turns on. Closing it keeps everything off. Updates preserve your choices." },
                 { L.ITEMTOOLTIPS_TITLE, "Item Count's Other Characters, off by default, adds a "
                     .. "line for each of your other characters on the same realm that has the item, "
                     .. "its full name in its class color, with what's in its bags and bank as it left "

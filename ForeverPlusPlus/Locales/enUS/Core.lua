@@ -455,6 +455,10 @@ L.DEBUG_RESET_WELCOME_BUTTON = "Reset"
 L.DEBUG_RESET_WELCOME_DESC = "Show the welcome again as on a fresh install: the NEW tag on the "
     .. "Minimap Button, which opens the About page once. Keeps all your settings."
 L.DEBUG_RESET_WELCOME_DONE = "The welcome shows again. Click the Minimap Button to see it."
+L.DEBUG_WELCOME = "Welcome Window"
+L.DEBUG_WELCOME_BUTTON = "Show"
+L.DEBUG_WELCOME_DESC = "Show the window a fresh install sees at its first login. Start only "
+    .. "closes it: your settings stay as they are."
 L.DEBUG_INFO = "Copy Debug Info"
 L.DEBUG_INFO_BUTTON = "Copy"
 L.DEBUG_INFO_DESC = "Show one line to copy into a bug report: the Forever++ version, the client "
@@ -498,9 +502,18 @@ L.PRESETS_NO_SUCH = "No preset called %s." -- what was asked for
 L.PRESETS_DEVELOPER_DESC = "The defaults with the modules and options the developer uses on top."
 L.PRESETS_OFF = "All Modules Off" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Every module off. Forever++ changes nothing until you turn modules on."
--- The one popup a fresh install shows, above its buttons All Modules Off, Recommended Defaults, and
--- Presets...
+-- What a fresh install is asked with the controller interface on, over the buttons All Modules Off,
+-- Recommended Defaults, and Presets... With it off, it's the welcome window (WELCOME_...).
 L.PRESETS_WELCOME = "Welcome to Forever++. All modules are off. Recommended Defaults enable automatic actions and change Blizzard's UI. You can also choose individual modules in Settings with /fpp."
+L.WELCOME_TITLE = "Welcome" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "Choose what to turn on"
+L.WELCOME_OFF = "Nothing changes until you turn it on. Best beside a full UI replacement such as "
+    .. "ElvUI. Start opens Settings, to pick modules one at a time." -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "The modules most players want. Some act by themselves, such as "
+    .. "repairing at vendors, and some change Blizzard's own chat, tooltips, and unit frames." -- on the Recommended Defaults card
+L.WELCOME_MORE = { "and %d more", "and %d more" } -- after a card's few module names
+L.WELCOME_LATER = "Change this any time in Settings: /fpp"
+L.WELCOME_START = "Start" -- the welcome window's button
 L.PROFILES_COPY_OF = "Copy of %s" -- a profile
 L.PROFILES_FROM_DEFAULTS = "Recommended Defaults"
 L.PROFILES_IN_USE = "In use by this character"

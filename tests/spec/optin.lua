@@ -82,11 +82,43 @@ local fresh = login(db, "2")
 quiet(fresh, "first login before welcome")
 local choices, cancel
 fresh.ConfirmButtons = function(_, _, buttons, dismiss) choices, cancel = buttons, dismiss end
+local welcomes = 0
+fresh.SettingsUI.ShowWelcome = function() welcomes = welcomes + 1 end
 fresh.OfferPresets()
+eq(welcomes, 1, "a fresh install's first login shows the welcome window")
+quiet(fresh, "the welcome window open, nothing picked")
+fresh.OfferPresets()
+eq(welcomes, 1, "and never again")
+local cards = fresh.SettingsModel.WelcomeCards()
+eq(cards[1].preset, "off", "welcome: All Modules Off first")
+eq(cards[1].on, 0, "welcome: which turns nothing on")
+eq(#cards[1].names, 0, "welcome: and names nothing")
+eq(cards[2].recommended and cards[2].preset, nil, "welcome: then Recommended Defaults, no preset")
+eq(cards[3].preset, "developer", "welcome: then every other preset")
+eq(#cards, #fresh.Presets.List() + 1, "welcome: a card for each")
+eq(cards[3].total, cards[2].total, "welcome: counted out of the same modules")
+eq(cards[3].on > cards[2].on, true, "welcome: the developer's turn on more")
+for _, name in ipairs(cards[3].names) do
+    for _, other in ipairs(cards[2].names) do
+        eq(name ~= other, true, "welcome: and name only what they add")
+    end
+end
+-- With the controller interface on it's a popup, which the controller's buttons reach.
+fresh.db.pickPreset = true
+fresh.Gamepad.On = function() return true end
+fresh.OfferPresets()
+eq(welcomes, 1, "controller: no window")
 eq(cancel, fresh.L.PRESETS_OFF, "Escape keeps the off base")
 quiet(login(db, "2"), "second character on the same account")
 choices[1].fn()
 eq(db.preset, nil, "Recommended is an affirmative action")
+do -- the count on its card is what it turned on
+    local on = 0
+    for _, name in ipairs(fresh.SettingsModel.All()) do
+        on = on + (fresh.modules[name].db.enabled and 1 or 0)
+    end
+    eq(on, cards[2].on, "welcome: as many modules on as the card said")
+end
 eq(fresh.modules.CompatibleAddons.db.enabled, true, "Recommended permits integrations")
 local blank = fresh.Profiles.Create("Blank")
 eq(fresh.Profiles.Preset(blank), "off", "a blank profile uses the off base")

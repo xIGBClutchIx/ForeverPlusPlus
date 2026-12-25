@@ -385,6 +385,15 @@ L.PRESETS_DEVELOPER_DESC = "默认设置，外加开发者使用的模块和选�
 L.PRESETS_OFF = "关闭所有模块" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "所有模块都关闭。在你开启模块之前，Forever++不做任何改动。"
 L.PRESETS_WELCOME = "欢迎使用 Forever++。所有模块已关闭。推荐默认设置会启用自动操作并更改暴雪界面。也可输入 /fpp 在设置中单独选择模块。"
+L.WELCOME_TITLE = "欢迎" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "选择要开启的内容"
+L.WELCOME_OFF = "在你开启之前，什么都不会改变。适合搭配ElvUI这类完整的界面替换插件。点击“开始”会"
+    .. "打开设置，可逐个选择模块。" -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "大多数玩家需要的模块。其中一些会自动执行操作，例如在商人处修理，另一些"
+    .. "会改动暴雪自带的聊天、鼠标提示和单位框体。" -- on the Recommended Defaults card
+L.WELCOME_MORE = { "以及另外%d个" } -- after a card's few module names
+L.WELCOME_LATER = "可随时在设置中更改：/fpp"
+L.WELCOME_START = "开始" -- the welcome window's button
 L.PROFILES_COPY_OF = "%s的副本" -- a profile
 L.PROFILES_FROM_DEFAULTS = "推荐默认设置"
 L.PROFILES_IN_USE = "此角色正在使用"
