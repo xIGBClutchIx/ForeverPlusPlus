@@ -126,6 +126,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
+- **Flight Timer**: The bar has a Bar Style. Cast Bar, for a new install, is drawn like your own cast bar, with the place and the time under it. Yours stays a Box until you pick it.
+- **Waypoints**: The arrow has an Arrow Style. Bold, for a new install, is bigger with a shadow behind it, brightens while you head for the spot, and fades as you turn away. Yours stays Plain until you pick it.
 - **XP and Reputation Bars**: XP Bar Text has a Text Layout. Spread Out, for a new install, puts your XP at the left, the percent in the middle, and what's left at the right, so the bar shows between them. Yours stays on One Line until you pick it.
 - **Item Tooltips**: Quests can put every quest an item is for under one label, and mark only the ones that aren't in your log. It's on for a new install; turn on One Quests Label to get it.
 - **Auction House**: On a new install, the scan age is gray and sits beside the price, in place of a colored line of its own. Yours stays as it is; the undo arrows beside Scan Age and Scan Age Color switch it.

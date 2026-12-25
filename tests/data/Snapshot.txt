@@ -387,6 +387,7 @@ option FlightTimer.barBorder | checkbox true
 option FlightTimer.barBorderSize | slider 100 in 50..200 step 10
 option FlightTimer.barBorderStyle | dropdown "tooltip" of hud,tooltip
 option FlightTimer.barColor | dropdown "gold" of gold,class,blue,green,red,purple,gray,#rrggbb
+option FlightTimer.barStyle | dropdown "cast" of cast,box
 option FlightTimer.estimates | checkbox true
 option FlightTimer.landingSound | checkbox false
 option FlightTimer.landingSoundKind | dropdown "readycheck" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
@@ -1162,6 +1163,7 @@ option Vendors.sellJunkSkipKey | dropdown "shift" of shift,ctrl,alt,none | part 
 option Vendors.vendorTintStrength | slider 80 in 10..95 step 5 | part vendorTint
 option Waypoints.arriveYards | slider 10 in 5..100 step 5
 option Waypoints.arrow | checkbox true
+option Waypoints.arrowStyle | dropdown "bold" of bold,plain
 option Waypoints.clearOnArrival | checkbox true
 option Waypoints.corpse | checkbox true
 option Waypoints.dismiss | checkbox false
