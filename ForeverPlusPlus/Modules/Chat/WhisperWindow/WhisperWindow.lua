@@ -551,8 +551,11 @@ local function onSystem(_, text)
     if not notFound and type(ERR_CHAT_PLAYER_NOT_FOUND_S) == "string" then
         notFound = "^" .. ns.Text.FormatPattern(ERR_CHAT_PLAYER_NOT_FOUND_S, true) .. "$"
     end
+    -- Found as it is, not through playerConversation: the name is the one typed, so a conversation
+    -- made from it still waits for the game to say whose it is.
     local name = notFound and match(text, notFound)
-    local conversation = name and playerConversation(name, false)
+    local conversations = internal.Conversations()
+    local conversation = name and (conversations[lower(name)] or conversations[sameName(name)])
     if conversation then
         add(conversation, "info", text)
     end

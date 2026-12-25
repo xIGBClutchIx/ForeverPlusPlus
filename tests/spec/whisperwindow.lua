@@ -10,6 +10,7 @@ ns.Gamepad = { On = function() return false end }
 local lines = {}
 C_ChatInfo = { GetChatLineText = function(id) return lines[id] end }
 time = time or os.time
+ERR_CHAT_PLAYER_NOT_FOUND_S = "No player named '%s' is currently playing."
 T.load("Locales/enUS/Chat", ns)
 T.load("Modules/Chat/WhisperWindow/WhisperWindow", ns)
 local module = ns.modules.WhisperWindow
@@ -52,3 +53,13 @@ eq(#jones.messages, 2, "whispers: and not in the other Bob's")
 local amy = internal.Start("Amy")
 whisper("Amy-Reed", "hi", 44)
 eq(internal.Conversations()["amy-reed"], amy, "whispers: a first name typed is claimed by who answers")
+
+-- Offline when first whispered: the name typed still waits for the player it belongs to.
+local tom = internal.Start("tom")
+c.fire("CHAT_MSG_SYSTEM", ERR_CHAT_PLAYER_NOT_FOUND_S:format("tom"))
+eq(#tom.messages, 1, "whispers: a failed whisper says so in its conversation")
+whisper("Tom-Hale", "back", 45)
+eq(internal.Conversations()["tom-hale"], tom, "whispers: which their whisper later lands in")
+local tess = internal.Start("Tess Vale")
+c.fire("CHAT_MSG_SYSTEM", ERR_CHAT_PLAYER_NOT_FOUND_S:format("Tess Vale"))
+eq(#tess.messages, 1, "whispers: a full name typed with a space too")

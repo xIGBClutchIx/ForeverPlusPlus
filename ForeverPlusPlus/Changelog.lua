@@ -1022,6 +1022,9 @@ ns.changelog = {
                     .. "price is for, and one for an item sold an auction at a time." },
                 { L.PROFESSIONS_TITLE, "A sorted recipe list keeps your recipe highlighted and "
                     .. "your folded categories folded when prices change." },
+                { L.WHISPERWINDOW_TITLE, "A whisper to a typed first name that failed because "
+                    .. "they were offline no longer splits the conversation in two when they "
+                    .. "whisper back." },
             } },
         },
     },
