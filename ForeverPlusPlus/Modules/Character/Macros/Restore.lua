@@ -25,6 +25,7 @@
 -- uses; the sequence starts over when combat ends. A sequence only moves on when its item is
 -- used, so a stone still cooling down (another gem on the shared cooldown) would hold it up: a
 -- rewrite while the stone cools leaves it out, potion alone, and writes it back once it's ready.
+-- With no potion there's no sequence to hold up, and the stone keeps its plain line.
 --
 -- Conjure When Out (off by default, Mages only): with nothing at all to eat (or drink) in the
 -- bags, the out-of-combat line casts the best rank of Conjure Food (or Conjure Water) you know
@@ -249,7 +250,7 @@ local function refresh()
                 end
             end
             -- A cooling stone would hold the sequence up: the potion alone until it's ready.
-            local wait = sequence and first and first.kind == "stone" and cooldownLeft(first.id)
+            local wait = sequence and first and second and first.kind == "stone" and cooldownLeft(first.id)
             if wait then
                 first, second = second, nil
                 soonest = soonest and soonest < wait and soonest or wait
