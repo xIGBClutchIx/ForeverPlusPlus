@@ -152,11 +152,10 @@ module:AddOptions(ns.Options({
         available = ns.ItemTooltip.BorderEnabled, needs = L.DISENCHANTICONS_NEEDS_BORDER,
     },
     -- Its own section, with the icon's look above. Gear only, so Already Known never shares it.
-    ItemButtons.MarkOptions(module, {
+    ItemButtons.MarkOptions({
         prefix = PREFIX, section = SECTION_ICON,
         corner = { description = L.DISENCHANTICONS_CORNER_DESC },
         size = { name = L.DISENCHANTICONS_SIZE },
-        mark = { marks = { gear = true }, text = L.DISENCHANTICONS_CONFLICT },
     }),
     ItemButtons.PlaceOption("bags", { description = L.DISENCHANTICONS_BAGS_DESC }, PREFIX),
     ItemButtons.PlaceOption("bank", { description = L.DISENCHANTICONS_BANK_DESC }, PREFIX),

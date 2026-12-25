@@ -311,11 +311,6 @@ L.ICONMARK_SIZE_DESC = "원래 크기의 아이콘에서 표시의 크기입니�
 L.ICONMARK_PADDING = "여백"
 L.ICONMARK_PADDING_DESC = "표시가 모서리에서 얼마나 안쪽에 놓일지 정합니다. 2로 설정하면 왼쪽 위의 표시가 "
     .. "오른쪽으로 2픽셀, 아래로 2픽셀 이동합니다."
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "'업그레이드 화살표'도 이 모서리에 화살표를 표시하므로 둘이 겹칩니다. 둘 중 하나의 "
-    .. "모서리를 바꾸십시오."
-L.ICONMARK_CONFLICT_DOWN = "'업그레이드 화살표'도 이 모서리에 하향 화살표를 표시하므로 둘이 겹칩니다. 둘 중 "
-    .. "하나의 모서리를 바꾸십시오."
 L.ICONMARK_SECTION_SHOW = "표시 위치" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "표시"
 L.ICONMARK_PLACE_BAGS = "가방"

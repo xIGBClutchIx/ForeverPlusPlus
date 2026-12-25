@@ -81,8 +81,6 @@ L.ALREADYKNOWN_PART_LOOKUP = "reading item tooltips" -- its row on the Profiler 
 L.ALREADYKNOWN_DESC = "Mark recipes, mounts, pets, toys, and other items you already know or "
     .. "have with a green check on their icon."
 -- On another mark's Corner while the check is in that corner too.
-L.ALREADYKNOWN_CONFLICT = "Already Known puts its check in this corner too, so the two "
-    .. "overlap. Pick another corner, or its Tint."
 L.ALREADYKNOWN_CORNER_DESC = "Which corner of the item's icon the check sits in."
 L.ALREADYKNOWN_SIZE = "Check Size"
 L.ALREADYKNOWN_STYLE = "Mark Style"
@@ -114,8 +112,6 @@ L.APPEARANCEICONS_DESC = "Mark gear whose appearance you haven't collected yet, 
     .. "that make it, with the transmogrifier icon."
 L.APPEARANCEICONS_CORNER_DESC = "Which corner of the item's icon the transmogrifier icon sits in."
 -- On another mark's Corner while the icon is in that corner too.
-L.APPEARANCEICONS_CONFLICT = "Appearance Icons puts its icon in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
 L.APPEARANCEICONS_SIZE = "Icon Size"
 L.APPEARANCEICONS_BAGS_DESC = "Mark gear in your bags."
 L.APPEARANCEICONS_BANK_DESC = "Mark gear in the bank and guild bank."
@@ -147,8 +143,6 @@ L.DISENCHANTICONS_SKIP_SOLD_DESC = "Leave the icon off an item a vendor pays mor
     .. "no price yet is still marked."
 L.DISENCHANTICONS_CORNER_DESC = "Which corner of the item's icon the Disenchant icon sits in."
 -- On another mark's Corner while the icon is in that corner too.
-L.DISENCHANTICONS_CONFLICT = "Disenchant Icons puts its icon in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
 L.DISENCHANTICONS_ICON = "Icon"
 L.DISENCHANTICONS_ICON_DESC = "Which art marks an item you can disenchant."
 L.DISENCHANTICONS_ICON_ROLL = "Loot Roll Crystal" -- the loot roll's Disenchant button
@@ -226,8 +220,6 @@ L.BINDMARKS_TEXT = "BoE"
 L.BINDMARKS_CORNER_DESC = "Which corner of the item's icon the mark sits in."
 L.BINDMARKS_SIZE = "Mark Size"
 -- On another mark's Corner while the mark is in that corner too.
-L.BINDMARKS_CONFLICT = "Bind on Equip Marks puts its mark in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
 L.BINDMARKS_COMMON = "Poor and Common Items"
 L.BINDMARKS_COMMON_DESC = "Mark gray and white items too. Without it, only uncommon items and "
     .. "better are marked."
@@ -258,8 +250,6 @@ L.EQUIPMENTSETICONS_COLOR_RED = "Red"
 L.EQUIPMENTSETICONS_CORNER_DESC = "Which corner of the item's icon the mark sits in."
 L.EQUIPMENTSETICONS_SIZE = "Icon Size"
 -- On another mark's Corner while the icon is in that corner too.
-L.EQUIPMENTSETICONS_CONFLICT = "Equipment Set Icons puts its icon in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
 L.EQUIPMENTSETICONS_BAGS_DESC = "Mark items in your bags that are in an equipment set."
 L.EQUIPMENTSETICONS_BANK_DESC = "Mark items in the bank that are in an equipment set."
 

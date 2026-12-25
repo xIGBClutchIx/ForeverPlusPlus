@@ -114,11 +114,10 @@ module:AddOptions(ns.Options({
         end,
     }),
     -- Its icon lands on gear, where Bind on Equip Marks' mark and the other gear marks go.
-    ItemButtons.MarkOptions(module, {
+    ItemButtons.MarkOptions({
         prefix = PREFIX,
         corner = { description = L.EQUIPMENTSETICONS_CORNER_DESC },
         size = { name = L.EQUIPMENTSETICONS_SIZE },
-        mark = { marks = { gear = true }, text = L.EQUIPMENTSETICONS_CONFLICT },
     }),
     ItemButtons.PlaceOption("bags", { description = L.EQUIPMENTSETICONS_BAGS_DESC }, PREFIX),
     ItemButtons.PlaceOption("bank", { description = L.EQUIPMENTSETICONS_BANK_DESC }, PREFIX),

@@ -371,11 +371,6 @@ L.ICONMARK_SIZE_DESC = "How big the mark is on a full-size icon. Smaller icons, 
 L.ICONMARK_PADDING = "Padding"
 L.ICONMARK_PADDING_DESC = "How far in from its corner the mark sits: at 2, a mark in the top left "
     .. "moves 2 pixels right and 2 down."
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "Upgrade Arrows puts its arrow in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
-L.ICONMARK_CONFLICT_DOWN = "Upgrade Arrows puts its downgrade arrow in this corner too, so the "
-    .. "two overlap. Pick another corner for one of them."
 L.ICONMARK_SECTION_SHOW ="Show On" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "Mark" -- the header over a mark's look: its corner, size, and padding
 L.ICONMARK_PLACE_BAGS = "Bags"

@@ -322,11 +322,6 @@ L.ICONMARK_SIZE_DESC = "Wie groß die Markierung auf einem Symbol voller Größe
 L.ICONMARK_PADDING = "Abstand"
 L.ICONMARK_PADDING_DESC = "Wie weit die Markierung von ihrer Ecke nach innen rückt: Bei 2 rückt "
     .. "eine Markierung oben links 2 Pixel nach rechts und 2 nach unten."
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "Verbesserungspfeile setzt seinen Pfeil ebenfalls in diese Ecke, "
-    .. "sodass sich beide überdecken. Wählt für eines davon eine andere Ecke."
-L.ICONMARK_CONFLICT_DOWN = "Verbesserungspfeile setzt seinen Abwärtspfeil ebenfalls in diese Ecke, "
-    .. "sodass sich beide überdecken. Wählt für eines davon eine andere Ecke."
 L.ICONMARK_SECTION_SHOW = "Anzeigen in" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "Markierung"
 L.ICONMARK_PLACE_BAGS = "Taschen"

@@ -306,9 +306,6 @@ L.ICONMARK_PIXELS = "%d像素" -- a size or padding slider's value
 L.ICONMARK_SIZE_DESC = "标记在全尺寸图标上的大小。较小的图标上（例如拍卖行的）会更小。"
 L.ICONMARK_PADDING = "内边距"
 L.ICONMARK_PADDING_DESC = "标记离所在角落的距离：设为2时，左上角的标记会向右、向下各移动2像素。"
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "“升级箭头”也会在这个角落显示箭头，两者会重叠。请为其中一个选择别的角落。"
-L.ICONMARK_CONFLICT_DOWN = "“升级箭头”也会在这个角落显示降级箭头，两者会重叠。请为其中一个选择别的角落。"
 L.ICONMARK_SECTION_SHOW = "显示位置" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "标记"
 L.ICONMARK_PLACE_BAGS = "背包"

@@ -320,11 +320,6 @@ L.ICONMARK_SIZE_DESC = "Размер метки на значке полного
 L.ICONMARK_PADDING = "Отступ"
 L.ICONMARK_PADDING_DESC = "На каком расстоянии от своего угла стоит метка: при значении 2 метка в левом "
     .. "верхнем углу сдвигается на 2 пикселя вправо и на 2 вниз."
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "Модуль «Стрелки улучшений» ставит стрелку в тот же угол, и они "
-    .. "перекрываются. Выберите другой угол для одной из них."
-L.ICONMARK_CONFLICT_DOWN = "Модуль «Стрелки улучшений» ставит стрелку ухудшения в тот же угол, "
-    .. "и они перекрываются. Выберите другой угол для одной из них."
 L.ICONMARK_SECTION_SHOW = "Где показывать" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "Отметка"
 L.ICONMARK_PLACE_BAGS = "Сумки"

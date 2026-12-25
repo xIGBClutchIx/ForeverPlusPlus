@@ -623,6 +623,10 @@ ns.changelog = {
                     .. "Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.ITEMMARKS_TITLE, "Marks that share a corner of an icon, such as Upgrade "
+                    .. "Arrows' arrow and Item Levels' number, line up side by side, or one under "
+                    .. "the other when the icon is too small. They were drawn over each other, and a "
+                    .. "row under the Corner option said so." },
                 { L.WHISPERWINDOW_TITLE, "Class Icons shows each player's class in the list "
                     .. "and beside their name, Day Dividers puts a line between days, and Names "
                     .. "Above Messages gives the name and time a line of their own. A new install "

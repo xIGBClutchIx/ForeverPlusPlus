@@ -170,14 +170,11 @@ module:AddOptions(ns.Options({
         key = "upgradeScores", name = L.UPGRADEARROWS_SCORES, description = L.UPGRADEARROWS_SCORES_DESC,
         section = L.SECTION_TOOLTIPS,
     },
-    -- Its own Arrow section. The oldest mark, so every other mark's Corner says when it shares
-    -- this one's (or the downgrade arrow's) corner. The arrow art needs 12 pixels; 18 by default,
-    -- not 20, since 1.2.0.
-    ItemButtons.MarkOptions(module, {
+    -- Its own Arrow section. The arrow art needs 12 pixels; 18 by default, not 20, since 1.2.0.
+    ItemButtons.MarkOptions({
         prefix = PREFIX, section = ARROW,
         corner = { description = L.UPGRADEARROWS_CORNER_DESC },
         size = { name = L.UPGRADEARROWS_SIZE, min = 12, changed = "1.2.0" },
-        mark = { marks = { gear = true, known = true }, text = L.ICONMARK_CONFLICT_ARROW },
     }),
     -- The downgrade arrow is a second mark of the same section, its corner nested under it.
     {
@@ -188,11 +185,6 @@ module:AddOptions(ns.Options({
         key = "upgradeDownCorner", name = L.UPGRADEARROWS_DOWNCORNER,
         description = L.UPGRADEARROWS_DOWNCORNER_DESC, section = ARROW, choices = CORNERS,
         requires = "upgradeDowngrades",
-        conflicts = ItemButtons.MarkCorner(module, {
-            key = "upgradeDownCorner", prefix = PREFIX, marks = { gear = true, known = true },
-            text = L.ICONMARK_CONFLICT_DOWN,
-            shows = function(db) return db.upgradeDowngrades and db.upgradeDownCorner ~= db.upgradeCorner end,
-        }),
     },
     {
         key = "upgradePercent", name = L.UPGRADEARROWS_PERCENT_ICON,
@@ -690,14 +682,15 @@ local provider = {
 
 -- A mark on an icon: our own arrow texture in Blizzard's atlas, and the percentage under it in
 -- the outlined number font stack counts use. Shown and hidden together (ItemButtons.Overlays
--- only needs Show and Hide); placed each time it shows, since the Arrow options can change.
+-- only needs Show and Hide, and `corner`); placed each time it shows, since the Arrow options can
+-- change.
 local function makeMark(icon)
     local frame = icon.CreateTexture and icon or icon:GetParent()
     local arrow = frame:CreateTexture(nil, "OVERLAY", nil, 2)
     arrow:SetAtlas(ATLAS)
     local text = frame:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
     text:SetTextColor(GREEN[1], GREEN[2], GREEN[3])
-    local mark = { icon = icon, arrow = arrow, text = text }
+    local mark = { icon = icon, arrow = arrow, text = text, corner = arrow }
     function mark:Show()
         arrow:Show()
     end
@@ -717,8 +710,7 @@ end)
 local hasArt, hasDownArt, hasDownFile -- whether this client has the art (checked at enable)
 
 -- Where the percentage goes for each corner the arrow can sit in: toward the icon's middle, so
--- under an arrow at the top and over one at the bottom. The last two values are also the way
--- "in" from that corner, for the Padding option.
+-- under an arrow at the top and over one at the bottom.
 local TEXT_ANCHORS = {
     TOPRIGHT = { "TOPRIGHT", "BOTTOMRIGHT", -1, 1 },
     TOPLEFT = { "TOPLEFT", "BOTTOMLEFT", 1, 1 },
@@ -744,10 +736,6 @@ local function setArrow(set, key, result)
     corner = TEXT_ANCHORS[corner] and corner or "TOPRIGHT"
     local arrow, text = mark.arrow, mark.text
     local anchor = TEXT_ANCHORS[corner]
-    local padding = module.db.upgradePadding or 0
-    -- In from the corner: right and down from the top left, left and up from the bottom right.
-    arrow:ClearAllPoints()
-    arrow:SetPoint(corner, mark.icon, corner, anchor[3] * padding, -anchor[4] * padding)
     arrow:SetSize(size, size)
     arrow:SetDesaturated(down or gray and true or false)
     arrow:SetRotation(down and PI or 0)
@@ -767,6 +755,8 @@ local function setArrow(set, key, result)
     else
         text:Hide()
     end
+    -- A mark under the arrow, in the same corner, clears the percentage too.
+    ItemButtons.PlaceInCorner(arrow, mark.icon, corner, module.db.upgradePadding, percent and text)
 end
 
 local function clearArrows()

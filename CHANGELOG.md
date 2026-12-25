@@ -126,6 +126,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
+- **Item Marks**: Marks that share a corner of an icon, such as Upgrade Arrows' arrow and Item Levels' number, line up side by side, or one under the other when the icon is too small. They were drawn over each other, and a row under the Corner option said so.
 - **Whisper Window**: Class Icons shows each player's class in the list and beside their name, Day Dividers puts a line between days, and Names Above Messages gives the name and time a line of their own. A new install has all three on; yours has them off until you turn them on. The list shows the time of the last whisper and how many are unread, and conversations you have read are gray.
 - **Chat Tools**: Chat History's Earlier chat line is a thin divider with small words in the middle, in place of dashes.
 - **Flight Timer**: The bar has a Bar Style. Cast Bar, for a new install, is drawn like your own cast bar, with the place and the time under it. Yours stays a Box until you pick it.
