@@ -298,7 +298,7 @@ local function checkMap()
         skip("map.rect", "no continent found above map " .. text(mapID))
     end
     for _, id in ipairs({ mapID, continent }) do
-        local shows = call("C_TaxiMap.ShouldMapShowTaxiNodes", id)
+        local _, shows = call("C_TaxiMap.ShouldMapShowTaxiNodes", id)
         local ok, taxi = call("C_TaxiMap.GetTaxiNodesForMap", id)
         local _, entrances = call("C_EncounterJournal.GetDungeonEntrancesForMap", id)
         local _, explored = call("C_MapExplorationInfo.GetExploredMapTextures", id)
