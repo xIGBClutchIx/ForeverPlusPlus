@@ -911,14 +911,13 @@ function S.BuildDebugPage(frame)
     end
     build(widthOf())
     -- Made again once a resize settles, at the new width.
-    local refit = ns.Frames.Coalesce(function()
+    S.whenSettled(frame, function()
         local width = widthOf()
         if width ~= built then
             build(width)
             scroll:SetVerticalScroll(0)
         end
-    end, 0.1)
-    frame:HookScript("OnSizeChanged", refit)
+    end)
     frame:HookScript("OnShow", function()
         update()
     end)

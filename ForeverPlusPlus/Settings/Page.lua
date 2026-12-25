@@ -488,6 +488,10 @@ function S.NewPage(frame, formName)
     local tabScroll = CreateFrame("ScrollFrame", nil, frame)
     tabScroll:SetPoint("TOPLEFT", 7, -TAB_TOP)
     tabScroll:SetSize(tabRoom, TAB_HEIGHT)
+    if form.window then
+        -- By its right edge too, so it's never over those tabs while the window is being resized.
+        tabScroll:SetPoint("TOPRIGHT", -(extrasWidth + 28 + 16), -TAB_TOP)
+    end
     local tabRow = CreateFrame("Frame", nil, tabScroll)
     tabRow:SetHeight(TAB_HEIGHT)
     tabScroll:SetScrollChild(tabRow)
@@ -670,6 +674,9 @@ function S.NewPage(frame, formName)
     local head = CreateFrame("Frame", nil, frame)
     head:SetPoint("TOPLEFT", paneLeft, -(BODY_TOP + 2 + pad))
     head:SetSize(paneWidth, HEAD)
+    if form.window then
+        head:SetPoint("TOPRIGHT", -paneRight, -(BODY_TOP + 2 + pad)) -- its buttons follow a resize as it goes
+    end
     local pane = Kit.NewScroll(frame)
     pane:SetPoint("BOTTOMRIGHT", -paneRight, 8)
     -- The page starts under the head: under its one line where the form has the room to put the
