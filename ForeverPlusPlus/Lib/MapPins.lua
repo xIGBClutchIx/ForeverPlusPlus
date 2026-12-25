@@ -707,6 +707,18 @@ function Layer:Place()
     end
 end
 
+---Shows the tooltip of the pin the mouse (or the controller's cursor) is on again, after what its
+---`lines` or `title` say changed while the pins themselves stay as drawn.
+function Layer:RefreshTooltip()
+    for i = 1, self.count do
+        local pin = self.pins[i]
+        if GameTooltip:IsOwned(pin) then
+            showTooltip(pin)
+            return
+        end
+    end
+end
+
 -- The layer's data provider: what the map calls as it changes maps and zooms. Made once the map
 -- has loaded, since the mixin comes with it.
 local function newProvider(layer)
