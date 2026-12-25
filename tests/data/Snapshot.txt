@@ -292,6 +292,7 @@ option CompassBar.background | dropdown "frame" of shade,frame,none
 option CompassBar.combat | dropdown "show" of show,fade,hide
 option CompassBar.combatOpacity | slider 30 in 0..80 step 5
 option CompassBar.corpse | checkbox true
+option CompassBar.dialColor | dropdown "gold" of gold,white,gray,cream,#rrggbb
 option CompassBar.distanceFade | checkbox true
 option CompassBar.distanceText | dropdown "selected" of selected,all,off
 option CompassBar.edgeArrows | checkbox true
@@ -664,6 +665,7 @@ option Loot.lines | slider 8 in 3..20 step 1 | part lootLog
 option Loot.logGrow | dropdown "up" of up,down | part lootLog
 option Loot.logOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lootLog
 option Loot.logScale | slider 100 in 50..200 step 10 | part lootLog
+option Loot.logShade | checkbox true | part lootLog
 option Loot.logSmooth | dropdown "global" of global,on,off | part lootLog
 option Loot.money | checkbox true | part lootLog
 option Loot.mouse | checkbox false | part lootLog
@@ -842,6 +844,7 @@ option Nameplates.questSmooth | dropdown "global" of global,on,off | part quests
 option Nameplates.questSpacing | slider 8 in 0..10 step 1 | part quests
 option Nameplates.questTestIcons | checkbox false | part quests | debug
 option Professions.craftingFlat | checkbox false | part crafting
+option Professions.craftingGains | checkbox true | part crafting
 option Professions.craftingOutdated | checkbox false | part crafting
 option Professions.craftingRows | checkbox true | part crafting
 option Professions.craftingSell | dropdown "auction" of auction,vendor,best | part crafting

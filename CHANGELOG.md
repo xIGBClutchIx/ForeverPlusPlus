@@ -126,6 +126,9 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
+- **Professions**: Only Profits, under Profit in Recipe List, leaves a recipe that would lose money without a number in the list, on for a new install and off for yours. The loss still shows in the recipe itself.
+- **Loot**: Loot Log's Shade Behind Lines draws a soft dark band behind each line that fades out to one side, on for a new install and off for yours.
+- **Compass Bar**: Number and Tick Color picks the color of the degrees and marks. A new install has them in the game's gold, as the letters are; yours stay cream until you change it.
 - **Item Marks**: Marks that share a corner of an icon, such as Upgrade Arrows' arrow and Item Levels' number, line up side by side, or one under the other when the icon is too small. They were drawn over each other, and a row under the Corner option said so.
 - **Whisper Window**: Class Icons shows each player's class in the list and beside their name, Day Dividers puts a line between days, and Names Above Messages gives the name and time a line of their own. A new install has all three on; yours has them off until you turn them on. The list shows the time of the last whisper and how many are unread, and conversations you have read are gray.
 - **Chat Tools**: Chat History's Earlier chat line is a thin divider with small words in the middle, in place of dashes.

@@ -1232,6 +1232,9 @@ L.LOOTLOG_GROW_DESC = "Where a new line comes in: at the bottom, pushing the old
     .. "the top, pushing them down."
 L.LOOTLOG_ALIGN_DESC = "Which side of the log the lines start from. On the right, the icon comes "
     .. "last."
+L.LOOTLOG_SHADE = "Shade Behind Lines"
+L.LOOTLOG_SHADE_DESC = "Draw a soft dark band behind each line that fades out to one side, so "
+    .. "loot stays easy to read over a bright place."
 L.LOOTLOG_REPUTATION = "Reputation"
 L.LOOTLOG_REPUTATION_DESC = "Show the reputation you gain and lose, by faction."
 L.LOOTLOG_EXPERIENCE = "Experience" -- [game: COMBAT_XP_GAIN]

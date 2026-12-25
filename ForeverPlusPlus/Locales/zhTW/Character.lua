@@ -437,6 +437,8 @@ L.PROFESSIONS_CRAFTING_DESC = "為選取的配方顯示總成本、價值和扣�
 L.PROFESSIONS_CRAFTING_ROWS = "配方清單中顯示利潤"
 L.PROFESSIONS_CRAFTING_ROWS_DESC = "在配方清單中每個配方那一列的右側顯示預估利潤，賺錢為綠色、虧損為紅色。"
     .. "不產生物品的附魔則不顯示。"
+L.PROFESSIONS_CRAFTING_GAINS = "僅顯示利潤"
+L.PROFESSIONS_CRAFTING_GAINS_DESC = "只在能賺錢的配方上顯示數字。其他配方的虧損仍會在配方詳情中顯示。"
 L.PROFESSIONS_CRAFTING_SORT = "配方清單排序"
 L.PROFESSIONS_CRAFTING_SORT_DESC = "將配方清單每個分類依預估利潤（由高到低）或總成本（由低到高）排序，"
     .. "並在每一列顯示該數值。也可以依種類排序：效果相同的配方排在一起，最強的在前。"

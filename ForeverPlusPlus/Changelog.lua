@@ -623,6 +623,15 @@ ns.changelog = {
                     .. "Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.PROFESSIONS_TITLE, "Only Profits, under Profit in Recipe List, leaves a "
+                    .. "recipe that would lose money without a number in the list, on for a new "
+                    .. "install and off for yours. The loss still shows in the recipe itself." },
+                { L.LOOT_TITLE, "Loot Log's Shade Behind Lines draws a soft dark band behind "
+                    .. "each line that fades out to one side, on for a new install and off for "
+                    .. "yours." },
+                { L.COMPASSBAR_TITLE, "Number and Tick Color picks the color of the degrees "
+                    .. "and marks. A new install has them in the game's gold, as the letters are; "
+                    .. "yours stay cream until you change it." },
                 { L.ITEMMARKS_TITLE, "Marks that share a corner of an icon, such as Upgrade "
                     .. "Arrows' arrow and Item Levels' number, line up side by side, or one under "
                     .. "the other when the icon is too small. They were drawn over each other, and a "

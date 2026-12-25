@@ -30,6 +30,7 @@ local module = professions:NewPart({
     section = L.PROFESSIONS_CRAFTING,
 }, {
     craftingRows = true, -- each recipe's profit on its row of the recipe list
+    craftingGains = true, -- only where there is one: a loss is left to the recipe's own totals
     -- The recipe list's order in each category: "off" (Blizzard's), "profit" (highest first),
     -- "cost" (lowest first), or "kind" (recipes that do the same thing together, strongest first).
     craftingSort = "off",
@@ -47,6 +48,8 @@ local module = professions:NewPart({
     vendor = {},
 })
 
+ns.Store.Keep(54, "Professions", { craftingGains = false }) -- how it was up to 1.10.0
+
 -- Sort Recipe List's choices, for its Settings dropdown and the Filter menu alike.
 local SORT_CHOICES = {
     { "off", L.PROFESSIONS_CRAFTING_SORT_DEFAULT },
@@ -59,6 +62,10 @@ module:AddOptions({
     {
         key = "craftingRows", name = L.PROFESSIONS_CRAFTING_ROWS, description = L.PROFESSIONS_CRAFTING_ROWS_DESC,
         added = "1.5.0",
+    },
+    {
+        key = "craftingGains", name = L.PROFESSIONS_CRAFTING_GAINS, description = L.PROFESSIONS_CRAFTING_GAINS_DESC,
+        added = "2.0.0", requires = "craftingRows",
     },
     {
         key = "craftingSort", name = L.PROFESSIONS_CRAFTING_SORT, description = L.PROFESSIONS_CRAFTING_SORT_DESC,
@@ -584,7 +591,8 @@ end
 
 -- Profit in the recipe list -------------------------------------------------------------------
 -- Each recipe's Estimated Profit, from the same sum as the totals, at the right end of its row,
--- in the totals' colors. Nothing on a category header, an enchant, or a recipe missing a price.
+-- in the totals' colors. Nothing on a category header, an enchant, or a recipe missing a price, or
+-- with Only Profits, one that would lose money.
 -- It has a column of its own (Professions.NewRowColumn), left of Appearance Icons' mark and Skill-
 -- Ups Left's number while those are in use and further right while they aren't; a long name is cut
 -- short before it, and a row too narrow for both shows no profit. Rows are built again as the list
@@ -664,11 +672,17 @@ local function rowValue(info, by, costs, profits)
     return (profits or profitOf)(info.recipeID)
 end
 
+-- Whether a row shows its value: a cost always, a profit that isn't one only without Only Profits.
+local function shows(value, by)
+    local db = module.db
+    return value and (by == "cost" or value > 0 or not (db.craftingRows and db.craftingGains))
+end
+
 -- Draws `value` (nil for none), the profit or the cost as `by` says, in the row's column, which is
 -- in use or not (`used`). `sample` is a Settings preview's row, whose column is its own.
 local function drawValue(row, value, by, used, sample)
     profitColumn:Use(used, sample and row or nil)
-    local text = rowTexts:Set(row, value)
+    local text = rowTexts:Set(row, shows(value, by))
     if text then
         local color = by == "cost" and WHITE or profitColor(value)
         text:SetText(color:WrapTextInColorCode(ns.MoneyShort(value)))
