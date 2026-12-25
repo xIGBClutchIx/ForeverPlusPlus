@@ -1032,6 +1032,8 @@ ns.changelog = {
                 { L.CHANGELOG_COMMANDS, "`/fpp <module>` opens Settings at that module. `/fpp "
                     .. "set` works on a setting whose choices are numbers, and `/fpp reset` clears "
                     .. "the players Forever++ has seen too." },
+                { L.GATHERING_TITLE, "A lockbox that's already open no longer says it needs "
+                    .. "Lockpicking." },
             } },
         },
     },

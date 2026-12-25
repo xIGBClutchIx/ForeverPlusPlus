@@ -389,6 +389,7 @@
     "C_TradeSkillUI",
     "C_PetJournal",
     "ITEM_MIN_SKILL",
+    "ITEM_OPENABLE",
     "UnitPlayerControlled",
     "UnitIsTapDenied",
     "CreateColor",
