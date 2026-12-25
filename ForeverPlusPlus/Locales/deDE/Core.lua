@@ -357,7 +357,8 @@ L.SETTINGS_MATCH_COUNT = { "%d Treffer", "%d Treffer" } -- on a module's bar in 
 L.SETTINGS_OPEN_PAGE = "Seite öffnen" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "Öffnen" -- a button beside the name of a part's own page
 L.SETTINGS_RESET_PAGE = "Seite zurücksetzen" -- in a module's head: puts the module back to its defaults
-L.SETTINGS_RESET_PAGE_DESC = "Setzt dieses Modul und seine Optionen auf die Standardwerte zurück. Fragt vorher nach."
+L.SETTINGS_RESET_PAGE_DESC = "Setzt dieses Modul und seine Optionen auf die Standardwerte "
+    .. "zurück. Fragt vorher nach."
 L.SETTINGS_EXAMPLES = "Beispiele" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Zeigt auf der Seite jedes Moduls eine Vorschau dessen, was es ändert, und was es im Chat schreibt."
 L.SETTINGS_TOOLS = "Werkzeuge"
@@ -427,7 +428,8 @@ L.PROFILES_DELETE = "Löschen"
 L.PROFILES_DELETE_DESC = "Löscht %s. Charaktere, die es verwenden, wechseln zurück zu Standard." -- profile
 L.PROFILES_DELETE_ASK = "%s löschen? Charaktere, die es verwenden, wechseln zurück zu Standard." -- profile
 L.PROFILES_RESET = "Zurücksetzen ..." -- a button
-L.PROFILES_RESET_DESC = "Setzt alle Module und Optionen von %s auf die Standardwerte oder eine Vorlage zurück. Fragt vorher nach." -- profile
+L.PROFILES_RESET_DESC = "Setzt alle Module und Optionen von %s auf die Standardwerte oder eine "
+    .. "Vorlage zurück. Fragt vorher nach." -- profile
 L.PROFILES_RESET_OTHER = "Nur das Profil, das dieser Charakter benutzt, kann zurückgesetzt werden."
 L.PROFILES_CHARACTERS_HEADER = "Charaktere"
 L.PROFILES_CHARACTER_LINE = "Stufe %d %s" -- level, class

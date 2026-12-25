@@ -126,6 +126,9 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
+- **XP and Reputation Bars**: XP Bar Text has a Text Layout. Spread Out, for a new install, puts your XP at the left, the percent in the middle, and what's left at the right, so the bar shows between them. Yours stays on One Line until you pick it.
+- **Item Tooltips**: Quests can put every quest an item is for under one label, and mark only the ones that aren't in your log. It's on for a new install; turn on One Quests Label to get it.
+- **Auction House**: On a new install, the scan age is gray and sits beside the price, in place of a colored line of its own. Yours stays as it is; the undo arrows beside Scan Age and Scan Age Color switch it.
 - **Chat Window**: Chat Border can use the Player Frame border too, the same one Forever++'s own boxes have, and has a Border Size.
 - **Minimap**: Square Minimap can use the Player Frame border too, the same one Forever++'s own boxes have, and Border Size goes up to 200%.
 - **Item Tooltips**: The auction price is always right under the sell price. Disenchant and Repair Cost come after both, not between them.

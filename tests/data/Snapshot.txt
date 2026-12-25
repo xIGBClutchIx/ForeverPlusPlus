@@ -163,8 +163,8 @@ option AuctionHouse.crateListPosition | dropdown "bottom" of top,bottom | part c
 option AuctionHouse.hideJunk | checkbox false | part auctionPrices
 option AuctionHouse.postPrice | dropdown "seen" of seen,check | part quickPost
 option AuctionHouse.postQuest | checkbox false | part quickPost
-option AuctionHouse.scanAge | dropdown "right" of right,inline,price,off | part auctionPrices
-option AuctionHouse.scanAgeColor | dropdown "age" of age,gray,white,gold,#rrggbb | part auctionPrices
+option AuctionHouse.scanAge | dropdown "price" of right,inline,price,off | part auctionPrices
+option AuctionHouse.scanAgeColor | dropdown "gray" of age,gray,white,gold,#rrggbb | part auctionPrices
 option AuctionHouse.scanAgeRedHours | slider 12 in 1..48 step 1 | part auctionPrices
 option AuctionHouse.scanButton | checkbox false | part auctionPrices
 option AuctionHouse.scanChat | dropdown "global" of global,off,addon,game | part auctionPrices
@@ -627,6 +627,7 @@ option ItemTooltips.mode | dropdown "stack" of stack,one
 option ItemTooltips.others | checkbox false | part itemCount
 option ItemTooltips.questLines | slider 3 in 1..10 step 1 | part itemQuests
 option ItemTooltips.questsDone | checkbox true | part itemQuests
+option ItemTooltips.questsGrouped | checkbox true | part itemQuests
 option ItemTooltips.questsInLog | checkbox true | part itemQuests
 option ItemTooltips.questsOpen | checkbox false | part itemQuests
 option ItemTooltips.sellPriceColor | dropdown "white" of gray,white,gold,#rrggbb | part sellPrice
@@ -1295,6 +1296,7 @@ option XPRepBars.repTooltip | checkbox true | part repText
 option XPRepBars.rested | checkbox true | part xpText
 option XPRepBars.standing | checkbox true | part repText
 option XPRepBars.xpAlways | checkbox true | part xpText
+option XPRepBars.xpLayout | dropdown "spread" of spread,line | part xpText
 option XPRepBars.xpOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part xpText
 option XPRepBars.xpPercent | checkbox true | part xpText
 option XPRepBars.xpRate | checkbox false | part xpText

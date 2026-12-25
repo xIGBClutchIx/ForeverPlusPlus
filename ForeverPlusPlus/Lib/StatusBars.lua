@@ -8,7 +8,7 @@
 local _, ns = ...
 
 local ipairs, pairs, setmetatable, hooksecurefunc = ipairs, pairs, setmetatable, hooksecurefunc
-local CreateFrame = CreateFrame
+local CreateFrame, type = CreateFrame, type
 
 local L = ns.L
 
@@ -221,10 +221,10 @@ local SAMPLE_MARGIN = 24 -- the bar's room past a sample's text, both ends toget
 ---the text keeps its size and its one line. In a module's `preview.paint`, after it writes the
 ---text. Returns whether the bars grew, for the module to draw again what it sized to the bar.
 ---@param stage table the status bar stage
----@param text table the font string `NewText(bar, true)` made
+---@param text table|number the font string `NewText(bar, true)` made, or how wide the text is
 ---@return boolean
 function StatusBars.FitSample(stage, text)
-    local wide = text:GetStringWidth()
+    local wide = type(text) == "number" and text or text:GetStringWidth()
     return ns.IsNumber(wide) and stage.Widen(wide + SAMPLE_MARGIN) or false
 end
 

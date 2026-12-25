@@ -355,7 +355,8 @@ L.SETTINGS_MATCH_COUNT = { "%d совпадение", "%d совпадения",
 L.SETTINGS_OPEN_PAGE = "Открыть страницу" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "Открыть" -- a button beside the name of a part's own page
 L.SETTINGS_RESET_PAGE = "Сбросить страницу" -- in a module's head: puts the module back to its defaults
-L.SETTINGS_RESET_PAGE_DESC = "Вернуть этому модулю и его параметрам значения по умолчанию. Сначала спросит."
+L.SETTINGS_RESET_PAGE_DESC = "Вернуть этому модулю и его параметрам значения по умолчанию. "
+    .. "Сначала спросит."
 L.SETTINGS_EXAMPLES = "Примеры" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Показывать на странице каждого модуля предпросмотр того, что он меняет, и что он пишет в чат."
 L.SETTINGS_TOOLS = "Инструменты"
@@ -420,7 +421,8 @@ L.PROFILES_DELETE = "Удалить"
 L.PROFILES_DELETE_DESC = "Удалить «%s». Персонажи с этим профилем вернутся на профиль «По умолчанию»." -- profile
 L.PROFILES_DELETE_ASK = "Удалить «%s»? Персонажи с этим профилем вернутся на профиль «По умолчанию»." -- profile
 L.PROFILES_RESET = "Сбросить..." -- a button
-L.PROFILES_RESET_DESC = "Вернуть всем модулям и параметрам профиля «%s» значения по умолчанию или из набора. Сначала спросит." -- profile
+L.PROFILES_RESET_DESC = "Вернуть всем модулям и параметрам профиля «%s» значения по умолчанию "
+    .. "или из набора. Сначала спросит." -- profile
 L.PROFILES_RESET_OTHER = "Сбросить можно только профиль, который использует этот персонаж."
 L.PROFILES_CHARACTERS_HEADER = "Персонажи"
 L.PROFILES_CHARACTER_LINE = "%2$s %1$d-го уровня" -- level, class

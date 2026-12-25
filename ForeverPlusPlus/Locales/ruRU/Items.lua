@@ -519,10 +519,15 @@ L.ITEMQUESTS_DESC = "Называть задания, для которых ну
     .. "Задания из журнала идут первыми, а выполненные – серые."
 L.ITEMQUESTS_LINE = "Задание" -- the tooltip line's label
 L.ITEMQUESTS_LEVEL_NAME = "%s %s" -- the quest's level ("[12]"), its name
-L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG or ITEMQUESTS_DONE)
+L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG, _NOT_IN_LOG, or _DONE)
 L.ITEMQUESTS_IN_LOG = "(в журнале)" -- in the quest log
+L.ITEMQUESTS_NOT_IN_LOG = "(нет в журнале)" -- not in the quest log, and not done
 L.ITEMQUESTS_DONE = "(выполнено)" -- the quest is done
 L.ITEMQUESTS_MORE = { "ещё %d задание", "ещё %d задания", "ещё %d заданий" } -- after the lines, the quests not named
+L.ITEMQUESTS_GROUPED = "Одна метка «Задания»"
+L.ITEMQUESTS_GROUPED_DESC = "Показывать все задания под одной меткой «Задания» и отмечать только "
+    .. "те, которых нет в журнале. Если выключено, у каждого задания своя метка, а отмечены те, "
+    .. "что в журнале."
 L.ITEMQUESTS_LINES = "Строк"
 L.ITEMQUESTS_LINES_DESC = "Сколько заданий самое большее называется в одной подсказке. Остальные "
     .. "подсчитаны в последней строке."

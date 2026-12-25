@@ -526,10 +526,15 @@ L.ITEMQUESTS_DESC = "Nennt die Quests, für die ein Gegenstand ist, aus QuestieD
     .. "Questlog stehen zuerst, und erledigte sind grau."
 L.ITEMQUESTS_LINE = "Quest" -- the tooltip line's label
 L.ITEMQUESTS_LEVEL_NAME = "%s %s" -- the quest's level ("[12]"), its name
-L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG or ITEMQUESTS_DONE)
+L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG, _NOT_IN_LOG, or _DONE)
 L.ITEMQUESTS_IN_LOG = "(im Questlog)" -- in the quest log
+L.ITEMQUESTS_NOT_IN_LOG = "(nicht im Questlog)" -- not in the quest log, and not done
 L.ITEMQUESTS_DONE = "(erledigt)" -- the quest is done
 L.ITEMQUESTS_MORE = { "%d weitere Quest", "%d weitere Quests" } -- after the lines, the quests not named
+L.ITEMQUESTS_GROUPED = "Eine Zeile „Quests“"
+L.ITEMQUESTS_GROUPED_DESC = "Alle Quests unter einer Bezeichnung „Quests“ zeigen und nur die "
+    .. "markieren, die nicht in Eurem Questlog sind. Ausgeschaltet hat jede Quest ihre eigene "
+    .. "Bezeichnung, und die im Questlog sind markiert."
 L.ITEMQUESTS_LINES = "Zeilen"
 L.ITEMQUESTS_LINES_DESC = "So viele Quests nennt ein Tooltip höchstens. Die übrigen zählt eine letzte Zeile."
 L.ITEMQUESTS_SHOW_IN_LOG = "Quests in Eurem Questlog"

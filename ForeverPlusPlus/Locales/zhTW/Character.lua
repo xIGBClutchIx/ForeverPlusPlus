@@ -560,6 +560,12 @@ L.XPBARTEXT_DESC = "在經驗值欄位上一直顯示你的經驗值，包括百
     .. "若回報任務就能升級，則以綠色顯示。"
 L.XPBARTEXT_ALWAYS = "永遠顯示文字"
 L.XPBARTEXT_ALWAYS_DESC = "一直顯示文字。關閉後，只有滑鼠指向經驗條時才會顯示，和暴雪的一樣。"
+L.XPBARTEXT_LAYOUT = "文字配置"
+L.XPBARTEXT_LAYOUT_DESC = "分散：左端顯示你的經驗值，中間顯示百分比，右端顯示還差多少，經驗條的"
+    .. "填充在它們之間清楚可見。單行：全部顯示在中間，並可加上休息經驗、任務經驗和每小時經驗。無"
+    .. "論哪種，滑鼠提示裡都有這些。"
+L.XPBARTEXT_LAYOUT_SPREAD = "分散"
+L.XPBARTEXT_LAYOUT_LINE = "單行"
 L.XPBARTEXT_PERCENT = "百分比"
 L.XPBARTEXT_PERCENT_DESC = "以升到下一級所需經驗值為基準，用百分比顯示目前進度、休息經驗值和任務經驗值。"
 L.XPBARTEXT_RESTED = "休息經驗值"
@@ -585,6 +591,7 @@ L.XPBARTEXT_TIP_ALL = "所有任務："
 L.XPBARTEXT_TIP_RATE = "每小時經驗值："
 L.XPBARTEXT_TIP_TIME = "升級所需時間："
 L.XPBARTEXT_XP = "經驗值：%s / %s" -- current, needed for the level
+L.XPBARTEXT_TO_GO = "還差 %s" -- the XP left to the next level
 L.XPBARTEXT_WITH_PERCENT = "%s（%d%%）" -- the XP text, its percent
 L.XPBARTEXT_AMOUNT = "%s（%d%%）" -- an amount of XP, as a percent of the level
 L.XPBARTEXT_RESTED_TEXT = "休息：%s"

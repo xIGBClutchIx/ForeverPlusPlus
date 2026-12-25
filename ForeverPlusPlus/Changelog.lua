@@ -623,6 +623,16 @@ ns.changelog = {
                     .. "Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.XPREPBARS_TITLE, "XP Bar Text has a Text Layout. Spread Out, for a new "
+                    .. "install, puts your XP at the left, the percent in the middle, and what's "
+                    .. "left at the right, so the bar shows between them. Yours stays on One Line "
+                    .. "until you pick it." },
+                { L.ITEMTOOLTIPS_TITLE, "Quests can put every quest an item is for under one "
+                    .. "label, and mark only the ones that aren't in your log. It's on for a new "
+                    .. "install; turn on One Quests Label to get it." },
+                { L.AUCTIONHOUSE_TITLE, "On a new install, the scan age is gray and sits "
+                    .. "beside the price, in place of a colored line of its own. Yours stays as it "
+                    .. "is; the undo arrows beside Scan Age and Scan Age Color switch it." },
                 { L.CHATWINDOW_TITLE, "Chat Border can use the Player Frame border too, the "
                     .. "same one Forever++'s own boxes have, and has a Border Size." },
                 { L.MINIMAP_TITLE, "Square Minimap can use the Player Frame border too, the "

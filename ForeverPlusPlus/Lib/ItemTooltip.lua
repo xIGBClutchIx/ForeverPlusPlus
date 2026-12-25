@@ -562,12 +562,19 @@ end
 ---Adds a line in the price lines' style with text instead of coins ("Scanned: 2h ago"). The
 ---text goes where `align` puts coins ("right" or "inline"), in `color`: a quantity color's name
 ---or { r, g, b }.
+---Without a name it's one more value of the line above, under that one's text.
 ---@param tooltip table
----@param name string
+---@param name string?
 ---@param text string
 ---@param align string
 ---@param color string|table "gray", "white", "gold", or { r, g, b }
 function ItemTooltip.AddInfo(tooltip, name, text, align, color)
+    if not name then
+        local under = align == "inline" and format(SPACER, floor((widest[tooltip] or 0)
+            + width(format(L.PRICE_INFO_LINE, "")) + 0.5)) or " "
+        emit(tooltip, align, under, ItemTooltip.ColorText(text, color))
+        return
+    end
     -- The padding goes after the colon: there's no quantity for it to sit in front of, and
     -- before the colon it read as "Scanned :".
     local label = format(L.PRICE_INFO_LINE, name) .. padding(tooltip, name)

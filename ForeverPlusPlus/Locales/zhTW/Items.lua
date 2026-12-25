@@ -417,10 +417,14 @@ L.ITEMQUESTS_DESC = "根據QuestieDB註明物品用於哪些任務：由它開�
     .. "任務。任務日誌中的任務排在最前，已完成的顯示為灰色。"
 L.ITEMQUESTS_LINE = "任務" -- the tooltip line's label
 L.ITEMQUESTS_LEVEL_NAME = "%s %s" -- the quest's level ("[12]"), its name
-L.ITEMQUESTS_STATE = "%s%s" -- the quest, where it stands (ITEMQUESTS_IN_LOG or ITEMQUESTS_DONE)
+L.ITEMQUESTS_STATE = "%s%s" -- the quest, where it stands (ITEMQUESTS_IN_LOG, _NOT_IN_LOG, or _DONE)
 L.ITEMQUESTS_IN_LOG = "（進行中）" -- in the quest log
+L.ITEMQUESTS_NOT_IN_LOG = "（未接取）" -- not in the quest log, and not done
 L.ITEMQUESTS_DONE = "（已完成）" -- the quest is done
 L.ITEMQUESTS_MORE = { "還有%d個任務" } -- after the lines, the quests not named
+L.ITEMQUESTS_GROUPED = "合併任務標籤"
+L.ITEMQUESTS_GROUPED_DESC = "將所有任務放在同一個「任務」標籤下，只標出不在任務日誌中的任務。關"
+    .. "閉後，每個任務各有一個標籤，並標出日誌中的任務。"
 L.ITEMQUESTS_LINES = "行數"
 L.ITEMQUESTS_LINES_DESC = "一個提示資訊中最多列出的任務數。其餘的在最後一行計數。"
 L.ITEMQUESTS_SHOW_IN_LOG = "任務日誌中的任務"

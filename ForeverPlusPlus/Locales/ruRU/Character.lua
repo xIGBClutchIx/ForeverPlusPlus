@@ -696,6 +696,13 @@ L.XPBARTEXT_DESC = "Всегда показывать опыт на полосе
 L.XPBARTEXT_ALWAYS = "Всегда показывать текст"
 L.XPBARTEXT_ALWAYS_DESC = "Показывать текст все время. Выключите, чтобы видеть его, только пока "
     .. "курсор над полосой, как у Blizzard."
+L.XPBARTEXT_LAYOUT = "Расположение текста"
+L.XPBARTEXT_LAYOUT_DESC = "«По всей полосе»: опыт у левого края полосы, процент посередине, а "
+    .. "остаток справа, так что заполнение полосы видно между ними. «Одной строкой»: всё "
+    .. "посередине, с местом для опыта отдыха, опыта за задания и опыта в час. В подсказке они "
+    .. "есть в любом случае."
+L.XPBARTEXT_LAYOUT_SPREAD = "По всей полосе"
+L.XPBARTEXT_LAYOUT_LINE = "Одной строкой"
 L.XPBARTEXT_PERCENT = "Процент"
 L.XPBARTEXT_PERCENT_DESC = "Показывать, какая часть уровня пройдена и сколько составляют бонус "
     .. "отдыха и опыт за задания, в процентах от уровня."
@@ -726,6 +733,7 @@ L.XPBARTEXT_TIP_ALL = "Все задания:"
 L.XPBARTEXT_TIP_RATE = "Опыт в час:"
 L.XPBARTEXT_TIP_TIME = "Время до уровня:"
 L.XPBARTEXT_XP = "Опыт: %s / %s" -- current, needed for the level
+L.XPBARTEXT_TO_GO = "осталось %s" -- the XP left to the next level
 L.XPBARTEXT_WITH_PERCENT = "%s (%d%%)" -- the XP text, its percent
 L.XPBARTEXT_AMOUNT = "%s (%d%%)" -- an amount of XP, as a percent of the level
 L.XPBARTEXT_RESTED_TEXT = "Отдых: %s"

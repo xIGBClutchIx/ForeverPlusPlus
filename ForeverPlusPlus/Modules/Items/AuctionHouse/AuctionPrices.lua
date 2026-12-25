@@ -24,8 +24,8 @@ local module = auctionHouse:NewPart({
     hideJunk = false, -- no price on gray items (they do sell at auction on Forever)
     -- "price" (beside the auction price), "right" or "inline" (a line of its own, placed as the
     -- price line's alignment places a value), or "off"
-    scanAge = "right",
-    scanAgeColor = "age", -- "age" (green when fresh to red when old), "gray", "white", or "gold"
+    scanAge = "price",
+    scanAgeColor = "gray", -- "age" (green when fresh to red when old), "gray", "white", or "gold"
     scanAgeRedHours = 12, -- hours old at which "age" is fully red
     scanOnOpen = true,
     scanInterval = 15, -- minutes between automatic scans (15 is what Auctionator waits)
@@ -44,6 +44,8 @@ local module = auctionHouse:NewPart({
 local auction = { part = module }
 auctionHouse.internal.auction = auction
 module.chatKey = "scanChat"
+-- The defaults up to 1.10.0: a line of its own, colored by age.
+ns.Store.Keep(54, "AuctionHouse", { scanAge = "right", scanAgeColor = "age" })
 -- No price on gray items in Developer's Defaults.
 module.presets = { developer = { options = { hideJunk = true } } }
 -- A stack of Linen Cloth's tooltip with this part's price line, in this part's band: the tooltip

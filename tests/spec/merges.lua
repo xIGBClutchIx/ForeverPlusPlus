@@ -39,15 +39,31 @@ local function read(db, name, id)
     return values
 end
 
+-- A profile's settings without the looks Store.Keep saves for whoever already plays: no merge's.
+-- A module with nothing else saved is gone too.
+local function unkept(settings)
+    local out = {}
+    for name, values in pairs(settings or {}) do
+        local kept, own = Store.KEPT[name], {}
+        for key, value in pairs(values) do
+            if not (kept and kept[key] == value) then
+                own[key] = value
+            end
+        end
+        out[name] = (not kept or next(own) ~= nil) and own or nil
+    end
+    return out
+end
+
 -- A 1.10.0 export of these settings, imported now.
 local function import(settings)
-    return ns.ProfileShare.Validate({ v = 1, name = "Old", s = settings }).settings
+    return unkept(ns.ProfileShare.Validate({ v = 1, name = "Old", s = settings }).settings)
 end
 
 -- What the profile keeps saved for a module (what the player chose), not what it reads.
 local function saved(db, name, id)
     local root = Store.Root(db, id)
-    return root.settings and root.settings[name] or nil
+    return unkept(root.settings)[name]
 end
 
 -- Every old name is gone from every table kept by module name.

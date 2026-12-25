@@ -745,6 +745,13 @@ L.XPBARTEXT_DESC = "Show your experience on the experience bar all the time, wit
 L.XPBARTEXT_ALWAYS = "Always Show Text"
 L.XPBARTEXT_ALWAYS_DESC = "Show the text all the time. Turn it off to see it only while the "
     .. "mouse is over the bar, like Blizzard's."
+L.XPBARTEXT_LAYOUT = "Text Layout"
+L.XPBARTEXT_LAYOUT_DESC = "Spread Out puts your XP at the left end of the bar, the percent in "
+    .. "the middle, and what's left at the right, so the bar's fill shows between them. One Line "
+    .. "puts it all in the middle, with room for rested XP, quest XP, and XP per hour. The "
+    .. "tooltip has those either way."
+L.XPBARTEXT_LAYOUT_SPREAD = "Spread Out"
+L.XPBARTEXT_LAYOUT_LINE = "One Line"
 L.XPBARTEXT_PERCENT = "Percent"
 L.XPBARTEXT_PERCENT_DESC = "Show how far through the level you are, and what rested and quest XP "
     .. "come to, as a percent of the level."
@@ -775,6 +782,7 @@ L.XPBARTEXT_TIP_ALL = "All Quests:"
 L.XPBARTEXT_TIP_RATE = "XP per Hour:"
 L.XPBARTEXT_TIP_TIME = "Time to Level:"
 L.XPBARTEXT_XP ="XP: %s / %s" -- current, needed for the level
+L.XPBARTEXT_TO_GO = "%s to go" -- the XP left to the next level
 L.XPBARTEXT_WITH_PERCENT = "%s (%d%%)" -- the XP text, its percent
 L.XPBARTEXT_AMOUNT = "%s (%d%%)" -- an amount of XP, as a percent of the level
 L.XPBARTEXT_RESTED_TEXT = "Rested: %s"

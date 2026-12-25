@@ -613,6 +613,12 @@ L.XPBARTEXT_DESC = "경험치 막대에 경험치를 항상 표시합니다. 백
 L.XPBARTEXT_ALWAYS = "텍스트 항상 표시"
 L.XPBARTEXT_ALWAYS_DESC = "텍스트를 항상 표시합니다. 끄면 블리자드처럼 마우스를 막대 위에 올렸을 때만 "
     .. "보입니다."
+L.XPBARTEXT_LAYOUT = "글자 배치"
+L.XPBARTEXT_LAYOUT_DESC = "'펼치기'는 막대 왼쪽 끝에 경험치, 가운데에 백분율, 오른쪽 끝에 남은 "
+    .. "양을 표시해 그 사이로 막대가 보입니다. '한 줄'은 모두 가운데에 표시하며 휴식 경험치, "
+    .. "퀘스트 경험치, 시간당 경험치도 넣을 수 있습니다. 툴팁에는 어느 쪽이든 모두 나옵니다."
+L.XPBARTEXT_LAYOUT_SPREAD = "펼치기"
+L.XPBARTEXT_LAYOUT_LINE = "한 줄"
 L.XPBARTEXT_PERCENT = "백분율"
 L.XPBARTEXT_PERCENT_DESC = "레벨을 얼마나 진행했는지와 휴식 경험치, 퀘스트 경험치가 레벨의 몇 퍼센트인지 "
     .. "표시합니다."
@@ -642,6 +648,7 @@ L.XPBARTEXT_TIP_ALL = "모든 퀘스트:"
 L.XPBARTEXT_TIP_RATE = "시간당 경험치:"
 L.XPBARTEXT_TIP_TIME = "레벨업까지 시간:"
 L.XPBARTEXT_XP = "경험치: %s / %s" -- current, needed for the level
+L.XPBARTEXT_TO_GO = "%s 남음" -- the XP left to the next level
 L.XPBARTEXT_WITH_PERCENT = "%s (%d%%)" -- the XP text, its percent
 L.XPBARTEXT_AMOUNT = "%s (%d%%)" -- an amount of XP, as a percent of the level
 L.XPBARTEXT_RESTED_TEXT = "휴식 경험치: %s"

@@ -116,7 +116,9 @@ ns.Store = Store
 -- Version 52 keeps Auto Screenshot on where 1.10.0's default had it on.
 -- Version 53 makes checkbox parts of Focus and Mark and Mute Creature Sounds, each with its dropdown
 -- under it.
-Store.VERSION = 53
+-- Version 54 keeps the looks of 1.10.0 for everyone who had them, where a fresh install starts with
+-- new ones (Store.Keep: the bar text, tooltips, waypoint arrow, and more).
+Store.VERSION = 54
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?
@@ -986,6 +988,34 @@ function Store.Put(root, name, key, value)
     own = own or {}
     own[key] = value
     settings[name] = own
+end
+
+-- Every look kept, module -> key -> the old value, for the merges spec to look past.
+Store.KEPT = {} ---@type table<string, table<string, any>>
+
+---For a release whose new default changes how something that shipped looks: everyone who already
+---plays keeps what they see. As a step of `version`, each key of `old` nothing is saved for gets the
+---value there, how it was, in every profile and in one imported from an older version. So the new
+---default is only a fresh install's and a new profile's, and the undo arrow gives it to anyone else.
+---Not for a key one of the presets sets.
+---@param version integer
+---@param name string the module
+---@param old table<string, any> key -> the value that was its default, or how it was before the option
+function Store.Keep(version, name, old)
+    Store.KEPT[name] = Store.KEPT[name] or {}
+    for key, value in pairs(old) do
+        Store.KEPT[name][key] = value
+    end
+    Store.Move(version, function(root)
+        local settings = child(root, "settings")
+        local own = type(settings[name]) == "table" and settings[name] or {}
+        for key, value in pairs(old) do
+            if own[key] == nil then
+                own[key] = value
+            end
+        end
+        settings[name] = own
+    end)
 end
 
 ---For a move: a dropdown part (on while it isn't "off") becomes a checkbox part with a dropdown

@@ -473,10 +473,14 @@ L.ITEMQUESTS_DESC = "QuestieDB를 바탕으로 아이템이 어떤 퀘스트에 
     .. "있는 퀘스트가 먼저 나오고, 완료한 퀘스트는 회색입니다."
 L.ITEMQUESTS_LINE = "퀘스트" -- the tooltip line's label
 L.ITEMQUESTS_LEVEL_NAME = "%s %s" -- the quest's level ("[12]"), its name
-L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG or ITEMQUESTS_DONE)
+L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG, _NOT_IN_LOG, or _DONE)
 L.ITEMQUESTS_IN_LOG = "(진행 중)" -- in the quest log
+L.ITEMQUESTS_NOT_IN_LOG = "(받지 않음)" -- not in the quest log, and not done
 L.ITEMQUESTS_DONE = "(완료)" -- the quest is done
 L.ITEMQUESTS_MORE = { "퀘스트 %d개 더" } -- after the lines, the quests not named
+L.ITEMQUESTS_GROUPED = "퀘스트 제목 하나로"
+L.ITEMQUESTS_GROUPED_DESC = "모든 퀘스트를 '퀘스트' 제목 하나 아래에 모으고, 퀘스트 목록에 없는 "
+    .. "것만 표시합니다. 끄면 퀘스트마다 제목이 붙고, 목록에 있는 것이 표시됩니다."
 L.ITEMQUESTS_LINES = "줄 수"
 L.ITEMQUESTS_LINES_DESC = "툴팁 하나에 표시하는 퀘스트의 최대 수입니다. 나머지는 마지막 줄에 수로 표시됩니다."
 L.ITEMQUESTS_SHOW_IN_LOG = "퀘스트 목록의 퀘스트"

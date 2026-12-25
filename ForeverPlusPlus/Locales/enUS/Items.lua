@@ -509,10 +509,15 @@ L.ITEMQUESTS_DESC = "Name the quests an item is for, from QuestieDB: one it star
     .. "gives you to use. Quests in your log come first, and done ones are gray."
 L.ITEMQUESTS_LINE = "Quest" -- the tooltip line's label
 L.ITEMQUESTS_LEVEL_NAME = "%s %s" -- the quest's level ("[12]"), its name
-L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG or ITEMQUESTS_DONE)
+L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG, _NOT_IN_LOG, or _DONE)
 L.ITEMQUESTS_IN_LOG = "(in log)" -- in the quest log
+L.ITEMQUESTS_NOT_IN_LOG = "(not in log)" -- not in the quest log, and not done
 L.ITEMQUESTS_DONE = "(done)" -- the quest is done
 L.ITEMQUESTS_MORE = { "%d more quest", "%d more quests" } -- after the lines, the quests not named
+L.ITEMQUESTS_GROUPED = "One Quests Label"
+L.ITEMQUESTS_GROUPED_DESC = "Put every quest under one \"Quests\" label, and mark only the ones "
+    .. "that aren't in your log. Turned off, each quest has a label of its own, and the ones in "
+    .. "your log are marked."
 L.ITEMQUESTS_LINES = "Lines"
 L.ITEMQUESTS_LINES_DESC = "The most quests named on one tooltip. The rest are counted on a last line."
 L.ITEMQUESTS_SHOW_IN_LOG = "Quests in Your Log"

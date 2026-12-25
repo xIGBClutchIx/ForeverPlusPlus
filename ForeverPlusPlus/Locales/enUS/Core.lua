@@ -521,7 +521,8 @@ L.PROFILES_DELETE = "Delete"
 L.PROFILES_DELETE_DESC = "Delete %s. Characters using it go back to Default." -- profile
 L.PROFILES_DELETE_ASK = "Delete %s? Characters using it go back to Default." -- profile
 L.PROFILES_RESET = "Reset..." -- a button
-L.PROFILES_RESET_DESC = "Put every module and option of %s back to the defaults or a preset. Asks first." -- profile
+L.PROFILES_RESET_DESC = "Put every module and option of %s back to the defaults or a preset. "
+    .. "Asks first." -- profile
 L.PROFILES_RESET_OTHER = "Only the profile this character uses can be reset."
 L.PROFILES_CHARACTERS_HEADER = "Characters"
 L.PROFILES_CHARACTER_LINE = "Level %d %s" -- level, class

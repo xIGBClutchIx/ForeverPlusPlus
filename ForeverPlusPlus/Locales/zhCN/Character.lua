@@ -557,6 +557,12 @@ L.XPBARTEXT_DESC = "在经验条上始终显示你的经验值，包括百分比
     .. "任务就能升级时显示为绿色。"
 L.XPBARTEXT_ALWAYS = "总是显示文字"
 L.XPBARTEXT_ALWAYS_DESC = "始终显示文字。关闭后，像暴雪默认那样只在鼠标指向经验条时显示。"
+L.XPBARTEXT_LAYOUT = "文字布局"
+L.XPBARTEXT_LAYOUT_DESC = "分散：左端显示你的经验值，中间显示百分比，右端显示还差多少，经验条的"
+    .. "填充在它们之间清晰可见。单行：全部显示在中间，并可加上休息经验、任务经验和每小时经验。无"
+    .. "论哪种，鼠标提示里都有这些。"
+L.XPBARTEXT_LAYOUT_SPREAD = "分散"
+L.XPBARTEXT_LAYOUT_LINE = "单行"
 L.XPBARTEXT_PERCENT = "百分比"
 L.XPBARTEXT_PERCENT_DESC = "以升到下一级所需经验值为基准，用百分比显示当前进度、休息奖励经验值和任务经验值。"
 L.XPBARTEXT_RESTED = "休息奖励经验值"
@@ -582,6 +588,7 @@ L.XPBARTEXT_TIP_ALL = "所有任务："
 L.XPBARTEXT_TIP_RATE = "每小时经验值："
 L.XPBARTEXT_TIP_TIME = "升级所需时间："
 L.XPBARTEXT_XP = "经验值：%s / %s" -- current, needed for the level
+L.XPBARTEXT_TO_GO = "还差 %s" -- the XP left to the next level
 L.XPBARTEXT_WITH_PERCENT = "%s（%d%%）" -- the XP text, its percent
 L.XPBARTEXT_AMOUNT = "%s（%d%%）" -- an amount of XP, as a percent of the level
 L.XPBARTEXT_RESTED_TEXT = "休息奖励：%s"

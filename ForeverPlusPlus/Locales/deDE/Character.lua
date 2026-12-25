@@ -697,6 +697,13 @@ L.XPBARTEXT_DESC = "Zeigt Eure Erfahrung ständig auf der Erfahrungsleiste, mit 
 L.XPBARTEXT_ALWAYS = "Text immer zeigen"
 L.XPBARTEXT_ALWAYS_DESC = "Zeigt den Text ständig. Schaltet es aus, um ihn wie bei Blizzard nur zu "
     .. "sehen, solange die Maus über der Leiste ist."
+L.XPBARTEXT_LAYOUT = "Textanordnung"
+L.XPBARTEXT_LAYOUT_DESC = "„Verteilt“ zeigt Eure EP am linken Ende der Leiste, den Prozentwert "
+    .. "in der Mitte und den Rest rechts, sodass die Füllung der Leiste dazwischen zu sehen ist. "
+    .. "„Eine Zeile“ zeigt alles in der Mitte, mit Platz für Erholungs-EP, Quest-EP und EP pro "
+    .. "Stunde. Im Tooltip stehen diese in jedem Fall."
+L.XPBARTEXT_LAYOUT_SPREAD = "Verteilt"
+L.XPBARTEXT_LAYOUT_LINE = "Eine Zeile"
 L.XPBARTEXT_PERCENT = "Prozent"
 L.XPBARTEXT_PERCENT_DESC = "Zeigt, wie weit Ihr in der Stufe seid und wie viel Erholungsbonus und "
     .. "Quest-EP ausmachen, in Prozent der Stufe."
@@ -728,6 +735,7 @@ L.XPBARTEXT_TIP_ALL = "Alle Quests:"
 L.XPBARTEXT_TIP_RATE = "EP pro Stunde:"
 L.XPBARTEXT_TIP_TIME = "Zeit bis zum Aufstieg:"
 L.XPBARTEXT_XP = "EP: %s / %s" -- current, needed for the level
+L.XPBARTEXT_TO_GO = "noch %s" -- the XP left to the next level
 L.XPBARTEXT_WITH_PERCENT = "%s (%d%%)" -- the XP text, its percent
 L.XPBARTEXT_AMOUNT = "%s (%d%%)" -- an amount of XP, as a percent of the level
 L.XPBARTEXT_RESTED_TEXT = "Erholungsbonus: %s"

@@ -411,7 +411,8 @@ L.PROFILES_DELETE_DESC = "'%s' 프로필을 삭제합니다. 이 프로필을 �
 L.PROFILES_DELETE_ASK = "'%s' 프로필을 삭제하시겠습니까? 이 프로필을 사용하던 캐릭터는 '기본'으로 "
     .. "돌아갑니다." -- profile
 L.PROFILES_RESET = "초기화..." -- a button
-L.PROFILES_RESET_DESC = "'%s' 프로필의 모든 모듈과 설정을 기본값이나 프리셋으로 되돌립니다. 먼저 확인합니다." -- profile
+L.PROFILES_RESET_DESC = "'%s' 프로필의 모든 모듈과 설정을 기본값이나 프리셋으로 되돌립니다. 먼저 "
+    .. "확인합니다." -- profile
 L.PROFILES_RESET_OTHER = "이 캐릭터가 사용하는 프로필만 초기화할 수 있습니다."
 L.PROFILES_CHARACTERS_HEADER = "캐릭터"
 L.PROFILES_CHARACTER_LINE = "레벨 %d %s" -- level, class
