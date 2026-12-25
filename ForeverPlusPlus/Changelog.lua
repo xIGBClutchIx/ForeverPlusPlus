@@ -1044,6 +1044,9 @@ ns.changelog = {
                     .. "while you inspect someone else's talents." },
                 { L.AUTOSCREENSHOT_TITLE, "Reputation takes a shot only for Friendly or better "
                     .. "in German, Russian, Korean, and Chinese too." },
+                { L.MOVABLEWINDOWS_TITLE, "A window you're dragging as a fight starts is put "
+                    .. "down where it is. One the game protects in combat could stay on your cursor "
+                    .. "until the fight was over." },
             } },
         },
     },
