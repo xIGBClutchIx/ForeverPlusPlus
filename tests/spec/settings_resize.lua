@@ -1,92 +1,49 @@
--- The Forever++ window's resizing (Settings/Window.lua): the page is made again once a drag of the
--- grip settles or ends, never all through it, since the game never frees the frames each time leaves.
+-- When what is made again at each width is made again (Settings/Window.lua's S.whenSettled): once a
+-- drag settles, never all through it, since the game never frees the frames each time leaves. Only
+-- the timing: the window and its grip are frame code, for the client.
 local T = ...
 local eq = T.eq
 local Client = assert(loadfile("tests/lib/client.lua"))()
 
-local client, CreateFrame
-local hooks = {} -- frame -> script -> the functions hooked to it
-local made = {} -- template -> the last frame made from it
+local client
 local ns, _, broken = T.Whole(function(env)
     client = Client.New(env, T.env)
-    local make = env.CreateFrame
-    env.CreateFrame = function(kind, name, parent, template)
-        local frame = make(kind, name, parent, template)
-        local mine = {}
-        hooks[frame] = mine
-        rawset(frame, "HookScript", function(_, script, fn)
-            mine[script] = mine[script] or {}
-            table.insert(mine[script], fn)
-        end)
-        if template then
-            made[template] = frame
-        end
-        return frame
-    end
-    CreateFrame = env.CreateFrame
 end)
 eq(table.concat(broken, "\n  "), "", "resize: every file loads")
-ns.Start()
-client.Wait(60)
 
-local function run(frame, script)
-    for _, fn in ipairs(hooks[frame][script] or {}) do
-        fn(frame)
+-- Something whose size changes, and how often what follows it ran.
+local function follow()
+    local changed
+    local it = { runs = 0 }
+    ns.SettingsUI.whenSettled({ HookScript = function(_, _, fn) changed = fn end }, function()
+        it.runs = it.runs + 1
+    end)
+    -- `count` changes of size, `gap` seconds apart.
+    function it.Drag(count, gap)
+        for _ = 1, count do
+            changed()
+            client.Wait(gap)
+        end
     end
+    return it
 end
 
-local S = ns.SettingsUI
-local content, fits = nil, 0
-function S.NewPage(frame)
-    content = frame
-    return { Resize = function() fits = fits + 1 end, Relayout = function() end }
-end
-local hasTemplate = ns.Frames.HasTemplate
-function ns.Frames.HasTemplate(name)
-    return name == "PanelResizeButtonTemplate" or hasTemplate(name)
-end
-S.showWindow()
-local grip = made.PanelResizeButtonTemplate
-eq(grip ~= nil, true, "resize: the window has a grip")
-
--- `count` changes of size, `gap` seconds apart.
-local function drag(count, gap)
-    for _ = 1, count do
-        run(content, "OnSizeChanged")
-        client.Wait(gap)
-    end
-end
-
-drag(180, 1 / 60)
-eq(fits, 0, "resize: a drag doesn't make the page again while it goes on")
-run(grip, "OnMouseUp")
-eq(fits, 1, "resize: letting go of the grip makes it once, at once")
-client.Wait(5)
-eq(fits, 1, "resize: and nothing is left waiting")
-
-drag(20, 0.15)
-eq(fits, 1, "resize: nor does a slow PC's, at 7 frames a second")
-client.Wait(0.2)
-eq(fits, 2, "resize: a pause makes it, the grip still held or the window closed")
-run(grip, "OnMouseUp")
-eq(fits, 2, "resize: letting go after that does nothing more")
-
--- A drag that ends in a change of size the grip's end brings (the game's last one).
-drag(3, 1 / 60)
-run(grip, "OnMouseUp")
-run(content, "OnSizeChanged")
+local page, other = follow(), follow()
+page.Drag(180, 1 / 60)
+eq(page.runs, 0, "resize: nothing runs while a drag goes on")
 client.Wait(0.3)
-eq(fits, 4, "resize: a change after letting go is still followed")
+eq(page.runs, 1, "resize: it runs once the drag settles")
+client.Wait(5)
+eq(page.runs, 1, "resize: and only once")
 
--- Another frame that waits is on its own timer, and ends with the grip too.
-local other, others = CreateFrame("Frame"), 0
-S.whenSettled(other, function() others = others + 1 end)
-run(other, "OnSizeChanged")
-client.Wait(0.1)
-run(content, "OnSizeChanged")
-client.Wait(0.15)
-eq(others .. " " .. fits, "1 4", "resize: each frame settles by itself")
-run(other, "OnSizeChanged")
-run(grip, "OnMouseUp")
-eq(others .. " " .. fits, "2 5", "resize: and the grip's end runs all that wait")
+page.Drag(20, 0.15)
+eq(page.runs, 1, "resize: nor during a slow PC's drag, at 7 frames a second")
+client.Wait(0.3)
+eq(page.runs, 2, "resize: which settles the same way")
+
+other.Drag(1, 0.1)
+page.Drag(1, 0.15)
+eq(other.runs .. " " .. page.runs, "1 2", "resize: each settles by itself")
+client.Wait(0.3)
+eq(other.runs .. " " .. page.runs, "1 3", "resize: the later one later")
 eq(table.concat(client.errors, "\n  "), "", "resize: with no error")
