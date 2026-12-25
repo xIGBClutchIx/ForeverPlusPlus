@@ -351,8 +351,10 @@ end
 -- The update can come before or after the item's own event, so what it was is settled a moment later.
 local SETTLE = 0.25 -- seconds either side of an update that an item's answer counts as its cause
 local settleTimer = ns.Frames.Timer(module)
-local owed = true -- a browse's answer may still come (true until one has: a search may be out already)
-local wasOwed = false -- an update since the last settling was read at once, as a browse's answer
+-- A browse's answer may still come: "search" for a new search's, which a page asked for before it
+-- doesn't answer, else true (until one has come too: a search may be out already), or false.
+local owed = true
+local wasOwed = false -- what `owed` was, when an update since the last settling was read at once
 local unread = false -- an update since then waits to be settled
 local found = {} -- [itemID] = its item key, or false for a commodity, for item searches just answered
 local foundAt = 0 -- GetTime() of the last of those
@@ -388,7 +390,7 @@ local function settle()
     local read = unread
     if next(found) ~= nil then
         if wasOwed then
-            owed = true -- the item's update may be the one that was read, and the browse's still to come
+            owed = wasOwed -- the item's update may be the one that was read, and the browse's still to come
         elseif read then
             read = false
             for itemID, itemKey in pairs(found) do
@@ -399,7 +401,9 @@ local function settle()
     wasOwed, unread = false, false
     wipe(found)
     if read then
-        readAll()
+        -- Never onResults: a scan may have asked since, and these aren't its answer.
+        wipe(listed)
+        addResults(C_AuctionHouse.GetBrowseResults())
     end
 end
 
@@ -409,7 +413,7 @@ local function onResultsUpdated()
     end
     settleTimer:Start(SETTLE, settle)
     if owed then
-        owed, wasOwed = false, true
+        owed, wasOwed = false, owed
         readAll()
     else
         unread = true
@@ -417,7 +421,9 @@ local function onResultsUpdated()
 end
 
 local function onResultsAdded(_, added)
-    owed, wasOwed = false, false
+    if owed ~= "search" and wasOwed ~= "search" then
+        owed, wasOwed = false, false
+    end
     addResults(added)
     onResults()
 end
@@ -441,7 +447,7 @@ end
 
 -- More of the browse results were asked for: the next page can come as an update.
 local function onMoreAsked()
-    owed = true
+    owed = owed or true
 end
 
 -- Blizzard sent a query of its own (the sell list, an item's listings, your auctions, a post,
@@ -456,7 +462,11 @@ end
 -- was paging through, so stop, keeping the prices seen so far. Also stops a scan still waiting
 -- to start, which would otherwise replace the player's results.
 local function onOtherSearch()
-    owed = true
+    if unread then -- before this search's answer replaces it
+        settleTimer:Cancel()
+        settle()
+    end
+    owed = "search"
     if scanning and not ownQuery then
         local count = seenCount
         stopScan()

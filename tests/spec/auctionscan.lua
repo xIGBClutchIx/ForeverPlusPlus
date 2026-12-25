@@ -48,6 +48,12 @@ function module:Hook(object, name, fn)
 end
 local house = { scannedAt = 0, items = {} }
 module.internal = { auction = { part = module, House = function() return house end, NameSoon = function() end } }
+local scan -- /fpp scan
+local addCommand = ns.AddCommand
+function ns.AddCommand(name, usage, text, fn, ...)
+    scan = name == "scan" and fn or scan
+    return addCommand(name, usage, text, fn, ...)
+end
 T.load("Modules/Items/AuctionHouse/Scan", ns)
 local auction = module.internal.auction
 function module:OnEnable()
@@ -184,3 +190,39 @@ rows = { row(1, 110) }
 c.fire(UPDATED)
 c.fire("AUCTION_HOUSE_CLOSED")
 eq(price(1), 110, "scan: an update just before closing isn't lost")
+
+-- A browse's answer still waiting as the next search goes out is read before it's replaced.
+C_AuctionHouse.SendBrowseQuery({})
+c.fire(COMMODITY, 2)
+c.fire(UPDATED)
+rows = { row(3, 360) }
+c.fire(UPDATED)
+C_AuctionHouse.SendBrowseQuery({})
+rows = { row(1, 120) }
+c.fire(UPDATED)
+wait(1)
+same({ price(1), price(3) }, { 120, 360 }, "scan: two browses' answers close together")
+
+-- A page asked for before a search doesn't stand for the search's own answer.
+browse({ row(1, 100) })
+C_AuctionHouse.SendBrowseQuery({})
+c.fire(ADDED, { row(1, 90) })
+rows = { row(3, 370) }
+c.fire(COMMODITY, 2)
+c.fire(UPDATED)
+wait(1)
+eq(price(3), 370, "scan: a search's answer after a late page of the last one")
+
+-- An item's answer from before a scan asks is never taken as the scan's.
+c.fire("AUCTION_HOUSE_SHOW")
+browse({ row(1, 100) })
+local ready = false
+C_AuctionHouse.IsThrottledMessageSystemReady = function() return ready end
+house.scannedAt = 0
+scan()
+c.fire(COMMODITY, 7) -- nothing listed
+c.fire(UPDATED)
+ready = true
+c.fire("AUCTION_HOUSE_THROTTLED_SYSTEM_READY")
+wait(0.3)
+eq(house.scannedAt, 0, "scan: a scan isn't done before it's answered")
