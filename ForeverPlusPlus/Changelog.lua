@@ -1047,6 +1047,7 @@ ns.changelog = {
                 { L.MOVABLEWINDOWS_TITLE, "A window you're dragging as a fight starts is put "
                     .. "down where it is. One the game protects in combat could stay on your cursor "
                     .. "until the fight was over." },
+                { L.COMPASSBAR_TITLE, "Does far less work each frame while you aren't turning." },
             } },
         },
     },

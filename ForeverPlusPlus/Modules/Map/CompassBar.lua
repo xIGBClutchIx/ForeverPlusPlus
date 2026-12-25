@@ -905,17 +905,22 @@ local function draw(heading, facing, sample)
     -- The bar's own width, not the setting's: the page's bar is no wider than the page has room for.
     local width, half = bar:GetWidth(), db.fov / 2
     local fade = db.fadeEdges and width * EDGE_FADE or nil
-    for _, mark in ipairs(marks) do
-        local delta = wrap(mark.angle - heading)
-        local region = mark.region
-        if abs(delta) > half then
-            region:Hide()
-        else
-            local x = width / 2 + delta * width / db.fov
-            region:ClearAllPoints()
-            region:SetPoint("CENTER", strip, "LEFT", x, 0)
-            region:SetAlpha(fade and min(1, min(x, width - x) / fade) or 1)
-            region:Show()
+    -- The marks go by the heading alone, so they stay as they are while the player runs straight or
+    -- stands still. What they were last laid out for is kept on their list, which build() empties.
+    if marks.heading ~= heading or marks.width ~= width or marks.half ~= half or marks.fade ~= fade then
+        marks.heading, marks.width, marks.half, marks.fade = heading, width, half, fade
+        for _, mark in ipairs(marks) do
+            local delta = wrap(mark.angle - heading)
+            local region = mark.region
+            if abs(delta) > half then
+                region:Hide()
+            else
+                local x = width / 2 + delta * width / db.fov
+                region:ClearAllPoints()
+                region:SetPoint("CENTER", strip, "LEFT", x, 0)
+                region:SetAlpha(fade and min(1, min(x, width - x) / fade) or 1)
+                region:Show()
+            end
         end
     end
     -- The markers.

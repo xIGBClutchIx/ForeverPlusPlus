@@ -275,6 +275,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Talent Planner**: The glow on your plan's next talent no longer stays on while you inspect someone else's talents.
 - **Auto Screenshot**: Reputation takes a shot only for Friendly or better in German, Russian, Korean, and Chinese too.
 - **Movable Windows**: A window you're dragging as a fight starts is put down where it is. One the game protects in combat could stay on your cursor until the fight was over.
+- **Compass Bar**: Does far less work each frame while you aren't turning.
 
 ## 1.10.0 (2026-11-29)
 
