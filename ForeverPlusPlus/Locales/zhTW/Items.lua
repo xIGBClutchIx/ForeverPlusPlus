@@ -526,6 +526,11 @@ L.QUICKPOST_PRICE_SEEN = "上次看到的價格"
 L.QUICKPOST_PRICE_CHECK = "先查詢價格"
 L.QUICKPOST_QUEST = "任務物品"
 L.QUICKPOST_QUEST_DESC = "也列出可以在拍賣場賣出的任務物品。關閉則不列出它們，以免任務仍需要的物品被一次點擊賣掉。"
+L.QUICKPOST_GROUPS = "物品分組"
+L.QUICKPOST_GROUPS_DESC = "將可以上架的物品與需要查詢價格的物品分開列出，並顯示上次價格已超過一"
+    .. "天的物品。總價顯示在底部的欄中。"
+L.QUICKPOST_GROUP_READY = "可以上架" -- a header in Quick Post's list
+L.QUICKPOST_GROUP_CHECK = "需要查詢價格" -- the other header
 L.QUICKPOST_TIP_CUT = "拍賣費"
 L.QUICKPOST_TIP_CUT_DESC = "在「上架」按鈕的滑鼠提示中顯示拍賣費。無論是否開啟，都會顯示你將獲得的金額。"
 L.QUICKPOST_VENDOR = "商人價格"

@@ -593,6 +593,12 @@ L.QUICKPOST_PRICE_CHECK = "먼저 가격 확인"
 L.QUICKPOST_QUEST = "퀘스트 아이템"
 L.QUICKPOST_QUEST_DESC = "경매장에 팔 수 있는 퀘스트 아이템도 나열합니다. 끄면 빼고 보여 주어, 퀘스트에 "
     .. "아직 필요한 아이템이 클릭 한 번에 팔리는 일이 없습니다."
+L.QUICKPOST_GROUPS = "아이템 묶기"
+L.QUICKPOST_GROUPS_DESC = "바로 등록할 수 있는 아이템과 가격을 확인해야 하는 아이템을 나누어 "
+    .. "표시하고, 마지막 가격이 하루보다 오래된 아이템도 보여 줍니다. 합계는 아래쪽 막대에 "
+    .. "표시됩니다."
+L.QUICKPOST_GROUP_READY = "등록 가능" -- a header in Quick Post's list
+L.QUICKPOST_GROUP_CHECK = "가격 확인 필요" -- the other header
 L.QUICKPOST_TIP_CUT = "경매 수수료"
 L.QUICKPOST_TIP_CUT_DESC = "등록 버튼의 툴팁에 경매 수수료를 표시합니다. 받는 금액은 항상 표시됩니다."
 L.QUICKPOST_VENDOR = "상인 가격"

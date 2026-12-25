@@ -658,6 +658,12 @@ L.QUICKPOST_PRICE_CHECK = "Erst Preis prüfen"
 L.QUICKPOST_QUEST = "Questgegenstände"
 L.QUICKPOST_QUEST_DESC = "Auch Questgegenstände listen, die sich im Auktionshaus verkaufen lassen. Aus "
     .. "blendet sie aus, damit einer, den eine Quest noch braucht, nie nur einen Klick vom Verkauf entfernt ist."
+L.QUICKPOST_GROUPS = "Gegenstände gruppieren"
+L.QUICKPOST_GROUPS_DESC = "Listet Gegenstände, die sich gleich einstellen lassen, getrennt von "
+    .. "denen, deren Preis geprüft werden muss, und zeigt auch die, deren letzter Preis älter "
+    .. "als ein Tag ist. Die Summe steht in einer Leiste unten."
+L.QUICKPOST_GROUP_READY = "Bereit zum Einstellen" -- a header in Quick Post's list
+L.QUICKPOST_GROUP_CHECK = "Preis zu prüfen" -- the other header
 L.QUICKPOST_TIP_CUT = "Auktionshausgebühr"
 L.QUICKPOST_TIP_CUT_DESC = "Die Auktionshausgebühr im Tooltip des Knopfes \"Einstellen\" zeigen. Was Ihr "
     .. "erhaltet, wird in jedem Fall gezeigt."

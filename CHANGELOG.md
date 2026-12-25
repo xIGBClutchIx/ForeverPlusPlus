@@ -126,6 +126,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
+- **Auction House**: Quick Post's Group Items lists what's ready to post apart from what has a price to check, lists items whose last price is over a day old too, and puts the total in a bar at the bottom. It's on for a new install and off for yours.
 - **Professions**: Only Profits, under Profit in Recipe List, leaves a recipe that would lose money without a number in the list, on for a new install and off for yours. The loss still shows in the recipe itself.
 - **Loot**: Loot Log's Shade Behind Lines draws a soft dark band behind each line that fades out to one side, on for a new install and off for yours.
 - **Compass Bar**: Number and Tick Color picks the color of the degrees and marks. A new install has them in the game's gold, as the letters are; yours stay cream until you change it.

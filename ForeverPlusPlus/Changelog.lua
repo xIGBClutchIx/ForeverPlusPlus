@@ -623,6 +623,10 @@ ns.changelog = {
                     .. "Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.AUCTIONHOUSE_TITLE, "Quick Post's Group Items lists what's ready to post "
+                    .. "apart from what has a price to check, lists items whose last price is over a "
+                    .. "day old too, and puts the total in a bar at the bottom. It's on for a new "
+                    .. "install and off for yours." },
                 { L.PROFESSIONS_TITLE, "Only Profits, under Profit in Recipe List, leaves a "
                     .. "recipe that would lose money without a number in the list, on for a new "
                     .. "install and off for yours. The loss still shows in the recipe itself." },

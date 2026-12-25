@@ -634,6 +634,12 @@ L.QUICKPOST_PRICE_CHECK = "Check Price First"
 L.QUICKPOST_QUEST = "Quest Items"
 L.QUICKPOST_QUEST_DESC = "List quest items that can be sold at auction too. Off leaves them out, so one "
     .. "a quest still needs is never a click from sold."
+L.QUICKPOST_GROUPS = "Group Items"
+L.QUICKPOST_GROUPS_DESC = "List the items ready to post apart from those with a price to check, "
+    .. "and show items whose last price is over a day old too. The total goes in a bar at the "
+    .. "bottom."
+L.QUICKPOST_GROUP_READY = "Ready to Post" -- a header in Quick Post's list
+L.QUICKPOST_GROUP_CHECK = "Price to Check" -- the other header
 L.QUICKPOST_TIP_CUT = "Auction House Cut"
 L.QUICKPOST_TIP_CUT_DESC = "Show the auction house's cut on the Post button's tooltip. What you receive is "
     .. "shown either way."

@@ -161,6 +161,7 @@ option AuctionHouse.auctionator | checkbox false | part auctionPrices
 option AuctionHouse.bundleCostsPosition | dropdown "beside" of below,beside | part bundleCosts
 option AuctionHouse.crateListPosition | dropdown "bottom" of top,bottom | part crateList
 option AuctionHouse.hideJunk | checkbox false | part auctionPrices
+option AuctionHouse.postGroups | checkbox true | part quickPost
 option AuctionHouse.postPrice | dropdown "seen" of seen,check | part quickPost
 option AuctionHouse.postQuest | checkbox false | part quickPost
 option AuctionHouse.scanAge | dropdown "price" of right,inline,price,off | part auctionPrices
