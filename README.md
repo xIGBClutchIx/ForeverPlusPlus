@@ -111,7 +111,7 @@ A setting you change stays changed, even if a later update changes its default; 
 
 | Command | What it does |
 |---|---|
-| `/fpp` | Opens the Forever++ settings (`/forever++` works too). |
+| `/fpp [module]` | Opens the Forever++ settings, at a module if named (`/forever++` works too). |
 | `/fpp list` | Lists the modules and whether each is on, and the commands (`/fpp help` too). |
 | `/fpp toggle <module> [option]` | Turns a module on or off, or with an option, flips that checkbox. |
 | `/fpp options <module>` | Lists a module's options and their values. |

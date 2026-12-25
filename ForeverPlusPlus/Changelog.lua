@@ -1029,6 +1029,9 @@ ns.changelog = {
                     .. "longer shows a tooltip on the minimap or takes a Shift+right-click." },
                 "Searching in Gathering Map, Professions, the AddOns window, the Changelog, and "
                     .. "About ignores capitals in Russian and other languages too.",
+                { L.CHANGELOG_COMMANDS, "`/fpp <module>` opens Settings at that module. `/fpp "
+                    .. "set` works on a setting whose choices are numbers, and `/fpp reset` clears "
+                    .. "the players Forever++ has seen too." },
             } },
         },
     },
