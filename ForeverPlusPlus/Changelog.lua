@@ -623,6 +623,14 @@ ns.changelog = {
                     .. "Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.WHISPERWINDOW_TITLE, "Class Icons shows each player's class in the list "
+                    .. "and beside their name, Day Dividers puts a line between days, and Names "
+                    .. "Above Messages gives the name and time a line of their own. A new install "
+                    .. "has all three on; yours has them off until you turn them on. The list shows "
+                    .. "the time of the last whisper and how many are unread, and conversations you "
+                    .. "have read are gray." },
+                { L.CHATTOOLS_TITLE, "Chat History's Earlier chat line is a thin divider with "
+                    .. "small words in the middle, in place of dashes." },
                 { L.FLIGHTTIMER_TITLE, "The bar has a Bar Style. Cast Bar, for a new install, "
                     .. "is drawn like your own cast bar, with the place and the time under it. Yours "
                     .. "stays a Box until you pick it." },

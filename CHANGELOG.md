@@ -126,6 +126,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
+- **Whisper Window**: Class Icons shows each player's class in the list and beside their name, Day Dividers puts a line between days, and Names Above Messages gives the name and time a line of their own. A new install has all three on; yours has them off until you turn them on. The list shows the time of the last whisper and how many are unread, and conversations you have read are gray.
+- **Chat Tools**: Chat History's Earlier chat line is a thin divider with small words in the middle, in place of dashes.
 - **Flight Timer**: The bar has a Bar Style. Cast Bar, for a new install, is drawn like your own cast bar, with the place and the time under it. Yours stays a Box until you pick it.
 - **Waypoints**: The arrow has an Arrow Style. Bold, for a new install, is bigger with a shadow behind it, brightens while you head for the spot, and fades as you turn away. Yours stays Plain until you pick it.
 - **XP and Reputation Bars**: XP Bar Text has a Text Layout. Spread Out, for a new install, puts your XP at the left, the percent in the middle, and what's left at the right, so the bar shows between them. Yours stays on One Line until you pick it.

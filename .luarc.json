@@ -252,6 +252,7 @@
     "PaperDollItemsFrame",
     "GetBuildInfo",
     "GetChatTypeIndex",
+    "GetClassAtlas",
     "C_AddOns",
     "LibQuestieDB",
     "ForeverLevelingBiS_API",

@@ -107,9 +107,9 @@ L.CHATHISTORY_DESC = "접속을 종료하거나 UI를 재시작할 때 대화창
     .. "귓속말은 보관하지 않습니다."
 L.CHATHISTORY_LINES = "저장할 줄 수"
 L.CHATHISTORY_LINES_DESC = "대화창마다 보관할 최근 줄의 수입니다."
-L.CHATHISTORY_DIVIDER = "-- 이전 대화 --"
+L.CHATHISTORY_DIVIDER = "이전 대화" -- 이전 대화 --"
 L.CHATHISTORY_DIVIDER_OPTION = "이전 대화 구분선"
-L.CHATHISTORY_DIVIDER_DESC = "되살린 대화와 새 대화 사이에 회색 줄을 표시합니다."
+L.CHATHISTORY_DIVIDER_DESC = "되살린 대화와 새 대화 사이에 이름이 적힌 가는 회색 줄을 표시합니다."
 
 -- ChatArrowKeys
 L.CHATARROWKEYS_TITLE = "대화 방향키"
@@ -320,6 +320,7 @@ L.WHISPERWINDOW_DESC = "귓속말을 사람마다 대화 하나씩, 답장할 �
     .. "캐릭터마다 저장됩니다."
 L.WHISPERWINDOW_WINDOW_TITLE = "귓속말"
 L.WHISPERWINDOW_SECTION_WINDOW = "창"
+L.WHISPERWINDOW_SECTION_TALK = "대화"
 L.WHISPERWINDOW_SECTION_OPACITY = "투명도"
 L.WHISPERWINDOW_OPEN = "귓속말이 오면 열기"
 L.WHISPERWINDOW_OPEN_DESC = "귓속말이 오거나 대화창에서 귓속말을 보내면 창을 엽니다. 전투 중에는 전투가 끝날 "
@@ -332,6 +333,14 @@ L.WHISPERWINDOW_BUTTON_DESC = "대화창 옆에 귓속말 창을 열고 읽지 �
 L.WHISPERWINDOW_BUTTON_HIDDEN = "대화 버튼이 숨겨져 있어 '대화 버튼'을 표시할 수 없습니다."
 L.WHISPERWINDOW_BUTTON_HIDDEN_DESC = "대화창 옆의 블리자드 버튼이 숨겨져 있습니다. 아마 다른 대화 애드온 때문이며, "
     .. "'대화 버튼'도 그 버튼들과 함께 있습니다. /fpp whispers나 아래의 '표시'로 창을 여십시오."
+L.WHISPERWINDOW_ICONS = "직업 아이콘"
+L.WHISPERWINDOW_ICONS_DESC = "목록과 이름 옆에 각 플레이어의 직업 아이콘을 표시합니다. "
+    .. "Battle.net 친구는 Battle.net 아이콘으로 표시됩니다."
+L.WHISPERWINDOW_DAYS = "날짜 구분선"
+L.WHISPERWINDOW_DAYS_DESC = "하루의 첫 귓속말 위에 \"어제\"처럼 날짜가 적힌 줄을 표시합니다."
+L.WHISPERWINDOW_NAMES = "메시지 위에 이름"
+L.WHISPERWINDOW_NAMES_DESC = "이름과 시간을 별도의 줄에 표시하며, 이어지는 귓속말에는 한 번만 "
+    .. "표시합니다. 끄면 모든 귓속말이 이름과 시간으로 시작합니다."
 L.WHISPERWINDOW_ALPHA = "정지 중"
 L.WHISPERWINDOW_ALPHA_DESC = "가만히 서 있거나, 마우스를 올리거나, 입력하는 동안 창이 얼마나 불투명한지 "
     .. "정합니다. 낮을수록 게임 화면이 비쳐 보입니다."
@@ -354,10 +363,12 @@ L.WHISPERWINDOW_SUMMARY = { "대화 %d개" } -- how many
 L.WHISPERWINDOW_SUMMARY_UNREAD = "%s, 읽지 않음 %d개" -- "3 conversations", unread whispers
 L.WHISPERWINDOW_PREVIEW_YOU = "나: %s" -- your last whisper, in the list
 L.WHISPERWINDOW_REPLY_HINT = "%s에게 귓속말" -- name
-L.WHISPERWINDOW_UNREAD = "새 귓속말 %d개" -- unread whispers in a conversation
 L.WHISPERWINDOW_NONE = "고른 대화가 없습니다."
 L.WHISPERWINDOW_YOU = "당신"
 L.WHISPERWINDOW_LINE = "%s %s: %s" -- time, who, the whisper
+L.WHISPERWINDOW_NAME_LINE = "%s  %s" -- over their whispers: who, time
+L.WHISPERWINDOW_TODAY = "오늘" -- a day over its whispers
+L.WHISPERWINDOW_YESTERDAY = "어제" -- the same
 L.WHISPERWINDOW_INFO_LINE = "%s %s" -- time, what happened
 L.WHISPERWINDOW_FULL_NAME = "%s %s" -- first name, surname
 L.WHISPERWINDOW_LEVEL = "레벨 %d"

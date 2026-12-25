@@ -112,9 +112,10 @@ L.CHATHISTORY_DESC = "Сохранять последние строки око�
     .. "их снова при входе. Шепот не сохраняется."
 L.CHATHISTORY_LINES = "Сохранять строк"
 L.CHATHISTORY_LINES_DESC = "Сколько последних строк каждого окна чата сохраняется."
-L.CHATHISTORY_DIVIDER = "-- Предыдущие сообщения --"
+L.CHATHISTORY_DIVIDER = "Предыдущие сообщения" -- Предыдущие сообщения --"
 L.CHATHISTORY_DIVIDER_OPTION = "Разделитель истории"
-L.CHATHISTORY_DIVIDER_DESC = "Показывать серую строку между восстановленным и новым чатом."
+L.CHATHISTORY_DIVIDER_DESC = "Показывать тонкую серую линию с подписью между восстановленным и "
+    .. "новым чатом."
 
 -- ChatArrowKeys
 L.CHATARROWKEYS_TITLE = "Стрелки в чате"
@@ -339,6 +340,7 @@ L.WHISPERWINDOW_DESC = "Держать шепот в отдельном окне
     .. "для ответа. Разговоры сохраняются для каждого персонажа."
 L.WHISPERWINDOW_WINDOW_TITLE = "Шепот"
 L.WHISPERWINDOW_SECTION_WINDOW = "Окно"
+L.WHISPERWINDOW_SECTION_TALK = "Разговоры"
 L.WHISPERWINDOW_SECTION_OPACITY = "Непрозрачность"
 L.WHISPERWINDOW_OPEN = "Открывать при шепоте"
 L.WHISPERWINDOW_OPEN_DESC = "Открывать окно, когда приходит шепот или когда вы шепчете кому-то из "
@@ -354,6 +356,15 @@ L.WHISPERWINDOW_BUTTON_HIDDEN = "Кнопки чата скрыты, поэто�
 L.WHISPERWINDOW_BUTTON_HIDDEN_DESC = "Кнопки Blizzard рядом с окном чата скрыты, скорее всего другой "
     .. "модификацией чата, а кнопка в чате стоит вместе с ними. Открывайте окно командой "
     .. "/fpp whispers или кнопкой «Показать» ниже."
+L.WHISPERWINDOW_ICONS = "Значки классов"
+L.WHISPERWINDOW_ICONS_DESC = "Показывать значок класса каждого игрока в списке и рядом с именем. "
+    .. "У друзей из Battle.net показывается значок Battle.net."
+L.WHISPERWINDOW_DAYS = "Разделители дней"
+L.WHISPERWINDOW_DAYS_DESC = "Показывать над первым личным сообщением каждого дня линию с "
+    .. "названием дня, например «Вчера»."
+L.WHISPERWINDOW_NAMES = "Имена над сообщениями"
+L.WHISPERWINDOW_NAMES_DESC = "Показывать имя и время отдельной строкой, один раз для сообщений, "
+    .. "идущих подряд. Если выключено, с них начинается каждое сообщение."
 L.WHISPERWINDOW_ALPHA = "На месте"
 L.WHISPERWINDOW_ALPHA_DESC = "Насколько плотное окно, пока вы стоите на месте, наводите на него "
     .. "курсор или пишете в нем. Чем меньше значение, тем лучше сквозь него видна игра."
@@ -376,10 +387,12 @@ L.WHISPERWINDOW_SUMMARY = { "%d разговор", "%d разговора", "%d 
 L.WHISPERWINDOW_SUMMARY_UNREAD = "%s, непрочитанных: %d" -- "3 conversations", unread whispers
 L.WHISPERWINDOW_PREVIEW_YOU = "Вы: %s" -- your last whisper, in the list
 L.WHISPERWINDOW_REPLY_HINT = "Шепнуть: %s" -- name
-L.WHISPERWINDOW_UNREAD = "Новых: %d" -- unread whispers in a conversation
 L.WHISPERWINDOW_NONE = "Разговор не выбран."
 L.WHISPERWINDOW_YOU = "Вы"
 L.WHISPERWINDOW_LINE = "%s %s: %s" -- time, who, the whisper
+L.WHISPERWINDOW_NAME_LINE = "%s  %s" -- over their whispers: who, time
+L.WHISPERWINDOW_TODAY = "Сегодня" -- a day over its whispers
+L.WHISPERWINDOW_YESTERDAY = "Вчера" -- the same
 L.WHISPERWINDOW_INFO_LINE = "%s %s" -- time, what happened
 L.WHISPERWINDOW_FULL_NAME = "%s %s" -- first name, surname
 L.WHISPERWINDOW_LEVEL = "Уровень %d"

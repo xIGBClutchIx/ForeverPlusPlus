@@ -1181,9 +1181,12 @@ option Waypoints.style | dropdown "arrow" of arrow,world,both
 option Waypoints.way | checkbox true
 option WhisperWindow.alpha | slider 100 in 10..100 step 5
 option WhisperWindow.chatButton | checkbox true
+option WhisperWindow.classIcons | checkbox true
 option WhisperWindow.combatAlpha | slider 40 in 10..100 step 5
+option WhisperWindow.dayLines | checkbox true
 option WhisperWindow.hideInChat | checkbox false
 option WhisperWindow.movingAlpha | slider 60 in 10..100 step 5
+option WhisperWindow.nameLines | checkbox true
 option WhisperWindow.openOnWhisper | checkbox true
 option Windows.addonsListChat | dropdown "global" of global,off,addon,game | part addonsList
 option Windows.allCharacters | checkbox false | part addonsList

@@ -99,9 +99,9 @@ L.CHATHISTORY_TITLE = "聊天記錄"
 L.CHATHISTORY_DESC = "登出或重新載入時保留聊天視窗最近的訊息，並在登入時重新顯示。悄悄話不會保留。"
 L.CHATHISTORY_LINES = "保留行數"
 L.CHATHISTORY_LINES_DESC = "每個聊天視窗要保留幾行最近的訊息。"
-L.CHATHISTORY_DIVIDER = "-- 先前的聊天 --"
+L.CHATHISTORY_DIVIDER = "先前的聊天" -- 先前的聊天 --"
 L.CHATHISTORY_DIVIDER_OPTION = "先前聊天分隔線"
-L.CHATHISTORY_DIVIDER_DESC = "在恢復的聊天和新的聊天之間顯示一條灰色分隔線。"
+L.CHATHISTORY_DIVIDER_DESC = "在恢復的聊天和新的聊天之間顯示一條帶文字的灰色細線。"
 
 -- ChatArrowKeys
 L.CHATARROWKEYS_TITLE = "聊天方向鍵"
@@ -294,6 +294,7 @@ L.WHISPERWINDOW_TITLE = "悄悄話視窗"
 L.WHISPERWINDOW_DESC = "將悄悄話放在專屬的視窗中，每個人一段對話，並附有回覆用的輸入框。對話會為每個角色儲存。"
 L.WHISPERWINDOW_WINDOW_TITLE = "悄悄話"
 L.WHISPERWINDOW_SECTION_WINDOW = "視窗"
+L.WHISPERWINDOW_SECTION_TALK = "對話"
 L.WHISPERWINDOW_SECTION_OPACITY = "透明度"
 L.WHISPERWINDOW_OPEN = "收到悄悄話時開啟"
 L.WHISPERWINDOW_OPEN_DESC = "收到悄悄話，或你從聊天中送出悄悄話時，開啟視窗。戰鬥中會等到戰鬥結束。"
@@ -305,6 +306,14 @@ L.WHISPERWINDOW_BUTTON_DESC = "在聊天視窗旁加入一個按鈕，可開啟�
 L.WHISPERWINDOW_BUTTON_HIDDEN = "聊天按鈕已隱藏，因此「聊天按鈕」無法顯示。"
 L.WHISPERWINDOW_BUTTON_HIDDEN_DESC = "暴雪在聊天視窗旁的按鈕已被隱藏，很可能是其他聊天插件所為，"
     .. "而「聊天按鈕」和它們放在一起。請用/fpp whispers或下方的「顯示」開啟視窗。"
+L.WHISPERWINDOW_ICONS = "職業圖示"
+L.WHISPERWINDOW_ICONS_DESC = "在清單中和名字旁顯示每位玩家的職業圖示。Battle.net好友顯示Battle.n"
+    .. "et圖示。"
+L.WHISPERWINDOW_DAYS = "日期分隔線"
+L.WHISPERWINDOW_DAYS_DESC = "在每天的第一則密語上方顯示帶日期的分隔線，例如「昨天」。"
+L.WHISPERWINDOW_NAMES = "名字顯示在訊息上方"
+L.WHISPERWINDOW_NAMES_DESC = "名字和時間單獨占一行，連續的密語只顯示一次。關閉後，每則密語都以名"
+    .. "字和時間開頭。"
 L.WHISPERWINDOW_ALPHA = "靜止時"
 L.WHISPERWINDOW_ALPHA_DESC = "你站著不動、滑鼠指向視窗或在其中輸入時，視窗的不透明程度。數值越低，越能透過它看見遊戲畫面。"
 L.WHISPERWINDOW_MOVING = "移動時"
@@ -326,10 +335,12 @@ L.WHISPERWINDOW_SUMMARY = { "%d段對話" } -- how many
 L.WHISPERWINDOW_SUMMARY_UNREAD = "%s，%d則未讀" -- "3 conversations", unread whispers
 L.WHISPERWINDOW_PREVIEW_YOU = "你：%s" -- your last whisper, in the list
 L.WHISPERWINDOW_REPLY_HINT = "對%s說悄悄話" -- name
-L.WHISPERWINDOW_UNREAD = "%d則新訊息" -- unread whispers in a conversation
 L.WHISPERWINDOW_NONE = "未選擇對話。"
 L.WHISPERWINDOW_YOU = "你"
 L.WHISPERWINDOW_LINE = "%s %s：%s" -- time, who, the whisper
+L.WHISPERWINDOW_NAME_LINE = "%s  %s" -- over their whispers: who, time
+L.WHISPERWINDOW_TODAY = "今天" -- a day over its whispers
+L.WHISPERWINDOW_YESTERDAY = "昨天" -- the same
 L.WHISPERWINDOW_INFO_LINE = "%s %s" -- time, what happened
 L.WHISPERWINDOW_FULL_NAME = "%s %s" -- first name, surname
 L.WHISPERWINDOW_LEVEL = "等級%d"
