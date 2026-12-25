@@ -308,11 +308,14 @@ local function readCompleted()
 end
 
 ---Whether the player has turned a quest in. The game's list of completed quests is the word of
----record, since an object-started quest is on it when IsQuestFlaggedCompleted misses it.
+---record, since an object-started quest is on it when IsQuestFlaggedCompleted misses it. With
+---`again`, for a quest that can be taken again, only the game's list counts: handing it in this
+---session doesn't keep it from being offered.
 ---@param id number
+---@param again? boolean
 ---@return boolean
-function internal.Done(id)
-    if sessionDone[id] then
+function internal.Done(id, again)
+    if sessionDone[id] and not again then
         return true
     end
     if not completed then
@@ -357,6 +360,7 @@ local function onAccepted(_, questID)
     questID = type(questID) == "number" and questID or nil
     if questID then
         sessionInLog[questID] = true
+        sessionDone[questID] = nil -- a repeatable one, taken again
     end
     internal.NoteWarEffort()
     changedSoon()
@@ -383,9 +387,10 @@ local function onChanged()
     changedSoon()
 end
 
--- Heard while either layer is on: the ? pins follow the log's quests as they're finished.
+-- Heard while either layer is on, since the ? pins follow the log's quests as they're finished, or
+-- NPC tooltips are, which list quests by the same rules.
 module:OnWhile(function(db)
-    return db.pins or db.turnIns
+    return db.pins or db.turnIns or db.npcTooltips
 end, {
     QUEST_ACCEPTED = onAccepted,
     QUEST_REMOVED = onRemoved,

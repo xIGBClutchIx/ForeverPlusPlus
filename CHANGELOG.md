@@ -257,6 +257,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 - A long list of players seen no longer causes short freezes in crowded places or after logging in.
 - **Chat Window**: Chat Font no longer stays on the guild and community chat after you turn it off or pick another font.
 - Forever++'s Game Style chat lines still show in a chat window after you take one of its other message types out in the chat settings.
+- **Quest Pins**: A repeatable quest's ! comes back after you hand it in, without a reload.
+- **Quest Pins**: The quests on an NPC's tooltip stay up to date with both kinds of map pin turned off.
 
 ## 1.10.0 (2026-11-29)
 

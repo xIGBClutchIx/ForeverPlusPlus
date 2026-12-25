@@ -1005,6 +1005,10 @@ ns.changelog = {
                     .. "after you turn it off or pick another font." },
                 "Forever++'s Game Style chat lines still show in a chat window after you take "
                     .. "one of its other message types out in the chat settings.",
+                { L.QUESTPINS_TITLE, "A repeatable quest's ! comes back after you hand it in, "
+                    .. "without a reload." },
+                { L.QUESTPINS_TITLE, "The quests on an NPC's tooltip stay up to date with both "
+                    .. "kinds of map pin turned off." },
             } },
         },
     },

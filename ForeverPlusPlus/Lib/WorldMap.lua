@@ -640,8 +640,12 @@ local function questState(questID)
         return "ready"
     end
     local done = {}
-    for index in pairs(ns.QuestieDB.FinishedObjectives(questID)) do
+    local objectives, extras = ns.QuestieDB.FinishedObjectives(questID)
+    for index in pairs(objectives) do
         done[#done + 1] = index
+    end
+    for index in pairs(extras) do
+        done[#done + 1] = -index
     end
     sort(done)
     return "done:" .. concat(done, ",")
@@ -658,11 +662,11 @@ local function estimateSpots(questID, mapID, state)
         local anywhere = QuestieDB.TurnInSpots(questID)
         return nil, anywhere and anywhere[1]
     end
-    local done = QuestieDB.FinishedObjectives(questID)
+    local done, doneExtras = QuestieDB.FinishedObjectives(questID)
     local function open(list)
         local out = {}
         for _, spot in ipairs(list or {}) do
-            if not (spot.objective and done[spot.objective]) then
+            if not (spot.objective and done[spot.objective] or spot.extra and doneExtras[spot.extra]) then
                 out[#out + 1] = spot
             end
         end

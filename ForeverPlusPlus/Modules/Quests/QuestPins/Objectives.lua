@@ -116,7 +116,7 @@ local DOT_TEXTURE = "Interface\\Buttons\\WHITE8X8"
 
 -- The quests shown -----------------------------------------------------------------------------------
 
-local quests -- { id, color, done, log } for each quest shown, in the log's order; nil when stale
+local quests -- { id, color, done, doneExtras, log } for each quest shown, in the log's order; nil when stale
 local dotsByMap = {} -- map ID -> its dots, made the first time it's drawn after a change
 
 -- The quests the tracker shows, quest ID -> true.
@@ -156,8 +156,9 @@ local function readQuests()
             place = place + 1
             if (not only or id == only) and (not watched or watched[id]) and not ns.Quests.IsReady(id) then
                 local entries = QuestieDB.LogObjectives(id)
+                local done, doneExtras = QuestieDB.FinishedObjectives(id, entries)
                 list[#list + 1] = { id = id, color = PALETTE[(place - 1) % #PALETTE + 1],
-                    done = QuestieDB.FinishedObjectives(id, entries), log = entries }
+                    done = done, doneExtras = doneExtras, log = entries }
             end
         end
     end
@@ -197,7 +198,8 @@ local function dotsOn(mapID)
         local groups, order = {}, {}
         for _, zone in ipairs(zones) do
             for _, spot in ipairs(QuestieDB.QuestSpots(quest.id, zone) or {}) do
-                if shown(spot, db) and not (spot.objective and quest.done[spot.objective]) then
+                if shown(spot, db) and not (spot.objective and quest.done[spot.objective])
+                    and not (spot.extra and quest.doneExtras[spot.extra]) then
                     local x, y = spot.x, spot.y
                     if zone ~= mapID then
                         x, y = MapPins.Translate(zone, mapID, x, y)
@@ -518,7 +520,8 @@ local function sameDots(old, new)
     end
     for i, quest in ipairs(new) do
         local was = old[i]
-        if was.id ~= quest.id or was.color ~= quest.color or not sameKeys(was.done, quest.done) then
+        if was.id ~= quest.id or was.color ~= quest.color or not sameKeys(was.done, quest.done)
+            or not sameKeys(was.doneExtras, quest.doneExtras) then
             return false
         end
     end
