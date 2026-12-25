@@ -44,7 +44,7 @@ local CreateFrame, C_Timer, GetTime = CreateFrame, C_Timer, GetTime
 local UnitIsPlayer, UnitIsFriend, UnitIsUnit, UnitIsDead = UnitIsPlayer, UnitIsFriend, UnitIsUnit, UnitIsDead
 local UnitAffectingCombat, UnitHealthPercent = UnitAffectingCombat, UnitHealthPercent
 local UnitHealth, UnitHealthMax, pcall = UnitHealth, UnitHealthMax, pcall
-local max, floor = math.max, math.floor
+local max, min, floor = math.max, math.min, math.floor
 
 local readable = ns.IsReadable
 local Nameplates, PlateLabel = ns.Nameplates, ns.PlateLabel
@@ -725,8 +725,8 @@ end
 -- another name, or once something it draws from may have changed (`record.stale`, or a text size
 -- another plate measured). What arrives with no event of its own (a title that loads late) is
 -- caught by laying it out again anyway, a moment after the last time and then after twice as long
--- each time, a few plates a frame, so a crowd arriving together never adds up.
-local LOOK_FIRST = 0.5 -- seconds
+-- each time, up to LOOK_MOST, a few plates a frame, so a crowd arriving together never adds up.
+local LOOK_FIRST, LOOK_MOST = 0.5, 8 -- seconds
 local LOOKS = 3 -- a frame
 local SECRET = {} -- record.shown for a name that can't be read
 local lookFrame, looks = 0, 0 -- the GetTime (the same all frame) of the last looks, and how many
@@ -744,7 +744,9 @@ function Plates:NameSet(unit, record, text)
         same = record.shown == text
     end
     local wait
-    if same and not record.stale and record.sizes == PlateLabel.Sizes() then
+    -- Blizzard may write a dead NPC's name a frame after the health event that came before it died.
+    if same and not record.stale and record.sizes == PlateLabel.Sizes()
+        and ns.IsTrue(UnitIsDead(unit)) == record.dead then
         local now = GetTime()
         if lookFrame ~= now then
             lookFrame, looks = now, 0
@@ -756,7 +758,7 @@ function Plates:NameSet(unit, record, text)
             end
             return
         end
-        looks, wait = looks + 1, record.wait * 2
+        looks, wait = looks + 1, min(record.wait * 2, LOOK_MOST)
     end
     self:Layout(unit)
     if wait then

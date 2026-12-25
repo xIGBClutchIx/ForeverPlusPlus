@@ -117,6 +117,8 @@ eq(drawn(function() events.UNIT_FLAGS("UNIT_FLAGS", "nameplate2") names() end), 
 eq(drawn(function() events.UNIT_HEALTH("UNIT_HEALTH", "nameplate1") end), "0 0", "friendly plates: health alone")
 dead.nameplate1 = true
 eq(drawn(function() events.UNIT_HEALTH("UNIT_HEALTH", "nameplate1") end), "1 0", "friendly plates: it died")
+dead.nameplate1 = nil
+eq(drawn(names), "1 0", "friendly plates: or not, seen as its name is written again")
 eq(drawn(function() events.UNIT_FACTION("UNIT_FACTION", "player") end), "1 1", "friendly plates: your own side changed")
 eq(drawn(names), "0 0", "friendly plates: each once")
 
@@ -142,6 +144,9 @@ now = now + 0.6
 eq(drawn(names), "0 0", "friendly plates: the next look is later")
 now = now + 0.6
 eq(drawn(names), "1 1", "friendly plates: and comes")
+settle()
+now = now + 8
+eq(drawn(names), "1 1", "friendly plates: and never waits longer than 8 seconds, however long a plate is up")
 
 -- A few a frame, and the rest in the next ones.
 do
