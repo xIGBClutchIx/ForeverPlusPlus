@@ -1062,21 +1062,30 @@ local SORT_DELAY = 0.2 -- seconds; one sort after a burst of quest log events
 local LEAVING_WAIT = 3 -- seconds a sort waits at most for those blocks to go (their animation is under one)
 local leavingSince -- when a sort first found such a block, while it waits
 local sortAfterCombat = false
+local SORT_TRIES = 3 -- sorts in a row whose order the client didn't keep before giving up
+local sortFailures = 0
 local sortGaveUp = false -- the client kept neither order, so stop trying until turned on again
 local addsToTop = true -- AddQuestWatch puts the quest first rather than last
 local addEndKnown = false -- a sort has shown which end it goes to
 
--- Whether the watch list holds exactly `ids`, in that order.
+-- Whether the watch list holds exactly `ids` in that order; and when it doesn't, whether it at least
+-- holds the same quests. Others mean a quest came or went since, which says nothing about the order.
 local function watchesMatch(ids)
     if C_QuestLog.GetNumQuestWatches() ~= #ids then
-        return false
+        return false, false
+    end
+    local wanted, match = {}, true
+    for i = 1, #ids do
+        wanted[ids[i]] = true
     end
     for i = 1, #ids do
-        if C_QuestLog.GetQuestIDForQuestWatchIndex(i) ~= ids[i] then
-            return false
+        local questID = C_QuestLog.GetQuestIDForQuestWatchIndex(i)
+        if not questID or not wanted[questID] then
+            return false, false
         end
+        match = match and questID == ids[i]
     end
-    return true
+    return match, true
 end
 
 -- The watch list as questID -> true.
@@ -1254,16 +1263,26 @@ local function sortWatches()
     end
     keepFollowed(super)
     -- Check the order once the client has it. Wrong the first time means quests go to the other
-    -- end, so sort again that way; wrong after that, and this client keeps its own order.
+    -- end, so sort again that way; wrong again and again after that, and this client keeps its own
+    -- order. Once can be the game's own sort on a new zone (SortQuestWatches), just after ours.
     C_Timer.After(0, function()
-        if watchesMatch(ids) then
+        local match, same = watchesMatch(ids)
+        if match then
             addEndKnown = true
+            sortFailures = 0
+        elseif not same then
+            requestSort()
         elseif not addEndKnown then
             addEndKnown = true
             addsToTop = not addsToTop
             requestSort()
         else
-            sortGaveUp = true
+            sortFailures = sortFailures + 1
+            if sortFailures >= SORT_TRIES then
+                sortGaveUp = true
+            else
+                requestSort()
+            end
         end
     end)
 end
@@ -1289,7 +1308,7 @@ module:OnWhile(sorting, {
 
 local function setSorting(on)
     if on then
-        sortGaveUp = false
+        sortGaveUp, sortFailures = false, 0
         requestSort()
     else
         sortAfterCombat = false
@@ -1553,6 +1572,8 @@ end
 
 local DONE_DELAY = 0.5 -- seconds; one pass after a burst of quest log events
 local doneAfterCombat = false
+-- questID -> true: ready to turn in and not tracked when last looked at, so tracking it is by hand
+local readyUntracked = {}
 
 -- Gives back a quest Hide Completed Quests untracked: to Current Zone Only when `toZone`, else
 -- tracked again. Returns whether it went to Current Zone Only, which then has to filter again.
@@ -1615,6 +1636,15 @@ local function hideCompleted()
     if removed then
         keepFollowed(super)
     end
+    wipe(readyUntracked)
+    local watched = watchedQuests()
+    for i = 1, (C_QuestLog.GetNumQuestLogEntries()) do
+        local info = C_QuestLog.GetInfo(i)
+        local questID = info and not info.isHeader and info.questID
+        if questID and done[questID] == nil and not watched[questID] and questComplete(questID) then
+            readyUntracked[questID] = true
+        end
+    end
     if refilter then
         refilterZone()
     end
@@ -1623,9 +1653,13 @@ end
 local requestDone = ns.Frames.Coalesce(hideCompleted, DONE_DELAY, module)
 
 -- A quest on the list that's tracked again was tracked by hand: this list never tracks one, and
--- Current Zone Only never gets one back while it's on the list.
-local function onDoneWatchListChanged()
+-- Current Zone Only never gets one back while it's on the list. So was one that was ready before it
+-- was tracked, which only the player tracks: the game tracks a quest as it's accepted.
+local function onDoneWatchListChanged(_, questID, added)
     local done = module.db.done
+    if added and questID and readyUntracked[questID] and done[questID] == nil then
+        done[questID] = false
+    end
     if next(done) ~= nil then
         local watched = watchedQuests()
         for questID, untracked in pairs(done) do
@@ -1673,6 +1707,7 @@ module:OnWhile("completed", {
 
 local function setDoneFilter(on)
     doneAfterCombat = false
+    wipe(readyUntracked)
     if on then
         requestDone()
     else

@@ -259,6 +259,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 - Forever++'s Game Style chat lines still show in a chat window after you take one of its other message types out in the chat settings.
 - **Quest Pins**: A repeatable quest's ! comes back after you hand it in, without a reload.
 - **Quest Pins**: The quests on an NPC's tooltip stay up to date with both kinds of map pin turned off.
+- **Quest Tracker**: Sort Quests keeps sorting after a quest comes or goes, or you enter a new zone, just as it sorts. It could stop until you turned it off and on.
+- **Quest Tracker**: With Hide Completed Quests on, a finished quest you track yourself stays in the tracker.
 
 ## 1.10.0 (2026-11-29)
 

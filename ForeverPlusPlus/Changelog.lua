@@ -1009,6 +1009,11 @@ ns.changelog = {
                     .. "without a reload." },
                 { L.QUESTPINS_TITLE, "The quests on an NPC's tooltip stay up to date with both "
                     .. "kinds of map pin turned off." },
+                { L.QUESTTRACKER_TITLE, "Sort Quests keeps sorting after a quest comes or goes, "
+                    .. "or you enter a new zone, just as it sorts. It could stop until you turned "
+                    .. "it off and on." },
+                { L.QUESTTRACKER_TITLE, "With Hide Completed Quests on, a finished quest you "
+                    .. "track yourself stays in the tracker." },
             } },
         },
     },
