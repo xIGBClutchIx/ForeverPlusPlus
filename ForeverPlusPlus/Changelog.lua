@@ -1014,6 +1014,9 @@ ns.changelog = {
                     .. "it off and on." },
                 { L.QUESTTRACKER_TITLE, "With Hide Completed Quests on, a finished quest you "
                     .. "track yourself stays in the tracker." },
+                { L.NAMEPLATES_TITLE, "With Total RP 3, Player Nameplates keeps the roleplay "
+                    .. "names and icons of the players around you when you switch profiles. They "
+                    .. "came back only once each nameplate did." },
             } },
         },
     },

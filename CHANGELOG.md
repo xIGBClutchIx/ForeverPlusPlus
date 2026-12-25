@@ -261,6 +261,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Quest Pins**: The quests on an NPC's tooltip stay up to date with both kinds of map pin turned off.
 - **Quest Tracker**: Sort Quests keeps sorting after a quest comes or goes, or you enter a new zone, just as it sorts. It could stop until you turned it off and on.
 - **Quest Tracker**: With Hide Completed Quests on, a finished quest you track yourself stays in the tracker.
+- **Nameplates**: With Total RP 3, Player Nameplates keeps the roleplay names and icons of the players around you when you switch profiles. They came back only once each nameplate did.
 
 ## 1.10.0 (2026-11-29)
 

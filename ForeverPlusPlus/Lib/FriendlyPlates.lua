@@ -920,7 +920,11 @@ function Plates:Remove(unit)
         return
     end
     self.records[unit] = nil
-    roleplay[unit] = nil -- the unit's name goes to another unit; Total RP 3 says who as it's added
+    if active[self] then
+        roleplay[unit] = nil -- the unit's name goes to another unit; Total RP 3 says who as it's added
+    end
+    -- Else we turn off, and maybe right back on for another profile: Total RP 3, which we'd still
+    -- be listening to, won't say them again. syncRoleplay drops them once nothing listens.
     anchorBuffs(record, "blizzard")
     record.container:SetAlpha(1)
     fadeLevel(record, 1)
