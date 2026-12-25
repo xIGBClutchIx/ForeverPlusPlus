@@ -1017,6 +1017,9 @@ ns.changelog = {
                 { L.NAMEPLATES_TITLE, "With Total RP 3, Player Nameplates keeps the roleplay "
                     .. "names and icons of the players around you when you switch profiles. They "
                     .. "came back only once each nameplate did." },
+                { L.AUCTIONHOUSE_TITLE, "Quick Post never posts at the price from before a check "
+                    .. "that has just come back. Recipe Shopping's buy box shows the number its "
+                    .. "price is for, and one for an item sold an auction at a time." },
             } },
         },
     },

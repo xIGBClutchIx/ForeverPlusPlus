@@ -284,7 +284,8 @@ local queueCheck
 
 -- Posts the row's item at the row's price, from the click on its Post button. The slot is read
 -- again first: the bags can change between drawing the list and the click. With Check Price
--- First, a price that's no longer fresh is checked instead.
+-- First, a price that's no longer fresh is checked instead. A check answered since the row was drawn
+-- isn't in its price yet: the list is drawn again, and the next click posts at the new one.
 local function post(entry)
     if not (open and entry) or blocked(entry) then
         return
@@ -294,7 +295,8 @@ local function post(entry)
         return
     end
     local info = C_Container.GetContainerItemInfo(entry.bag, entry.slot)
-    if not (info and info.itemID == entry.itemID and not info.isLocked and not info.isBound) then
+    if entry.check ~= freshCheck(entry.itemID)
+        or not (info and info.itemID == entry.itemID and not info.isLocked and not info.isBound) then
         queueRefresh()
         return
     end
