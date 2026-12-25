@@ -1042,6 +1042,8 @@ ns.changelog = {
                     .. "Barrow Deeps in Hyjal, and The Barrow Deeps in Winterspring." },
                 { L.TALENTPLANNER_TITLE, "The glow on your plan's next talent no longer stays on "
                     .. "while you inspect someone else's talents." },
+                { L.AUTOSCREENSHOT_TITLE, "Reputation takes a shot only for Friendly or better "
+                    .. "in German, Russian, Korean, and Chinese too." },
             } },
         },
     },

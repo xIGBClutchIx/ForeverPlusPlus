@@ -273,6 +273,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Minimap**: Hide Minimap Buttons leaves the game's own event button showing.
 - **World Map**: Zone Info lists the two new raids: Hyjal Summit and The Barrow Deeps in Hyjal, and The Barrow Deeps in Winterspring.
 - **Talent Planner**: The glow on your plan's next talent no longer stays on while you inspect someone else's talents.
+- **Auto Screenshot**: Reputation takes a shot only for Friendly or better in German, Russian, Korean, and Chinese too.
 
 ## 1.10.0 (2026-11-29)
 
