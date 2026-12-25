@@ -429,6 +429,11 @@ L.CHARACTERS_FORGET_DESC = "選擇你的另一個角色（例如已刪除的角�
 L.CHARACTERS_FORGET_ASK = "忘記%s？這會清除所有設定檔共用的金幣、背包和銀行紀錄。重新登入並開啟銀行即可重新記錄。" -- character
 L.CHARACTERS_NONE = "還沒有記住其他角色。登入每個角色即可加入。"
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+L.CHARACTERS_RULESET_PVE = "一般"
+L.CHARACTERS_RULESET_PVP = "PvP"
+L.CHARACTERS_RULESET_RP = "角色扮演"
+L.CHARACTERS_RULESET_RPPVP = "RP PvP"
+L.CHARACTERS_RULESET_HARDCORE = "專家模式"
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "更新記錄"

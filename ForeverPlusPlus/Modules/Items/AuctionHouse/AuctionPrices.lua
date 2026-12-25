@@ -7,7 +7,7 @@
 -- through `internal.auction`.
 local _, ns = ...
 
-local pairs, format, time = pairs, string.format, time
+local pairs, time = pairs, time
 local GetTime = GetTime
 local GetRealmName, UnitFactionGroup = GetRealmName, UnitFactionGroup
 local C_Item, Enum = C_Item, Enum
@@ -33,10 +33,10 @@ local module = auctionHouse:NewPart({
     auctionator = false, -- Auctionator's prices instead of our scans, while it's loaded
     scanChat = "global",
     -- Data, not settings: it isn't in the options.
-    -- Per auction house ("Realm-Faction"): { scannedAt = time(), items = { [itemID] =
-    -- ns.Prices.Pack(copper, seenAt) } }. scannedAt is the last full scan and decides when to scan
-    -- again; seenAt is when that item's price was last seen, which the tooltip's age shows, since
-    -- an item missing from a scan keeps its older price.
+    -- Per auction house, a ruleset's and faction's ("PvE-Alliance", ns.Prices.House): { scannedAt =
+    -- time(), items = { [itemID] = ns.Prices.Pack(copper, seenAt) } }. scannedAt is the last full
+    -- scan and decides when to scan again; seenAt is when that item's price was last seen, which the
+    -- tooltip's age shows, since an item missing from a scan keeps its older price.
     houses = {},
 })
 
@@ -112,7 +112,7 @@ module:AddOptions({
     ns.ChatOption({ key = "scanChat", description = L.AUCTIONPRICES_CHAT_DESC }),
 })
 
--- The auction house this character sees. Realms share one per faction. Kept once found, since
+-- The auction house this character sees: each ruleset has one per faction. Kept once found, since
 -- every item tooltip asks and neither changes while logged in.
 local houseData
 
@@ -121,12 +121,7 @@ local function house()
         return houseData
     end
     local faction = UnitFactionGroup("player")
-    local key = format("%s-%s", GetRealmName(), faction or "")
-    local data = module.db.houses[key]
-    if not (data and data.items) then
-        data = { scannedAt = 0, items = {} } -- first visit to this auction house
-        module.db.houses[key] = data
-    end
+    local data = ns.Prices.House(module.db.houses, ns.Characters.Realm(), GetRealmName(), faction or "", time())
     if faction then
         houseData = data -- without a faction yet (early in login), look again next time
     end

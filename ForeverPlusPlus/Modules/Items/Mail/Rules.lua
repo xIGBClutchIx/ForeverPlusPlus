@@ -355,8 +355,9 @@ end
 
 ---The realm key the pick for this realm is kept under in `saved`, or nil with none. A realm not
 ---known on one login and named on the next (Characters.SameRealm) finds the same pick: the pick
----under "?" counts for a realm the game names, and with none there a login with no realm's name
----takes the one pick kept under a name, if there's just one of a character still in the list.
+---under "?" counts for a realm the game names, unless it's a character known to be on another, and
+---with none there a login with no realm's name takes the one pick kept under a name, if there's just
+---one of a character still in the list.
 ---@param saved table?
 ---@param characters table[] Lib/Characters.lua's List()
 ---@param realm? string this realm
@@ -369,6 +370,11 @@ function internal.BankAltSlot(saved, characters, realm)
     if saved[slot] ~= nil then
         return slot
     elseif slot ~= "?" then
+        for _, character in ipairs(characters or {}) do
+            if character.key == saved["?"] and not ns.Characters.SameRealm(character.realm, realm) then
+                return nil
+            end
+        end
         return saved["?"] ~= nil and "?" or nil
     end
     local listed, only = {}, nil

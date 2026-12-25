@@ -235,7 +235,10 @@ same({ internal.BankAlt({ ["?"] = "A" }, characters, "PvE", "-") }, { "Bank-Vaul
 same({ internal.BankAlt({ ["?"] = "A" }, characters, nil, "-") }, { "Bank-Vault", characters[1] },
     "bank alt: and while it isn't")
 same({ internal.BankAlt({ PvE = "B" }, characters, "PvE", "-") }, { nil, "self" }, "bank alt: never the character playing")
-same({ internal.BankAlt({ ["?"] = "C" }, characters, "PvE", "-") }, { nil, "realm" }, "bank alt: never another realm's")
+same({ internal.BankAlt({ PvE = "C" }, characters, "PvE", "-") }, { nil, "realm" }, "bank alt: never another realm's")
+same({ internal.BankAlt({ ["?"] = "C" }, characters, "PvE", "-") }, { nil, "none" },
+    "bank alt: another realm's, picked where the realm wasn't known, is that realm's pick")
+eq(internal.BankAltSlot({ ["?"] = "C" }, characters, "PvE"), nil, "bank alt slot: so this realm's goes under its own")
 same({ internal.BankAlt({ PvE = "Z" }, characters, "PvE", "-") }, { nil, "none" }, "bank alt: none once forgotten")
 same({ internal.BankAlt({}, characters, "PvE", "-") }, { nil, "none" }, "bank alt: none picked")
 same({ internal.BankAlt(nil, characters, "PvE", "-") }, { nil, "none" }, "bank alt: none saved")

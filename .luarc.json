@@ -674,6 +674,8 @@
     "GetMerchantItemMaxStack",
     "BuyMerchantItem",
     "StackSplitFrame",
-    "OKAY"
+    "OKAY",
+    "C_GameRules",
+    "RegionalUniqueNamesEnabled"
   ]
 }

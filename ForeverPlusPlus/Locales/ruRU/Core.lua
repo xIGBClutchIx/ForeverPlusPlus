@@ -453,6 +453,11 @@ L.CHARACTERS_FORGET_ASK = "Забыть %s? Записи о золоте, сум
 L.CHARACTERS_NONE = "Других персонажей пока нет. Зайдите в игру каждым из них, чтобы добавить "
     .. "его."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+L.CHARACTERS_RULESET_PVE = "Обычный"
+L.CHARACTERS_RULESET_PVP = "PvP"
+L.CHARACTERS_RULESET_RP = "Ролевой"
+L.CHARACTERS_RULESET_RPPVP = "Ролевой PvP"
+L.CHARACTERS_RULESET_HARDCORE = "Героический режим"
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "Список изменений"

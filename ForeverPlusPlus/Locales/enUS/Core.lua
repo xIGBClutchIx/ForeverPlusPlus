@@ -552,6 +552,12 @@ L.CHARACTERS_FORGET_DESC = "Pick one of your other characters, such as one you d
 L.CHARACTERS_FORGET_ASK = "Forget %s? This clears saved gold, bag and bank records across profiles. Log in and open the bank again to rebuild them." -- character
 L.CHARACTERS_NONE = "No other characters are remembered yet. Log in on each one to add it."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+-- The rulesets, Forever's realms, as that character's realm.
+L.CHARACTERS_RULESET_PVE = "Normal" -- [game: GDAPI_REALMTYPE_NORMAL]
+L.CHARACTERS_RULESET_PVP = "PvP" -- [game: GDAPI_REALMTYPE_PVP]
+L.CHARACTERS_RULESET_RP = "Roleplaying" -- [game: GDAPI_REALMTYPE_RP]
+L.CHARACTERS_RULESET_RPPVP = "RP-PvP"
+L.CHARACTERS_RULESET_HARDCORE = "Hardcore" -- [quotes: HARDCORE_REALM_NAME]
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "Changelog"

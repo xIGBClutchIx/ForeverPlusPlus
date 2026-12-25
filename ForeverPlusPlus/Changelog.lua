@@ -1050,6 +1050,11 @@ ns.changelog = {
                 { L.COMPASSBAR_TITLE, "Does far less work each frame while you aren't turning." },
                 { L.CHATTEXT_TITLE, "Chat Filters' Forever++ Messages also hides Talent "
                     .. "Planner's level-up reminder and the line that says tracking is back on." },
+                { L.AUCTIONHOUSE_TITLE, "Auction Prices keeps each ruleset's prices apart, so a "
+                    .. "Normal character no longer sees PvP prices of the same faction. The prices "
+                    .. "you have saved stay." },
+                { L.ITEMTOOLTIPS_TITLE, "Item Count's Other Characters leaves out your "
+                    .. "characters on another ruleset, once you've logged in on each." },
             } },
         },
     },

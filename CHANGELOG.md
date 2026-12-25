@@ -277,6 +277,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Movable Windows**: A window you're dragging as a fight starts is put down where it is. One the game protects in combat could stay on your cursor until the fight was over.
 - **Compass Bar**: Does far less work each frame while you aren't turning.
 - **Chat Text**: Chat Filters' Forever++ Messages also hides Talent Planner's level-up reminder and the line that says tracking is back on.
+- **Auction House**: Auction Prices keeps each ruleset's prices apart, so a Normal character no longer sees PvP prices of the same faction. The prices you have saved stay.
+- **Item Tooltips**: Item Count's Other Characters leaves out your characters on another ruleset, once you've logged in on each.
 
 ## 1.10.0 (2026-11-29)
 

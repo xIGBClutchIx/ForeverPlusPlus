@@ -464,6 +464,11 @@ L.CHARACTERS_FORGET_ASK = "%s vergessen? Gespeichertes Gold sowie Taschen- und B
 L.CHARACTERS_NONE = "Noch sind keine anderen Charaktere bekannt. Meldet Euch mit jedem einmal "
     .. "an, um ihn hinzuzufügen."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+L.CHARACTERS_RULESET_PVE = "Normal"
+L.CHARACTERS_RULESET_PVP = "PvP"
+L.CHARACTERS_RULESET_RP = "Rollenspiel"
+L.CHARACTERS_RULESET_RPPVP = "RP-PvP"
+L.CHARACTERS_RULESET_HARDCORE = "Hardcore"
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "Änderungen"

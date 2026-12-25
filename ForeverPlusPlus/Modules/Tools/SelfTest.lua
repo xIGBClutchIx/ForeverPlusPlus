@@ -450,9 +450,12 @@ local function checkItems()
     -- What Lib/Characters.lua reads of this character: its key, realm, and gold, the bank's bag
     -- ids it finds by name, and whether the client counts the bank away from it (the Hearthstone,
     -- 6948, kept in the bank for this shows it).
-    present("items.characters", { "GetMoney", "UnitGUID", "GetRealmName", "C_Item.GetItemCount",
+    present("items.characters", { "GetMoney", "UnitGUID", "GetRealmName", "RegionalUniqueNamesEnabled",
+        "C_GameRules.IsGameRuleActive", "Enum.GameRule.HardcoreRuleset", "Enum.GameRule.RPRuleset",
+        "Enum.GameRule.PvPRuleset", "C_Item.GetItemCount",
         "C_Container.GetContainerNumSlots", "C_Container.GetContainerItemInfo", "Enum.BagIndex" })
     info("items.character", "UnitGUID " .. text(UnitGUID("player")) .. "; realm " .. join(call("GetRealmName"))
+        .. "; ruleset " .. text(ns.Characters.Realm())
         .. "; GetMoney " .. join(call("GetMoney")))
     local bankBags = {}
     for name, id in pairs(get("Enum.BagIndex") or {}) do

@@ -440,6 +440,11 @@ L.CHARACTERS_FORGET_DESC = "삭제한 캐릭터처럼 다른 캐릭터 하나를
 L.CHARACTERS_FORGET_ASK = "%s 캐릭터를 잊을까요? 모든 프로필에서 저장된 소지금, 가방, 은행 기록이 삭제됩니다. 다시 로그인하고 은행을 열면 기록이 갱신됩니다." -- character
 L.CHARACTERS_NONE = "아직 기억된 다른 캐릭터가 없습니다. 각 캐릭터로 접속하면 추가됩니다."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+L.CHARACTERS_RULESET_PVE = "일반"
+L.CHARACTERS_RULESET_PVP = "전쟁"
+L.CHARACTERS_RULESET_RP = "롤플레이"
+L.CHARACTERS_RULESET_RPPVP = "전쟁 롤플레이"
+L.CHARACTERS_RULESET_HARDCORE = "하드코어"
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "변경 내역"

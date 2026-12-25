@@ -127,8 +127,8 @@ Rules the Lib files carry, for code anywhere:
 | `Plugins.lua` | `Plugins` | Modules another addon adds through the public API. |
 | `StandIns.lua` | `StandIns` | Standing in for Auctionator, Pawn, and TomTom when they aren't installed. |
 | `Players.lua` | `Players` | Class, level, race, and guild of players seen, kept by kind. |
-| `Characters.lua` | `Characters` | This account's characters: gold, level, item counts in bags and bank, bank containers and slots. |
-| `Prices.lua` | `Prices` | Auction and vendor prices, the price worth posting at, the bag items worth posting, and the value of sellable stacks at recent buyouts. |
+| `Characters.lua` | `Characters` | This account's characters: gold, level, item counts in bags and bank, bank containers and slots. Also the character's realm (on Forever its ruleset), which saved data that differs between realms is kept under: `Characters.Realm`, never `GetRealmName`. |
+| `Prices.lua` | `Prices` | Auction and vendor prices, each auction house's saved prices, the price worth posting at, the bag items worth posting, and the value of sellable stacks at recent buyouts. |
 
 **Values and text**
 
