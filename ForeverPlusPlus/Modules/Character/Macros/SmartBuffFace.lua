@@ -39,7 +39,7 @@ end
 ---@param choice table? what it would show
 ---@return boolean
 function Face.Held(db, choice)
-    if db.smartBuffHideMoving and moving and choice and choice.item then
+    if db.smartBuffHideMoving and moving and choice and (choice.item or choice.buff == "campfire") then
         return true
     end
     if db.smartBuffHideResting and ns.IsTrue(IsResting and IsResting()) then

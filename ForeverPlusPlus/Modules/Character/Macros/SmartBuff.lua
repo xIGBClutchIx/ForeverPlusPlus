@@ -72,6 +72,8 @@
 -- Fed while you aren't (SmartBuffItems.lua says when). Each is one `[nocombat] item:ID` clause after
 -- the buffs, and none is offered while you eat or rest in the bag, which it would end. The Reminder
 -- Button shows it too, never in combat. SmartBuffFace.lua has what the button's own options add.
+-- With Campfire Buffs on, the button, not the macro, shows a camp's buff last of all while you don't
+-- have it: a reminder to sit at a campfire, which a click does nothing for (SmartBuffItems.lua).
 local _, ns = ...
 
 local ipairs, pairs, format, huge = ipairs, pairs, string.format, math.huge
@@ -123,7 +125,8 @@ local module = macros:NewPart({
     smartBuffWideMin = 3, -- how many
     smartBuffReminder = false, -- a button showing what the macro casts next
     smartBuffReminderWhen = "always", -- or "group" / "solo": when the button may show
-    smartBuffHideMoving = false, -- hidden while you move with an item on it
+    smartBuffCampfire = false, -- last, a campfire's buff you don't have, out in the world
+    smartBuffHideMoving = false, -- hidden while you move with an item or a campfire's buff on it
     smartBuffHideResting = false, -- in cities and inns
     smartBuffHideMounted = false, -- mounted, on a flight, or in a vehicle
     smartBuffFeedback = false, -- its cooldown, and a pressed look
@@ -312,6 +315,11 @@ module:AddOptions({
             { "group", L.MACROS_SMARTBUFF_REMINDER_GROUP },
             { "solo", L.MACROS_SMARTBUFF_REMINDER_SOLO },
         },
+    },
+    {
+        key = "smartBuffCampfire", name = L.MACROS_SMARTBUFF_CAMPFIRE,
+        description = L.MACROS_SMARTBUFF_CAMPFIRE_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
     },
     {
         key = "smartBuffHideMoving", name = L.MACROS_SMARTBUFF_HIDE_MOVING,
@@ -503,8 +511,8 @@ local checkTimer = Frames.Timer(module)
 local groupReads = { kept = {}, timer = Frames.Timer(module) }
 local button -- ours, clicked by the macro (explain)
 -- What the Reminder Button shows and casts: what a press casts now, { cast, unit, id, buff }, or
--- the next one that isn't hidden, or food or the sleeping bag, { item, unit, id, buff }; nil with
--- nothing to show.
+-- the next one that isn't hidden, or food or the sleeping bag, { item, unit, id, buff }, or a
+-- campfire's buff, { unit, id, buff }, which it only shows; nil with nothing to show.
 local shown
 -- What it shows in combat: combatChoice's rage buff, { cast, name, id, unit, power, ends, length,
 -- instance, spells, cost, share, castAt, hidden }, or nil. Set out of combat, like everything else
@@ -1369,7 +1377,8 @@ local function drawContent(frame, choice)
     else
         what = choice and nameOf(choice.id) or L.MACROS_SMARTBUFF
     end
-    face.key:SetText(keyText())
+    -- No key on a campfire's buff: a press does nothing for it.
+    face.key:SetText(choice and choice.buff == "campfire" and "" or keyText())
     internal.Face.DrawCooldown(frame, module.db.smartBuffFeedback, choice)
     local most = module.db.smartBuffTextWidth
     return max(internal.Face.SetText(face.who, choice and unitText(choice.unit) or L.MACROS_SMARTBUFF_YOU, most),
@@ -1410,8 +1419,8 @@ local function placeReminder()
     ns.EditMode.Place(reminder, module.db.smartBuffX, module.db.smartBuffY)
 end
 
--- What the preview shows: what a press casts now, or a sample food or sleeping bag while Food Buff
--- or Sleeping Bag is on, or nil for the button's name over a question mark.
+-- What the preview shows: what a press casts now, or a sample food, sleeping bag, or campfire's buff
+-- while the option for it is on, or nil for the button's name over a question mark.
 local function previewChoice()
     return shown or internal.ItemSample(module.db)
 end
@@ -1439,6 +1448,9 @@ local function onReminderEnter(self)
     if inCombat then
         GameTooltip:Show() -- a right click hides nothing in combat
         return
+    end
+    if choice and choice.buff == "campfire" then
+        GameTooltip:AddLine(L.MACROS_SMARTBUFF_CAMPFIRE_HOW, nil, nil, nil, true)
     end
     local minutes = module.db.smartBuffDismiss
     GameTooltip:AddLine(minutes >= DISMISS_RELOAD and L.MACROS_SMARTBUFF_DISMISS_HINT_RELOAD
@@ -1568,7 +1580,7 @@ local function syncReminder()
         end
         if choice and choice.item then
             clauses[#clauses + 1] = format("[nocombat] item:%d", choice.item)
-        elseif choice then
+        elseif choice and choice.cast then -- a campfire's buff has none
             clauses[#clauses + 1] = format("[@%s] %s", choice.unit, choice.cast)
         end
         local text = #clauses > 0 and "/cast " .. concat(clauses, "; ") or nil
@@ -1980,6 +1992,7 @@ function refresh(targetChanged, sameGroup)
         shown = hiddenTarget or hiddenFallback or hiddenItem
         soonest = min(soonest, soonHidden)
     end
+    shown = shown or reminder and internal.CampChoice(module.db, hidden) or nil
     -- In combat, a rage buff the macro casts there, with its cost read now.
     fightShown = nil
     if combat and combat.power then
@@ -2150,6 +2163,14 @@ module:OnWhile("smartBuffElixirs", {
             queue()
         end
     end,
+})
+
+-- Campfire Buffs: into and out of an instance, and dead or back. Its aura is heard with your others.
+module:OnWhile(function(db) return db.smartBuffReminder and db.smartBuffCampfire end, {
+    PLAYER_ENTERING_WORLD = onItems,
+    PLAYER_DEAD = onItems,
+    PLAYER_ALIVE = onItems,
+    PLAYER_UNGHOST = onItems,
 })
 
 local function onLoaded()
@@ -2393,7 +2414,8 @@ function module:OnOptionChanged(key)
         or key == "smartBuffGroup" or key == "smartBuffWide"
         or key == "smartBuffWideMin" or key == "smartBuffTanks" or key == "smartBuffNPCs"
         or key == "smartBuffPet" or key == "smartBuffCombat" or key == "smartBuffElixirs" or key == "smartBuffFood"
-        or key == "smartBuffFoodLeveling" or key == "smartBuffBag" or key == "smartBuffBagStacks" then
+        or key == "smartBuffFoodLeveling" or key == "smartBuffBag" or key == "smartBuffBagStacks"
+        or key == "smartBuffCampfire" then
         queue()
     end
 end

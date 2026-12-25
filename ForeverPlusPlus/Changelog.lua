@@ -603,6 +603,11 @@ ns.changelog = {
                     .. "icon shows the cooldown, the global cooldown too, and presses in when you "
                     .. "click it or use the macro or key. Text Width cuts off long names, so the "
                     .. "button stays narrow." },
+                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button has Campfire Buffs, off by default: once there's "
+                    .. "nothing left to cast or use, it reminds you when you don't have Camp Benefits, "
+                    .. "the buff from sitting at a campfire. It never shows in dungeons, raids, or "
+                    .. "battlegrounds, or while you're already sitting at a fire for it. Thanks to the "
+                    .. "player who asked." },
                 { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button can hide, class buffs too, while you're "
                     .. "resting in a city or an inn and while you're mounted, and, for elixirs, stones, "
                     .. "food, and the sleeping bag, while you move. "

@@ -26,12 +26,19 @@
 -- over; with Until Fully Rested, also while Well-Rested has fewer than 3 stacks. Whether Forever
 -- players can get the bag is Unverified: with none in the bags, it's never used.
 --
+-- Campfire Buffs: only a reminder, on the Reminder Button and never in the macro, since no press gives
+-- the buff: sitting near a campfire for a minute does, from what others and you placed around it.
+-- Every bonus a camp gives comes with the one aura Camp Benefits, for an hour (docs/forever-api.md).
+-- It shows while you don't have that, aren't sitting at a fire for it already, and are out in the
+-- world: never in an instance of any kind, or where the client won't say.
+--
 -- Auras that can't be read (secret, in combat mostly) count as there, so nothing is used for them.
 local _, ns = ...
 
 local pcall, next, huge, min, ipairs, GetTime = pcall, next, math.huge, math.min, ipairs, GetTime
 local C_UnitAuras, C_Container, UnitLevel = C_UnitAuras, C_Container, UnitLevel
 local UnitClass, GetInventoryItemLink = UnitClass, GetInventoryItemLink
+local UnitIsDeadOrGhost = UnitIsDeadOrGhost
 local IsXPUserDisabled, GetMaxPlayerLevel = IsXPUserDisabled, GetMaxPlayerLevel
 
 local Consumables = ns.Consumables
@@ -43,6 +50,12 @@ local BAGS = ns.GameData.New("sleepingBags", ns.Data.sleepingBags, { kind = "ite
 local RESTED = ns.GameData.Spell(429959, "Well-Rested")
 local RESTING = ns.GameData.Spell(429960, "Well-Rested Tracking Aura") -- on you while you rest in the bag
 local MOST = 3 -- Well-Rested's stacks: Unroll Bag's text, "stacking up to 3 times"
+local CAMP = ns.GameData.Spell(1229741, "Camp Benefits")
+-- On you for the minute you sit at a campfire; the second is the one whose text allows crafting too.
+local CAMPING = {
+    ns.GameData.Spell(1229739, "Welcoming Campfire"),
+    ns.GameData.Spell(1289723, "Welcoming Campfire"),
+}
 local MIN_COOLDOWN = 2 -- seconds; shorter is the global cooldown, not the bag's own
 
 local levelSeen = 0 -- PLAYER_LEVEL_UP's level, which UnitLevel can lag behind
@@ -224,9 +237,28 @@ function internal.ItemChoice(db, skip)
     return foodChoice(db, skip), soonest
 end
 
+---What the Reminder Button shows for Campfire Buffs once there's nothing to cast or use, as { unit, id,
+---buff }: with no `cast` and no `item`, so a click on it does nothing. Nil while you have the buff or
+---are getting it, can't sit at a fire, or are in an instance.
+---@param db table Smart Buff's settings
+---@param skip? table the Reminder Button's hidden ones, "campfire" among them
+---@return table? choice
+function internal.CampChoice(db, skip)
+    if not db.smartBuffCampfire or (skip and skip.campfire) or not ns.Instances.InWorld()
+        or ns.IsTrueOrSecret(UnitIsDeadOrGhost("player")) or aura(CAMP) ~= false then
+        return nil
+    end
+    for _, id in ipairs(CAMPING) do
+        if aura(id) ~= false then
+            return nil
+        end
+    end
+    return { unit = "player", id = CAMP, buff = "campfire" }
+end
+
 ---A sample for the Settings preview while there's nothing of yours to show: the sleeping bag,
----elixir, or food in your bags, else any that the game knows, as ItemChoice gives them. Nil with all
----three off.
+---elixir, or food in your bags, else any that the game knows, as ItemChoice gives them, or Campfire
+---Buffs' as CampChoice does. Nil with all four off.
 ---@param db table Smart Buff's settings
 ---@return table? choice
 function internal.ItemSample(db)
@@ -248,5 +280,5 @@ function internal.ItemSample(db)
             return { item = id, unit = "player", id = WELL_FED, buff = "food" }
         end
     end
-    return nil
+    return db.smartBuffCampfire and { unit = "player", id = CAMP, buff = "campfire" } or nil
 end

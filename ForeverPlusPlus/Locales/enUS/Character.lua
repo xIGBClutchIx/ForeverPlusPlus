@@ -327,9 +327,15 @@ L.MACROS_SMARTBUFF_REMINDER_WHEN_DESC = "Show the button always, only in a party
 L.MACROS_SMARTBUFF_REMINDER_ALWAYS = "Always"
 L.MACROS_SMARTBUFF_REMINDER_GROUP = "In a Group"
 L.MACROS_SMARTBUFF_REMINDER_SOLO = "Solo"
+-- Camp Benefits is the game's name for the buff (spell 1229741), which the button shows.
+L.MACROS_SMARTBUFF_CAMPFIRE = "Campfire Buffs"
+L.MACROS_SMARTBUFF_CAMPFIRE_DESC = "Show Camp Benefits, the buff from sitting at a campfire, while you "
+    .. "don't have it and there's nothing left to cast or use. It never shows in dungeons, raids, or "
+    .. "battlegrounds, and a click on it casts nothing."
+L.MACROS_SMARTBUFF_CAMPFIRE_HOW = "Sit near a campfire for a minute to get this buff." -- on the button's tooltip
 L.MACROS_SMARTBUFF_HIDE_MOVING = "Hide While Moving"
 L.MACROS_SMARTBUFF_HIDE_MOVING_DESC = "Hide the button while you move if it shows an "
-    .. "elixir, a stone, food, or the sleeping bag. Your buffs still show."
+    .. "elixir, a stone, food, the sleeping bag, or campfire buffs. Your buffs still show."
 L.MACROS_SMARTBUFF_HIDE_RESTING = "Hide in Rest Areas"
 L.MACROS_SMARTBUFF_HIDE_RESTING_DESC = "Hide the button, your class buffs too, while the "
     .. "game shows you as resting, as in a major city or an inn."
