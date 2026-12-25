@@ -270,6 +270,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Commands**: `/fpp <module>` opens Settings at that module. `/fpp set` works on a setting whose choices are numbers, and `/fpp reset` clears the players Forever++ has seen too.
 - **Gathering**: A lockbox that's already open no longer says it needs Lockpicking.
 - **Item Marks**: Unusable Items Tint no longer keeps an item red after you earn the reputation it needs.
+- **Minimap**: Hide Minimap Buttons leaves the game's own event button showing.
 
 ## 1.10.0 (2026-11-29)
 

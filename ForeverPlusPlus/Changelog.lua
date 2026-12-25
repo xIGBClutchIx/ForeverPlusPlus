@@ -1036,6 +1036,8 @@ ns.changelog = {
                     .. "Lockpicking." },
                 { L.ITEMMARKS_TITLE, "Unusable Items Tint no longer keeps an item red after you "
                     .. "earn the reputation it needs." },
+                { L.MINIMAP_TITLE, "Hide Minimap Buttons leaves the game's own event button "
+                    .. "showing." },
             } },
         },
     },
