@@ -263,6 +263,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Quest Tracker**: With Hide Completed Quests on, a finished quest you track yourself stays in the tracker.
 - **Nameplates**: With Total RP 3, Player Nameplates keeps the roleplay names and icons of the players around you when you switch profiles. They came back only once each nameplate did.
 - **Auction House**: Quick Post never posts at the price from before a check that has just come back. Recipe Shopping's buy box shows the number its price is for, and one for an item sold an auction at a time.
+- **Professions**: A sorted recipe list keeps your recipe highlighted and your folded categories folded when prices change.
 
 ## 1.10.0 (2026-11-29)
 

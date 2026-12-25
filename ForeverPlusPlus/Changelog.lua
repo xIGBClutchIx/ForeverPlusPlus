@@ -1020,6 +1020,8 @@ ns.changelog = {
                 { L.AUCTIONHOUSE_TITLE, "Quick Post never posts at the price from before a check "
                     .. "that has just come back. Recipe Shopping's buy box shows the number its "
                     .. "price is for, and one for an item sold an auction at a time." },
+                { L.PROFESSIONS_TITLE, "A sorted recipe list keeps your recipe highlighted and "
+                    .. "your folded categories folded when prices change." },
             } },
         },
     },
