@@ -1674,6 +1674,11 @@ function S.NewPage(frame, formName)
     local chipRow = CreateFrame("Frame", nil, frame)
     chipRow:SetPoint("BOTTOMLEFT", head, "BOTTOMLEFT", 0, 2)
     chipRow:SetSize(paneWidth, 20)
+    if form.window then
+        -- By the head's right edge too, and cut there, so they stay in the window as it's dragged.
+        chipRow:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", 0, 2)
+        chipRow:SetClipsChildren(true)
+    end
     chipRow:Hide()
     local chips, drawResults = {}, nil
     local chipLeft = 0
