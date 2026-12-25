@@ -12,7 +12,7 @@ local _, ns = ...
 local ipairs, pairs, format, time, floor = ipairs, pairs, string.format, time, math.floor
 local C_AuctionHouse, GetTime = C_AuctionHouse, GetTime
 local CreateFrame, pcall = CreateFrame, pcall
-local wipe = wipe
+local next, wipe = next, wipe
 
 local L = ns.L
 
@@ -337,15 +337,111 @@ local function onResults()
 end
 
 -- The whole list again: a new search, or more pages of the same one.
-local function onResultsUpdated()
+local function readAll()
     wipe(listed)
     addResults(C_AuctionHouse.GetBrowseResults())
     onResults()
 end
 
+-- Blizzard's browse list says the browse results "can be updated when the player retrieves specific
+-- item and commodity results" (Blizzard_AuctionHouseBrowseResultsFrame.lua). After a scan they are
+-- the whole house, so reading them again for each item looked up is thousands of prices for one.
+-- An update that came with a search for one item, while no browse's answer was due, only takes that
+-- item's price, from the item's own results. Any other, and any we can't be sure of, is read whole.
+-- The update can come before or after the item's own event, so what it was is settled a moment later.
+local SETTLE = 0.25 -- seconds either side of an update that an item's answer counts as its cause
+local settleTimer = ns.Frames.Timer(module)
+local owed = true -- a browse's answer may still come (true until one has: a search may be out already)
+local wasOwed = false -- an update since the last settling was read at once, as a browse's answer
+local unread = false -- an update since then waits to be settled
+local found = {} -- [itemID] = its item key, or false for a commodity, for item searches just answered
+local foundAt = 0 -- GetTime() of the last of those
+
+-- Keeps the lowest price a search for one item found. False when its results don't settle the
+-- item's price: none or not all are in, none has a buyout, or they're one item level or suffix of
+-- a gear item, whose price is the lowest of all of them.
+local function keepFound(itemID, itemKey)
+    local results = {}
+    if itemKey then
+        if itemKey.itemLevel ~= 0 or itemKey.itemSuffix ~= 0
+            or not C_AuctionHouse.HasFullItemSearchResults(itemKey) then
+            return false
+        end
+        for i = 1, C_AuctionHouse.GetNumItemSearchResults(itemKey) do
+            results[#results + 1] = C_AuctionHouse.GetItemSearchResultInfo(itemKey, i)
+        end
+    else
+        -- Cheapest first, so the ones loaded hold the lowest.
+        for i = 1, C_AuctionHouse.GetNumCommoditySearchResults(itemID) do
+            results[#results + 1] = C_AuctionHouse.GetCommoditySearchResultInfo(itemID, i)
+        end
+    end
+    local price = ns.Prices.LowestListing(results)
+    if not price then
+        return false
+    end
+    ns.Prices.Learn(itemID, price)
+    return true
+end
+
+local function settle()
+    local read = unread
+    if next(found) ~= nil then
+        if wasOwed then
+            owed = true -- the item's update may be the one that was read, and the browse's still to come
+        elseif read then
+            read = false
+            for itemID, itemKey in pairs(found) do
+                read = not keepFound(itemID, itemKey) or read
+            end
+        end
+    end
+    wasOwed, unread = false, false
+    wipe(found)
+    if read then
+        readAll()
+    end
+end
+
+local function onResultsUpdated()
+    if GetTime() - foundAt > SETTLE then
+        wipe(found)
+    end
+    settleTimer:Start(SETTLE, settle)
+    if owed then
+        owed, wasOwed = false, true
+        readAll()
+    else
+        unread = true
+    end
+end
+
 local function onResultsAdded(_, added)
+    owed, wasOwed = false, false
     addResults(added)
     onResults()
+end
+
+-- One item's answer came: a commodity's gives its item ID, another item's its key.
+local function onItemFound(itemID, itemKey)
+    if not settleTimer:IsPending() and GetTime() - foundAt > SETTLE then
+        wipe(found)
+    end
+    foundAt = GetTime()
+    found[itemID] = itemKey
+end
+
+local function onCommodityFound(_, itemID)
+    onItemFound(itemID, false)
+end
+
+local function onItemKeyFound(_, itemKey)
+    onItemFound(itemKey.itemID, itemKey)
+end
+
+-- More of the browse results were asked for: the next page can come as an update.
+local function onMoreAsked()
+    owed = true
 end
 
 -- Blizzard sent a query of its own (the sell list, an item's listings, your auctions, a post,
@@ -360,6 +456,7 @@ end
 -- was paging through, so stop, keeping the prices seen so far. Also stops a scan still waiting
 -- to start, which would otherwise replace the player's results.
 local function onOtherSearch()
+    owed = true
     if scanning and not ownQuery then
         local count = seenCount
         stopScan()
@@ -423,6 +520,9 @@ ns.AddCommand("scan", "", L.AUCTIONPRICES_COMMAND, scanCommand, "AuctionHouse")
 
 local function onClosed()
     open = false
+    settleTimer:Cancel()
+    settle()
+    owed = true
     stopScan() -- prices seen so far are kept; the next visit scans again
     hideIndicator()
 end
@@ -434,21 +534,26 @@ local events = {
     AUCTION_HOUSE_CLOSED = onClosed,
     AUCTION_HOUSE_BROWSE_RESULTS_UPDATED = onResultsUpdated,
     AUCTION_HOUSE_BROWSE_RESULTS_ADDED = onResultsAdded,
+    COMMODITY_SEARCH_RESULTS_UPDATED = onCommodityFound,
+    ITEM_SEARCH_RESULTS_UPDATED = onItemKeyFound,
 }
 
 ---Starts listening to the auction house, from the part's OnEnable.
 function auction.EnableScan()
+    owed, wasOwed, unread = true, false, false
+    wipe(found)
     for event, fn in pairs(events) do
         module:On(event, fn)
     end
-    -- Hooked by name, each skipped when this client doesn't have it; the hooks do nothing unless
-    -- a scan is running.
+    -- Hooked by name, each skipped when this client doesn't have it. They end a scan that's running
+    -- or hold it back, and say when a browse's answer is due.
     for _, name in ipairs(SEARCHES) do
         module:Hook(C_AuctionHouse, name, onOtherSearch)
     end
     for _, name in ipairs(QUERIES) do
         module:Hook(C_AuctionHouse, name, onBlizzardQuery)
     end
+    module:Hook(C_AuctionHouse, "RequestMoreBrowseResults", onMoreAsked)
     -- Turned on with the auction house already open, its show event has passed.
     local frame = _G.AuctionHouseFrame
     open = frame and frame:IsShown() and true or false
