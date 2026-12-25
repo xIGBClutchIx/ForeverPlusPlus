@@ -1040,6 +1040,8 @@ ns.changelog = {
                     .. "showing." },
                 { L.WORLDMAP_TITLE, "Zone Info lists the two new raids: Hyjal Summit and The "
                     .. "Barrow Deeps in Hyjal, and The Barrow Deeps in Winterspring." },
+                { L.TALENTPLANNER_TITLE, "The glow on your plan's next talent no longer stays on "
+                    .. "while you inspect someone else's talents." },
             } },
         },
     },

@@ -272,6 +272,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Item Marks**: Unusable Items Tint no longer keeps an item red after you earn the reputation it needs.
 - **Minimap**: Hide Minimap Buttons leaves the game's own event button showing.
 - **World Map**: Zone Info lists the two new raids: Hyjal Summit and The Barrow Deeps in Hyjal, and The Barrow Deeps in Winterspring.
+- **Talent Planner**: The glow on your plan's next talent no longer stays on while you inspect someone else's talents.
 
 ## 1.10.0 (2026-11-29)
 

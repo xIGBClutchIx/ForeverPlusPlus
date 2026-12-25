@@ -84,6 +84,7 @@ local function refresh()
     if not (tree and #tree.order > 0) then
         internal.planning = false
         internal.clearPlanVisuals()
+        ui.glow:Hide()
         ui.bar:Hide()
         return
     end
