@@ -336,7 +336,7 @@ function S.NewPage(frame, formName)
             end
             local option = Model.Option(module, result.key or result.partKey)
             local part = result.kind == "option" and result.partKey and Model.Option(module, result.partKey)
-            local label = part and part.name and format("%s  |cff808080%s|r", option.name, part.name) or nil
+            local label = part and part.name and option.name .. "  " .. ns.Colors.Gray(part.name) or nil
             local row = S.addOptionRow(view, module, option, NONE, {}, nil, RESULT_INDENT, label)
             if row then
                 row:HookScript("OnMouseUp", function()
@@ -919,7 +919,8 @@ function S.NewPage(frame, formName)
         for _, notice in ipairs(Model.Limits(module)) do
             GameTooltip:AddLine(notice.text, gold.r, gold.g, gold.b, true)
             if notice.description then
-                GameTooltip:AddLine(notice.description, 0.6, 0.6, 0.6, true)
+                local gray = ns.Colors.GRAY_TEXT
+                GameTooltip:AddLine(notice.description, gray[1], gray[2], gray[3], true)
             end
         end
         GameTooltip:Show()
@@ -1847,7 +1848,7 @@ function S.NewPage(frame, formName)
             for _, chip in ipairs(groupChips) do
                 local group = byKey[chip.key]
                 if group then
-                    chip.text:SetText(counted and format("%s |cff808080%d|r", group.name, group.count) or group.name)
+                    chip.text:SetText(counted and group.name .. " " .. ns.Colors.Gray(group.count) or group.name)
                     chip:SetWidth(ns.Text.Width(chip.text) + 14)
                     chip.left = x
                     x = x + chip:GetWidth() + 2

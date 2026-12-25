@@ -54,6 +54,8 @@ L.FRAMES_BORDER_STYLE_DESC = "Рамка игрока: тонкая бронзо
     .. "тёмно-синем фоне."
 L.FRAMES_BORDER_STYLE_HUD = "Рамка игрока"
 L.FRAMES_BORDER_STYLE_TOOLTIP = "Подсказка"
+L.FRAMES_BORDER_STYLE_STONE = "Каменная" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "Золотая" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "Толщина рамки"
 L.FRAMES_BORDER_SIZE_DESC = "Насколько толстая рамка. Более толстая растёт наружу, так что "
     .. "содержимому внутри хватает места."
@@ -178,7 +180,7 @@ L.SET_USAGE = "Использование: /fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s: %s (on, off)." -- module name, on/off
 L.NO_OPTION = "У модуля %s нет параметра %s. Список: /fpp options %s." -- module, option, module
 L.OPTION_STATE = "%s, %s: %s." -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s, %s: |cffffd100%s|r (%s)." -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s, %s: %s (%s)." -- module, option, value, allowed values
 L.CHAT_MESSAGES = "Сообщения в чате" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "Общий" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "Откл." -- Chat Messages' choice that says nothing

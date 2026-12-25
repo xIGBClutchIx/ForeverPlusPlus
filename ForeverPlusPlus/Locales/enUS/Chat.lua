@@ -195,9 +195,6 @@ L.CHATBORDER_DESC = "Draw a border around each chat window in the game's own fra
     .. "its background is set to."
 L.CHATBORDER_STYLE = "Border"
 L.CHATBORDER_STYLE_DESC = "The border around the chat windows, in the game's own art."
-L.CHATBORDER_STYLE_THIN = "Thin" -- the tooltip border
-L.CHATBORDER_STYLE_STONE = "Stone" -- the dialog border
-L.CHATBORDER_STYLE_GOLD = "Gold" -- the gold dialog border
 L.CHATBORDER_COLOR = "Color"
 L.CHATBORDER_COLOR_DESC = "The border's color. Default leaves the art as the game draws it."
 L.CHATBORDER_COLOR_DEFAULT = "Default"

@@ -149,9 +149,9 @@ local function list()
     for _, name in ipairs(ns.order) do
         local module = ns.modules[name]
         if not (module.alwaysOn or module.unavailable) then
-            ns.PrintLine(format("  %s  %s  |cff999999%s|r",
+            ns.PrintLine(format("  %s  %s  %s",
                 ns.StateText(module.db.enabled and not module.locked), name,
-                module.description))
+                ns.Colors.Gray(module.description)))
         end
     end
 end
@@ -236,12 +236,12 @@ local function listOptions(module)
     ns.Print(format(L.OPTIONS_HEADER, module.name, module.enabled and L.ON or L.OFF,
         module.name))
     if not module.options or #module.options == 0 then
-        ns.PrintLine(format("  |cff999999%s|r", L.OPTIONS_NONE))
+        ns.PrintLine("  " .. ns.Colors.Gray(L.OPTIONS_NONE))
     end
     for _, option in ipairs(module.options or {}) do
         local value, allowed = describe(module, option)
-        ns.PrintLine(format("  %s = |cffffd100%s|r  |cff999999%s (%s)%s|r", option.key, value,
-            option.name, allowed, option.debug and L.OPTIONS_DEBUG or ""))
+        ns.PrintLine(format("  %s = %s  %s", option.key, ns.Colors.Gold(value),
+            ns.Colors.Gray(format("%s (%s)%s", option.name, allowed, option.debug and L.OPTIONS_DEBUG or ""))))
     end
 end
 
@@ -313,9 +313,9 @@ local function set(rest, flip)
     end
     if new == nil then
         local current, allowed = describe(module, option)
-        ns.Print(format(L.OPTION_STATE_ALLOWED, module.name, option.key, current, allowed))
+        ns.Print(format(L.OPTION_STATE_ALLOWED, module.name, option.key, ns.Colors.Gold(current), allowed))
         if option.description then
-            ns.PrintLine(format("  |cff999999%s: %s|r", option.name, option.description))
+            ns.PrintLine("  " .. ns.Colors.Gray(option.name .. ": " .. option.description))
         end
         return
     end
@@ -372,7 +372,7 @@ SlashCmdList.FOREVERPLUSPLUS = function(message)
     elseif command == "list" or command == "help" or not ns.OpenSettings(settingsFor(command)) then
         list()
         for _, line in ipairs(ns.Commands()) do
-            ns.PrintLine(format("  %s  |cff999999%s|r", line[1], line[2]))
+            ns.PrintLine(format("  %s  %s", line[1], ns.Colors.Gray(line[2])))
         end
     end
 end

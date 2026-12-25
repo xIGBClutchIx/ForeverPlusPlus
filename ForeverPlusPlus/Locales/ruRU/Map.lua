@@ -300,13 +300,8 @@ L.SQUAREMINIMAP_BORDER_WOOD = "Дерево"
 L.SQUAREMINIMAP_BORDER_FACTION = "Фракция" -- Alliance or Horde, by the player's side
 L.SQUAREMINIMAP_BORDER_DRAGON = "Драконьи острова"
 L.SQUAREMINIMAP_BORDER_ORIBOS = "Орибос"
-L.SQUAREMINIMAP_BORDER_DIALOG = "Камень" -- the dialog border
-L.SQUAREMINIMAP_BORDER_GOLD = "Золото" -- the gold dialog border
 L.SQUAREMINIMAP_BORDER_ACHIEVEMENT = "Достижения" -- the achievement window's wood border
-L.SQUAREMINIMAP_BORDER_TOOLTIP = "Тонкая" -- the tooltip border
 L.SQUAREMINIMAP_BORDER_NONE = "Нет"
-L.SQUAREMINIMAP_BORDER_SCALE = "Размер рамки"
-L.SQUAREMINIMAP_BORDER_SCALE_DESC = "Размер графики рамки по сравнению с собственным размером игры."
 L.SQUAREMINIMAP_GAP = "Отступ сверху"
 L.SQUAREMINIMAP_GAP_DESC = "Насколько карта отстоит от названия зоны, отслеживания и календаря над "
     .. "ней (под ней, если в режиме редактирования включена «Шапка внизу»)."

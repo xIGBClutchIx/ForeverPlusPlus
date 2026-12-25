@@ -126,6 +126,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Changed
 
+- **Chat Window**: Chat Border can use the Player Frame border too, the same one Forever++'s own boxes have, and has a Border Size.
+- **Minimap**: Square Minimap can use the Player Frame border too, the same one Forever++'s own boxes have, and Border Size goes up to 200%.
 - **Item Tooltips**: The auction price is always right under the sell price. Disenchant and Repair Cost come after both, not between them.
 - **Smart Macros**: Turning off a macro stops updates and leaves it on your bars. Macros Forever++ made before this version go on updating. Pick Up asks before replacing one you edited. Duplicate names must be resolved first.
 - Forever's new raids, Hyjal Summit and The Barrow Deeps, are in Forever++'s list of dungeons and raids, as level 60 raids.

@@ -203,9 +203,6 @@ L.CHATBORDER_DESC = "Zeichnet einen Rand um jedes Chatfenster in der Rahmengrafi
     .. "auch immer sein Hintergrund eingestellt ist."
 L.CHATBORDER_STYLE = "Rand"
 L.CHATBORDER_STYLE_DESC = "Der Rand um die Chatfenster, in der Grafik des Spiels."
-L.CHATBORDER_STYLE_THIN = "Dünn" -- the tooltip border
-L.CHATBORDER_STYLE_STONE = "Stein" -- the dialog border
-L.CHATBORDER_STYLE_GOLD = "Gold" -- the gold dialog border
 L.CHATBORDER_COLOR = "Farbe"
 L.CHATBORDER_COLOR_DESC = "Die Farbe des Randes. „Standard“ lässt die Grafik, wie das Spiel sie "
     .. "zeichnet."

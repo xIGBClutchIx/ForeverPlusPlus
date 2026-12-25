@@ -623,6 +623,10 @@ ns.changelog = {
                     .. "Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.CHATWINDOW_TITLE, "Chat Border can use the Player Frame border too, the "
+                    .. "same one Forever++'s own boxes have, and has a Border Size." },
+                { L.MINIMAP_TITLE, "Square Minimap can use the Player Frame border too, the "
+                    .. "same one Forever++'s own boxes have, and Border Size goes up to 200%." },
                 { L.ITEMTOOLTIPS_TITLE, "The auction price is always right under the sell price. Disenchant and "
                     .. "Repair Cost come after both, not between them." },
                 { L.SMARTMACROS_TITLE, "Turning off a macro stops updates and leaves it on your bars. Macros "

@@ -317,13 +317,8 @@ L.SQUAREMINIMAP_BORDER_WOOD = "Wood"
 L.SQUAREMINIMAP_BORDER_FACTION = "Faction" -- Alliance or Horde, by the player's side
 L.SQUAREMINIMAP_BORDER_DRAGON = "Dragon Isles"
 L.SQUAREMINIMAP_BORDER_ORIBOS = "Oribos"
-L.SQUAREMINIMAP_BORDER_DIALOG = "Stone" -- the dialog border
-L.SQUAREMINIMAP_BORDER_GOLD = "Gold" -- the gold dialog border
 L.SQUAREMINIMAP_BORDER_ACHIEVEMENT = "Achievement" -- the achievement window's wood border
-L.SQUAREMINIMAP_BORDER_TOOLTIP = "Thin" -- the tooltip border
 L.SQUAREMINIMAP_BORDER_NONE = "None"
-L.SQUAREMINIMAP_BORDER_SCALE = "Border Size"
-L.SQUAREMINIMAP_BORDER_SCALE_DESC = "How big the border's art is, compared with the game's own size."
 L.SQUAREMINIMAP_GAP = "Space Above"
 -- [quotes: HUD_EDIT_MODE_SETTING_MINIMAP_HEADER_UNDERNEATH]
 L.SQUAREMINIMAP_GAP_DESC ="How far the map sits from the zone name, tracking, and calendar above it "

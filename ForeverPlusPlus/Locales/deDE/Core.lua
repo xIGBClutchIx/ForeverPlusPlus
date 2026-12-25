@@ -54,6 +54,8 @@ L.FRAMES_BORDER_STYLE_DESC = "Spielerrahmen: der dünne Bronzerand um die Leiste
     .. "des Spiels, auf ihrem Dunkelblau."
 L.FRAMES_BORDER_STYLE_HUD = "Spielerrahmen"
 L.FRAMES_BORDER_STYLE_TOOLTIP = "Tooltip"
+L.FRAMES_BORDER_STYLE_STONE = "Stein" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "Gold" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "Rahmenstärke"
 L.FRAMES_BORDER_SIZE_DESC = "Wie dick der Rahmen ist. Ein dickerer wächst nach außen, sodass der "
     .. "Inhalt darin seinen Platz behält."
@@ -179,7 +181,7 @@ L.SET_USAGE = "Verwendung: /fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s ist %s (on, off)." -- module name, on/off
 L.NO_OPTION = "%s hat keine Option %s. /fpp options %s listet sie auf." -- module, option, module
 L.OPTION_STATE = "%s %s ist %s." -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s %s ist |cffffd100%s|r (%s)." -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s %s ist %s (%s)." -- module, option, value, allowed values
 L.CHAT_MESSAGES = "Chatnachrichten" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "Global" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "Aus" -- Chat Messages' choice that says nothing

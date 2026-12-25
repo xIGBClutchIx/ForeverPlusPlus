@@ -61,7 +61,7 @@ local function orderTooltip(owner)
         local levels = from == to and format(L.TALENTPLANNER_LEVEL_ONE, from)
             or format(L.TALENTPLANNER_LEVEL_RANGE, from, to)
         local ready = not planning and from <= level
-        GameTooltip:AddDoubleLine(internal.withIcon(node) .. " |cff808080" .. ranks .. "|r", levels,
+        GameTooltip:AddDoubleLine(internal.withIcon(node) .. " " .. ns.Colors.Gray(ranks), levels,
             1, 1, 1, ready and 0.1 or 1, 1, ready and 0.1 or 1)
     end
     GameTooltip:Show()
@@ -385,7 +385,7 @@ function internal.createUI()
     texture:SetAllPoints()
     texture:SetAtlas(ATLAS_GLOW)
     texture:SetBlendMode("ADD")
-    texture:SetVertexColor(1, 0.82, 0)
+    texture:SetVertexColor(unpack(ns.Colors.GOLD))
     local pulse = texture:CreateAnimationGroup()
     pulse:SetLooping("REPEAT")
     local fadeIn = pulse:CreateAnimation("Alpha")

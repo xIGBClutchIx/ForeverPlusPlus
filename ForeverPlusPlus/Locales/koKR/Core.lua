@@ -53,6 +53,8 @@ L.FRAMES_BORDER_STYLE_DESC = "플레이어 창: 플레이어 창의 바와 시�
     .. "툴팁: 게임 툴팁의 얇은 테두리, 툴팁의 짙은 파란 배경."
 L.FRAMES_BORDER_STYLE_HUD = "플레이어 창"
 L.FRAMES_BORDER_STYLE_TOOLTIP = "툴팁"
+L.FRAMES_BORDER_STYLE_STONE = "돌" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "금색" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "테두리 두께"
 L.FRAMES_BORDER_SIZE_DESC = "테두리의 두께를 정합니다. 두꺼울수록 바깥쪽으로 커지므로 "
     .. "안쪽 내용은 자리를 그대로 유지합니다."
@@ -170,7 +172,7 @@ L.SET_USAGE = "사용법: /fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s: %s (on, off)." -- module name, on/off
 L.NO_OPTION = "%s 모듈에는 %s 옵션이 없습니다. /fpp options %s 명령어로 목록을 볼 수 있습니다." -- module, option, module
 L.OPTION_STATE = "%s %s: %s." -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s %s: |cffffd100%s|r (%s)." -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s %s: %s (%s)." -- module, option, value, allowed values
 L.CHAT_MESSAGES = "대화창 메시지" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "전체 설정" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "끄기" -- Chat Messages' choice that says nothing

@@ -1208,7 +1208,7 @@ local function addFolded(_, root)
             local button = entry.button
             local label = entry.label or entry.key
             if badges[entry.key] then
-                label = format("%s |cffffd200(%d)|r", label, badges[entry.key])
+                label = label .. " " .. ns.Colors.Gold(format("(%d)", badges[entry.key]))
             end
             root:CreateButton(label, function()
                 button:Click()

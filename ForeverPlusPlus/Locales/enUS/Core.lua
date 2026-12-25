@@ -88,6 +88,8 @@ L.FRAMES_BORDER_STYLE_DESC = "Player Frame: the thin bronze rim round the player
     .. "the cast bar, on black. Tooltip: the thin border of the game's tooltips, on their dark blue."
 L.FRAMES_BORDER_STYLE_HUD = "Player Frame" -- a Border Style choice: the player frame's look
 L.FRAMES_BORDER_STYLE_TOOLTIP = "Tooltip" -- a Border Style choice: a tooltip's look
+L.FRAMES_BORDER_STYLE_STONE = "Stone" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "Gold" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "Border Size"
 L.FRAMES_BORDER_SIZE_DESC = "How thick the border is. A thicker one grows out from the box, so "
     .. "what's inside keeps its room."
@@ -215,7 +217,7 @@ L.SET_USAGE = "Usage: /fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s is %s (on, off)." -- module name, on/off
 L.NO_OPTION = "%s has no option %s. /fpp options %s lists them." -- module, option, module
 L.OPTION_STATE = "%s %s is %s." -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s %s is |cffffd100%s|r (%s)." -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s %s is %s (%s)." -- module, option, value, allowed values
 L.CHAT_MESSAGES = "Chat Messages" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "Global" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "Off" -- Chat Messages' choice that says nothing

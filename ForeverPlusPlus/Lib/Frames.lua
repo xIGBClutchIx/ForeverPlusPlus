@@ -1,11 +1,12 @@
 -- Small frame helpers modules share: probing for Blizzard art and templates, the box tooltips are
 -- drawn in and a box of it whose border (the tooltip's, or the player frame's bronze rim), its
--- size, and background a player sets, our portrait windows and Escape closing them, Blizzard's panel button, saving and
+-- size, and background a player sets, the same borders round something of Blizzard's, our portrait windows and Escape closing them, Blizzard's panel button, saving and
 -- putting back a frame's anchors, red text in the error frame, a line in the raid warning's look,
 -- running something once after a burst of calls, a throttled OnUpdate, a timer that waits for one
 -- run at a time, and whether the player is in combat or moving.
 local _, ns = ...
 
+local _G, pairs, GetFileIDFromPath = _G, pairs, GetFileIDFromPath
 local select, ipairs, tinsert, CreateFrame, C_Timer = select, ipairs, table.insert, CreateFrame, C_Timer
 local pcall, UIParent, format = pcall, UIParent, string.format
 local setmetatable, type, unpack, InCombatLockdown = setmetatable, type, unpack, InCombatLockdown
@@ -341,6 +342,115 @@ function Frames.StyleBox(box, border, opacity, style, size)
         box:SetBackdropBorderColor(colors[4], colors[5], colors[6], not hud and border and 1 or 0)
     end
     fitBorder(box)
+end
+
+-- The borders ours can draw round something that isn't a box of ours (a chat window, the squared
+-- minimap), one list so a look is the same art at the same size wherever it's offered: the Player
+-- Frame look's rim, and Blizzard's backdrop edge files at an edge size that suits a window. The line
+-- lies `outset` pixels past the thing's edge. `backdrop` is the global Blizzard keeps the file in,
+-- read first in case a patch moves it.
+local EDGES = {
+    hud = { name = L.FRAMES_BORDER_STYLE_HUD, rim = true, outset = BORDER_EDGE },
+    tooltip = { name = L.FRAMES_BORDER_STYLE_TOOLTIP, backdrop = "BACKDROP_TOOLTIP_16_16_5555",
+        file = "Interface\\Tooltips\\UI-Tooltip-Border", size = 16, outset = 4 },
+    dialog = { name = L.FRAMES_BORDER_STYLE_STONE, backdrop = "BACKDROP_DIALOG_32_32",
+        file = "Interface\\DialogFrame\\UI-DialogBox-Border", size = 16, outset = 5 },
+    gold = { name = L.FRAMES_BORDER_STYLE_GOLD, backdrop = "BACKDROP_GOLD_DIALOG_32_32",
+        file = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border", size = 16, outset = 5 },
+}
+
+---Whether this client has a border's art (when it can say).
+---@param key string "hud", "tooltip", "dialog", or "gold"
+---@return boolean
+function Frames.HasEdge(key)
+    local edge = EDGES[key]
+    if not edge then
+        return false
+    elseif edge.rim then
+        return Frames.HasAtlas(HUD_RIM)
+    end
+    return not GetFileIDFromPath or GetFileIDFromPath(edge.file) ~= nil
+end
+
+---A border's dropdown choice, `{ key, name }`, or nil on a client without its art.
+---@param key string as Frames.HasEdge's
+---@return table? choice
+function Frames.EdgeChoice(key)
+    return Frames.HasEdge(key) and { key, EDGES[key].name } or nil
+end
+
+---A border for something that isn't a box of ours, hidden until it's drawn, as a child of `parent`
+---at `level`. Nil on a client without BackdropTemplate.
+--- - `edge.Draw(target, key, scale, left, top, right, bottom)` draws the border `key` names round
+---   `target`, or round the rectangle those move its edges to (as SetPoint counts: right and up are
+---   more), and returns how far it reaches past it. `scale` is Border Size's, 1 the art's own.
+--- - `edge.SetColor(r, g, b)` colors it, white for the art as Blizzard drew it. Draw keeps it.
+---@param parent table
+---@param level number
+---@return table? edge a frame
+function Frames.NewEdge(parent, level)
+    local edge = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+    if not edge.SetBackdrop then
+        return nil
+    end
+    edge:SetFrameLevel(level)
+    edge:Hide()
+    local rim, scaled, red, green, blue = nil, 1, 1, 1, 1
+    local rimShown = false
+
+    local function paint()
+        if rimShown then
+            for name, piece in pairs(rim.pieces) do
+                local shade = #name == 2 and HUD_CORNER_SHADE or 1 -- "tl": a corner
+                piece:SetVertexColor(red * shade, green * shade, blue * shade)
+            end
+        else
+            edge:SetBackdropBorderColor(red, green, blue)
+        end
+    end
+    function edge.SetColor(r, g, b)
+        red, green, blue = r, g, b
+        paint()
+    end
+
+    function edge.Draw(target, key, scale, left, top, right, bottom)
+        local look = EDGES[key]
+        rimShown, scaled = look.rim == true, scale
+        if rimShown and not rim then
+            local info = C_Texture.GetAtlasInfo(HUD_RIM) -- there: HasEdge asked
+            local frame = CreateFrame("Frame", nil, edge)
+            rim = { rim = frame, info = info, pieces = buildRim(frame, info) }
+            edge:HookScript("OnSizeChanged", function()
+                if rimShown then
+                    layoutRim(rim, edge, scaled)
+                end
+            end)
+        end
+        if rim then
+            rim.rim:SetShown(rimShown)
+        end
+        -- The rim grows by its own pieces; an edge file by its frame's scale, which its offsets are in.
+        local by = rimShown and 1 or scale
+        local out = look.outset
+        edge:SetScale(by)
+        edge:ClearAllPoints()
+        edge:SetPoint("TOPLEFT", target, "TOPLEFT", (left or 0) / by - out, (top or 0) / by + out)
+        edge:SetPoint("BOTTOMRIGHT", target, "BOTTOMRIGHT", (right or 0) / by + out, (bottom or 0) / by - out)
+        if rimShown then
+            edge:SetBackdrop(nil)
+            layoutRim(rim, edge, scale)
+        else
+            local backdrop = _G[look.backdrop]
+            edge:SetBackdrop({
+                edgeFile = type(backdrop) == "table" and backdrop.edgeFile or look.file,
+                edgeSize = look.size,
+            })
+        end
+        paint() -- after SetBackdrop, which draws the pieces anew
+        edge:Show()
+        return out * scale
+    end
+    return edge
 end
 
 local withExtra = ns.OptionWith

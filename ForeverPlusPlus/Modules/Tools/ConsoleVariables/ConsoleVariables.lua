@@ -723,7 +723,7 @@ local function initRow(row, entry)
     local changed = default ~= nil and value ~= default
     -- A Popular one by its plain name, with the CVar's own after it in gray.
     if entry.title then
-        row.name:SetText(format("%s  |cff808080%s|r", entry.title, entry.name))
+        row.name:SetText(entry.title .. "  " .. ns.Colors.Gray(entry.name))
     else
         row.name:SetText(entry.name)
     end

@@ -226,7 +226,7 @@ local function resetPlates(stage)
         if hard then
             box.playerLevelDiffText:SetTextColor(hard.r, hard.g, hard.b)
         else
-            box.playerLevelDiffText:SetTextColor(1, 0.82, 0)
+            box.playerLevelDiffText:SetTextColor(unpack(ns.Colors.GOLD))
         end
         local bar = plate.healthBar
         if bar.selectedBorder then

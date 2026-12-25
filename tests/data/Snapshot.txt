@@ -264,7 +264,8 @@ option ChatWindow.borderEditBoxChannel | checkbox true | part chatBorder
 option ChatWindow.borderFade | checkbox true | part chatBorder
 option ChatWindow.borderFadeOpacity | slider 40 in 0..100 step 5 | part chatBorder
 option ChatWindow.borderOpacity | slider 100 in 10..100 step 5 | part chatBorder
-option ChatWindow.borderStyle | dropdown "tooltip" of tooltip,dialog,gold | part chatBorder
+option ChatWindow.borderSize | slider 100 in 50..200 step 10 | part chatBorder
+option ChatWindow.borderStyle | dropdown "tooltip" of tooltip,hud,dialog,gold | part chatBorder
 option ChatWindow.combatLogMode | dropdown "movable" of movable,hidden | part combatLog
 option ChatWindow.font | dropdown "Fonts\\FRIZQT__.TTF" of Fonts\FRIZQT__.TTF,Fonts\ARIALN.TTF,Fonts\skurri.ttf,Fonts\MORPHEUS.TTF | part chatFont
 option ChatWindow.fontInputBox | checkbox true | part chatFont
@@ -725,8 +726,8 @@ option Mail.bankAltQuest | checkbox false | part bankAlt
 option Mail.expressItemList | checkbox true | part expressClicks
 option Mail.summaryChat | dropdown "global" of global,off,addon,game | part summary
 option Minimap.blizzard | checkbox false | part hideButtons
-option Minimap.border | dropdown "gold" of gold,metal,diamond,wood,faction,dragon,oribos,dialog,achievement,tooltip,none | part square
-option Minimap.borderScale | slider 100 in 50..150 step 10 | part square
+option Minimap.border | dropdown "gold" of gold,hud,metal,diamond,wood,faction,dragon,oribos,dialog,achievement,tooltip,none | part square
+option Minimap.borderScale | slider 100 in 50..200 step 10 | part square
 option Minimap.gap | slider 6 in 0..40 step 1 | part square
 option Minimap.headerScale | checkbox false | part square
 option Minimap.mail | dropdown "topleft" of topleft,topright,bottomleft,bottomright,blizzard | part square

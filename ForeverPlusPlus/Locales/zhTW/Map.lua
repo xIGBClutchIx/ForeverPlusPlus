@@ -262,13 +262,8 @@ L.SQUAREMINIMAP_BORDER_WOOD = "木頭"
 L.SQUAREMINIMAP_BORDER_FACTION = "陣營" -- Alliance or Horde, by the player's side
 L.SQUAREMINIMAP_BORDER_DRAGON = "巨龍群島"
 L.SQUAREMINIMAP_BORDER_ORIBOS = "奧睿博斯"
-L.SQUAREMINIMAP_BORDER_DIALOG = "石框" -- the dialog border
-L.SQUAREMINIMAP_BORDER_GOLD = "金框" -- the gold dialog border
 L.SQUAREMINIMAP_BORDER_ACHIEVEMENT = "成就" -- the achievement window's wood border
-L.SQUAREMINIMAP_BORDER_TOOLTIP = "細" -- the tooltip border
 L.SQUAREMINIMAP_BORDER_NONE = "無"
-L.SQUAREMINIMAP_BORDER_SCALE = "邊框大小"
-L.SQUAREMINIMAP_BORDER_SCALE_DESC = "邊框圖案的大小，相對於遊戲本身的大小。"
 L.SQUAREMINIMAP_GAP = "上方間距"
 -- [quotes: HUD_EDIT_MODE_SETTING_MINIMAP_HEADER_UNDERNEATH]
 L.SQUAREMINIMAP_GAP_DESC = "地圖與上方區域名稱、追蹤和行事曆之間的距離"

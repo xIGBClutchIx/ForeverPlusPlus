@@ -945,7 +945,7 @@ local function addKeyRow(view, module, entry, indent, name)
         if waiting then
             button:SetText(L.SETTINGS_KEY_PRESS)
         else
-            button:SetText(Bindings.Text(entry.binding) or format("|cff808080%s|r", L.SETTINGS_KEY_NONE))
+            button:SetText(Bindings.Text(entry.binding) or ns.Colors.Gray(L.SETTINGS_KEY_NONE))
         end
         if button.SelectedHighlight then
             button.SelectedHighlight:SetShown(waiting)

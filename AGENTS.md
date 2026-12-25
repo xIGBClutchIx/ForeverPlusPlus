@@ -410,7 +410,7 @@ The goal is to add to Blizzard frames without tainting or breaking them.
 - **Calling Blizzard's own functions taints.** One of Blizzard's functions or mixin methods runs in our tainted call, so whatever it touches becomes ours. Call one only when nothing else does the job, never one that moves, shows, or sets up Blizzard's frames in combat, and check the source first.
 - **Protected frames in combat.** Don't move, resize, reparent, show, or hide action buttons, unit frames, or anything secure in combat. Wrap the change in `ns.AfterCombat(fn)`.
 - **Load-on-demand windows.** Many Blizzard windows are `Blizzard_*` addons. Hook them after they load: check `C_AddOns.IsAddOnLoaded` and otherwise wait for `ADDON_LOADED` with that name.
-- **Look native:** `GameFontNormal` and related font objects, Blizzard atlases (`SetAtlas`), and Blizzard templates (`UIPanelButtonTemplate`, `UICheckButtonTemplate`, `BackdropTemplate` with Blizzard's own backdrop info), not custom art or fonts.
+- **Look native:** `GameFontNormal` and related font objects, Blizzard atlases (`SetAtlas`), and Blizzard templates (`UIPanelButtonTemplate`, `UICheckButtonTemplate`, `BackdropTemplate` with Blizzard's own backdrop info), not custom art or fonts. Gold and gray are the game's, from `ns.Colors` (`Gold(text)`, `Gray(text)`, `GOLD`, `GRAY_TEXT`), never written out by hand. A border round something of Blizzard's is `ns.Frames.NewEdge`'s, as a box of ours is `StyledBox`.
 - **Options live on the Settings page,** which one piece of code draws in two places: Blizzard's Settings panel and the Forever++ window (`Settings/Window.lua`). Every option is in both. A module never makes a settings window or Settings UI of its own.
 
 **Tooltip lines** we add look like Blizzard's Sell Price line:

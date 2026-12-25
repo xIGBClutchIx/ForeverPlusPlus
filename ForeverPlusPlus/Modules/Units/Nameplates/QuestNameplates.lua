@@ -82,7 +82,7 @@ local FONTS = ns.Nameplates.FONTS
 
 -- Count Color's choices (ns.Colors.Option).
 local COLORS = {
-    { "gold", L.QUESTNAMEPLATES_COLOR_GOLD, 1, 0.82, 0 },
+    { "gold", L.QUESTNAMEPLATES_COLOR_GOLD, unpack(ns.Colors.GOLD) },
     { "white", L.QUESTNAMEPLATES_COLOR_WHITE, 1, 1, 1 },
 }
 
@@ -616,7 +616,7 @@ local function place(box, frame, current, needed, kind, percent)
         if r then
             text:SetTextColor(r, g, b)
         else
-            text:SetTextColor(1, 0.82, 0)
+            text:SetTextColor(unpack(ns.Colors.GOLD))
         end
     end
     -- A finished objective has nothing remaining, so it shows its count either way.

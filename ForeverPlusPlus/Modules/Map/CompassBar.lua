@@ -221,7 +221,7 @@ end
 local NODE_COLORS = {
     herb = { 0.35, 0.85, 0.35 },
     ore = { 0.95, 0.6, 0.25 },
-    treasure = { 1, 0.82, 0 },
+    treasure = ns.Colors.GOLD,
     fish = { 0.35, 0.65, 1 },
 }
 

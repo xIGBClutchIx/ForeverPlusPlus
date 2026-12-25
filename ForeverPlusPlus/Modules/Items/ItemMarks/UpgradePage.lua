@@ -64,7 +64,7 @@ end
 local function statName(stat)
     local name = L["UPGRADEARROWS_STAT_" .. stat]
     if ItemStats.PERCENT[stat] then
-        name = format("%s |cff808080%s|r", name, L.UPGRADEARROWS_PER_PERCENT)
+        name = name .. " " .. ns.Colors.Gray(L.UPGRADEARROWS_PER_PERCENT)
     end
     return name
 end

@@ -195,9 +195,6 @@ L.CHATBORDER_DESC = "Рисовать рамку вокруг каждого о�
     .. "окна."
 L.CHATBORDER_STYLE = "Рамка"
 L.CHATBORDER_STYLE_DESC = "Рамка вокруг окон чата из графики игры."
-L.CHATBORDER_STYLE_THIN = "Тонкая" -- the tooltip border
-L.CHATBORDER_STYLE_STONE = "Каменная" -- the dialog border
-L.CHATBORDER_STYLE_GOLD = "Золотая" -- the gold dialog border
 L.CHATBORDER_COLOR = "Цвет"
 L.CHATBORDER_COLOR_DESC = "Цвет рамки. «По умолчанию» оставляет графику такой, какой ее рисует игра."
 L.CHATBORDER_COLOR_DEFAULT = "По умолчанию"

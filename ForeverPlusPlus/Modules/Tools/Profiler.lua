@@ -240,7 +240,7 @@ local function refreshSpikes()
         if spike then
             local who = whoOf(spike.key, spike.source)
             if spike.combat then
-                who = who .. "  |cff808080" .. L.PROFILER_SPIKE_COMBAT .. "|r"
+                who = who .. "  " .. ns.Colors.Gray(L.PROFILER_SPIKE_COMBAT)
             end
             line:SetText(format(L.PROFILER_SPIKE, ns.Text.Clock(spike.at), spike.ms, who))
         else

@@ -64,8 +64,6 @@ local function lineColor(conversation, kind)
     return chatColor(kind == "in" and "WHISPER" or "WHISPER_INFORM")
 end
 
-local GRAY = "|cff808080"
-
 -- A conversation's name in its class color, when its class is known.
 local function coloredName(conversation)
     local color = conversation.class and Colors.ClassToken(conversation.class)
@@ -115,10 +113,10 @@ local function detailsText(conversation)
     tags[#tags + 1] = d.guild and L.WHISPERWINDOW_GUILD or nil
     tags[#tags + 1] = d.online == false and L.WHISPERWINDOW_OFFLINE or nil
     if #tags > 0 then
-        parts[#parts + 1] = GRAY .. table.concat(tags, ", ") .. "|r"
+        parts[#parts + 1] = ns.Colors.Gray(table.concat(tags, ", "))
     end
     if #parts == 0 then
-        return GRAY .. L.WHISPERWINDOW_UNKNOWN .. "|r"
+        return ns.Colors.Gray(L.WHISPERWINDOW_UNKNOWN)
     end
     return table.concat(parts, "  -  ")
 end
@@ -134,7 +132,7 @@ end
 
 -- A message as a line in the message frame, in its color, with its time and who said it.
 local function messageLine(conversation, message)
-    local when = GRAY .. "[" .. stamp(message.time or time()) .. "]|r"
+    local when = ns.Colors.Gray("[" .. stamp(message.time or time()) .. "]")
     if message.kind == "info" then
         return format(L.WHISPERWINDOW_INFO_LINE, when, message.text)
     end

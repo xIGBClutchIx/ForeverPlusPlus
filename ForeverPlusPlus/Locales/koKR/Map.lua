@@ -289,13 +289,8 @@ L.SQUAREMINIMAP_BORDER_WOOD = "나무"
 L.SQUAREMINIMAP_BORDER_FACTION = "진영" -- Alliance or Horde, by the player's side
 L.SQUAREMINIMAP_BORDER_DRAGON = "용의 섬"
 L.SQUAREMINIMAP_BORDER_ORIBOS = "오리보스"
-L.SQUAREMINIMAP_BORDER_DIALOG = "돌" -- the dialog border
-L.SQUAREMINIMAP_BORDER_GOLD = "금색" -- the gold dialog border
 L.SQUAREMINIMAP_BORDER_ACHIEVEMENT = "업적" -- the achievement window's wood border
-L.SQUAREMINIMAP_BORDER_TOOLTIP = "얇음" -- the tooltip border
 L.SQUAREMINIMAP_BORDER_NONE = "없음"
-L.SQUAREMINIMAP_BORDER_SCALE = "테두리 크기"
-L.SQUAREMINIMAP_BORDER_SCALE_DESC = "게임 자체 크기와 비교한 테두리 그림의 크기입니다."
 L.SQUAREMINIMAP_GAP = "위쪽 간격"
 L.SQUAREMINIMAP_GAP_DESC = "지도와 그 위의 지역 이름, 추적, 달력 사이의 간격입니다(편집 모드의 '제목 하단 "
     .. "표시'를 쓰면 아래쪽)."

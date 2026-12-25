@@ -88,7 +88,7 @@ local COLORS = {
     { "purple", L.DISENCHANTICONS_COLOR_PURPLE, 0.64, 0.21, 0.93 }, -- epic quality
     { "blue", L.DISENCHANTICONS_COLOR_BLUE, 0, 0.44, 0.87 }, -- rare quality
     { "green", L.DISENCHANTICONS_COLOR_GREEN, 0.12, 1, 0 }, -- uncommon quality
-    { "gold", L.DISENCHANTICONS_COLOR_GOLD, 1, 0.82, 0 }, -- NORMAL_FONT_COLOR
+    { "gold", L.DISENCHANTICONS_COLOR_GOLD, unpack(ns.Colors.GOLD) },
     { "white", L.DISENCHANTICONS_COLOR_WHITE, 1, 1, 1 },
 }
 
