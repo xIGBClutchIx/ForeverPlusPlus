@@ -507,6 +507,10 @@ function S.NewPage(frame, formName)
     local tabScroll = CreateFrame("ScrollFrame", nil, frame)
     tabScroll:SetPoint("TOPLEFT", 7, -TAB_TOP)
     tabScroll:SetSize(tabRoom, TAB_HEIGHT)
+    if form.window then
+        -- By its right edge too, so it's never over those tabs while the window is being resized.
+        tabScroll:SetPoint("TOPRIGHT", -(extrasWidth + 28 + 16), -TAB_TOP)
+    end
     local tabRow = CreateFrame("Frame", nil, tabScroll)
     tabRow:SetHeight(TAB_HEIGHT)
     tabScroll:SetScrollChild(tabRow)
@@ -689,6 +693,9 @@ function S.NewPage(frame, formName)
     local head = CreateFrame("Frame", nil, frame)
     head:SetPoint("TOPLEFT", paneLeft, -(BODY_TOP + 2 + pad))
     head:SetSize(paneWidth, HEAD)
+    if form.window then
+        head:SetPoint("TOPRIGHT", -paneRight, -(BODY_TOP + 2 + pad)) -- its buttons follow a resize as it goes
+    end
     local pane = Kit.NewScroll(frame)
     pane:SetPoint("BOTTOMRIGHT", -paneRight, 8)
     -- The page starts under the head: under its one line where the form has the room to put the
@@ -1693,6 +1700,11 @@ function S.NewPage(frame, formName)
     local chipRow = CreateFrame("Frame", nil, frame)
     chipRow:SetPoint("BOTTOMLEFT", head, "BOTTOMLEFT", 0, 2)
     chipRow:SetSize(paneWidth, 20)
+    if form.window then
+        -- By the head's right edge too, and cut there, so they stay in the window as it's dragged.
+        chipRow:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", 0, 2)
+        chipRow:SetClipsChildren(true)
+    end
     chipRow:Hide()
     local chips, drawResults = {}, nil
     local chipLeft = 0
