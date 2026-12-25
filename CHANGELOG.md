@@ -276,6 +276,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Auto Screenshot**: Reputation takes a shot only for Friendly or better in German, Russian, Korean, and Chinese too.
 - **Movable Windows**: A window you're dragging as a fight starts is put down where it is. One the game protects in combat could stay on your cursor until the fight was over.
 - **Compass Bar**: Does far less work each frame while you aren't turning.
+- **Chat Text**: Chat Filters' Forever++ Messages also hides Talent Planner's level-up reminder and the line that says tracking is back on.
 
 ## 1.10.0 (2026-11-29)
 

@@ -51,7 +51,7 @@ function internal.checkPoints()
         end
     end
     local node = internal.describe(t.nodes[id], t)
-    ns.Print(format(L.TALENTPLANNER_REMINDER_LINE, internal.withIcon(node), rank, node.max))
+    module:Print(format(L.TALENTPLANNER_REMINDER_LINE, internal.withIcon(node), rank, node.max))
 end
 
 -- Talent points come a moment after the level does.

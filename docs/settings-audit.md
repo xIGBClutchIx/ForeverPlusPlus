@@ -125,7 +125,7 @@ Sections and order:
 Left, and why:
 
 - **Movable Windows** (six dropdowns), **Chat Font** (five rows and a slider), **Chat Sounds** (four checkboxes, each with its Sound), **Spell Ranks** (its mark rows without a header, as `settings.md` says): more than five rows but each one thing; headers would split pairs or leave one row each.
-- **Gathering Tracking's Say When Turned Back On** stays under Turn Back On, not Chat Messages: it prints whatever Chat Messages says (`ns.Print`, not `module:Print`), and a row can nest under only one option, so greying it with Chat Messages would show it off while it still prints.
+- **Gathering Tracking's Say When Turned Back On** stays under Turn Back On, not Chat Messages: it prints even with Chat Messages Off (`module:Print(line, true)`), and a row can nest under only one option, so greying it with Chat Messages would show it off while it still prints.
 - **Quest Item Button's Show Button** (Quests, not in this pass's folders) still sits with its general options above Frame, where Fishing Key's now heads Frame.
 - Translations of reworded names were written for this pass and haven't been read by a native speaker.
 

@@ -1048,6 +1048,8 @@ ns.changelog = {
                     .. "down where it is. One the game protects in combat could stay on your cursor "
                     .. "until the fight was over." },
                 { L.COMPASSBAR_TITLE, "Does far less work each frame while you aren't turning." },
+                { L.CHATTEXT_TITLE, "Chat Filters' Forever++ Messages also hides Talent "
+                    .. "Planner's level-up reminder and the line that says tracking is back on." },
             } },
         },
     },
