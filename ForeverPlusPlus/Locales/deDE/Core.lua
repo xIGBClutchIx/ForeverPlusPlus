@@ -246,6 +246,14 @@ L.SETTINGS_LOCKED = "Ausgeschaltet und gesperrt: Das Spiel hat beschädigt, was 
     .. "Seine Einstellungen sagen mehr dazu."
 L.SETTINGS_OPTIONS = "Optionen" -- the header over its options
 L.SETTINGS_NO_OPTIONS = "Dieses Modul hat keine Optionen."
+L.SETTINGS_EXTRAS = "Extras" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "Aussehen des Textes" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "Aussehen des Rahmens" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "Zeigt die Einstellungen dafür, wie dieser Text aussieht: %s." -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "Zeigt die Einstellungen dafür, wie dieser Rahmen aussieht: %s." -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "Folgt Textstil" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "Standard" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "Angepasst" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "Zu: %s" -- an option's name
 L.PREVIEW_TITLE = "Vorschau" -- the header over it
 L.PREVIEW_DESC = "Ein Beispiel mit erfundenem Inhalt, so gezeichnet, wie Eure Einstellungen gerade sind. Euer eigenes Interface bleibt, wie es ist."
@@ -342,16 +350,19 @@ L.SETTINGS_NO_MATCH = "Nichts passt zu „%s“." -- the search text
 L.SETTINGS_MORE_RESULTS = "und %d weitere" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "Module an: %d von %d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "%d von %d an" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d Option", "%d Optionen" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d Treffer", "%d Treffer" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "Seite öffnen" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "Öffnen" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "Seite zurücksetzen" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "Setzt dieses Modul und seine Optionen auf die Standardwerte zurück. Fragt vorher nach."
 L.SETTINGS_EXAMPLES = "Beispiele" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Zeigt auf der Seite jedes Moduls eine Vorschau dessen, was es ändert, und was es im Chat schreibt."
 L.SETTINGS_TOOLS = "Werkzeuge"
 L.SETTINGS_TOOLS_BLURB = "Jede eigene Seite eines Moduls, an einem Ort" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "Schalte „%s“ ein, um diese Seite zu öffnen." -- a module's name, or "Module > Part"
+L.SETTINGS_MORE = "Mehr" -- the last tab: a menu of Profiles, Changelog, and About
+L.SETTINGS_SEARCH_MODULES = { "%d Modul durchsuchen", "%d Module durchsuchen" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "Die Optionen dieses Moduls auf die Standardwerte zurücksetzen?\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -413,6 +424,9 @@ L.PROFILES_RENAME_ASK = "%s umbenennen in:" -- profile
 L.PROFILES_DELETE = "Löschen"
 L.PROFILES_DELETE_DESC = "Löscht %s. Charaktere, die es verwenden, wechseln zurück zu Standard." -- profile
 L.PROFILES_DELETE_ASK = "%s löschen? Charaktere, die es verwenden, wechseln zurück zu Standard." -- profile
+L.PROFILES_RESET = "Zurücksetzen ..." -- a button
+L.PROFILES_RESET_DESC = "Setzt alle Module und Optionen von %s auf die Standardwerte oder eine Vorlage zurück. Fragt vorher nach." -- profile
+L.PROFILES_RESET_OTHER = "Nur das Profil, das dieser Charakter benutzt, kann zurückgesetzt werden."
 L.PROFILES_CHARACTERS_HEADER = "Charaktere"
 L.PROFILES_CHARACTER_LINE = "Stufe %d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "dieser Charakter"
@@ -450,6 +464,9 @@ L.PROFILES_IMPORT_NEWER = "Dieses Profil stammt aus einer neueren Version von Fo
 L.PROFILES_IMPORTED = "Importiertes Profil" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "Importiert: %s" -- profile
 L.PROFILES_MODULES_NOTE = "Profil: %s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "Profil" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "Wechselt diesen Charakter zu einem anderen Profil."
+L.PROFILES_MANAGE = "Profile verwalten ..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "Die Einstellungen von Forever++ im Profil %s auf Standard zurücksetzen? "
     .. "Jeder Charakter, der es verwendet, ändert sich mit." -- profile
 
@@ -489,7 +506,6 @@ L.CHANGELOG_COMMANDS = "Befehle"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "Kleine Ergänzungen und Änderungen am Standard-Interface für WoW Forever."
-L.HOME_DEFAULTS = "Standard"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "Alle Einstellungen von Forever++ auf Standard zurücksetzen? Die übrigen "
     .. "Einstellungen des Spiels bleiben, wie sie sind."
@@ -509,7 +525,6 @@ L.LANGUAGE_WARNING = "Eine Sprache, in der das Spiel nicht läuft, wird womögli
     .. "dargestellt: Zeichen können als Kästchen erscheinen, und die spieleigenen Begriffe in Forever++ "
     .. "bleiben englisch."
 L.LANGUAGE_RELOAD = "Forever++ auf %s anzeigen? Das Interface wird dabei neu geladen." -- the language's name
-L.HOME_LINKS = "Links"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "Quellcode"

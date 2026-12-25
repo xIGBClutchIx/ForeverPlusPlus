@@ -98,7 +98,7 @@ local keys = {}
 for i, part in ipairs(Model.Parts(bags)) do
     keys[i] = part.key
 end
-eq(table.concat(keys, " "), "counter junk open", "parts: in the order they were made")
+eq(table.concat(keys, " "), "junk open counter", "parts: those with nothing under them first, then the bands")
 same({ Model.PartCount(bags) }, { 2, 3 }, "parts: on, of parts")
 eq(Model.PartCount(zed), nil, "parts: none for a module without parts")
 local pages = Model.Pages(bags)
@@ -230,7 +230,12 @@ local function kinds(module)
             text = "text:" .. row.text
         elseif row.kind == "page" then
             text = "page:" .. row.page.title
+        elseif row.kind == "switch" then
+            text = "switch:" .. row.part.key
+        elseif row.kind == "look" then
+            text = "look:" .. row.look .. #row.options
         end
+        text = text .. (row.fold and "^" or "")
         list[i] = text .. (row.partKey and "@" .. row.partKey or "")
     end
     return list
@@ -238,12 +243,11 @@ end
 same(kinds(bags), {
     "H:Options", "sort", "sizeOn+size",
     "H:More", "do:Sort Now", "deep>", "clash:sort~", "clash:loudZed",
+    "H:" .. core.L.SETTINGS_EXTRAS, "switch:junk@junk", "switch:open@open",
     "BAND:counter2@counter", "page:Counts@counter", "h:Look@counter", "counterColor@counter",
     "counterBig@counter", "do:Count Now@counter",
-    "BAND:junk0@junk", "text:Deletes junk.@junk",
-    "BAND:open0@open",
     "do:Reset",
-}, "rows: the module's own options under their headers, a band per part, then its other buttons")
+}, "rows: the module's own options under their headers, a switch per plain part, a band per other part, then its other buttons")
 same(kinds(zed), { "H:Options", "loud" }, "rows: a module with no parts")
 same(kinds(alpha), { "text:" .. core.L.SETTINGS_NO_OPTIONS }, "rows: one with nothing says so")
 same(kinds(old), {}, "rows: one with only a tool page has none")
@@ -593,4 +597,70 @@ do
     eq(Model3.KeyOn(marks, pet), true, "keys: live once it is")
     ns3.SetOption("Marks", "pets", false)
     eq(Model3.KeyOn(marks, pet), false, "keys: greyed with the part")
+end
+
+-- Plain parts under a section they share, the look options folded into one row, which bands start
+-- folded, and how a name is marked.
+do
+    local c4 = T.Core()
+    local ns4 = c4.ns
+    ns4.Fonts = { GLOBAL = "global" }
+    T.load("Lib/OtherAddons", ns4)
+    T.load("Lib/SettingsKit", ns4)
+    T.load("Settings/Model", ns4)
+    local Model4 = ns4.SettingsModel
+    local box = ns4.NewModule("Box", "Box.", { enabled = true, outline = "global", smooth = "global",
+        border = 80, background = 80, alone = "global" })
+    box.title, box.group = "Box", "items"
+    box.options = {
+        { key = "outline", name = "Outline", choices = { { "global", "Global" }, { "none", "None" } }, look = "text",
+            conflicts = { { key = "border", text = "Clash.", when = function() return true end } } },
+        { key = "smooth", name = "Smooth", choices = { { "global", "Global" }, { "on", "On" } }, look = "text" },
+        { key = "border", name = "Border", min = 0, max = 100, step = 5, look = "box" },
+        { key = "background", name = "Background", min = 0, max = 100, step = 5, look = "box" },
+        { key = "alone", name = "Alone", choices = { { "global", "Global" } }, look = "text" },
+    }
+    box:NewPart({ key = "first", name = "First", description = "First.", section = "Pair" })
+    box:NewPart({ key = "lone", name = "Lone", description = "Lone.", added = "0.9.0" })
+    box:NewPart({ key = "second", name = "Second", description = "Second.", section = "Pair" })
+    local big = box:NewPart({ key = "big", name = "Big", added = "0.9.0" }, { bigSize = 1 })
+    big:AddOptions({ { key = "bigSize", name = "Size", min = 1, max = 2, step = 1, added = "0.9.0" } })
+    ns4.changelog = { { version = "0.9.0" }, { version = "0.8.0", date = "2026-01-01" } }
+    c4.Login()
+
+    local shape = {}
+    for i, row in ipairs(Model4.Rows(box)) do
+        shape[i] = row.kind .. ":" .. (row.look or row.option and row.option.key or row.part and row.part.key
+            or row.text) .. (row.fold and "^" .. row.fold or "")
+    end
+    same(shape, { "header:" .. ns4.L.SETTINGS_OPTIONS, "look:text", "option:outline^outline", "conflict:outline^outline",
+        "option:smooth^outline", "look:box", "option:border^border", "option:background^border", "option:alone",
+        "header:" .. ns4.L.SETTINGS_EXTRAS, "switch:lone", "header:Pair", "switch:first", "switch:second", "band:big",
+        "option:bigSize" }, "looks: two or more options of one look fold into a row, with their conflicts")
+
+    local rows = Model4.Rows(box)
+    eq(Model4.LookState(box, rows[2]), "global", "looks: a text's follows Text Style")
+    eq(Model4.LookState(box, rows[6]), "default", "looks: a box's is as a reset leaves it")
+    ns4.SetOption("Box", "smooth", "on")
+    ns4.SetOption("Box", "background", 50)
+    eq(Model4.LookState(box, rows[2]) .. Model4.LookState(box, rows[6]), "customcustom", "looks: or set by the player")
+
+    eq(Model4.BandFolded(box, "big"), false, "bands: open on a short page")
+    Model4.FoldBand(box, "big", true)
+    eq(Model4.BandFolded(box, "big"), true, "bands: folded as the player left it")
+    Model4.FoldBand(box, "big", false)
+    eq(ns4.db.foldedBands.Box, nil, "bands: and nothing saved once it's as the page starts")
+    local long = Model4.LONG
+    Model4.LONG = 3
+    eq(Model4.BandFolded(box, "big"), true, "bands: folded to start with on a long page")
+    Model4.FoldBand(box, "big", false)
+    eq(Model4.BandFolded(box, "big"), false, "bands: and open once the player opened it")
+    Model4.LONG = long
+
+    Model4.MarkNew()
+    eq(Model4.Mark(box), "dot", "new: a dot on a module that only has something new in it")
+    eq(Model4.Mark(box, "lone") .. Model4.Mark(box, "big"), "newnew", "new: the word on a new part")
+    eq(Model4.Mark(box, "first"), false, "new: nothing on the rest")
+    eq(Model4.IsNew(big.options and big.options[1] or Model4.Option(box, "bigSize")), false,
+        "new: nor on a new part's own options")
 end

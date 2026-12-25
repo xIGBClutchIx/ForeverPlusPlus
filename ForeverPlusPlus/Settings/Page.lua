@@ -1,8 +1,9 @@
 -- The Settings page (docs/settings-layout.md): a tab per group across the top with a search box
 -- at its end, the picked group's modules in a list on the left with the picked module's parts open
--- under it, and that module's page on the right: a head (its checkbox and title, how many parts
--- are on, Defaults, and Open Page for a module with a tool page), then, scrolling,
--- its description, notices, preview, its own options under their headers, and a band per part.
+-- under it, and that module's page on the right: a head (its checkbox and title, Examples, Reset
+-- Page, and Open Page for a module with a tool page), then, scrolling, its description, notices,
+-- preview, its own options under their headers, its plain parts as switches, and a band per other
+-- part.
 --
 -- What it shows is Model.lua's to say; this file only draws it, with the rows Settings.lua has. One
 -- page is one S.NewPage(frame, form): everything it keeps is in that call, so the same code draws
@@ -16,7 +17,8 @@
 --
 -- Drawn in Blizzard's own Settings panel art (Kit.ART): the list's category header and buttons,
 -- the page title's font and divider, a part's band as the expand bar, and the rows' hover wash.
--- The list's minus and a band's bar fold for the session only, nothing saved.
+-- The list's minus and a folded look fold for the session only; a band stays as the player left it
+-- (Model.BandFolded).
 local _, ns = ...
 
 local ipairs, pairs, format, type = ipairs, pairs, string.format, type
@@ -37,23 +39,25 @@ local FORMS = {
         search = 130 },
     -- Our own window (Settings/Window.lua): wider, so every tab is at full size.
     window = { list = 250, control = 190, row = 24, part = 20, tabFont = "GameFontNormal", tabPad = 22,
-        search = 180, window = true },
+        search = 280, window = true },
 }
 
--- How wide the control column of a view `wide` across is: the form's, or up to CONTROL_WIDE on a
--- wide view, so a slider has room for its value beside it ("Until Reload") and every row's control
--- still starts at the one column. Seen in game (2026-12-07): a slider in the window's 190 was a stub.
+-- Puts a view `wide` across's control column where the form has it: the form's own width, or up to
+-- S.CONTROL_WIDE on a wide view, so a slider has room for its value beside it ("Until Reload") and
+-- every row's control still starts at the one column. Seen in game (2026-12-07): a slider in the
+-- window's 190 was a stub. On a wider view it stays near the names (S.setColumns).
 -- The control column follows only the page's width, never what a page holds, so every page at a
 -- size lines its controls up at the same place. CONTROL_SLIDER fits a checkbox's slider beside it
 -- with its value; CONTROL_NAME is the least an option's name keeps when the page is too narrow.
-local CONTROL_SHARE, CONTROL_WIDE, CONTROL_SLIDER, CONTROL_NAME = 0.45, 330, 260, 150
-local function controlColumn(form, wide)
-    local column = max(form.control, CONTROL_SLIDER, min(CONTROL_WIDE, floor(wide * CONTROL_SHARE)))
-    return max(form.control, min(column, wide - S.RESET_SIZE - CONTROL_NAME))
+local CONTROL_SHARE, CONTROL_SLIDER, CONTROL_NAME = 0.45, 260, 150
+local function setColumns(view, form, wide)
+    local column = max(form.control, CONTROL_SLIDER, min(S.CONTROL_WIDE, floor(wide * CONTROL_SHARE)))
+    S.setColumns(view, wide, max(form.control, min(column, wide - S.RESET_SIZE - CONTROL_NAME)))
 end
 
--- Our window's own pages, tabs at the right end of its tab row: a key, the tab's string, and the
--- function of ns.SettingsUI that draws the page (set by a file that loads after this one).
+-- Our window's own pages, in the menu of the More tab at the right end of its tab row: a key, the
+-- page's name, and the function of ns.SettingsUI that draws it (set by a file that loads after
+-- this one).
 local EXTRAS = {
     { "profiles", "PROFILES", "BuildProfiles" },
     { "changelog", "CHANGELOG", "BuildChangelog" },
@@ -114,13 +118,15 @@ local STRIP = 22 -- the panel's row of tool pages' tabs, over the page on the To
 local HEAD = 66 --the module's head: its title's line, and its buttons' under it
 local HEAD_LINE = 40 -- the title's line alone, where the buttons are on it (our window)
 local HEAD_TOP = 5 -- the room over the title's line, so the large title isn't tight under the tabs
-local HEAD_BUTTONS = 84 + 8 + 110 + 8 -- Defaults and Open Page, where they're on the title's line
+local HEAD_GAP = 18 -- between the links and the Examples checkbox on the head's right
 local BAND_INDENT = 8 -- a part's rows, in from its band's checkbox
 local BAR_HEIGHT = 26 -- a part's expand bar, in its band
 local TOGGLE = 16 -- the plus and minus before a module's checkbox in the list, and the room it takes
 -- A tall preview's column at the pane's right in our window, the room between it and the options,
 -- and the least width the options keep (a label, a control, and the undo arrow) for it to go there.
 local SIDE_WIDTH, SIDE_GAP, SIDE_OPTIONS = 360, 12, 400
+-- In a wider window the column takes what the options don't use (a whole row of theirs), up to this.
+local SIDE_ROWS, SIDE_MOST = 590, 560
 local BAND_COLUMN_TOP = 6 -- a part's own column, under its band's bar
 local DESCRIPTION_LINES = 4 -- a description is cut off after these, with the rest in its tooltip
 local MAX_RESULTS = 30 -- a search shows this many, and says how many more there are
@@ -178,9 +184,10 @@ function S.NewPage(frame, formName)
     local onTools = false -- the Tools tab is open
     local toolKey -- the tool page picked on it, for the session (Model.ToolKey)
     local tabs, lists, rows, views = {}, {}, {}, {}
-    -- What's folded, for the session only: a module whose parts the list doesn't show (its minus
-    -- clicked), and per module the parts whose bands are folded on its page (name -> key -> true).
-    local listFolded, bandsFolded = {}, {}
+    -- What's folded or open, for the session only: a module whose parts the list doesn't show (its
+    -- minus clicked), per module the parts whose folded bands something opened to go to a row in
+    -- them (name -> key -> true), and the looks opened (name -> a look row's key -> true).
+    local listFolded, bandsOpened, looksOpen = {}, {}, {}
     -- A module's preview, for the session: `big` while its column is made wider by its corner
     -- button, and `at`, which of its previews shows. Kept here since the view is built again.
     local previewState = {}
@@ -199,7 +206,7 @@ function S.NewPage(frame, formName)
     local resultsFolded = {} -- [module name] = true while its bar is folded; kept past a Resize
     local function newPlaces(parent, wide, resized)
         local view = Kit.NewView(parent, wide)
-        view.controlLeft = wide - controlColumn(form, wide) - S.RESET_SIZE
+        setColumns(view, form, wide)
         view.top, view.bottom = 2, 6
         local places = { view = view }
         local at, made, bound, listed, bands = {}, {}, {}, {}, {}
@@ -312,7 +319,7 @@ function S.NewPage(frame, formName)
                     page.OpenTool(name, result.partKey)
                 end
                 local row = S.addButtonRow(view, result.title, function() return true end, nil, L.SETTINGS_OPEN,
-                    open, L.SETTINGS_OPEN_PAGE, nil, RESULT_INDENT)
+                    open, L.SETTINGS_OPEN_PAGE, nil, RESULT_INDENT, true)
                 row:HookScript("OnMouseUp", open)
                 follow(name)
                 tag(key, from, function() return listed[key] == true and not resultsFolded[name] end)
@@ -474,26 +481,42 @@ function S.NewPage(frame, formName)
         searching = nil
     end
     local gold = NORMAL_FONT_COLOR
-    -- In our window, three more tabs at the row's right end: the pages that are Blizzard's
-    -- sidebar entries in the panel, each shown in the page's place.
+    -- In our window, one more tab at the row's right end, More: a menu of the pages that are
+    -- Blizzard's sidebar entries in the panel, each shown in the page's place, with the tab open
+    -- and named for it (those pages have no title of their own here).
     local extra -- which of them shows: its key in EXTRAS
     local extrasWidth = 0
     if form.window then
-        local right = -28
-        for i = #EXTRAS, 1, -1 do
-            local key = EXTRAS[i][1]
-            local tab = Kit.NewTab(frame, L[EXTRAS[i][2]], form.tabFont, form.tabPad, TAB_HEIGHT, 2)
-            tab:SetPoint("TOPRIGHT", right, -TAB_TOP)
-            right = right - tab:GetWidth()
-            function tab.paint()
-                tab.SetOpen(extra == key)
-            end
-            tab:SetScript("OnClick", function()
-                page.OpenExtra(key)
-            end)
-            tabs[key] = tab
+        local tab = Kit.NewTab(frame, L.SETTINGS_MORE, form.tabFont, form.tabPad, TAB_HEIGHT, 2)
+        for _, entry in ipairs(EXTRAS) do -- as wide as the widest it's named
+            tab.text:SetText(L[entry[2]])
+            tab.wide = max(tab.wide, ns.Text.Width(tab.text) + form.tabPad)
         end
-        extrasWidth = -28 - right
+        tab:SetWidth(tab.wide)
+        tab:SetPoint("TOPRIGHT", -28, -TAB_TOP)
+        function tab.paint()
+            local label = L.SETTINGS_MORE
+            for _, entry in ipairs(EXTRAS) do
+                if entry[1] == extra then
+                    label = L[entry[2]]
+                end
+            end
+            tab.text:SetText(label)
+            tab.SetOpen(extra ~= nil)
+        end
+        tab:SetScript("OnClick", function(self)
+            ns.Menus.Open(self, function(_, root)
+                for _, entry in ipairs(EXTRAS) do
+                    root:CreateRadio(L[entry[2]], function()
+                        return extra == entry[1]
+                    end, function()
+                        page.OpenExtra(entry[1])
+                    end)
+                end
+            end)
+        end)
+        tabs.more = tab
+        extrasWidth = tab.wide
     end
     -- The group tabs' room: short of the search box where it's in the row, or of those tabs.
     local searchWidth = form.search -- made narrower where the tabs need it (fitTabs)
@@ -528,11 +551,8 @@ function S.NewPage(frame, formName)
         local text = tab.text
         -- A small dot at the label's top right while a module in the group is marked NEW (the
         -- list's marks go with it). Probe: without the atlas, no dot.
-        local dot
-        if ns.Frames.HasAtlas(Kit.ART.newDot) then
-            dot = tab:CreateTexture(nil, "OVERLAY")
-            dot:SetAtlas(Kit.ART.newDot)
-            dot:SetSize(12, 12)
+        local dot = S.newDot(tab)
+        if dot then
             dot:SetPoint("CENTER", text, "TOPRIGHT", 3, -1)
         end
         function tab.paint()
@@ -668,17 +688,43 @@ function S.NewPage(frame, formName)
 
     -- "Profile: Raid" while there is more than one profile, so the player knows which one the
     -- checkboxes change: under the list in the panel, and in our window at the top left, in the
-    -- strip under its title.
-    local profile = frame:CreateFontString(nil, "OVERLAY", form.window and "GameFontNormal" or "GameFontDisableSmall")
-    if form.window then
-        profile:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 60, 10)
+    -- strip under its title, where it's a dropdown that switches to another (or opens the page
+    -- that makes them), whatever tab is open.
+    local profile = frame:CreateFontString(nil, "OVERLAY", form.window and "GameFontDisable" or "GameFontDisableSmall")
+    local profilePicker = form.window and Kit.NewMenuDropdown(frame, 170, function(_, root)
+        local Profiles = ns.Profiles
+        for _, id in ipairs(Profiles.List()) do
+            root:CreateRadio(Profiles.Name(id), function()
+                return Profiles.Current() == id
+            end, function()
+                S.SwitchProfile(id)
+            end)
+        end
+        root:CreateDivider()
+        root:CreateButton(L.PROFILES_MANAGE, function()
+            page.OpenExtra("profiles")
+        end)
+    end) or nil
+    if profilePicker then
+        profile:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 60, 11)
+        profile:SetText(L.PROFILES_PICK)
+        profilePicker:SetPoint("LEFT", profile, "RIGHT", 8, 0)
+        Kit.AddTooltip(profilePicker, L.PROFILES_PICK, L.PROFILES_PICK_DESC)
     else
-        profile:SetPoint("BOTTOMLEFT", 9, 31) -- over Key Bindings
+        if form.window then
+            profile:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 60, 10)
+        else
+            profile:SetPoint("BOTTOMLEFT", 9, 31) -- over Key Bindings
+        end
+        profile:SetWidth(form.window and 320 or form.list)
+        profile:SetJustifyH("LEFT")
+        profile:SetWordWrap(false)
     end
-    profile:SetWidth(form.window and 320 or form.list)
-    profile:SetJustifyH("LEFT")
-    profile:SetWordWrap(false)
     local function drawProfile()
+        if profilePicker then
+            profilePicker:GenerateMenu()
+            return
+        end
         local Profiles = ns.Profiles
         local shown = Profiles.Count() > 1
         profile:SetShown(shown)
@@ -723,16 +769,48 @@ function S.NewPage(frame, formName)
         end
     end)
 
-    -- Scrolls the page to a part's band, or an option's row, and lights it for a moment: an option
-    -- of a part (`partKey`) whose band is folded opens it first.
+    -- Whether a part's band is folded on its module's page (Model.BandFolded, but for one opened to
+    -- go to a row in it), and folding or opening it for good.
+    local function bandFolded(name, partKey)
+        if partKey == nil or bandsOpened[name] and bandsOpened[name][partKey] then
+            return false
+        end
+        return Model.BandFolded(ns.modules[name], partKey)
+    end
+    local function foldBand(name, partKey, fold)
+        if bandsOpened[name] then
+            bandsOpened[name][partKey] = nil
+        end
+        Model.FoldBand(ns.modules[name], partKey, fold)
+    end
+    -- Whether a look's options show under its one row, and showing them or not.
+    local function lookOpen(name, key)
+        return looksOpen[name] ~= nil and looksOpen[name][key] == true
+    end
+    local function openLook(name, key, open)
+        looksOpen[name] = looksOpen[name] or {}
+        looksOpen[name][key] = open or nil
+    end
+
+    -- Scrolls the page to a part's band, or an option's row, and lights it for a moment: a folded
+    -- band or look the row is in opens first. One only opened for that isn't saved as opened.
     local function goTo(key, partKey)
         local view = selected and views[selected]
         if not (view and key) then
             return
         end
-        local folds = bandsFolded[selected]
-        if partKey and folds and folds[partKey] then
-            folds[partKey] = nil
+        local opened = false
+        if partKey and key ~= partKey and bandFolded(selected, partKey) then
+            bandsOpened[selected] = bandsOpened[selected] or {}
+            bandsOpened[selected][partKey] = true
+            opened = true
+        end
+        local look = view.folds[key]
+        if look and not lookOpen(selected, look) then
+            openLook(selected, look, true)
+            opened = true
+        end
+        if opened then
             view.Refresh()
             arrange()
         end
@@ -774,12 +852,10 @@ function S.NewPage(frame, formName)
     headDivider:SetPoint("BOTTOMRIGHT", pane, "TOPRIGHT", 0, 1)
     headTitle:SetJustifyH("LEFT")
     headTitle:SetWordWrap(false)
-    local headCount = head:CreateFontString(nil, "OVERLAY", "GameFontDisable")
-    headCount:SetPoint("RIGHT", head, "TOPRIGHT", -4, -(HEAD_TOP + 13))
     -- Examples: every page's samples on or off at once (its previews, and what a module says in
     -- chat), for the account (ns.db.hideExamples), for a player who knows what the options do.
     -- A page is built again when it's next shown with the other choice (choose). On the title's
-    -- line in our window, before the buttons there; in the panel, which hasn't the room, at the
+    -- line in our window, before the links there; in the panel, which hasn't the room, at the
     -- right of the line under it.
     local examples = newCheckbox(head, 22, function(checked)
         ns.db.hideExamples = not checked or nil
@@ -796,12 +872,35 @@ function S.NewPage(frame, formName)
     if not form.window then
         examples:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", -(examplesWidth - 22 + 4), 2)
     end
-    -- The title's room: short of the count, and of what's on its line (Defaults, and in our
-    -- window Open Page and Examples too). `wide`, without the count: the panel drops it for a
-    -- title that doesn't fit beside it, since the list's row has it too.
-    local function titleRoom(wide)
-        return paneWidth - 34 - (wide and 8 or 110 + 24)
-            - (form.window and HEAD_BUTTONS + examplesWidth + 10 or 84 + 8)
+    -- Reset Page puts the module back to what a reset gives, asking first: a gold link with the undo
+    -- arrow the rows have, gray while there's nothing to put back. Open Page opens the module's own
+    -- tool page. Both at the right of the title's line, but for Open Page in the panel, which
+    -- hasn't the room: on the line under it.
+    local resetPage = Kit.NewLink(head, L.SETTINGS_RESET_PAGE, function()
+        local name = selected
+        local module = name and ns.modules[name]
+        if module then
+            ns.Confirm("MODULE_DEFAULTS", format(L.SETTINGS_MODULE_DEFAULTS_ASK, module.title or name),
+                function() resetModule(name) end)
+        end
+    end, Kit.UndoAtlas())
+    Kit.AddTooltip(resetPage, L.SETTINGS_RESET_PAGE, L.SETTINGS_RESET_PAGE_DESC)
+    local openPage = Kit.NewLink(head, L.SETTINGS_OPEN_PAGE, function()
+        if selected then
+            page.OpenTool(selected)
+        end
+    end)
+    resetPage:SetPoint("TOPRIGHT", -4, -(HEAD_TOP + 3))
+    if form.window then
+        openPage:SetPoint("RIGHT", resetPage, "LEFT", -HEAD_GAP, 0)
+    else
+        openPage:SetPoint("BOTTOMLEFT", 4, 2)
+    end
+    -- The title's room: short of the info icon, and of what's on its line (Reset Page, and in our
+    -- window Open Page and Examples too).
+    local function titleRoom()
+        return paneWidth - 34 - 30 - resetPage:GetWidth() - HEAD_GAP
+            - (form.window and openPage:GetWidth() + HEAD_GAP + examplesWidth + HEAD_GAP or 0)
     end
     -- An info icon after the title for a module with limits (Model.Limits), each a line of its
     -- tooltip: what it waits for or can't do, which is the same whatever is set, kept out of the
@@ -827,7 +926,6 @@ function S.NewPage(frame, formName)
     end)
     headInfo:SetScript("OnLeave", Kit.HideTooltip)
     local headNew = S.newLabel(head, headTitle, titleRoom()) -- made again by page.Resize
-    local headNewWide = S.newLabel(head, headTitle, titleRoom(true)) -- the same, without the count
     -- The whole search's results are named here in the head's place.
     local resultsTitle = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
     resultsTitle:SetPoint("TOPLEFT", head, "TOPLEFT", 4, -6)
@@ -836,28 +934,7 @@ function S.NewPage(frame, formName)
     resultsTitle:SetWordWrap(false)
     resultsTitle:Hide()
 
-    local defaults = newButton(head, SETTINGS_DEFAULTS or L.HOME_DEFAULTS, 84, function()
-        local name = selected
-        local module = name and ns.modules[name]
-        if module then
-            ns.Confirm("MODULE_DEFAULTS", format(L.SETTINGS_MODULE_DEFAULTS_ASK, module.title or name),
-                function() resetModule(name) end)
-        end
-    end)
-    local openPage = newButton(head, L.SETTINGS_OPEN_PAGE, 110, function()
-        if selected then
-            page.OpenTool(selected)
-        end
-    end)
-    -- Defaults on the title's line, at its right, with the count before it. Open Page beside it
-    -- in our window, and on a line of its own under the title in the panel, which hasn't the room.
-    defaults:SetPoint("TOPRIGHT", 0, -(HEAD_TOP + 2))
-    if form.window then
-        openPage:SetPoint("RIGHT", defaults, "LEFT", -8, 0)
-    else
-        openPage:SetPoint("BOTTOMLEFT", 0, 2)
-    end
-    -- The module's own tool page, which the head's Open Page button opens.
+    -- The module's own tool page, which the head's Open Page opens.
     local function ownPage(module)
         local own = module and Model.Pages(module)[1]
         return own and not own.part and own or nil
@@ -877,30 +954,17 @@ function S.NewPage(frame, formName)
         headTitle:SetText(module.title or selected)
         headTitle:SetTextColor(moduleColor(module))
         local own = ownPage(module)
-        local on, total = Model.PartCount(module)
-        -- The panel drops the count for a title too long to fit beside it.
-        local isNew = Model.ModuleNew(selected)
-        local tight = not form.window and total ~= nil
-            and ns.Text.Width(headTitle) + (isNew and 44 or 0) + 2 > titleRoom()
-        headNew(false)
-        headNewWide(false)
-        local after = (tight and headNewWide or headNew)(isNew)
-        headCount:SetShown(not tight)
-        headCount:ClearAllPoints()
+        local after = headNew(Model.ModuleNew(selected) and "new")
         if form.window then
             examples:ClearAllPoints()
-            examples:SetPoint("RIGHT", own and openPage or defaults, "LEFT", -(examplesWidth - 22 + 10), 0)
-            headCount:SetPoint("RIGHT", examples, "LEFT", -10, 0)
-        else
-            headCount:SetPoint("RIGHT", defaults, "LEFT", -10, 0)
+            examples:SetPoint("RIGHT", own and openPage or resetPage, "LEFT", -(examplesWidth - 22 + HEAD_GAP), 0)
         end
         examples:SetChecked(not ns.db.hideExamples)
         headInfo:SetShown(#Model.Limits(module) > 0)
         headInfo:ClearAllPoints()
         headInfo:SetPoint("LEFT", headTitle, "LEFT",
             min(ns.Text.Width(headTitle), headTitle:GetWidth()) + after + 4, 0)
-        headCount:SetText(total and format(L.SETTINGS_PARTS_ON, module.db.enabled and on or 0, total) or "")
-        defaults:SetEnabled(not locked)
+        resetPage:SetEnabled(not locked and Model.Changed(module))
         openPage:SetShown(own ~= nil)
         openPage:SetEnabled(Model.PageOpen(module))
     end
@@ -946,7 +1010,7 @@ function S.NewPage(frame, formName)
     -- at the option.
     -- The module's own are at the top of its page, less its limits, which the head's info icon
     -- holds (Model.Limits); a part's (`partKey`) are under that part's band.
-    local function addNotice(view, module, notice, shown)
+    local function addNotice(view, module, notice, shown, indent)
         local name = module.name
         local target = notice.goTo and not notice.button
             and Model.Option(ns.modules[notice.goTo.module], notice.goTo.key)
@@ -954,7 +1018,7 @@ function S.NewPage(frame, formName)
             S.addGrayRow(view, notice.text, shown, format(L.SETTINGS_CONFLICT_GO, target.name),
                 function()
                     page.Open(Model.Resolve(notice.goTo.module, notice.goTo.key))
-                end, notice.description)
+                end, notice.description, true, indent)
         else
             S.addGrayRow(view, notice.text, shown, notice.button, function()
                 notice.fn()
@@ -963,13 +1027,13 @@ function S.NewPage(frame, formName)
                 if C_Timer then
                     C_Timer.After(0.2, function() ns.RefreshSetting(name) end)
                 end
-            end, notice.description)
+            end, notice.description, nil, indent)
         end
     end
 
     -- One about a single option (`notice.option`) is under that option's row (a `notice` row of
     -- Model.Rows), unless the option isn't on the page (a Debug one, or gone).
-    local function addNotices(view, module, partKey)
+    local function addNotices(view, module, partKey, indent)
         local limits = {}
         for _, notice in ipairs(Model.Limits(module)) do
             limits[notice] = true
@@ -978,7 +1042,7 @@ function S.NewPage(frame, formName)
             local option = notice.option ~= nil and Model.Option(module, notice.option)
             local under = option and not option.debug
             if notice.part == partKey and not limits[notice] and not under then
-                addNotice(view, module, notice, notice.shown)
+                addNotice(view, module, notice, notice.shown, indent)
             end
         end
     end
@@ -1021,19 +1085,12 @@ function S.NewPage(frame, formName)
         end
     end
 
-    -- Whether a part's band is folded on its module's page, and folding or opening it.
-    local function bandFolded(name, partKey)
-        return partKey ~= nil and bandsFolded[name] ~= nil and bandsFolded[name][partKey] == true
-    end
-    local function foldBand(name, partKey, fold)
-        bandsFolded[name] = bandsFolded[name] or {}
-        bandsFolded[name][partKey] = fold or nil
-    end
-
-    -- A part's band: Blizzard's expand bar (Kit.NewExpandBar) with its checkbox and name in gold,
-    -- NEW, and how many options are under it toward its right, the undo arrow after it. Never a
-    -- dropdown: what a part lets the player pick is a row under the bar. A click on the bar, not on
-    -- its controls, folds the part's rows away and opens them again, its arrow following.
+    -- A part's band: Blizzard's expand bar (Kit.NewExpandBar) with its checkbox and name in white, a
+    -- size over the options' gold under it, NEW, and while it's folded how many options are under
+    -- it toward its right, the undo arrow after it. Never a dropdown: what a part lets the player
+    -- pick is a row under the bar. A click on the bar, not on its controls, folds the part's rows
+    -- away and opens them again, its arrow following.
+    local BAND_FONT = _G.GameFontHighlightMedium and "GameFontHighlightMedium" or "GameFontHighlight"
     local function addBand(view, module, row)
         local part, option = row.part, row.part.option
         local band = CreateFrame("Frame", nil, view)
@@ -1043,19 +1100,17 @@ function S.NewPage(frame, formName)
         bar:SetPoint("LEFT", 0, -2)
         bar:SetPoint("RIGHT", -(S.RESET_SIZE + 4), -2)
         bar:SetScript("OnClick", function()
-            local fold = not bandFolded(module.name, part.key)
-            foldBand(module.name, part.key, fold)
-            bar.SetOpen(not fold)
+            foldBand(module.name, part.key, not bandFolded(module.name, part.key))
             if PlaySound and SOUNDKIT then
                 PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
             end
+            view.Refresh()
             arrange()
         end)
         local function on()
             return S.optionLive(module, option)
         end
-        -- Gold on the bar, as Blizzard's; white over the plain line where the client hasn't it.
-        local title = bar:CreateFontString(nil, "OVERLAY", bar.art and "GameFontNormal" or "GameFontHighlightLarge")
+        local title = bar:CreateFontString(nil, "OVERLAY", bar.art and BAND_FONT or "GameFontHighlightLarge")
         title:SetJustifyH("LEFT")
         title:SetWordWrap(false)
         title:SetText(part.name)
@@ -1074,18 +1129,24 @@ function S.NewPage(frame, formName)
         if row.count > 0 then
             count:SetText(format(ns.Text.Plural(L.SETTINGS_OPTION_COUNT, row.count), row.count))
         end
-        local mark = S.newMark(bar, title, viewWidth - 34 - 110, function() return Model.PartNew(module, part.key) end)
+        local mark = S.newMark(bar, title, viewWidth - 34 - 110, function()
+            local at = Model.Mark(module, part.key)
+            -- Open, its new options say so themselves.
+            return (at == "new" or bandFolded(module.name, part.key)) and at
+        end)
         S.addResetButton(view, band, module, option, nil, on)
         Kit.AddTooltip(bar, part.name, S.optionDescription(option), box)
         view.updates[#view.updates + 1] = function()
             box:SetChecked(S.checked(module, part.option))
             box:SetEnabled(on())
             if module.db.enabled and not module.locked and ns.PartOn(module, part.key) then
-                title:SetTextColor((bar.art and gold or HIGHLIGHT_FONT_COLOR):GetRGB())
+                title:SetTextColor(HIGHLIGHT_FONT_COLOR:GetRGB())
             else
                 title:SetTextColor(DISABLED_FONT_COLOR:GetRGB())
             end
-            bar.SetOpen(not bandFolded(module.name, part.key))
+            local folded = bandFolded(module.name, part.key)
+            bar.SetOpen(not folded)
+            count:SetShown(folded)
             mark()
         end
         addEntry(view, band, nil, 14)
@@ -1129,15 +1190,17 @@ function S.NewPage(frame, formName)
         -- (they keep SIDE_OPTIONS, so everything can still be set beside the bigger sample).
         local state = previewState[name] or {}
         previewState[name] = state
-        local column = SIDE_WIDTH
+        local column = max(SIDE_WIDTH, min(SIDE_MOST, paneWidth - SIDE_ROWS - SIDE_GAP))
+        local plain = column
         if side and state.big then
-            column = max(SIDE_WIDTH, paneWidth - SIDE_OPTIONS - SIDE_GAP)
+            column = max(column, paneWidth - SIDE_OPTIONS - SIDE_GAP)
         end
         viewWidth = side and paneWidth - column - SIDE_GAP or paneWidth
         local view = Kit.NewView(content, viewWidth)
         view:SetPoint("TOPLEFT")
         view.examples = examplesShown
-        view.controlLeft = viewWidth - controlColumn(form, viewWidth) - S.RESET_SIZE
+        view.folds = {} -- an option's key -> the look row it's folded into
+        setColumns(view, form, viewWidth)
         view.scroll, view.scrollContent = pane, content
         view.top = 8 -- room between the head's divider and the description
         addDescription(view, module)
@@ -1239,7 +1302,7 @@ function S.NewPage(frame, formName)
                 -- as fits it (up to twice its size), and small again: for the session, and for a
                 -- look at a sample too small in the column (the world map). The options keep
                 -- their least width beside it, so the page is built again at the new widths.
-                if state.big and column > SIDE_WIDTH then
+                if state.big and column > plain then
                     if shelf.SetExpanded then
                         shelf.SetExpanded(true)
                     end
@@ -1303,7 +1366,7 @@ function S.NewPage(frame, formName)
         local function narrow(to)
             viewWidth = to
             view:SetWidth(to)
-            view.controlLeft = to - controlColumn(form, to) - S.RESET_SIZE
+            setColumns(view, form, to)
         end
         -- A big sample of a part's alone (Previews.Beside) is in a column at its band's right where
         -- our window leaves the rows the room, and not where the page's own sample already has the
@@ -1441,7 +1504,25 @@ function S.NewPage(frame, formName)
                     view.updates[#view.updates + 1] = shelf.Refresh
                     sample.shelf = shelf
                 end
+            elseif kind == "switch" then
+                S.addSwitchRow(view, module, row.part, function()
+                    view.ShowPreview(row.partKey)
+                end)
+                addNotices(view, module, row.partKey, S.SWITCH_INDENT)
+            elseif kind == "look" then
+                local key = row.key
+                S.addLookRow(view, module, row, indent, function()
+                    return lookOpen(name, key)
+                end, function()
+                    openLook(name, key, not lookOpen(name, key))
+                    view.Refresh()
+                    arrange()
+                end)
             elseif kind == "option" then
+                if row.fold then
+                    view.folds[row.option.key] = row.fold
+                    indent = indent + BAND_INDENT
+                end
                 S.addOptionRow(view, module, row.option, byKey, done, nil, indent)
                 if row.option.key == chatKey(row.partKey) then
                     addExample(view, module, row.partKey, live)
@@ -1452,7 +1533,7 @@ function S.NewPage(frame, formName)
                     return Model.ConflictShown(module, row)
                 end, not row.beside and format(L.SETTINGS_CONFLICT_GO, row.other.name) or nil, function()
                     page.Open(Model.Resolve(to, row.conflict.key))
-                end)
+                end, nil, true)
             elseif kind == "notice" then
                 local notice = row.notice
                 addNotice(view, module, notice, function()
@@ -1471,17 +1552,25 @@ function S.NewPage(frame, formName)
             elseif kind == "page" then
                 S.addButtonRow(view, row.page.title, live, nil, L.SETTINGS_OPEN, function()
                     page.OpenTool(name, row.partKey)
-                end, nil, nil, indent)
-            elseif kind == "text" and row.partKey then
-                local line = S.addGrayRow(view, row.text)
-                line:SetHeight(max(line:GetHeight() - 6, 20))
+                end, nil, nil, indent, true)
             elseif kind == "text" then
                 S.addLine(view, "GameFontDisable", row.text)
             end
+            -- A look's options, and what's under them, show while it's open.
+            if row.fold then
+                local fold = row.fold
+                for i = from + 1, #view.entries do
+                    local entry = view.entries[i]
+                    local shown = entry.shown
+                    entry.shown = function()
+                        return lookOpen(name, fold) and (not shown or shown())
+                    end
+                end
+            end
             -- A part's rows (its notices, example, options, Open row, and buttons) go
             -- while its band is folded: all but the band itself.
-            local partKey = row.partKey
-            if partKey then
+            local partKey = kind ~= "switch" and row.partKey
+            if partKey and not (row.part and row.part.plain) then
                 for i = from + 1, #view.entries do
                     local entry = view.entries[i]
                     if not (kind == "band" and i == from + 1) then
@@ -1598,7 +1687,7 @@ function S.NewPage(frame, formName)
             toggles[toggle] = name
         end
         local room = form.list - TEXT_LEFT - 36 -- the count's
-        local mark = S.newMark(row, text, room, function() return Model.IsNew(name) end)
+        local mark = S.newMark(row, text, room, function() return Model.IsNew(name) and "dot" end)
         addCutTooltip(row, text, module.title or name)
         S.bind(name, function()
             text:SetTextColor(moduleColor(module, gold))
@@ -1627,7 +1716,7 @@ function S.NewPage(frame, formName)
         box:HookScript("OnLeave", function() Kit.Hover(row, false) end)
         text:SetPoint("LEFT", box, "RIGHT", 2, 0)
         local mark = S.newMark(row, text, form.list - indent - form.part - 8,
-            function() return Model.PartNew(module, part.key) end)
+            function() return Model.PartNew(module, part.key) and "dot" end)
         Kit.AddTooltip(row, part.name, S.optionDescription(part.option), box)
         S.bind(name, function()
             box:SetChecked(S.checked(module, part.option))
@@ -2305,20 +2394,15 @@ function S.NewPage(frame, formName)
         end
         arrange()
     end
-    -- Our window's Defaults for everything (the popup: Recommended Defaults or a preset), at the
-    -- right of the strip under its title, on every tab. A module's own is in its head.
-    local allDefaults
-    if form.window then
-        allDefaults = S.addPageDefaults(frame)
-        allDefaults:ClearAllPoints()
-        allDefaults:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -30, 7)
-    end
-    search = Kit.AddSearchBox(frame, nil, _G.SEARCH or "", searchFor)
+    -- In our window it says what it searches, with room to; the panel's hasn't it.
+    local modules = #Model.All()
+    search = Kit.AddSearchBox(frame, nil, form.window
+        and format(ns.Text.Plural(L.SETTINGS_SEARCH_MODULES, modules), modules) or _G.SEARCH or "", searchFor)
     if search then
         search:ClearAllPoints()
-        if allDefaults then
-            -- Over the page, left of Defaults in that strip.
-            search:SetPoint("RIGHT", allDefaults, "LEFT", -12, 0)
+        if form.window then
+            -- At the right of the strip under its title, on every tab.
+            search:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -30, 8)
         else
             search:SetPoint("TOPRIGHT", -30, -(TAB_TOP + 2))
         end
@@ -2344,15 +2428,16 @@ function S.NewPage(frame, formName)
         end
         arrange()
     end
-    -- Its button: left of the search box in our window's strip, and under the list in the panel.
-    keysButton = newButton(frame, L.SETTINGS_KEYS, form.window and 130 or form.list, function()
+    -- Its link: left of the search box in our window's strip, and under the list in the panel.
+    keysButton = Kit.NewLink(frame, L.SETTINGS_KEYS, function()
         page.ToggleKeys()
     end)
-    if form.window and (search or allDefaults) then
-        keysButton:SetWidth(max(110, (keysButton:GetTextWidth() or 0) + 28))
-        keysButton:SetPoint("RIGHT", search or allDefaults, "LEFT", -14, 0)
+    if form.window and search then
+        keysButton:SetPoint("RIGHT", search, "LEFT", -22, 0)
+    elseif form.window then
+        keysButton:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -30, 8)
     else
-        keysButton:SetPoint("BOTTOMLEFT", 7, 4)
+        keysButton:SetPoint("BOTTOMLEFT", 9, 6)
     end
     Kit.AddTooltip(keysButton, L.SETTINGS_KEYS, L.SETTINGS_KEYS_DESC)
 
@@ -2377,7 +2462,11 @@ function S.NewPage(frame, formName)
     ---@param key string
     ---@return boolean shown
     function page.OpenExtra(key)
-        if not (form.window and tabs[key]) then
+        local known = false
+        for _, entry in ipairs(EXTRAS) do
+            known = known or entry[1] == key
+        end
+        if not (form.window and known) then
             return false
         end
         leaveSearch()
@@ -2432,8 +2521,6 @@ function S.NewPage(frame, formName)
         chipRow:SetWidth(paneWidth)
         headNew(false)
         headNew = S.newLabel(head, headTitle, titleRoom())
-        headNewWide(false)
-        headNewWide = S.newLabel(head, headTitle, titleRoom(true))
         for name, view in pairs(views) do
             S.unbind(name, view.Changed)
             view:Hide()

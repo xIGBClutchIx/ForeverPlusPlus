@@ -251,6 +251,7 @@ function Previews.PlateHovered(stage, plate)
 end
 
 Previews.NewStage("nameplate", {
+    world = true,
     tab = L.NAMEPLATES_TITLE,
     tall = true,
     width = ceil(PLATE_COLUMNS * PLATE_WIDTH * PLATE_SCALE),
@@ -704,6 +705,7 @@ local function unitTargets()
 end
 
 Previews.NewStage("unitframes", {
+    world = true,
     tab = L.UNITFRAMES_TITLE,
     tall = true,
     width = ceil(UNIT_WIDTH * 2 * UNIT_SCALE),

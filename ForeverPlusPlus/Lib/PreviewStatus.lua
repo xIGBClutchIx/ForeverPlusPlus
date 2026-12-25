@@ -181,6 +181,7 @@ local function resetStatus(stage)
 end
 
 Previews.NewStage("statusbar", {
+    world = true,
     width = STATUS_WIDTH,
     height = STATUS_HEIGHT * 2 + STATUS_GAP + 4,
     build = buildStatus,

@@ -447,6 +447,7 @@ function Frames.BoxOptions(prefix, extra)
         return ns.Prefixed.Key(prefix, name)
     end
     local all = ns.FieldsExcept(extra, BOX_OWN)
+    all.look = "box" -- the page folds them into one Box Look row (Settings/Model.lua)
     local border = keyOf("border")
     local nested = withExtra(withExtra({}, all), { requires = border })
     local group = {

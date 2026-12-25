@@ -111,11 +111,8 @@ local function shownOptions(module)
     return options
 end
 
----A module's parts, in the order their bands show: each `{ key, name, option, part }`,
----`option` its checkbox and `part` what `module:NewPart` made.
----@param module table
----@return table[] parts
-function Model.Parts(module)
+-- A module's parts in the order they were made: each `{ key, name, option, part }`.
+local function partsMade(module)
     local parts = {}
     for _, option in ipairs(shownOptions(module)) do
         if option.toggle then
@@ -126,12 +123,93 @@ function Model.Parts(module)
     return parts
 end
 
+-- Which of a module's parts have nothing under them (no option, tool page, key, button, example in
+-- chat, or a sample of their own), by key: a band over nothing is a bar and a paragraph for one
+-- checkbox, so the page draws each as a plain switch instead.
+local function plainParts(module, parts)
+    local plain, listed, bySection = {}, {}, {}
+    for _, part in ipairs(parts) do
+        plain[part.key], listed[part.key] = true, true
+        if part.option.section then
+            bySection[part.option.section] = part.key
+        end
+        local own = part.part
+        if own and (own.BuildPage or own.example) then
+            plain[part.key] = nil
+        end
+    end
+    for _, option in ipairs(shownOptions(module)) do
+        if option.part then
+            plain[option.part] = nil
+        end
+    end
+    for _, action in ipairs(module.actions or {}) do
+        plain[action.part or bySection[action.section or ""] or ""] = nil
+    end
+    for _, entry in ipairs(module.keys or {}) do
+        plain[entry.part or ""] = nil
+    end
+    if ns.Previews then
+        local _, bands = ns.Previews.Places(module, listed)
+        for key in pairs(bands) do
+            plain[key] = nil
+        end
+    end
+    return plain
+end
+
+---A module's parts, in the order its page shows them: each `{ key, name, option, part }`, `option`
+---its checkbox and `part` what `module:NewPart` made. First the plain ones, which have nothing
+---under them (`plain` true): those that share a `section` together with it as their `heading`,
+---after those that don't. Then the ones with a band, in the order they were made.
+---@param module table
+---@return table[] parts
+function Model.Parts(module)
+    local made = partsMade(module)
+    local plain = plainParts(module, made)
+    local inSection, sections = {}, {}
+    for _, part in ipairs(made) do
+        local section = plain[part.key] and part.option.section
+        if section then
+            if not inSection[section] then
+                inSection[section] = 0
+                sections[#sections + 1] = section
+            end
+            inSection[section] = inSection[section] + 1
+        end
+    end
+    local parts = {}
+    local function add(test)
+        for _, part in ipairs(made) do
+            if test(part, part.option.section) then
+                parts[#parts + 1] = part
+            end
+        end
+    end
+    add(function(part, section)
+        part.plain = plain[part.key]
+        return part.plain and (inSection[section or ""] or 0) < 2
+    end)
+    for _, heading in ipairs(sections) do
+        if inSection[heading] > 1 then
+            add(function(part, section)
+                if part.plain and section == heading then
+                    part.heading = heading
+                    return true
+                end
+            end)
+        end
+    end
+    add(function(part) return not part.plain end)
+    return parts
+end
+
 ---How many of a module's parts are on, and how many it has: nil for a module with none.
 ---@param module table
 ---@return number? on
 ---@return number? total
 function Model.PartCount(module)
-    local parts = Model.Parts(module)
+    local parts = partsMade(module)
     if #parts == 0 then
         return nil
     end
@@ -466,10 +544,52 @@ local function optionOf(module, key)
 end
 Model.Option = optionOf
 
+-- The rows with every run of options that set one look (`option.look`: a text's outline and Smooth
+-- Text, a box's border and background) folded into one `look` row before them.
+local function foldLooks(rows)
+    local out, open = {}, nil
+    for i, row in ipairs(rows) do
+        local look = row.kind == "option" and row.option.look or nil
+        if open and row.kind ~= "option" and (row.kind == "conflict" or row.kind == "notice")
+            and open.keys[row.option.key] then
+            row.fold = open.key
+        elseif open and look == open.look and row.partKey == open.partKey then
+            row.fold = open.key
+            open.keys[row.option.key] = true
+            open.options[#open.options + 1] = row
+        else
+            open = nil
+            local more = false -- another option of the look comes after it, past its own conflicts
+            for at = i + 1, look and #rows or 0 do
+                local after = rows[at]
+                if after.kind == "option" then
+                    more = after.option.look == look and after.partKey == row.partKey
+                    break
+                elseif after.kind ~= "conflict" and after.kind ~= "notice" then
+                    break
+                end
+            end
+            if more then
+                open = { kind = "look", look = look, key = row.option.key, options = { row }, partKey = row.partKey,
+                    depth = row.depth, keys = { [row.option.key] = true } }
+                row.fold = open.key
+                out[#out + 1] = open
+            end
+        end
+        out[#out + 1] = row
+    end
+    return out
+end
+
 ---The rows of a module's page under its notices, top to bottom. Each is a table with a `kind`:
 ---
 --- - `header`: a section's name (`text`), `small` for one inside a part's band.
+--- - `switch`: a part with nothing under it (`part`, one of Model.Parts, `plain`): its checkbox, its
+---   name, and what it does in gray, in one row.
 --- - `band`: a part (`part`, one of Model.Parts), with `count`, the options under it.
+--- - `look`: the options after it that set one look (`look`, "text" or "box"), folded into this
+---   one row: `options`, the option rows, each with `fold`, this row's `key`, as their conflicts and
+---   notices have.
 --- - `option`: `option`, `depth` (how many options it's under, by `requires`), and `pair`, the
 ---   slider drawn in a checkbox's row (`slider`), which gets no row of its own.
 --- - `conflict`: under an option, `conflict` (one of its `conflicts`), `other` (the option it
@@ -481,12 +601,14 @@ Model.Option = optionOf
 --- - `key`: a key binding (`entry`, one of `module.keys`): first under its section's header, or
 ---   Options without one, and a part's first in its band.
 --- - `page`: a part's tool page (`page`, one of Model.Pages).
---- - `text`: a line of gray text (`text`): a part with no options says what it does, a module with
----   none says so.
+--- - `text`: a line of gray text (`text`): a part whose band holds no option says what it does, a
+---   module with none says so.
 ---
 ---A row of a part has `partKey`. A module's own options come first, under their section headers
----(Options, without one), then a band per part with its options under the part's own headers and
----its buttons at its end, then the module's other buttons. A locked module has no rows.
+---(Options, without one), then its plain parts as switches (under the section they share, or Extras
+---after options of the module's own), then a band per other part with its options under the part's
+---own headers and its buttons at its end, then the module's other buttons. A locked module has no
+---rows.
 ---@param module table
 ---@return table[] rows
 function Model.Rows(module)
@@ -605,7 +727,18 @@ function Model.Rows(module)
             pages[page.part] = page
         end
     end
+    local heading = #rows > 0 and L.SETTINGS_EXTRAS or nil
     for _, part in ipairs(parts) do
+        if part.plain then
+            local over = part.heading or heading
+            if over and over ~= section then
+                section = over
+                rows[#rows + 1] = { kind = "header", text = over }
+            end
+            rows[#rows + 1] = { kind = "switch", part = part, partKey = part.key }
+        end
+    end
+    local function addBand(part)
         local key = part.key
         local band = { kind = "band", part = part, partKey = key, count = 0 }
         rows[#rows + 1] = band
@@ -634,6 +767,11 @@ function Model.Rows(module)
             table.insert(rows, keysAt + i - 1, row)
         end
         addAll(partActions[key])
+    end
+    for _, part in ipairs(parts) do
+        if not part.plain then
+            addBand(part)
+        end
     end
     addAll(looseActions)
 
@@ -672,7 +810,73 @@ function Model.Rows(module)
     if #out == 0 and #Model.Pages(module) == 0 then
         out[1] = { kind = "text", text = L.SETTINGS_NO_OPTIONS }
     end
-    return out
+    return foldLooks(out)
+end
+
+---The bands of a module's page that start folded: all of them on a page with more options than
+---this, so it opens on its parts' names rather than on a scroll of rows.
+Model.LONG = 40
+
+-- Whether a module's bands start folded.
+local function startsFolded(module)
+    local count = 0
+    for _, option in ipairs(shownOptions(module)) do
+        if not option.toggle then
+            count = count + 1
+        end
+    end
+    return count > Model.LONG
+end
+
+---Whether a part's band is folded on its module's page: as the player left it, else as the page
+---starts.
+---@param module table
+---@param partKey string
+---@return boolean
+function Model.BandFolded(module, partKey)
+    local all = ns.db.foldedBands
+    local own = type(all) == "table" and all[module.name]
+    if type(own) == "table" and type(own[partKey]) == "boolean" then
+        return own[partKey]
+    end
+    return startsFolded(module)
+end
+
+---Folds or opens a part's band, and remembers it where that isn't how the page starts.
+---@param module table
+---@param partKey string
+---@param fold boolean
+function Model.FoldBand(module, partKey, fold)
+    local all = ns.db.foldedBands
+    if type(all) ~= "table" then
+        all = {}
+        ns.db.foldedBands = all
+    end
+    local name = module.name
+    local own = type(all[name]) == "table" and all[name] or {}
+    if fold == startsFolded(module) then
+        own[partKey] = nil
+    else
+        own[partKey] = fold
+    end
+    all[name] = next(own) ~= nil and own or nil
+end
+
+---What a `look` row says its options come to: "global" while a text look follows Text Style,
+---"default" while a box's is as a reset leaves it, else "custom".
+---@param module table
+---@param row table a `look` row of Model.Rows
+---@return string
+function Model.LookState(module, row)
+    local state = row.look == "text" and "global" or "default"
+    for _, each in ipairs(row.options) do
+        local option = each.option
+        if state == "global" and module.db[option.key] ~= ns.Fonts.GLOBAL
+            or state == "default" and Model.OptionChanged(module, option) then
+            return "custom"
+        end
+    end
+    return state
 end
 
 ---Whether a conflict row shows: both options' modules on, and the conflict's `when` true.
@@ -875,9 +1079,18 @@ function Model.MarkNew()
         local module = ns.modules[name]
         -- All of a new module is new, so its options aren't marked.
         if not mark(name, nil, module.added, name) then
-            for _, option in ipairs(shownOptions(module)) do
-                if not mark(option, module, option.added, name) then
-                    mark(option, module, option.changed, name)
+            local options, newParts = shownOptions(module), {}
+            for _, option in ipairs(options) do
+                if option.toggle and mark(option, module, option.added, name) then
+                    newParts[option.key] = true
+                end
+            end
+            -- Nor are a new part's: the mark is on the part.
+            for _, option in ipairs(options) do
+                if not marked[option] and not newParts[option.part or ""] then
+                    if not mark(option, module, option.added, name) then
+                        mark(option, module, option.changed, name)
+                    end
                 end
             end
         end
@@ -919,6 +1132,19 @@ function Model.PartNew(module, key)
         end
     end
     return false
+end
+
+---How a module's or a part's name is marked: "new", the word, on what is new itself, "dot" on what
+---only has something new in it, or false.
+---@param module table
+---@param partKey? string
+---@return string|false
+function Model.Mark(module, partKey)
+    if partKey == nil then
+        return Model.ModuleNew(module.name) and "new" or Model.IsNew(module.name) and "dot"
+    end
+    local toggle = Model.Option(module, partKey)
+    return toggle and Model.IsNew(toggle) and "new" or Model.PartNew(module, partKey) and "dot"
 end
 
 ---Whether a group holds a module marked NEW (Model.IsNew), for a mark on its tab.

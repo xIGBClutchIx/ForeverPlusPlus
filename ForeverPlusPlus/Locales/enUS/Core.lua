@@ -283,6 +283,14 @@ L.STATUSBARS_SOLID_DESC = "Take the divider lines off the bar, so it's one solid
 L.SETTINGS_LOCKED ="Turned off and locked: the game broke what this module does. Its settings say more."
 L.SETTINGS_OPTIONS = "Options" -- the header over its options
 L.SETTINGS_NO_OPTIONS = "This module has no options."
+L.SETTINGS_EXTRAS = "Extras" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "Text Look" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "Box Look" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "Show the settings of how this text is drawn: %s." -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "Show the settings of how this box is drawn: %s." -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "Follows Text Style" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "Default" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "Custom" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "Go to %s" -- an option's name
 -- A module's preview on its Settings page (Lib/Previews.lua): a sample bag or action bar that the
 -- module draws on, and the states a sample can be shown in.
@@ -393,11 +401,12 @@ L.SETTINGS_NO_MATCH = "Nothing matches \"%s\"." -- the search text
 L.SETTINGS_MORE_RESULTS = "and %d more" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "Modules on: %d of %d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "%d of %d on" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d option", "%d options" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d match", "%d matches" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "Open Page" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "Open" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "Reset Page" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "Put this module and its options back to their defaults. Asks first."
 L.SETTINGS_EXAMPLES = "Examples" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Show a preview of what each module changes, and what it says in chat, on every module's page."
 -- The Settings page's tab of every module's page of its own (stat weights, Gathering Map, the
@@ -405,6 +414,8 @@ L.SETTINGS_EXAMPLES_DESC = "Show a preview of what each module changes, and what
 L.SETTINGS_TOOLS = "Tools"
 L.SETTINGS_TOOLS_BLURB = "Every page of its own a module has, in one place" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "To open this page, turn on %s." -- a module's name, or "Module > Part"
+L.SETTINGS_MORE = "More" -- the last tab: a menu of Profiles, Changelog, and About
+L.SETTINGS_SEARCH_MODULES = { "Search %d module", "Search %d modules" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "Reset this module's options to their defaults?\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -507,6 +518,9 @@ L.PROFILES_RENAME_ASK = "Rename %s to:" -- profile
 L.PROFILES_DELETE = "Delete"
 L.PROFILES_DELETE_DESC = "Delete %s. Characters using it go back to Default." -- profile
 L.PROFILES_DELETE_ASK = "Delete %s? Characters using it go back to Default." -- profile
+L.PROFILES_RESET = "Reset..." -- a button
+L.PROFILES_RESET_DESC = "Put every module and option of %s back to the defaults or a preset. Asks first." -- profile
+L.PROFILES_RESET_OTHER = "Only the profile this character uses can be reset."
 L.PROFILES_CHARACTERS_HEADER = "Characters"
 L.PROFILES_CHARACTER_LINE = "Level %d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "this character"
@@ -540,6 +554,9 @@ L.PROFILES_IMPORT_NEWER = "That profile is from a newer Forever++. Update to imp
 L.PROFILES_IMPORTED = "Imported Profile" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "Imported %s." -- profile
 L.PROFILES_MODULES_NOTE = "Profile: %s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "Profile" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "Switch this character to another profile."
+L.PROFILES_MANAGE = "Manage Profiles..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "Put the %s profile's Forever++ settings back to defaults? Every character "
     .. "using it changes too." -- profile
 
@@ -578,7 +595,6 @@ L.CHANGELOG_COMMANDS = "Commands"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "Small additions and changes to the default UI for WoW Forever."
-L.HOME_DEFAULTS = "Defaults"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "Put all Forever++ settings back to defaults? The rest of the game's settings stay "
     .. "as they are."
@@ -597,7 +613,6 @@ L.LANGUAGE_DESC = "The language Forever++'s text is in. Game Client follows the 
 L.LANGUAGE_WARNING = "A language the game isn't in may not draw everywhere: its letters can show as "
     .. "boxes, and the game's own words in Forever++ stay English."
 L.LANGUAGE_RELOAD = "Show Forever++ in %s? This reloads the interface." -- the language's name
-L.HOME_LINKS = "Links"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "Source"

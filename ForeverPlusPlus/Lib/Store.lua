@@ -20,8 +20,8 @@
 --       inventory = { [guid] = { name, realm, class, level, money, seen, bags, bank } },
 --                                                     -- this account's characters' gold and items,
 --                                                     -- kept by Lib/Characters.lua while a module uses it
---       seenVersion, seenModules, seenUnreleased, hideExamples, foldedCategories, welcome, pickPreset, changelogByModule, selfTest,
---       playersPruned, ...
+--       seenVersion, seenModules, seenUnreleased, hideExamples, foldedCategories, welcome, pickPreset,
+--       foldedBands, changelogByModule, selfTest, playersPruned, ...
 --                                                     -- the core's own
 --       held = { [kind] = { [module] = { [key] = { value, at } } } },
 --                                                     -- what no module has now, set aside a while (see

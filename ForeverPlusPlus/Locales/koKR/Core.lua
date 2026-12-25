@@ -236,6 +236,14 @@ L.SETTINGS_LOCKED = "꺼짐 및 잠김: 게임이 바뀌어 이 모듈의 기능
     .. "있습니다."
 L.SETTINGS_OPTIONS = "설정" -- the header over its options
 L.SETTINGS_NO_OPTIONS = "이 모듈에는 설정이 없습니다."
+L.SETTINGS_EXTRAS = "추가 기능" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "글자 표시" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "상자 표시" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "이 글자가 표시되는 방식의 설정을 봅니다: %s." -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "이 상자가 표시되는 방식의 설정을 봅니다: %s." -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "'글자 모양' 설정을 따름" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "기본값" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "사용자 지정" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "'%s' 설정으로 이동" -- an option's name
 L.PREVIEW_TITLE = "미리 보기" -- the header over it
 L.PREVIEW_DESC = "지금 설정대로 그린, 꾸며 낸 내용의 예시입니다. 실제 인터페이스는 그대로 둡니다."
@@ -331,16 +339,19 @@ L.SETTINGS_NO_MATCH = "\"%s\"에 해당하는 항목이 없습니다." -- the se
 L.SETTINGS_MORE_RESULTS = "외 %d개" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "켜진 모듈: %d/%d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "켜짐: %d/%d" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "설정 %d개" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "일치 %d개" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "페이지 열기" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "열기" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "페이지 초기화" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "이 모듈과 그 설정을 기본값으로 되돌립니다. 먼저 확인합니다."
 L.SETTINGS_EXAMPLES = "예시" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "모든 모듈 페이지에 그 모듈이 바꾸는 것의 미리 보기와 채팅에 남기는 말을 표시합니다."
 L.SETTINGS_TOOLS = "도구"
 L.SETTINGS_TOOLS_BLURB = "모듈마다 따로 있는 페이지를 한곳에" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "이 페이지를 열려면 먼저 켜야 합니다: %s" -- a module's name, or "Module > Part"
+L.SETTINGS_MORE = "더 보기" -- the last tab: a menu of Profiles, Changelog, and About
+L.SETTINGS_SEARCH_MODULES = { "모듈 %d개 검색" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "이 모듈의 설정을 기본값으로 되돌리시겠습니까?\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -397,6 +408,9 @@ L.PROFILES_DELETE = "삭제"
 L.PROFILES_DELETE_DESC = "'%s' 프로필을 삭제합니다. 이 프로필을 사용하던 캐릭터는 '기본'으로 돌아갑니다." -- profile
 L.PROFILES_DELETE_ASK = "'%s' 프로필을 삭제하시겠습니까? 이 프로필을 사용하던 캐릭터는 '기본'으로 "
     .. "돌아갑니다." -- profile
+L.PROFILES_RESET = "초기화..." -- a button
+L.PROFILES_RESET_DESC = "'%s' 프로필의 모든 모듈과 설정을 기본값이나 프리셋으로 되돌립니다. 먼저 확인합니다." -- profile
+L.PROFILES_RESET_OTHER = "이 캐릭터가 사용하는 프로필만 초기화할 수 있습니다."
 L.PROFILES_CHARACTERS_HEADER = "캐릭터"
 L.PROFILES_CHARACTER_LINE = "레벨 %d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "이 캐릭터"
@@ -428,6 +442,9 @@ L.PROFILES_IMPORT_NEWER = "더 새로운 Forever++에서 만든 프로필입니�
 L.PROFILES_IMPORTED = "가져온 프로필" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "'%s' 프로필을 가져왔습니다." -- profile
 L.PROFILES_MODULES_NOTE = "프로필: %s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "프로필" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "이 캐릭터를 다른 프로필로 전환합니다."
+L.PROFILES_MANAGE = "프로필 관리..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "'%s' 프로필의 Forever++ 설정을 기본값으로 되돌리시겠습니까? 이 프로필을 사용하는 "
     .. "모든 캐릭터도 함께 바뀝니다." -- profile
 
@@ -465,7 +482,6 @@ L.CHANGELOG_COMMANDS = "명령어"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "WoW Forever의 기본 UI에 더하는 작은 기능과 변경 사항입니다."
-L.HOME_DEFAULTS = "기본 설정"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "Forever++의 모든 설정을 기본값으로 되돌리시겠습니까? 게임의 다른 설정은 그대로 "
     .. "유지됩니다."
@@ -484,7 +500,6 @@ L.LANGUAGE_DESC = "Forever++의 문구에 사용할 언어입니다. '게임 클
 L.LANGUAGE_WARNING = "게임 클라이언트와 다른 언어는 일부 화면에서 제대로 표시되지 않을 수 있습니다. 글자가 네모로 "
     .. "보일 수 있으며, Forever++에 표시되는 게임 고유 용어는 영어로 남습니다."
 L.LANGUAGE_RELOAD = "Forever++를 다음 언어로 표시하시겠습니까? %s\n변경하면 UI를 재시작합니다." -- the language's name
-L.HOME_LINKS = "링크"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "소스 코드"

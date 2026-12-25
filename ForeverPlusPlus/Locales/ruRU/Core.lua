@@ -244,6 +244,14 @@ L.SETTINGS_LOCKED = "Выключен и заблокирован: игра сл
     .. "в его настройках."
 L.SETTINGS_OPTIONS = "Параметры" -- the header over its options
 L.SETTINGS_NO_OPTIONS = "У этого модуля нет параметров."
+L.SETTINGS_EXTRAS = "Дополнительно" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "Вид текста" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "Вид рамки" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "Показать параметры вида этого текста: %s." -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "Показать параметры вида этой рамки: %s." -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "Как в «Стиль текста»" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "По умолчанию" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "Свой" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "Перейти: %s" -- an option's name
 L.PREVIEW_TITLE = "Предпросмотр" -- the header over it
 L.PREVIEW_DESC = "Образец с выдуманным содержимым, нарисованный по вашим текущим настройкам. Ваш собственный интерфейс остаётся как есть."
@@ -340,16 +348,19 @@ L.SETTINGS_NO_MATCH = "Ничего не найдено по запросу «%s
 L.SETTINGS_MORE_RESULTS = "и еще %d" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "Включено модулей: %d из %d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "Включено: %d из %d" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d параметр", "%d параметра", "%d параметров" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d совпадение", "%d совпадения", "%d совпадений" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "Открыть страницу" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "Открыть" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "Сбросить страницу" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "Вернуть этому модулю и его параметрам значения по умолчанию. Сначала спросит."
 L.SETTINGS_EXAMPLES = "Примеры" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Показывать на странице каждого модуля предпросмотр того, что он меняет, и что он пишет в чат."
 L.SETTINGS_TOOLS = "Инструменты"
 L.SETTINGS_TOOLS_BLURB = "Все собственные страницы модулей в одном месте" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "Чтобы открыть эту страницу, включите «%s»." -- a module's name, or "Module > Part"
+L.SETTINGS_MORE = "Ещё" -- the last tab: a menu of Profiles, Changelog, and About
+L.SETTINGS_SEARCH_MODULES = { "Поиск в %d модуле", "Поиск в %d модулях", "Поиск в %d модулях" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "Сбросить параметры этого модуля до значений по умолчанию?\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -406,6 +417,9 @@ L.PROFILES_RENAME_ASK = "Переименовать «%s» в:" -- profile
 L.PROFILES_DELETE = "Удалить"
 L.PROFILES_DELETE_DESC = "Удалить «%s». Персонажи с этим профилем вернутся на профиль «По умолчанию»." -- profile
 L.PROFILES_DELETE_ASK = "Удалить «%s»? Персонажи с этим профилем вернутся на профиль «По умолчанию»." -- profile
+L.PROFILES_RESET = "Сбросить..." -- a button
+L.PROFILES_RESET_DESC = "Вернуть всем модулям и параметрам профиля «%s» значения по умолчанию или из набора. Сначала спросит." -- profile
+L.PROFILES_RESET_OTHER = "Сбросить можно только профиль, который использует этот персонаж."
 L.PROFILES_CHARACTERS_HEADER = "Персонажи"
 L.PROFILES_CHARACTER_LINE = "%2$s %1$d-го уровня" -- level, class
 L.PROFILES_THIS_CHARACTER = "этот персонаж"
@@ -440,6 +454,9 @@ L.PROFILES_IMPORT_NEWER = "Профиль создан в более новой 
 L.PROFILES_IMPORTED = "Импортированный профиль" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "Импортирован профиль «%s»." -- profile
 L.PROFILES_MODULES_NOTE = "Профиль: %s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "Профиль" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "Переключить этого персонажа на другой профиль."
+L.PROFILES_MANAGE = "Управление профилями..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "Вернуть настройки Forever++ в профиле «%s» к значениям по умолчанию? "
     .. "Это затронет всех персонажей с этим профилем." -- profile
 
@@ -478,7 +495,6 @@ L.CHANGELOG_COMMANDS = "Команды"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "Небольшие дополнения и изменения стандартного интерфейса для WoW Forever."
-L.HOME_DEFAULTS = "По умолчанию"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "Вернуть все настройки Forever++ к значениям по умолчанию? Остальные настройки "
     .. "игры не изменятся."
@@ -497,7 +513,6 @@ L.LANGUAGE_DESC = "Язык текста Forever++. «Клиент игры» �
 L.LANGUAGE_WARNING = "Язык, на котором не работает сама игра, может отображаться не везде: буквы могут "
     .. "выглядеть как квадраты, а игровые названия в Forever++ останутся английскими."
 L.LANGUAGE_RELOAD = "Показывать Forever++ на языке «%s»? Интерфейс будет перезагружен." -- the language's name
-L.HOME_LINKS = "Ссылки"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "Исходный код"

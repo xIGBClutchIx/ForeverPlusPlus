@@ -236,6 +236,72 @@ function Kit.NewButton(parent, text, width, fn)
     return ns.Frames.Button(parent, text, width, fn)
 end
 
+---A gold link, 20 high and as wide as its text: for what only shows or opens something (Go To, Open
+---Page, Key Bindings), so the red buttons are left for what changes something. White under the
+---mouse, gray while it's disabled. With `atlas`, that icon after the text, gray with it.
+---`link.SetLabel(text)` changes the text and fits the link to it.
+---@param parent table
+---@param text string
+---@param fn? fun() nil for one the caller scripts itself (Hold to Compare)
+---@param atlas? string
+---@return table link
+function Kit.NewLink(parent, text, fn, atlas)
+    local link = CreateFrame("Button", nil, parent)
+    local label = link:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    label:SetPoint("LEFT")
+    label:SetJustifyH("LEFT")
+    label:SetWordWrap(false)
+    link.text = label
+    local icon
+    if atlas and hasAtlas(atlas) then
+        icon = link:CreateTexture(nil, "ARTWORK")
+        icon:SetAtlas(atlas)
+        icon:SetSize(16, 16)
+        icon:SetPoint("LEFT", label, "RIGHT", 5, 0)
+    end
+    local over = false
+    local function paint()
+        local on = link:IsEnabled()
+        label:SetTextColor((not on and DISABLED_FONT_COLOR or over and HIGHLIGHT_FONT_COLOR
+            or NORMAL_FONT_COLOR):GetRGB())
+        if icon then
+            icon:SetDesaturated(not on)
+            icon:SetAlpha(on and 1 or 0.5)
+        end
+    end
+    function link.SetLabel(to)
+        label:SetText(to)
+        link:SetSize(ns.Text.Width(label) + 2 + (icon and 21 or 0), 20)
+    end
+    link.SetLabel(text)
+    link:SetScript("OnEnter", function()
+        over = true
+        paint()
+    end)
+    link:SetScript("OnLeave", function()
+        over = false
+        paint()
+    end)
+    link:SetScript("OnEnable", paint)
+    link:SetScript("OnDisable", paint)
+    if fn then
+        link:SetScript("OnClick", function()
+            if PlaySound and SOUNDKIT then
+                PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+            end
+            fn()
+        end)
+    end
+    paint()
+    return link
+end
+
+---The art of the undo arrow (Kit.NewResetButton, and the page's Reset Page link), or nil.
+---@return string? atlas
+function Kit.UndoAtlas()
+    return ns.Frames.FirstAtlas("common-icon-undo", "talents-button-undo")
+end
+
 ---Blizzard's menu dropdown (WowStyle1DropdownTemplate), its menu built by `generator(owner, root)`
 ---each time it opens, as `SetupMenu` takes it (radios, buttons, submenus), through
 ---`ns.Menus.SetupDropdown`. Call its `GenerateMenu` after what it shows changes some other way.
@@ -422,7 +488,7 @@ end
 ---@return table? button
 ---@return table? icon
 function Kit.NewResetButton(row, size, onClick)
-    local atlas = ns.Frames.FirstAtlas("common-icon-undo", "talents-button-undo")
+    local atlas = Kit.UndoAtlas()
     if not atlas then
         return nil
     end

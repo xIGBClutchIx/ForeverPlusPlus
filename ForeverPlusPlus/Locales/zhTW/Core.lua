@@ -232,6 +232,14 @@ L.STATUSBARS_SOLID_DESC = "移除進度條上的分隔線，讓它成為一條�
 L.SETTINGS_LOCKED = "已關閉並鎖定：遊戲使這個模組的功能失效。詳情請見它的設定。"
 L.SETTINGS_OPTIONS = "選項" -- the header over its options
 L.SETTINGS_NO_OPTIONS = "這個模組沒有選項。"
+L.SETTINGS_EXTRAS = "附加功能" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "文字外觀" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "邊框外觀" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "顯示此文字外觀的設定：%s。" -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "顯示此邊框外觀的設定：%s。" -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "跟隨文字樣式" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "預設" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "自訂" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "前往%s" -- an option's name
 L.PREVIEW_TITLE = "預覽" -- the header over it
 L.PREVIEW_DESC = "一個內容虛構的範例，依你目前的設定繪製。你自己的介面保持不變。"
@@ -324,16 +332,19 @@ L.SETTINGS_NO_MATCH = "沒有符合「%s」的內容。" -- the search text
 L.SETTINGS_MORE_RESULTS = "還有%d項" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "已開啟的模組：%d/%d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "已開啟%d/%d" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d個選項" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d項相符" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "開啟頁面" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "開啟" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "重置頁面" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "將此模組及其選項恢復為預設值，會先詢問。"
 L.SETTINGS_EXAMPLES = "範例" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "在每個模組的頁面上顯示它所改變內容的預覽，以及它在聊天中發送的內容。"
 L.SETTINGS_TOOLS = "工具"
 L.SETTINGS_TOOLS_BLURB = "各模組自己的頁面，集中在一處" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "開啟「%s」後才能開啟此頁面。" -- a module's name, or "Module > Part"
+L.SETTINGS_MORE = "更多" -- the last tab: a menu of Profiles, Changelog, and About
+L.SETTINGS_SEARCH_MODULES = { "搜尋%d個模組" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "要將這個模組的選項重置為預設值嗎？\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -389,6 +400,9 @@ L.PROFILES_RENAME_ASK = "將%s重新命名為：" -- profile
 L.PROFILES_DELETE = "刪除"
 L.PROFILES_DELETE_DESC = "刪除%s。使用它的角色會改回「預設」。" -- profile
 L.PROFILES_DELETE_ASK = "要刪除%s嗎？使用它的角色會改回「預設」。" -- profile
+L.PROFILES_RESET = "重置..." -- a button
+L.PROFILES_RESET_DESC = "將%s的所有模組和選項恢復為預設值或某個範本，會先詢問。" -- profile
+L.PROFILES_RESET_OTHER = "只能重置此角色正在使用的設定檔。"
 L.PROFILES_CHARACTERS_HEADER = "角色"
 L.PROFILES_CHARACTER_LINE = "等級%d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "此角色"
@@ -419,6 +433,9 @@ L.PROFILES_IMPORT_NEWER = "這個設定檔來自較新版本的Forever++。請�
 L.PROFILES_IMPORTED = "匯入的設定檔" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "已匯入%s。" -- profile
 L.PROFILES_MODULES_NOTE = "設定檔：%s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "設定檔" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "將此角色切換到另一個設定檔。"
+L.PROFILES_MANAGE = "管理設定檔..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "要將%s設定檔的Forever++設定恢復為預設值嗎？所有使用它的角色也會跟著改變。" -- profile
 
 -- Lib/Characters.lua: this account's characters, for Item Count's Other Characters and
@@ -454,7 +471,6 @@ L.CHANGELOG_COMMANDS = "指令"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "為WoW Forever的預設介面帶來各種小小的增添與改變。"
-L.HOME_DEFAULTS = "預設值"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "要將Forever++的所有設定恢復為預設值嗎？遊戲的其他設定維持不變。"
 L.DEFAULTS_DEVELOPER = "開發者的預設值"
@@ -470,7 +486,6 @@ L.LANGUAGE_DESC = "Forever++文字使用的語言。「遊戲用戶端」表示�
 L.LANGUAGE_WARNING = "選擇遊戲用戶端以外的語言時，部分文字可能無法正常顯示（會變成方塊），"
     .. "而且Forever++中的遊戲內建名稱仍為英文。"
 L.LANGUAGE_RELOAD = "以%s顯示Forever++？這會重新載入介面。" -- the language's name
-L.HOME_LINKS = "連結"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "原始碼"

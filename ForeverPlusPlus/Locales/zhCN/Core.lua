@@ -232,6 +232,14 @@ L.STATUSBARS_SOLID_DESC = "去掉状态条上的分隔线，使其成为完整�
 L.SETTINGS_LOCKED = "已关闭并锁定：游戏改动导致此模块的功能失效。详情见其设置。"
 L.SETTINGS_OPTIONS = "选项" -- the header over its options
 L.SETTINGS_NO_OPTIONS = "此模块没有选项。"
+L.SETTINGS_EXTRAS = "附加功能" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "文字外观" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "边框外观" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "显示此文字外观的设置：%s。" -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "显示此边框外观的设置：%s。" -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "跟随文字样式" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "默认" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "自定义" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "前往%s" -- an option's name
 L.PREVIEW_TITLE = "预览" -- the header over it
 L.PREVIEW_DESC = "一个内容虚构的示例，按你当前的设置绘制。你自己的界面保持不变。"
@@ -324,16 +332,19 @@ L.SETTINGS_NO_MATCH = "没有与“%s”匹配的内容。" -- the search text
 L.SETTINGS_MORE_RESULTS = "还有%d项" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "已开启的模块：%d/%d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "已开启%d/%d" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d个选项" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d项匹配" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "打开页面" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "打开" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "重置页面" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "将此模块及其选项恢复为默认，会先询问。"
 L.SETTINGS_EXAMPLES = "示例" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "在每个模块的页面上显示它所改变内容的预览，以及它在聊天中发送的内容。"
 L.SETTINGS_TOOLS = "工具"
 L.SETTINGS_TOOLS_BLURB = "各模块自己的页面，集中在一处" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "开启“%s”后才能打开此页面。" -- a module's name, or "Module > Part"
+L.SETTINGS_MORE = "更多" -- the last tab: a menu of Profiles, Changelog, and About
+L.SETTINGS_SEARCH_MODULES = { "搜索%d个模块" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "要将此模块的选项重置为默认吗？\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -389,6 +400,9 @@ L.PROFILES_RENAME_ASK = "将%s重命名为：" -- profile
 L.PROFILES_DELETE = "删除"
 L.PROFILES_DELETE_DESC = "删除%s。使用它的角色将改回“默认”。" -- profile
 L.PROFILES_DELETE_ASK = "删除%s？使用它的角色将改回“默认”。" -- profile
+L.PROFILES_RESET = "重置……" -- a button
+L.PROFILES_RESET_DESC = "将%s的所有模块和选项恢复为默认设置或某个预设，会先询问。" -- profile
+L.PROFILES_RESET_OTHER = "只能重置此角色正在使用的配置。"
 L.PROFILES_CHARACTERS_HEADER = "角色"
 L.PROFILES_CHARACTER_LINE = "等级%d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "此角色"
@@ -418,6 +432,9 @@ L.PROFILES_IMPORT_NEWER = "该配置来自更新版本的Forever++。请更新�
 L.PROFILES_IMPORTED = "导入的配置" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "已导入%s。" -- profile
 L.PROFILES_MODULES_NOTE = "配置：%s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "配置" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "将此角色切换到另一个配置。"
+L.PROFILES_MANAGE = "管理配置……" -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "将%s配置的Forever++设置恢复默认？使用该配置的每个角色都会随之改变。" -- profile
 
 -- Lib/Characters.lua: this account's characters, for Item Count's Other Characters and
@@ -453,7 +470,6 @@ L.CHANGELOG_COMMANDS = "命令"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "为WoW Forever的默认界面带来的小型增添与改动。"
-L.HOME_DEFAULTS = "默认设置"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "将Forever++的所有设置恢复默认？游戏的其他设置保持不变。"
 L.DEFAULTS_DEVELOPER = "开发者的默认设置"
@@ -469,7 +485,6 @@ L.LANGUAGE_DESC = "Forever++文字使用的语言。“游戏客户端”表示�
 L.LANGUAGE_WARNING = "选择游戏客户端以外的语言时，部分文字可能无法正常显示（会变成方块），"
     .. "而且Forever++中的游戏自带名称仍为英文。"
 L.LANGUAGE_RELOAD = "以%s显示Forever++？这会重新加载界面。" -- the language's name
-L.HOME_LINKS = "链接"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "源代码"

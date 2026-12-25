@@ -11,6 +11,21 @@ shelf's fixed height; and the window (`Settings/Window.lua`) as the same page at
 resized by its corner, with its own Profiles, Changelog, and About, and a tall preview beside the
 options. The controller form is not built: it's the one part of this file that is still a plan.
 
+**The design review of 2026-12-25** changed these, and the diagrams below are from before it
+([settings.md](settings.md) has the rules as they are now):
+
+- Controls start 240 in from their names on any width, not at the page's far edge.
+- A part with nothing under it is a switch row, before the bands, not a band of its own.
+- A band's title is white and a size larger, and shows its option count only while it's folded. A
+  page with more than 40 options starts with its bands folded, and folding is remembered.
+- NEW is once, after the name of the new thing; what holds something new has the tab's dot.
+- A run of outline, smooth text, border, or background options is one Text Look or Box Look row.
+- The head has no "on of total", and Reset Page, a link, in place of Defaults. The window has no
+  Defaults of its own: Reset... on the Profiles page is the one for everything.
+- Links open things; red buttons do things.
+- The strip under the window's title has a profile dropdown and a wider search box, and Profiles,
+  Changelog, and About are in the menu of one tab, More.
+
 **No On This Page.** The dropdown in the panel and the rail of part names in the window were built
 and taken out on 2026-12-03: the list's rows under the picked module already lead to each part.
 The diagrams and tables below that show either are from before that.
@@ -18,7 +33,7 @@ The diagrams and tables below that show either are from before that.
 **No Home tab.** Home, Favorites, and the What's New tour were built and then taken out on
 2026-12-03: the tabs are the nine groups, and since 2026-12-06 the Tools tab after them (every
 tool page, see The Tools tab), and the diagrams below that still show a Home tab are from before
-that. In the window, Profiles, Changelog, and About are three tabs at the right end
+that. In the window, Profiles, Changelog, and About are in the menu of the More tab at the right end
 of the tab row, each opening its page inside the window, and the search box and the profile in use
 are in the strip under the title. [settings-groups.md](settings-groups.md) says what goes on the page.
 Sizes are in game units, taken from the mock-ups, and are to be checked in game.
@@ -151,8 +166,8 @@ panel. Both can be open at once, and both redraw from the same data.
   at the top of a page belongs to the whole page, never to one part. Since 2026-12-06, from a
   player's report of Bulk Buy's popup over Vendors' repair and junk options. Every part's sample
   in its band, on a stage they all share, made a page of boxes: those stay one at the top.
-- Profiles, Changelog, and About have no sidebar here. They are three tabs at the right end of the
-  tab row, and each opens its page inside the window.
+- Profiles, Changelog, and About have no sidebar here. They are in the menu of the More tab at the
+  right end of the tab row, and each opens its page inside the window.
 - The search box is in the strip under the window's title, at its right, with the profile in use at
   its left.
 
@@ -286,12 +301,14 @@ Forever; each is probed, with a plain drawing in its place where the client lack
 
 | Piece | Rules |
 | --- | --- |
-| Head | The module's checkbox and title (Blizzard's page title font), "on of total" for its parts, Defaults for this module, and Blizzard's divider under it. A module with a tool page has an Open Page button here, which opens it on the Tools tab. The Examples checkbox, the same on every module's head, shows or hides every page's previews and chat examples for the account: on the title's line in the window, on the line under it at the right in the panel. |
+| Head | The module's checkbox and title (Blizzard's page title font), Reset Page for this module, and Blizzard's divider under it. A module with a tool page has an Open Page link here, which opens it on the Tools tab. The Examples checkbox, the same on every module's head, shows or hides every page's previews and chat examples for the account: on the title's line in the window, on the line under it at the right in the panel. |
 | Description | Four lines at most. For a merged module it names its parts. |
 | Notices | The module's own, then any part's whose part is on. Gray rows, with a button or Go To. |
 | Shelf | The whole page's preview (the module's own, or a stage every part with a preview paints), with a tab each where there's more than one. Hold to Compare shows it with the module off. Absent when there's nothing to show. A part's own sample is in its band instead. |
-| Band | A part, as Blizzard's expand bar: its checkbox, gold title, NEW, option count toward the right, the arrow in the right cap, the undo arrow after the bar. Its options under it, under the part's section headers. A part with no options is a band with its description as one line. A click on the bar (not its controls) folds everything under it and opens it again, for the session; going to a place in a folded part opens it. |
+| Switch | A part with nothing under it: its checkbox, its name, and what it does in gray, in one row before the bands. |
+| Band | A part, as Blizzard's expand bar: its checkbox, white title, NEW, option count toward the right while it's folded, the arrow in the right cap, the undo arrow after the bar. Its options under it, under the part's section headers. A click on the bar (not its controls) folds everything under it and opens it again, and it stays that way; going to a place in a folded part opens it. |
 | Options with no part | A module's own options come first, under an Options band, before the parts. |
+| Look row | A run of options that set one look, folded into one: Text Look or Box Look, what they come to, and one undo arrow. A click opens them under it. |
 | Option row | Label in gold at the left, control in the control column, an undo arrow when it differs from the base. NEW after the label. A `requires` option is indented one step under what it needs. A faint white wash across it while the mouse is over it or its control. |
 | Greyed out | Everything under a part that is off, and the whole page while the module is off. Still readable, still scrolls. |
 | Conflict | A gray row under the option, as today. |
@@ -411,7 +428,7 @@ what's already showing.
 | Tabs | small, in the canvas | full size | full size, LB and RB |
 | Part names | On This Page dropdown | a rail beside the page | LT and RT |
 | Shelf | on top, 116 tall | side or top, the player's choice | on top |
-| Profiles, Changelog, About | Blizzard's sidebar | tabs at the right of the tab row | tabs at the right of the tab row |
+| Profiles, Changelog, About | Blizzard's sidebar | the More tab's menu | the More tab's menu |
 | Opened by | the game menu's AddOns | `/fpp`, the Minimap Button | the same |
 
 One renderer, three hosts. A row is drawn by one function that is given a width and a row size,
