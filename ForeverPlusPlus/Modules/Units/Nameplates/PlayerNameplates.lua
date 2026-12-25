@@ -831,6 +831,6 @@ module:OnWhile("playerInstanceNames", whileInstanceNames)
 -- Dim Other Players leaves your target bright, so the plates follow the target.
 module:OnWhile("playerDimOthers", {
     PLAYER_TARGET_CHANGED = function()
-        plates:Refresh()
+        plates:Retarget()
     end,
 })
