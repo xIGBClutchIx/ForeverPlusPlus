@@ -1038,6 +1038,8 @@ ns.changelog = {
                     .. "earn the reputation it needs." },
                 { L.MINIMAP_TITLE, "Hide Minimap Buttons leaves the game's own event button "
                     .. "showing." },
+                { L.WORLDMAP_TITLE, "Zone Info lists the two new raids: Hyjal Summit and The "
+                    .. "Barrow Deeps in Hyjal, and The Barrow Deeps in Winterspring." },
             } },
         },
     },
