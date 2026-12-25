@@ -1034,6 +1034,8 @@ ns.changelog = {
                     .. "the players Forever++ has seen too." },
                 { L.GATHERING_TITLE, "A lockbox that's already open no longer says it needs "
                     .. "Lockpicking." },
+                { L.ITEMMARKS_TITLE, "Unusable Items Tint no longer keeps an item red after you "
+                    .. "earn the reputation it needs." },
             } },
         },
     },
