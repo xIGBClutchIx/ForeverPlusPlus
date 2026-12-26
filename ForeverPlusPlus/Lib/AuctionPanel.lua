@@ -422,11 +422,9 @@ end
 
 local BAR_HEIGHT = 20
 local BAR_BOTTOM = 34 -- over the bottom row's button
-local MONEY_ART = "Interface\\Common\\Moneyframe"
 
 ---A bar for a sum of money between the list and the bottom row, in the gold edge Blizzard puts
----round its own (ThinGoldEdgeTemplate's art, drawn here since that template names its textures
----after the window it's in): `label` in gold at the left, the money at the right. Returns
+---round its own: `label` in gold at the left, the money at the right. Returns
 ---`setMoney(copper)`, which shows it and makes the list shorter by it, or puts it away with nil.
 ---@param content table
 ---@param scrollBox table from `AuctionPanel.List`
@@ -437,21 +435,7 @@ function AuctionPanel.MoneyBar(content, scrollBox, label)
     bar:SetHeight(BAR_HEIGHT)
     bar:SetPoint("BOTTOMLEFT", 5, BAR_BOTTOM)
     bar:SetPoint("BOTTOMRIGHT", -7, BAR_BOTTOM)
-    local function piece(left, right, top, bottom)
-        local texture = bar:CreateTexture(nil, "BACKGROUND")
-        texture:SetTexture(MONEY_ART)
-        texture:SetTexCoord(left, right, top, bottom)
-        texture:SetWidth(7)
-        return texture
-    end
-    local first, last = piece(0.953125, 0.9921875, 0, 0.296875), piece(0, 0.0546875, 0, 0.296875)
-    first:SetPoint("TOPLEFT")
-    first:SetPoint("BOTTOMLEFT")
-    last:SetPoint("TOPRIGHT")
-    last:SetPoint("BOTTOMRIGHT")
-    local middle = piece(0, 0.9921875, 0.3125, 0.609375)
-    middle:SetPoint("TOPLEFT", first, "TOPRIGHT")
-    middle:SetPoint("BOTTOMRIGHT", last, "BOTTOMLEFT")
+    ns.Frames.GoldEdge(bar)
     local name = bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     name:SetPoint("LEFT", 10, 0)
     name:SetText(label)

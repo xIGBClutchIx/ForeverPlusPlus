@@ -14,7 +14,9 @@ local slots = { -- bag -> { { itemID, stackCount, isBound } per slot }
     [-1] = { { 2589, 20 }, { 4306, 3, true } }, -- the bank's own slots
     [6] = { { 4306, 2 } }, -- a bank bag
     [13] = { { 9999, 1 } }, -- the account bank, which isn't this character's
-    [-2] = { { 4500, 1 } }, -- Forever's Characterbanktab: a bag in the bank's bag slot, not in the bank
+    -- Forever's Characterbanktab: the bags in the bank's bag slots, not in the bank. The first is
+    -- the bank itself, then one with a bag, one bought and empty, and one not bought.
+    [-2] = { {}, { 4500, 1 }, {}, {} },
 }
 local bankShown = false
 UnitGUID = function() return me.guid end
@@ -28,7 +30,9 @@ C_GameRules = { IsGameRuleActive = function(rule) return rulesets[rule] or false
 UnitClass = function() return "Priest", me.class end
 UnitLevel = function() return me.level end
 GetMoney = function() return me.money end
-Enum.BagIndex = { Backpack = 0, Bank = -1, BankBag_1 = 6, AccountBankTab_1 = 13, ReagentBag = 5,
+Enum.BankType = { Character = 0 }
+C_Bank = { FetchMaxNumBankTabs = function() return 4 end, FetchNumPurchasedBankTabs = function() return 3 end }
+Enum.BagIndex = { Backpack = 0, Bank = -1, CharacterBankTab_1 = 6, AccountBankTab_1 = 13, ReagentBag = 5,
     Characterbanktab = -2, Accountbanktab = -3 }
 C_Container = {
     GetContainerNumSlots = function(bag) return slots[bag] and #slots[bag] or 0 end,
@@ -218,6 +222,12 @@ same(banked and banked[1].items[2], { id = 4306, count = 3, bound = true },
 eq(type(seenAt), "number", "characters: and when it was seen")
 banked[1].items[1].count = 99
 eq(Characters.BankSlots(me.guid)[1].items[1].count, 20, "characters: read back as copies")
+same(Characters.BankBagSlots(me.guid), {
+    { bag = 7, bought = true, item = { id = 4500, count = 1 } },
+    { bag = 8, bought = true },
+    { bag = 9, bought = false },
+}, "characters: the bank's bag slots after the bank's own, each with its container and its bag")
+eq(Characters.BankBagSlots("Player-1-NOBODY"), nil, "characters: none for a character not known")
 local mineInList
 for _, character in ipairs(Characters.List()) do
     if character.current then

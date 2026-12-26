@@ -172,6 +172,23 @@ function Colors.Quality(quality)
     return quality and colors and colors[quality] or WHITE
 end
 
+---The color Blizzard borders an item button with for an item's quality, or nil for one it leaves
+---without a border: Common has a gray one, Poor none, and the player's own quality colors
+---(Blizzard's Accessibility settings) count. Probe: ColorManager is Mainline's; without it, the
+---quality's own color from Uncommon up.
+---@param quality number?
+---@return table? color with r, g, b
+function Colors.ItemBorder(quality)
+    if not quality then
+        return nil
+    end
+    local manager = _G.ColorManager
+    if manager and manager.GetColorDataForBagItemQuality then
+        return manager.GetColorDataForBagItemQuality(quality)
+    end
+    return quality >= 2 and Colors.Quality(quality) or nil
+end
+
 ---A class token's color (a ColorMixin), such as "MAGE"'s, or nil without one.
 ---@param token string?
 ---@return table?

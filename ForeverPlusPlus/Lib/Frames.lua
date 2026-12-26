@@ -590,11 +590,24 @@ function Frames.CloseOnEscape(frame)
     tinsert(UISpecialFrames, name)
 end
 
+-- Holds a window by its top left corner where it is now, so a change of its height moves only its
+-- bottom edge, as a window of Blizzard's panels does.
+local function holdTop(frame)
+    local left, top = frame:GetLeft(), frame:GetTop()
+    if left and top then
+        frame:ClearAllPoints()
+        frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
+    end
+end
+
 -- Where the player left a window, and how big, into the table its module keeps for it.
 local function saveWindow(frame, opts)
     -- Saved here, not in the game's layout cache, which a moved named frame would go into.
     if frame.SetUserPlaced then
         frame:SetUserPlaced(false)
+    end
+    if opts.top then
+        holdTop(frame)
     end
     local layout = opts.layout and opts.layout()
     if not layout then
@@ -670,6 +683,8 @@ local function setUpWindow(frame, opts)
     if layout.point then
         frame:SetPoint(layout.point, UIParent, layout.relativePoint or layout.point, layout.x or 0,
             layout.y or 0)
+    elseif opts.top then
+        frame:SetPoint("TOP", 0, opts.top)
     else
         frame:SetPoint("CENTER")
     end
@@ -678,6 +693,9 @@ local function setUpWindow(frame, opts)
         Frames.WindowSize(layout.height, opts.height, bounds[2], bounds[4]))
     if opts.resize then
         addResizeGrip(frame, opts)
+    end
+    if opts.top and layout.point then
+        holdTop(frame) -- once it has its size, for a place kept by another corner
     end
 end
 
@@ -688,9 +706,10 @@ end
 ---@param parent table
 ---@param title string
 ---@param name? string a global name
+---@param template? string another of Blizzard's templates with a portrait, such as "PortraitFrameTemplate", which has no sunken box
 ---@return table frame
-function Frames.PortraitFrame(parent, title, name)
-    local ok, f = pcall(CreateFrame, "Frame", name, parent, "ButtonFrameTemplate")
+function Frames.PortraitFrame(parent, title, name, template)
+    local ok, f = pcall(CreateFrame, "Frame", name, parent, template or "ButtonFrameTemplate")
     if not (ok and f) then
         f = CreateFrame("Frame", name, parent, "BasicFrameTemplateWithInset")
     end
@@ -728,10 +747,10 @@ end
 ---switch. Give the table a default of `{}` in the module's defaults, which makes it data.
 ---@param name string the window's global name
 ---@param title string
----@param opts { width: number, height: number, strata: string?, layout: (fun(): table)?, resize: number[]?, resized: fun()? } `resize` is the least width and height, then the most, and adds Blizzard's grip; `resized` is called each time the player lets go of it
+---@param opts { width: number, height: number, strata: string?, layout: (fun(): table)?, resize: number[]?, resized: fun()?, template: string?, top: number? } `resize` is the least width and height, then the most, and adds Blizzard's grip; `resized` is called each time the player lets go of it; `template` is PortraitFrame's; `top` is for a window whose height changes: it's held by its top, which stays put, and starts that far from the screen's top (a negative number) rather than in the middle
 ---@return table frame
 function Frames.PortraitWindow(name, title, opts)
-    local f = Frames.PortraitFrame(UIParent, title, name)
+    local f = Frames.PortraitFrame(UIParent, title, name, opts.template)
     setUpWindow(f, opts)
     return f
 end
@@ -745,6 +764,30 @@ function Frames.Inset(parent)
         return inset
     end
     return CreateFrame("Frame", nil, parent)
+end
+
+local MONEY_ART = "Interface\\Common\\Moneyframe"
+
+---Draws the thin gold edge Blizzard puts round a sum of money on `frame`, about 20 high:
+---ThinGoldEdgeTemplate's art, drawn here since that template names its textures after the window
+---they're in, which would make globals of them.
+---@param frame table
+function Frames.GoldEdge(frame)
+    local function piece(left, right, top, bottom)
+        local texture = frame:CreateTexture(nil, "BACKGROUND")
+        texture:SetTexture(MONEY_ART)
+        texture:SetTexCoord(left, right, top, bottom)
+        texture:SetWidth(7)
+        return texture
+    end
+    local first, last = piece(0.953125, 0.9921875, 0, 0.296875), piece(0, 0.0546875, 0, 0.296875)
+    first:SetPoint("TOPLEFT")
+    first:SetPoint("BOTTOMLEFT")
+    last:SetPoint("TOPRIGHT")
+    last:SetPoint("BOTTOMRIGHT")
+    local middle = piece(0, 0.9921875, 0.3125, 0.609375)
+    middle:SetPoint("TOPLEFT", first, "TOPRIGHT")
+    middle:SetPoint("BOTTOMRIGHT", last, "BOTTOMLEFT")
 end
 
 ---A list row's highlight or selection: Blizzard's Settings list atlas where it exists, a plain

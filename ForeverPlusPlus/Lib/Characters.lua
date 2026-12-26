@@ -28,11 +28,14 @@
 -- (Characters.Use(owner, { bankSlots = true })). Then each bank scan also keeps
 --
 --   bankSlots = { { bag, size, items = { [slot] = { id, count, link, icon, quality, bound } } }, ... },
---   bankSeen = time() of that scan
+--   bankSeen = time() of that scan,
+--   bankBags = { { bag, bought, item = { id, link, icon, quality, ... } }, ... }
 --
 -- one entry per bank container with slots, in the bank's order (the bank itself, then its bags
--- or tabs, then the reagent bank where the client has one). Without such a module nothing is kept
--- by slot, and what was kept stays as last seen.
+-- or tabs, then the reagent bank where the client has one). `bankBags` is the row of bag slots
+-- under them, in order: the container each one's bag is, whether the slot is bought, and the bag
+-- in it (nil where the client's bank has no such row). Without such a module nothing is kept by
+-- slot, and what was kept stays as last seen.
 --
 -- Up to 1.10.0 Item Count kept each character's bank counts under "Realm-Name" in its own data
 -- (data.ItemTooltips.banks). Layout 46 moves them here: each under the GUID the Profiles page's
@@ -44,6 +47,7 @@
 --   Characters.Use(owner, opts), Characters.Release(owner)  start and stop listening for `owner`
 --   Characters.List()            every character, as copies, this one marked `current`
 --   Characters.BankSlots(key)    a character's bank by slot as last seen, and when, or nil
+--   Characters.BankBagSlots(key) the bank's bag slots and the bags in them as last seen, or nil
 --   Characters.BankOpen()        whether this character is at its bank now
 --   Characters.Count(itemID)     every character holding the item, with its bag and bank counts
 --   Characters.Here(itemID)      this character's bag and bank counts, live where the game can
@@ -61,7 +65,7 @@ local pairs, ipairs, type, next, sort, format, strmatch, time = pairs, ipairs, t
     string.format, string.match, time
 local UnitGUID, UnitName, UnitClass, UnitLevel, GetRealmName, GetMoney = UnitGUID, UnitName, UnitClass,
     UnitLevel, GetRealmName, GetMoney
-local C_Item, C_Container = C_Item, C_Container
+local C_Item, C_Container, C_Bank = C_Item, C_Container, C_Bank
 local C_GameRules, RegionalUniqueNamesEnabled = C_GameRules, RegionalUniqueNamesEnabled
 
 local L = ns.L
@@ -398,6 +402,35 @@ local function slotItem(info)
     }
 end
 
+-- The bank's bag slots as Forever's bank shows them in a row: every one after the first, which is
+-- the bank itself, bought or not. The bag in one is an item of the container that holds the bank's
+-- bags, at the same number, and its contents are the bank container of that number
+-- (BankFrameMixin:RefreshBagButtons, BankItemButtonBagMixin:GetBagAndSlot and GetExactBankTabSlot,
+-- Blizzard_UIPanels_Game/Camelot/BankFrame.lua, wow-ui-source `forever` branch, build 71619, read
+-- 2026-12-25). Nil where the client's bank isn't that one.
+local function bankBagSlots()
+    local index, types = Enum and Enum.BagIndex, Enum and Enum.BankType
+    local held, first = index and index.Characterbanktab, index and index.CharacterBankTab_1
+    if not (held and first and types and types.Character and C_Bank and C_Bank.FetchMaxNumBankTabs
+        and C_Bank.FetchNumPurchasedBankTabs) then
+        return nil
+    end
+    local most = C_Bank.FetchMaxNumBankTabs(types.Character)
+    local bought = C_Bank.FetchNumPurchasedBankTabs(types.Character)
+    if not (ns.IsNumber(most) and ns.IsNumber(bought)) then
+        return nil
+    end
+    local list = {}
+    for slot = 2, most do
+        list[#list + 1] = {
+            bag = first + slot - 1,
+            bought = slot <= bought or nil,
+            item = slotItem(C_Container.GetContainerItemInfo(held, slot)),
+        }
+    end
+    return list
+end
+
 -- A count is waiting to run, and how many slots the last one this visit found.
 local bankWaits, bankSize = false, nil
 
@@ -439,6 +472,7 @@ local function scanBank(closing)
     entry.seen = time()
     if bySlot then
         entry.bankSlots = bySlot
+        entry.bankBags = bankBagSlots()
         entry.bankSeen = entry.seen
     end
     changed(Characters.Current())
@@ -678,6 +712,16 @@ function Characters.Count(itemID)
     return found
 end
 
+-- A kept slot's item, as a copy, or nil for an empty one.
+local function copyItem(item)
+    if type(item) == "table" and type(item.id) == "number" then
+        return {
+            id = item.id, count = item.count, link = item.link, icon = item.icon,
+            quality = item.quality, bound = item.bound,
+        }
+    end
+end
+
 ---A character's bank as it was laid out when last seen, kept while a module asked for it
 ---(Characters.Use's `bankSlots`): a list of the bank's containers in order, each
 ---`{ bag, size, items = { [slot] = { id, count, link?, icon?, quality?, bound? } } }`, as copies,
@@ -697,17 +741,35 @@ function Characters.BankSlots(key)
         if type(bag) == "table" and type(bag.size) == "number" and type(bag.items) == "table" then
             local items = {}
             for slot, item in pairs(bag.items) do
-                if type(slot) == "number" and type(item) == "table" and type(item.id) == "number" then
-                    items[slot] = {
-                        id = item.id, count = item.count, link = item.link, icon = item.icon,
-                        quality = item.quality, bound = item.bound,
-                    }
+                if type(slot) == "number" then
+                    items[slot] = copyItem(item)
                 end
             end
             bags[#bags + 1] = { bag = bag.bag, size = bag.size, items = items }
         end
     end
     return bags, entry.bankSeen
+end
+
+---The row of bag slots of a character's bank as last seen with `Characters.BankSlots`, in order, as
+---copies: `bag` the container the slot's bag is there (a `bag` of BankSlots, when one is in it),
+---`bought` whether the slot is, and `item` the bag itself, as an item there is. Nil when it wasn't
+---kept: a bank last seen before the row was, or a client whose bank has none.
+---@param key string a character's key (Characters.List's)
+---@return { bag: number, bought: boolean, item: table? }[]?
+function Characters.BankBagSlots(key)
+    local entry = type(key) == "string" and (saved() or {})[key]
+    local slots = type(entry) == "table" and entry.bankBags
+    if type(slots) ~= "table" then
+        return nil
+    end
+    local list = {}
+    for _, slot in ipairs(slots) do
+        if type(slot) == "table" and type(slot.bag) == "number" then
+            list[#list + 1] = { bag = slot.bag, bought = slot.bought == true, item = copyItem(slot.item) }
+        end
+    end
+    return list
 end
 
 -- Forgetting -----------------------------------------------------------------------------------
