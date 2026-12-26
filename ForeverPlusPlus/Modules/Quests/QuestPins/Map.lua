@@ -589,6 +589,9 @@ local function fillTurnIns(mapID, add)
     for _, pin in ipairs(stack(pins)) do
         sort(pin.quests)
         add(pin.x, pin.y, turnInArt({
+            -- Over our other icons: a flight master's was drawn over the ? of an NPC beside it
+            -- (Light's Hope Chapel, a player's picture, 2026-12-26).
+            above = true,
             title = questLine(pin.quests[1]), kind = L.QUESTPINS_KIND_TURN_IN,
             lines = turnInLines, ctrlClick = ctrlClick, quests = pin.quests, count = pin.count,
             anchorMap = pin.map, anchorX = pin.sx, anchorY = pin.sy,

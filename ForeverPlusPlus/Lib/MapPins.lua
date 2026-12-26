@@ -645,6 +645,10 @@ function MapPins.SetArt(pin, info)
     end
 end
 
+-- How many frame levels an `above` pin goes over the rest of ours: past their rings (one up, see
+-- SetArt), and past Blizzard's delve entrances and flight points (one and two up).
+local ABOVE = 3
+
 -- `x` and `y` are where the pin goes on the map shown. A pin from a map beside it (see The
 -- OpenMap addon's map) also says which map it's of and where on that one (`fromMap`, `fromX`,
 -- `fromY`), which is where its `waypoint` goes.
@@ -660,11 +664,17 @@ function Layer:Add(map, x, y, info, fromMap, fromX, fromY)
     MapPins.SetArt(pin, info)
     -- Where Blizzard's own dungeon entrance icons go: above the map art and areas, below quests.
     -- A pin marked `below` goes one level under the rest of ours, so an icon it touches is drawn
-    -- over it and takes the mouse there: its tooltip and its click, not the lower pin's.
+    -- over it and takes the mouse there: its tooltip and its click, not the lower pin's. One marked
+    -- `above` goes over the rest of ours the same way. Two pins at one level draw in no set order.
     local manager = map.GetPinFrameLevelsManager and map:GetPinFrameLevelsManager()
     if manager then
         local level = manager:GetValidFrameLevel("PIN_FRAME_LEVEL_DUNGEON_ENTRANCE")
-        pin:SetFrameLevel(info.below and level > 1 and level - 1 or level)
+        if info.above then
+            level = level + ABOVE
+        elseif info.below and level > 1 then
+            level = level - 1
+        end
+        pin:SetFrameLevel(level)
         if pin.ringFrame then
             pin.ringFrame:SetFrameLevel(pin:GetFrameLevel() + 1)
         end
@@ -907,7 +917,8 @@ end
 ---atlas's outline), `color` ({ r, g, b } it's tinted),
 ---`alpha`, `rotation` (radians counterclockwise, for art that points a way), `ring` (the
 ---minimap's gold ring around it), `hollow` (only the ring, its art hidden), `below` (drawn under
----our other pins, which take the mouse where they touch it), and what a click on
+---our other pins, which take the mouse where they touch it) or `above` (drawn over them, and
+---takes the mouse there), and what a click on
 ---it does (see Clicks above): `waypoint = true` (Ctrl+click puts
 ---Blizzard's map pin on its spot) or `ctrlClick` (`fn(pin)` in its place), `shiftClick`
 ---(`fn(pin, button)` with Shift held), and `click` (`fn(pin, button)` on a plain left click,

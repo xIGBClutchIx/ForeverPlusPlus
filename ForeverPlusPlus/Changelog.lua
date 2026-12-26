@@ -846,6 +846,8 @@ ns.changelog = {
                 { L.TRAINERS_TITLE, "Train All keeps going until it has learned everything you can afford. It could "
                     .. "stop after a few spells and need another click." },
                 { L.TOWNSFOLK_TITLE, "Quest marks are drawn over townsfolk icons on the map." },
+                { L.QUESTPINS_TITLE, "The ? of a quest to hand in is drawn over all other Forever++ icons on the "
+                    .. "world map. A flight master's icon could cover it." },
                 { L.TOWNSFOLK_TITLE, "With the OpenMap addon, townsfolk show on the zoomed out map only while On "
                     .. "Continent Maps is on." },
                 "The download is about a third smaller, with the code's comments taken out.",

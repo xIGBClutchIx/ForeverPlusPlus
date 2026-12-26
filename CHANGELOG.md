@@ -195,6 +195,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you disenchant, such as the quest item Enchanted Moonstalker Cloak.
 - **Trainers**: Train All keeps going until it has learned everything you can afford. It could stop after a few spells and need another click.
 - **Townsfolk**: Quest marks are drawn over townsfolk icons on the map.
+- **Quest Pins**: The ? of a quest to hand in is drawn over all other Forever++ icons on the world map. A flight master's icon could cover it.
 - **Townsfolk**: With the OpenMap addon, townsfolk show on the zoomed out map only while On Continent Maps is on.
 - The download is about a third smaller, with the code's comments taken out.
 - Logging in, big guild rosters, Compass Bar, Gathering Map's minimap icons, and profiles based on a preset take less work, so Forever++ uses less of the game's time.
