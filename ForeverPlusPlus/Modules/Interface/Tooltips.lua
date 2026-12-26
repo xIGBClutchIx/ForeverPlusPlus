@@ -791,6 +791,7 @@ end
 
 -- UnitFrame_UpdateTooltip rebuilds the tooltip while hovered. Read just that snapshot on
 -- our own tooltip, so a target change or an unreadable answer leaves no old names behind.
+-- Each name is in its class color, or the value's white when the class can't be read.
 local function addTargetedBy(tooltip, unit)
     if not ns.IsTrue(UnitIsUnit(unit, "player")) then
         return
@@ -805,6 +806,9 @@ local function addTargetedBy(tooltip, unit)
     end
     local prefix, limit = raid and "raid" or "party", raid and 40 or 4
     local names, total = {}, 0
+    -- After a name, white again by its own code: |r alone goes back to the line's own color, which
+    -- with Alignment set to After the Label is the label's gold.
+    local white = colorCode(1, 1, 1)
     for i = 1, math.min(count, limit) do
         local member = prefix .. i
         local self = raid and UnitIsUnit(member, "player")
@@ -814,7 +818,8 @@ local function addTargetedBy(tooltip, unit)
             if ns.IsText(name, true) then
                 total = total + 1
                 if total <= 3 then
-                    names[total] = name
+                    local color = classColor(member)
+                    names[total] = color and ns.Colors.Text(color, name) .. white or name
                 end
             end
         end

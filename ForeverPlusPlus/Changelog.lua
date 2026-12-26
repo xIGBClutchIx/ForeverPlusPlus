@@ -323,7 +323,8 @@ ns.changelog = {
                 { L.CATEGORY_ACTIONBARS, "Keybind Text's Hide Macro Names, off by default, takes "
                     .. "the macro names off your action buttons." },
                 { L.TOOLTIPS_TITLE, "Targeted By, off by default, shows up to three party or raid "
-                    .. "members targeting you on your own tooltip and a count of the rest." },
+                    .. "members targeting you on your own tooltip, each in their class color, and a count "
+                    .. "of the rest." },
                 { L.TOOLTIPS_TITLE, "Guild Rank, off by default, adds a player's guild rank to "
                     .. "their guild's line: in brackets, after a dash, or before the guild's name, in "
                     .. "the name's color, gray, or white, and for everyone or only your own guild. "
