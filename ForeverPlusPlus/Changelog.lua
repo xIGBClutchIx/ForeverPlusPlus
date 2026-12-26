@@ -1112,6 +1112,9 @@ ns.changelog = {
                     .. "you have saved stay." },
                 { L.ITEMTOOLTIPS_TITLE, "Item Count's Other Characters leaves out your "
                     .. "characters on another ruleset, once you've logged in on each." },
+                { L.QUESTITEMBUTTON_TITLE, "In a dungeon or raid, the button uses that dungeon's "
+                    .. "quest items first, and Only Near Its Quest leaves out the item for a quest "
+                    .. "in another one. A Blackrock Depths quest's item showed in Stratholme." },
             } },
         },
     },
