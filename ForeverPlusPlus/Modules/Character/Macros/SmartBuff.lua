@@ -74,6 +74,12 @@
 -- Button shows it too, never in combat. SmartBuffFace.lua has what the button's own options add.
 -- With Campfire Buffs on, the button, not the macro, shows a camp's buff last of all while you don't
 -- have it: a reminder to sit at a campfire, which a click does nothing for (SmartBuffItems.lua).
+--
+-- The game withholds auras for longer than the lockdown: out of combat through a boss fight around
+-- you or a battleground, and, going by a player's report, from just before any fight to just after
+-- it (docs/forever-api.md). A buff that can't be read isn't a missing one. As a fight begins or ends, the macro and the button wait until auras read
+-- (fightState.near). Otherwise the macro still holds a buff for a press, as you may lack it, but
+-- the button, which says that you do, shows only a missing pet.
 local _, ns = ...
 
 local ipairs, pairs, format, huge = ipairs, pairs, string.format, math.huge
@@ -528,6 +534,14 @@ local fightState = { on = false, lengths = {}, curves = {} }
 
 local function inFight()
     return fightState.on or InCombatLockdown() and true or false
+end
+
+-- Whether a fight is about to begin or has just ended: the game's rules for addons in combat hold,
+-- auras withheld with them, though the lockdown doesn't yet or any more.
+function fightState.near()
+    local kind = Enum and Enum.AddOnRestrictionType and Enum.AddOnRestrictionType.Combat
+    local active = C_RestrictedActions and C_RestrictedActions.IsAddOnRestrictionActive
+    return kind ~= nil and active ~= nil and isTrue(active(kind)) and not ns.AurasReadable()
 end
 
 local function classOf(unit)
@@ -1953,6 +1967,9 @@ function refresh(targetChanged, sameGroup)
         end
         return
     end
+    if fightState.near() then
+        return -- what was read before stands; ADDON_RESTRICTION_STATE_CHANGED looks again
+    end
     if not internal.Ready() then
         return
     end
@@ -1987,7 +2004,9 @@ function refresh(targetChanged, sameGroup)
     end
     -- The Reminder Button ignores mouseover and can advance past a spell the macro still casts.
     shown = targetChoice or fallback or item
-    if hidden and shown and hidden[shown.buff] then
+    if not ns.AurasReadable() then
+        shown = petChoice(hidden) or nil -- the rest may be there: only the pet can still be told
+    elseif hidden and shown and hidden[shown.buff] then
         local hiddenTarget, hiddenFallback, _, soonHidden, hiddenItem = choose(hidden, true)
         shown = hiddenTarget or hiddenFallback or hiddenItem
         soonest = min(soonest, soonHidden)
@@ -2058,10 +2077,12 @@ do
 end
 
 -- As combat ends: the macro and the button are written again for out of combat, the button's face
--- back at full alpha whatever the fight left it at.
+-- back at full alpha whatever the fight left it at. What it showed before the fight may be over, so
+-- it shows nothing until the refresh has looked.
 local function onCombatEnd()
     fightState.on = false
     fightTimer:Cancel()
+    shown = nil
     if reminder then
         syncReminder()
     end
@@ -2345,6 +2366,10 @@ function module:OnEnable()
     fightState.on = InCombatLockdown() and true or false
     self:On("PLAYER_REGEN_ENABLED", onCombatEnd)
     self:On("PLAYER_REGEN_DISABLED", onCombatStart)
+    -- Auras withheld, or read again: no aura of yours need change for it.
+    if ns.HasEvent("ADDON_RESTRICTION_STATE_CHANGED") then
+        self:On("ADDON_RESTRICTION_STATE_CHANGED", queue)
+    end
     -- A rage buff on the Reminder Button in combat: your rage, and your casts of it.
     if hasPowerBuffs() then
         self:OnUnit("UNIT_POWER_FREQUENT", { "player" }, onFightPower)

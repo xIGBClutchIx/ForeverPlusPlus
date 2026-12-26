@@ -1115,6 +1115,9 @@ ns.changelog = {
                 { L.QUESTITEMBUTTON_TITLE, "In a dungeon or raid, the button uses that dungeon's "
                     .. "quest items first, and Only Near Its Quest leaves out the item for a quest "
                     .. "in another one. A Blackrock Depths quest's item showed in Stratholme." },
+                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button no longer shows a buff you already "
+                    .. "have, such as Mark of the Wild, as a fight starts, right after one, or while "
+                    .. "others fight a boss." },
             } },
         },
     },
