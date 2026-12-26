@@ -491,6 +491,9 @@ ns.changelog = {
                     .. "has logged in with it on, and Forget Character drops one you deleted. Show "
                     .. "On puts the tooltip on the money in Blizzard's bags, one over all the "
                     .. "coins, beside the bar or instead of it." },
+                { L.CURRENCYBAR_TITLE, "Reset Session, a button in its settings, starts Session Change "
+                    .. "and Gold per Hour over from now, for your gold and your currencies. Until now "
+                    .. "that took a /reload. Your characters' saved gold stays." },
                 { L.MAIL_TITLE, "A new module in Items, off by default with each of its four "
                     .. "parts. Express Clicks: Shift+click a mail to take everything in it, "
                     .. "Ctrl+click to send it back, and Alt+click an item in your bags to attach "

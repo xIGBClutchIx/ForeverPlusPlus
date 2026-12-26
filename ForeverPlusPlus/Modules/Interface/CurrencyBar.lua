@@ -110,8 +110,8 @@ end
 
 -- The session ----------------------------------------------------------------------------------
 
--- What you had when the box turned on, and when, to say what this session gained or spent and
--- at what rate. Not saved.
+-- What you had when the box turned on, or when Reset Session was last clicked, and when that was,
+-- to say what this session gained or spent and at what rate. Not saved.
 local startMoney, startTime
 local startCurrency = {} -- currency ID -> amount first seen
 
@@ -129,6 +129,13 @@ local function noteCurrencies()
             startCurrency[id] = info.quantity or 0
         end
     end
+end
+
+-- Starts the session over from what you have now.
+local function startSession()
+    startMoney, startTime = GetMoney(), GetTime()
+    startCurrency = {}
+    noteCurrencies()
 end
 
 -- "+12" in green or "-12" in red, or plain 0.
@@ -395,6 +402,14 @@ module.actions = {
             end)
         end,
     },
+    {
+        name = L.CURRENCYBAR_RESET, button = L.CURRENCYBAR_RESET_BUTTON, section = L.CURRENCYBAR_TOOLTIP,
+        description = L.CURRENCYBAR_RESET_DESC,
+        fn = function()
+            startSession()
+            ns.Print(L.CURRENCYBAR_RESET_DONE)
+        end,
+    },
     ns.Characters.ForgetAction(),
 }
 
@@ -403,9 +418,11 @@ function module:OnEnable()
     if not frame then
         frame = newFrame(UIParent)
     end
-    startMoney = startMoney or GetMoney()
-    startTime = startTime or GetTime()
-    noteCurrencies()
+    if startMoney then
+        noteCurrencies()
+    else
+        startSession()
+    end
     layout()
     showWhere()
     self:On("PLAYER_MONEY", update)
