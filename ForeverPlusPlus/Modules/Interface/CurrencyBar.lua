@@ -237,8 +237,9 @@ local function addCharacters()
     end
 end
 
-local function showTooltip(owner)
-    GameTooltip:SetOwner(owner, "ANCHOR_TOP")
+-- Its lines, for the box's tooltip and the one on the bags' money. The amount comes first, so the
+-- bags' needs nothing more when the coins there are cut short.
+local function addLines()
     GameTooltip:SetText(L.CURRENCYBAR_TITLE)
     local money = GetMoney()
     GameTooltip:AddDoubleLine(L.CURRENCYBAR_MONEY, ns.Money(money), 1, 1, 1)
@@ -277,36 +278,12 @@ local function showTooltip(owner)
     if not header then
         GameTooltip:AddLine(L.CURRENCYBAR_HINT, 0.8, 0.8, 0.8, true)
     end
-    GameTooltip:Show()
 end
 
--- The money in Blizzard's bags: the backpack's, and the combined bag's. Its coins take the mouse
--- already (MoneyFrame.lua's canPickup), to say the whole amount when it's cut short, which our
--- tooltip's first line says too, and a click opens the Currency tab. Ours is added after theirs on
--- hover alone, so the click stays Blizzard's.
-local function onCoinEnter(coin)
-    if module.db.tooltip and module.db.tooltipOn ~= "bar" then
-        showTooltip(coin)
-    end
-end
-
-local function onCoinLeave(coin)
-    if GameTooltip:IsOwned(coin) then
-        GameTooltip:Hide()
-    end
-end
-
-local function hookBags()
-    -- Probe: a later build may keep one money frame for both (Blizzard's own note there).
+-- The tooltip on the money in Blizzard's bags, the backpack's and the combined bag's, or not.
+local function showOnBags(on)
     for _, name in ipairs({ "ContainerFrame1", "ContainerFrameCombinedBags" }) do
-        local bag = _G[name]
-        local money = bag and bag.MoneyFrame
-        if money then
-            for _, key in ipairs({ "GoldButton", "SilverButton", "CopperButton" }) do
-                module:HookScript(money[key], "OnEnter", onCoinEnter)
-                module:HookScript(money[key], "OnLeave", onCoinLeave)
-            end
-        end
+        ns.BagMoney.SetLines(name, module, 1, on and addLines or nil)
     end
 end
 
@@ -341,7 +318,9 @@ local function newFrame(parent)
     box:SetScript("OnEnter", function(self)
         fade()
         if module.db.tooltip then
-            showTooltip(self)
+            GameTooltip:SetOwner(self, "ANCHOR_TOP")
+            addLines()
+            GameTooltip:Show()
         end
     end)
     box:SetScript("OnLeave", function()
@@ -371,9 +350,7 @@ end
 
 -- The box on screen and in Edit Mode, or neither, and the bags' money, as Show On says.
 local function showWhere()
-    if module.db.tooltip and module.db.tooltipOn ~= "bar" then
-        hookBags()
-    end
+    showOnBags(module.db.tooltip and module.db.tooltipOn ~= "bar")
     if barShown(module.db) then
         frame:Show()
         ns.EditMode.RegisterModule(module, frame, L.CURRENCYBAR_TITLE, layout)
@@ -444,6 +421,7 @@ end
 
 function module:OnDisable()
     ns.Characters.Release(self)
+    showOnBags(false)
     if frame then
         ns.EditMode.Unregister(frame)
         frame:Hide()
