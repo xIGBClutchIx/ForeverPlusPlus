@@ -653,9 +653,6 @@ L.REPBARTEXT_RATE_DESC = "접속한 뒤의 시간당 평판과 그 속도로 다
 L.REPBARTEXT_TOOLTIP = "툴팁"
 L.REPBARTEXT_TOOLTIP_DESC = "막대에 관계, 다음 관계까지 남은 평판, 접속한 뒤 얻은 평판과 그 속도가 담긴 툴팁을 "
     .. "붙입니다."
-L.REPBARTEXT_AUTO_WATCH = "평판을 얻은 진영 주시"
-L.REPBARTEXT_AUTO_WATCH_DESC = "평판을 얻으면 막대를 그 진영으로 바꿉니다. 평판 창에서 접혀 있는 제목 아래의 "
-    .. "진영은 인식하지 못합니다."
 L.REPBARTEXT_CLICK = "클릭하여 평판 열기"
 L.REPBARTEXT_CLICK_DESC = "막대를 클릭하면 캐릭터 창의 평판 탭이 막대에 표시된 진영 위치로 열립니다. "
     .. "전투 중에는 열리지 않습니다."
@@ -669,6 +666,17 @@ L.REPBARTEXT_TIP_LEFT = "%s까지:" -- the next standing
 L.REPBARTEXT_TIP_SESSION = "이번 접속:"
 L.REPBARTEXT_TIP_RATE = "시간당 평판:"
 L.REPBARTEXT_TIP_TIME = "%s까지 시간:" -- the next standing
+-- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
+
+-- SolidBars and WatchFaction, two more parts
+L.SOLIDBARS_TITLE = "구분선 없는 막대"
+L.SOLIDBARS_DESC = "경험치 막대와 평판 막대의 구분선을 없애 각각 하나로 이어진 막대로 만듭니다."
+L.SOLIDBARS_XP = "경험치 막대"
+L.SOLIDBARS_XP_DESC = "경험치 막대의 구분선을 없앱니다."
+L.SOLIDBARS_REP = "평판 막대"
+L.SOLIDBARS_REP_DESC = "평판 막대의 구분선을 없앱니다."
+L.WATCHFACTION_TITLE = "평판을 얻은 진영 주시"
+L.WATCHFACTION_DESC = "평판을 얻으면 평판 막대를 그 진영으로 바꿉니다. 평판 창에서 접혀 있는 제목 아래의 진영은 인식하지 못합니다."
 
 -- TrainerSpells
 L.TRAINERSPELLS_TITLE = "상급자 주문"

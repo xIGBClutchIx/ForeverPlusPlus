@@ -862,6 +862,9 @@ ns.changelog = {
                 { L.PROFESSIONS_TITLE, "Recipe List is a part of its own, with Sort Recipe List, "
                     .. "Without Categories, and Hide Outdated Ranks, which were in Crafting Costs. It "
                     .. "works with Crafting Costs off, and your choices carry over." },
+                { L.XPREPBARS_TITLE, "Solid Bars and Watch Faction You Gain With are parts of their "
+                    .. "own, so either works without our text on the bar. Solid Bars has a checkbox "
+                    .. "for each bar. Your bars stay as you had them." },
             } },
             { L.CHANGELOG_FIXED, {
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "

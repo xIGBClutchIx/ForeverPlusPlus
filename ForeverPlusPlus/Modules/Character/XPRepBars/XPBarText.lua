@@ -31,12 +31,10 @@ local module = ns.modules.XPRepBars:NewPart({
     xpRate = false,
     questBar = true,
     xpTooltip = true,
-    xpSolid = false, -- no divider lines over the bar
     xpOutline = "global", -- the bar's text: ns.Fonts.GLOBAL, Text Style's, else its own
     xpSmooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
--- XP per Hour, Solid Bar
-module.presets = { developer = { options = { xpRate = true, xpSolid = true } } }
+module.presets = { developer = { options = { xpRate = true } } } -- XP per Hour
 module.added = "0.8.0"
 ns.Store.Keep(54, "XPRepBars", { xpLayout = "line" }) -- how it was up to 1.10.0
 
@@ -92,9 +90,7 @@ module:AddOptions(ns.Options({
         key = "xpTooltip", name = L.XPBARTEXT_TOOLTIP, description = L.XPBARTEXT_TOOLTIP_DESC,
         added = "0.9.0", section = L.SECTION_BAR_TOOLTIP,
     },
-    ns.StatusBars.SolidOption({ key = "xpSolid", section = L.SECTION_BAR_TOOLTIP, added = "1.8.0" }),
 }))
-ns.StatusBars.Solid(module, "Experience", "xpSolid")
 
 local ADDON = "Blizzard_StatusTrackingBar"
 -- The reputation bar's green, a fill made for this bar.
@@ -483,7 +479,6 @@ module.preview = {
         if on and ns.StatusBars.FitSample(stage, wide or 0) then
             draw(bar, sampleXP())
         end
-        ns.StatusBars.SampleSolid(module, bar, on)
         bar.tooltip = on and module.db.xpTooltip and sampleTooltip or nil
     end,
 }
@@ -507,7 +502,6 @@ local function setUp()
         module:Hook(bar.ExhaustionTick, "ExhaustionToolTipText", addTooltip)
     end
     refreshQuests()
-    ns.StatusBars.Refresh()
 end
 
 function module:OnEnable()
@@ -533,14 +527,11 @@ function module:OnDisable()
         fills[bar]:Hide()
         bar.OverlayFrame:Show()
     end
-    ns.StatusBars.Refresh()
 end
 
 function module:OnOptionChanged(key)
     if key == "xpRate" then
         tickRate()
-    elseif key == "xpSolid" then
-        ns.StatusBars.Refresh()
     end
     refreshQuests()
 end

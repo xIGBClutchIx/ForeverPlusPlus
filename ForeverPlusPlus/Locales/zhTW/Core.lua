@@ -227,9 +227,6 @@ L.SETTINGS_CONTROLLER_HIDDEN_DESC = "控制器介面會隱藏這個模組所變�
 L.SETTINGS_CONTROLLER_LIMITED = "在控制器介面下功能受限。"
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "這個模組的部分或全部功能需要滑鼠點擊、拖曳、按住按鍵，"
     .. "或是控制器游標無法觸及的視窗，因此控制器介面開啟時無作用。"
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "完整進度條"
-L.STATUSBARS_SOLID_DESC = "移除進度條上的分隔線，讓它成為一條完整的進度條。"
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "已關閉並鎖定：遊戲使這個模組的功能失效。詳情請見它的設定。"
 L.SETTINGS_OPTIONS = "選項" -- the header over its options, and the link to them on a tool's own page

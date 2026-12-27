@@ -230,9 +230,6 @@ L.SETTINGS_CONTROLLER_LIMITED = "게임패드 인터페이스에서는 일부가
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "이 모듈의 일부 또는 전부는 마우스 클릭, 끌기, 키 누르고 있기, 또는 "
     .. "게임패드 커서가 닿지 않는 창이 필요하므로, 게임패드 인터페이스가 켜져 있는 동안에는 작동하지 "
     .. "않습니다."
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "구분선 없는 막대"
-L.STATUSBARS_SOLID_DESC = "막대의 구분선을 없애 하나로 이어진 막대로 만듭니다."
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "꺼짐 및 잠김: 게임이 바뀌어 이 모듈의 기능이 작동하지 않습니다. 자세한 내용은 설정에 "
     .. "있습니다."

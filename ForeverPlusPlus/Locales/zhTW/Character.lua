@@ -595,8 +595,6 @@ L.REPBARTEXT_RATE_DESC = "顯示登入以來的每小時聲望，以及照此速
 L.REPBARTEXT_TOOLTIP = "提示資訊"
 L.REPBARTEXT_TOOLTIP_DESC = "為聲望條加上提示資訊，顯示你的關係、距離下一個關係還差多少聲望，"
     .. "以及登入以來獲得了多少和速度。"
-L.REPBARTEXT_AUTO_WATCH = "追蹤獲得聲望的陣營"
-L.REPBARTEXT_AUTO_WATCH_DESC = "獲得某個陣營的聲望時，將聲望條切換到該陣營。聲望視窗中位於收合標題下的陣營不會被偵測到。"
 L.REPBARTEXT_CLICK = "點擊開啟聲望"
 L.REPBARTEXT_CLICK_DESC = "點擊聲望條，開啟角色視窗的聲望分頁並捲動到它顯示的陣營。戰鬥中無效。"
 L.REPBARTEXT_NAME_STANDING ="%s（%s）" -- the faction, your standing
@@ -609,6 +607,17 @@ L.REPBARTEXT_TIP_LEFT = "距離%s：" -- the next standing
 L.REPBARTEXT_TIP_SESSION = "本次登入："
 L.REPBARTEXT_TIP_RATE = "每小時聲望："
 L.REPBARTEXT_TIP_TIME = "達到%s所需時間：" -- the next standing
+-- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
+
+-- SolidBars and WatchFaction, two more parts
+L.SOLIDBARS_TITLE = "完整進度條"
+L.SOLIDBARS_DESC = "移除經驗條和聲望條上的分隔線，讓它們各自成為一條完整的進度條。"
+L.SOLIDBARS_XP = "經驗條"
+L.SOLIDBARS_XP_DESC = "移除經驗條上的分隔線。"
+L.SOLIDBARS_REP = "聲望條"
+L.SOLIDBARS_REP_DESC = "移除聲望條上的分隔線。"
+L.WATCHFACTION_TITLE = "追蹤獲得聲望的陣營"
+L.WATCHFACTION_DESC = "獲得某個陣營的聲望時，將聲望條切換到該陣營。聲望視窗中位於收合標題下的陣營不會被偵測到。"
 
 -- TrainerSpells
 L.TRAINERSPELLS_TITLE = "訓練師法術"

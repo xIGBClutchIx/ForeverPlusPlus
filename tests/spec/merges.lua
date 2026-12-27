@@ -1801,6 +1801,45 @@ for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
         "recipe list, " .. label .. ": off with Crafting Costs off")
 end
 
+-- Solid Bars, an option of each bar's text before it was a part, and Watch Faction You Gain With.
+for label, make in pairs({
+    ["1.10.0"] = function(xp, rep, ...)
+        return file({ XPBarText = xp, RepBarText = rep }, ...)
+    end,
+    tested = function(xp, rep, ...)
+        xp, rep = xp or {}, rep or {}
+        return tested({ XPRepBars = { xpText = xp.enabled, xpSolid = xp.solid, repText = rep.enabled,
+            repSolid = rep.solid, autoWatch = rep.autoWatch } }, ...)
+    end,
+}) do
+    local function solid(...)
+        local r = read(make(...), "XPRepBars")
+        return { r.solidBars, r.xpSolid, r.repSolid }
+    end
+    same(solid(), { false, true, true }, "solid bars, " .. label .. ": off, with both ticked for later")
+    same(solid({ solid = true }, { solid = true }), { true, true, true }, "solid bars, " .. label .. ": both")
+    same(solid({ solid = true }), { true, true, false }, "solid bars, " .. label .. ": the experience bar's alone")
+    same(solid(nil, { solid = true }), { true, false, true }, "solid bars, " .. label .. ": the reputation bar's alone")
+    same(solid({ solid = true, enabled = false }), { false, true, true },
+        "solid bars, " .. label .. ": off where its text was off, as it was")
+    local function watch(rep)
+        local r = read(make(nil, rep), "XPRepBars")
+        return { r.repText, r.autoWatch }
+    end
+    same(watch({ autoWatch = true }), { true, true }, "watch faction, " .. label .. ": on stays on")
+    same(watch({ autoWatch = true, enabled = false }), { false, false },
+        "watch faction, " .. label .. ": off where the text was off")
+end
+do
+    local db = file({}, { preset = "developer", settings = {} })
+    local r = read(db, "XPRepBars", "p")
+    same({ r.solidBars, r.xpSolid, r.repSolid }, { true, true, true }, "solid bars: both for Developer's Defaults")
+    eq(saved(db, "XPRepBars"), nil, "solid bars: nothing saved, nothing written")
+    db = tested({}, { preset = "developer", settings = { XPRepBars = { repSolid = false } } })
+    r = read(db, "XPRepBars", "p")
+    same({ r.solidBars, r.xpSolid, r.repSolid }, { true, true, false }, "solid bars: but for one it turned off")
+end
+
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).
 do
     local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })

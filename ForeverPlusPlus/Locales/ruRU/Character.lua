@@ -738,9 +738,6 @@ L.REPBARTEXT_RATE_DESC = "Показывать репутацию в час с �
 L.REPBARTEXT_TOOLTIP = "Подсказка"
 L.REPBARTEXT_TOOLTIP_DESC = "Дать полосе подсказку с уровнем отношения, репутацией до следующего "
     .. "уровня и тем, сколько и с каким темпом получено с момента входа в игру."
-L.REPBARTEXT_AUTO_WATCH = "Следить за растущей фракцией"
-L.REPBARTEXT_AUTO_WATCH_DESC = "Переключать полосу на фракцию, когда вы получаете с ней репутацию. "
-    .. "Фракция под свернутым заголовком в окне репутации не учитывается."
 L.REPBARTEXT_CLICK = "Открывать репутацию по щелчку"
 L.REPBARTEXT_CLICK_DESC = "Щелчок по полосе открывает вкладку репутации в окне персонажа на фракции, "
     .. "которую она показывает. Не в бою."
@@ -754,6 +751,19 @@ L.REPBARTEXT_TIP_LEFT = "До «%s»:" -- the next standing
 L.REPBARTEXT_TIP_SESSION = "За этот сеанс:"
 L.REPBARTEXT_TIP_RATE = "Репутация в час:"
 L.REPBARTEXT_TIP_TIME = "Время до «%s»:" -- the next standing
+-- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
+
+-- SolidBars and WatchFaction, two more parts
+L.SOLIDBARS_TITLE = "Сплошные полосы"
+L.SOLIDBARS_DESC = "Убрать разделительные линии с полос опыта и репутации, чтобы каждая была "
+    .. "сплошной."
+L.SOLIDBARS_XP = "Полоса опыта"
+L.SOLIDBARS_XP_DESC = "Убрать линии с полосы опыта."
+L.SOLIDBARS_REP = "Полоса репутации"
+L.SOLIDBARS_REP_DESC = "Убрать линии с полосы репутации."
+L.WATCHFACTION_TITLE = "Следить за растущей фракцией"
+L.WATCHFACTION_DESC = "Переключать полосу репутации на фракцию, когда вы получаете с ней "
+    .. "репутацию. Фракция под свернутым заголовком в окне репутации не учитывается."
 
 -- TrainerSpells
 L.TRAINERSPELLS_TITLE = "Заклинания наставника"

@@ -175,7 +175,7 @@ Rules the Lib files carry, for code anywhere:
 | `PreviewScreen.lua` | | The `screen` stage: a sketch of the whole screen. |
 | `PreviewWindow.lua` | | The `window` stage: a Blizzard list window with rows a module declares. |
 | `Cooldowns.lua` | `Cooldowns` | The game's own cooldown numbers: their size, and a module's own button's cooldown. |
-| `StatusBars.lua` | `StatusBars` | Blizzard's experience and reputation bars: Solid Bar and our bar text. |
+| `StatusBars.lua` | `StatusBars` | Blizzard's experience and reputation bars: their divider lines and our bar text. |
 | `AuctionPanel.lua` | `AuctionPanel` | The one panel beside the auction house that modules share, also used by Mail's Bank Alt and Vendors' Quick Sell panels. |
 
 **Items**

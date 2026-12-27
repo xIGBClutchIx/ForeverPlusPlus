@@ -240,9 +240,6 @@ L.SETTINGS_CONTROLLER_LIMITED = "Eingeschränkt mit der Controller-Oberfläche."
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "Manches oder alles hiervon braucht einen Mausklick, ein Ziehen, "
     .. "eine gehaltene Taste oder ein Fenster, das der Cursor des Controllers nicht erreicht, und "
     .. "bewirkt nichts, solange die Controller-Oberfläche an ist."
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "Durchgehende Leiste"
-L.STATUSBARS_SOLID_DESC = "Entfernt die Trennlinien, sodass die Leiste durchgehend ist."
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "Ausgeschaltet und gesperrt: Das Spiel hat beschädigt, was dieses Modul tut. "
     .. "Seine Einstellungen sagen mehr dazu."

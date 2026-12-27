@@ -238,9 +238,6 @@ L.SETTINGS_CONTROLLER_LIMITED = "Ограничен с интерфейсом к
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "Частично или полностью этот модуль требует щелчка мышью, "
     .. "перетаскивания, удержания клавиши или окна, до которого не дотянуться курсором контроллера, "
     .. "и при включенном интерфейсе контроллера ничего не делает."
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "Сплошная полоса"
-L.STATUSBARS_SOLID_DESC = "Убрать с полосы разделительные линии, чтобы она была сплошной."
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "Выключен и заблокирован: игра сломала то, что делает этот модуль. Подробнее – "
     .. "в его настройках."

@@ -227,9 +227,6 @@ L.SETTINGS_CONTROLLER_HIDDEN_DESC = "手柄界面会隐藏此模块改动的内�
 L.SETTINGS_CONTROLLER_LIMITED = "在手柄界面下受限。"
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "此模块的部分或全部功能需要鼠标点击、拖曳、按住某个键，或是手柄光标"
     .. "无法到达的窗口，因此开启手柄界面时这些功能不起作用。"
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "整条显示"
-L.STATUSBARS_SOLID_DESC = "去掉状态条上的分隔线，使其成为完整的一条。"
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "已关闭并锁定：游戏改动导致此模块的功能失效。详情见其设置。"
 L.SETTINGS_OPTIONS = "选项" -- the header over its options, and the link to them on a tool's own page

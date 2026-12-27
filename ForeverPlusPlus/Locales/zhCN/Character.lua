@@ -592,8 +592,6 @@ L.REPBARTEXT_RATE = "每小时声望"
 L.REPBARTEXT_RATE_DESC = "显示登录以来的每小时声望，以及按此速度达到下一级关系所需的时间。"
 L.REPBARTEXT_TOOLTIP = "提示信息"
 L.REPBARTEXT_TOOLTIP_DESC = "为声望条加上提示信息，显示你的关系、距下一级关系还需的声望，以及登录以来获得的声望和速度。"
-L.REPBARTEXT_AUTO_WATCH = "追踪获得声望的阵营"
-L.REPBARTEXT_AUTO_WATCH_DESC = "你获得某个阵营的声望时，让声望条改为显示该阵营。声望窗口中位于已折叠标题下的阵营不会被发现。"
 L.REPBARTEXT_CLICK = "点击打开声望"
 L.REPBARTEXT_CLICK_DESC = "点击声望条，打开角色窗口的声望标签页并定位到它显示的阵营。战斗中无效。"
 L.REPBARTEXT_NAME_STANDING ="%s（%s）" -- the faction, your standing
@@ -606,6 +604,17 @@ L.REPBARTEXT_TIP_LEFT = "距离%s：" -- the next standing
 L.REPBARTEXT_TIP_SESSION = "本次登录："
 L.REPBARTEXT_TIP_RATE = "每小时声望："
 L.REPBARTEXT_TIP_TIME = "达到%s所需时间：" -- the next standing
+-- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
+
+-- SolidBars and WatchFaction, two more parts
+L.SOLIDBARS_TITLE = "整条显示"
+L.SOLIDBARS_DESC = "去掉经验条和声望条上的分隔线，使它们各自成为完整的一条。"
+L.SOLIDBARS_XP = "经验条"
+L.SOLIDBARS_XP_DESC = "去掉经验条上的分隔线。"
+L.SOLIDBARS_REP = "声望条"
+L.SOLIDBARS_REP_DESC = "去掉声望条上的分隔线。"
+L.WATCHFACTION_TITLE = "追踪获得声望的阵营"
+L.WATCHFACTION_DESC = "你获得某个阵营的声望时，让声望条改为显示该阵营。声望窗口中位于已折叠标题下的阵营不会被发现。"
 
 -- TrainerSpells
 L.TRAINERSPELLS_TITLE = "训练师法术"

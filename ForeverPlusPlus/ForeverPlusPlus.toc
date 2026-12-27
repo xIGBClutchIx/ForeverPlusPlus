@@ -345,6 +345,8 @@ Modules\Interface\Windows\SocialNames.lua
 Modules\Character\XPRepBars\XPRepBars.lua
 Modules\Character\XPRepBars\XPBarText.lua
 Modules\Character\XPRepBars\RepBarText.lua
+Modules\Character\XPRepBars\SolidBars.lua
+Modules\Character\XPRepBars\WatchFaction.lua
 Modules\Interface\BuffsAndDebuffs\BuffsAndDebuffs.lua
 Modules\Interface\BuffsAndDebuffs\Timers.lua
 Modules\Interface\BuffsAndDebuffs\Order.lua

@@ -741,9 +741,6 @@ L.REPBARTEXT_RATE_DESC = "Zeigt Euren Ruf pro Stunde seit dem Einloggen und die 
 L.REPBARTEXT_TOOLTIP = "Tooltip"
 L.REPBARTEXT_TOOLTIP_DESC = "Gibt der Leiste einen Tooltip mit Eurer Rufstufe, dem Ruf bis zur "
     .. "nächsten und dem, was Ihr seit dem Einloggen gewonnen habt und in welchem Tempo."
-L.REPBARTEXT_AUTO_WATCH = "Fraktion mit Rufgewinn beobachten"
-L.REPBARTEXT_AUTO_WATCH_DESC = "Stellt die Leiste auf eine Fraktion um, wenn Ihr bei ihr Ruf gewinnt. "
-    .. "Eine Fraktion unter einer eingeklappten Überschrift im Ruffenster wird nicht erkannt."
 L.REPBARTEXT_CLICK = "Klick öffnet den Ruf"
 L.REPBARTEXT_CLICK_DESC = "Ein Klick auf die Leiste öffnet den Reiter Ruf Eures Charakterfensters bei "
     .. "der Fraktion, die sie zeigt. Nicht im Kampf."
@@ -757,6 +754,19 @@ L.REPBARTEXT_TIP_LEFT = "Bis %s:" -- the next standing
 L.REPBARTEXT_TIP_SESSION = "Diese Sitzung:"
 L.REPBARTEXT_TIP_RATE = "Ruf pro Stunde:"
 L.REPBARTEXT_TIP_TIME = "Zeit bis %s:" -- the next standing
+-- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
+
+-- SolidBars and WatchFaction, two more parts
+L.SOLIDBARS_TITLE = "Durchgehende Leisten"
+L.SOLIDBARS_DESC = "Entfernt die Trennlinien von der Erfahrungs- und der Rufleiste, sodass jede "
+    .. "durchgehend ist."
+L.SOLIDBARS_XP = "Erfahrungsleiste"
+L.SOLIDBARS_XP_DESC = "Entfernt die Linien von der Erfahrungsleiste."
+L.SOLIDBARS_REP = "Rufleiste"
+L.SOLIDBARS_REP_DESC = "Entfernt die Linien von der Rufleiste."
+L.WATCHFACTION_TITLE = "Fraktion mit Rufgewinn beobachten"
+L.WATCHFACTION_DESC = "Stellt die Rufleiste auf eine Fraktion um, wenn Ihr bei ihr Ruf gewinnt. "
+    .. "Eine Fraktion unter einer eingeklappten Überschrift im Ruffenster wird nicht erkannt."
 
 -- TrainerSpells
 L.TRAINERSPELLS_TITLE = "Lehrerzauber"

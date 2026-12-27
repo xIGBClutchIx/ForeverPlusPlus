@@ -794,9 +794,6 @@ L.REPBARTEXT_RATE_DESC = "Show your reputation per hour since you logged in and 
 L.REPBARTEXT_TOOLTIP = "Tooltip"
 L.REPBARTEXT_TOOLTIP_DESC = "Give the bar a tooltip with your standing, the reputation left to the "
     .. "next one, and what you've gained since you logged in and at what pace."
-L.REPBARTEXT_AUTO_WATCH = "Watch Faction You Gain With"
-L.REPBARTEXT_AUTO_WATCH_DESC = "Move the bar to a faction when you gain reputation with it. A "
-    .. "faction under a collapsed header in the Reputation window isn't seen."
 L.REPBARTEXT_CLICK = "Click to Open Reputation"
 L.REPBARTEXT_CLICK_DESC = "Click the bar to open the Reputation tab of your character window at the "
     .. "faction it shows. Not in combat."
@@ -810,6 +807,19 @@ L.REPBARTEXT_TIP_LEFT = "To %s:" -- the next standing
 L.REPBARTEXT_TIP_SESSION = "This Session:"
 L.REPBARTEXT_TIP_RATE = "Reputation per Hour:"
 L.REPBARTEXT_TIP_TIME = "Time to %s:" -- the next standing
+-- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
+
+-- SolidBars and WatchFaction, two more parts
+L.SOLIDBARS_TITLE = "Solid Bars"
+L.SOLIDBARS_DESC = "Take the divider lines off the experience and reputation bars, so each is one "
+    .. "solid bar."
+L.SOLIDBARS_XP = "Experience Bar"
+L.SOLIDBARS_XP_DESC = "Take the lines off the experience bar."
+L.SOLIDBARS_REP = "Reputation Bar"
+L.SOLIDBARS_REP_DESC = "Take the lines off the reputation bar."
+L.WATCHFACTION_TITLE = "Watch Faction You Gain With"
+L.WATCHFACTION_DESC = "Move the reputation bar to a faction when you gain reputation with it. A "
+    .. "faction under a collapsed header in the Reputation window isn't seen."
 
 -- TrainerSpells
 L.TRAINERSPELLS_TITLE = "Trainer Spells"

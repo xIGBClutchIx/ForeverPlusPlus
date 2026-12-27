@@ -197,6 +197,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Buffs and Debuffs**: Buff Timers is now this module, with three parts: Buff Timers, Sort Buffs, and Hide Tracking Buffs. Sort Buffs is a checkbox with its order under it, and each part can be on without the others. Your settings carry over.
 - **Windows**: Friends and Who List Colors, which was an option of Class Colors, is a part of Windows, so it can be on without colored unit frames. It stays on or off as you had it.
 - **Professions**: Recipe List is a part of its own, with Sort Recipe List, Without Categories, and Hide Outdated Ranks, which were in Crafting Costs. It works with Crafting Costs off, and your choices carry over.
+- **XP and Reputation Bars**: Solid Bars and Watch Faction You Gain With are parts of their own, so either works without our text on the bar. Solid Bars has a checkbox for each bar. Your bars stay as you had them.
 
 ### Fixed
 
