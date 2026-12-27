@@ -535,9 +535,8 @@ ns.changelog = {
                     .. "whether one is working, GetModuleInfo lists a module's parts and says which "
                     .. "part each option belongs to, and the PART_TOGGLED callback tells when one "
                     .. "starts or stops.",
-                { L.ENCHANTING_TITLE, "Quick Disenchant, a new part, off by default, disenchants "
-                    .. "the item in your bags under the mouse with one key, set in Key Bindings under "
-                    .. "Forever++." },
+                { L.BAGS_TITLE, "Quick Disenchant, a new part, off by default, disenchants the item in "
+                    .. "your bags under the mouse with one key, set in Key Bindings under Forever++." },
                 { L.MACROS_TITLE, "Smart Buff's Recast In Combat, off by default, lets a press in "
                     .. "combat recast a buff that ran out mid-fight: Battle Shout, Lightning Shield, "
                     .. "or Inner Fire. A press in combat recasts it even while it's still up." },
@@ -764,8 +763,10 @@ ns.changelog = {
                     .. "each a part of it with its own checkbox." },
                 { L.TRAINERS_TITLE, "Train All is a part of the new Trainers module, beside Trainer "
                     .. "Spells." },
-                { L.ENCHANTING_TITLE, "Auto Confirm is a part of the new Enchanting module, beside "
-                    .. "Quick Disenchant." },
+                { L.ITEMPOPUPS_TITLE, "Easy Delete and Auto Confirm are one module, Item Popups, each "
+                    .. "a part of it with its own checkbox. Auto Confirm is two parts there: Auto "
+                    .. "Confirm Enchants, and Auto Confirm Equipping for an item that binds to you "
+                    .. "when it's worn, which you can now have on its own." },
                 { L.GATHERING_TITLE, "Keep Tracking On and Gathering Skill Tooltips are one module, "
                     .. "Gathering, each a part of it with its own checkbox." },
                 { L.GEARWARNINGS_TITLE, "Durability Warning is a part of the new Gear Warnings "
@@ -788,9 +789,9 @@ ns.changelog = {
                     .. "of it with its own checkbox and its own options." },
                 { L.LOOT_TITLE, "Fast Loot, Loot Log, Loot Rolls, and Delete Junk for Loot are one "
                     .. "module, Loot, each a part of it with its own checkbox and its own options." },
-                { L.BAGS_TITLE, "Bag Slot Counter, Auto Open Containers, Easy Delete, Auto Weapon "
-                    .. "Buff, and Comprehend Scrolls are one module, Bags, each a part of it with its "
-                    .. "own checkbox and its own options." },
+                { L.BAGS_TITLE, "Bag Slot Counter, Auto Open Containers, Auto Weapon Buff, and "
+                    .. "Comprehend Scrolls are one module, Bags, each a part of it with its own "
+                    .. "checkbox and its own options." },
                 { L.QUESTDETAILS_TITLE, "Forever Quest Icons, Quest Levels, Best Quest Reward, Quest "
                     .. "Reputation, and Quest Item Sparkles are one module, Quest Details, each a part "
                     .. "of it with its own checkbox and its own options." },

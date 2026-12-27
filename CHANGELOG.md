@@ -105,7 +105,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Quest Pins**: Quest Objective Areas, a new part, off by default, puts dots on the world map where the quests in your log send you: the creatures to kill, the objects to use, and what drops the items they ask for, one dot for each group of spawns. Finished objectives are left out, and a dot's tooltip names the quest and its objective. Options pick which kinds show, whether for every quest, the tracked ones, or only the selected one, how far apart spawns can share a dot, the dots' size, opacity, and color, each quest its own or one for all, and whether they show on continent maps and the minimap, where Minimap Dot Size can size them apart from the map's. Ctrl+click a dot to set a map pin there.
 - **Auto Roll**: A new part of the Loot module, off by default, that rolls for you on group loot: Greed or Pass on gear your character can't use (Greed to start with), and Greed on green items that bind when equipped if you like. It never rolls Need, never on an item that binds when picked up, and by default never in a raid group; hold the Skip Key as a roll appears to roll yourself. Chat says what it rolled on each item, and why.
 - For addon authors: the public API knows a module's parts. `IsPartEnabled` says whether one is working, `GetModuleInfo` lists a module's parts and says which part each option belongs to, and the `PART_TOGGLED` callback tells when one starts or stops.
-- **Enchanting**: Quick Disenchant, a new part, off by default, disenchants the item in your bags under the mouse with one key, set in Key Bindings under Forever++.
+- **Bags**: Quick Disenchant, a new part, off by default, disenchants the item in your bags under the mouse with one key, set in Key Bindings under Forever++.
 - **Smart Macros**: Smart Buff's Recast In Combat, off by default, lets a press in combat recast a buff that ran out mid-fight: Battle Shout, Lightning Shield, or Inner Fire. A press in combat recasts it even while it's still up.
 - **Item Marks**: Upgrade Arrows' Hit Cap, off by default, counts an item's hit only up to your hit cap against raid bosses, on top of the rest of what you wear.
 - **Quick Post**: A commodity's row has a quantity box, so you can post only some of a stack. It starts at all of them, as before.
@@ -164,7 +164,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Minimap**: Square Minimap and Hide Minimap Buttons are one module, Minimap, each a part of it with its own checkbox.
 - **Talking to NPCs**: Auto Quest and Auto Gossip are one module, Talking to NPCs, each a part of it with its own checkbox.
 - **Trainers**: Train All is a part of the new Trainers module, beside Trainer Spells.
-- **Enchanting**: Auto Confirm is a part of the new Enchanting module, beside Quick Disenchant.
+- **Item Popups**: Easy Delete and Auto Confirm are one module, Item Popups, each a part of it with its own checkbox. Auto Confirm is two parts there: Auto Confirm Enchants, and Auto Confirm Equipping for an item that binds to you when it's worn, which you can now have on its own.
 - **Gathering**: Keep Tracking On and Gathering Skill Tooltips are one module, Gathering, each a part of it with its own checkbox.
 - **Gear Warnings**: Durability Warning is a part of the new Gear Warnings module, beside Low Ammo Warning.
 - **World Map**: Hide Filter Reset is a part of World Map, with its own checkbox.
@@ -175,7 +175,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Windows**: Movable Windows, AddOns List, Local Time in Calendar, and Macro Icon Search are one module, Windows, each a part of it with its own checkbox and its own options.
 - **Small Helpers**: Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, and Follow Sound Device are one module, Small Helpers, each a part of it with its own checkbox and its own options.
 - **Loot**: Fast Loot, Loot Log, Loot Rolls, and Delete Junk for Loot are one module, Loot, each a part of it with its own checkbox and its own options.
-- **Bags**: Bag Slot Counter, Auto Open Containers, Easy Delete, Auto Weapon Buff, and Comprehend Scrolls are one module, Bags, each a part of it with its own checkbox and its own options.
+- **Bags**: Bag Slot Counter, Auto Open Containers, Auto Weapon Buff, and Comprehend Scrolls are one module, Bags, each a part of it with its own checkbox and its own options.
 - **Quest Details**: Forever Quest Icons, Quest Levels, Best Quest Reward, Quest Reputation, and Quest Item Sparkles are one module, Quest Details, each a part of it with its own checkbox and its own options.
 - **Chat Text**: Chat Levels, Short Channel Names, Chat Link Tooltips, Quest Links, and Chat Filters are one module, Chat Text, each a part of it with its own checkbox and its own options.
 - **Unit Frames**: Class Colors, Druid Mana Bar, Portrait Dragons, and Party Frame Text are one module, Unit Frames, each a part of it with its own checkbox and its own options.

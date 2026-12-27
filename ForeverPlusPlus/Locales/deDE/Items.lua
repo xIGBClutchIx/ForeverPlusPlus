@@ -171,11 +171,6 @@ L.DISENCHANTICONS_AUCTION_DESC = "Markiert Gegenstände in den Listen des Auktio
     .. "Entzaubern kaufen könntet."
 L.DISENCHANTICONS_LOOT_DESC = "Markiert entzauberbare Gegenstände im Beutefenster und bei Beutewürfen."
 
--- Enchanting
-L.ENCHANTING_TITLE = "Verzauberkunst"
-L.ENCHANTING_DESC = "Entzaubert den Gegenstand unter der Maus mit einer Taste und beantwortet die "
-    .. "Fragen, die eine Verzauberung stellt, für Euch."
-
 -- QuickDisenchant
 L.QUICKDISENCHANT_TITLE = "Schnelles Entzaubern"
 L.QUICKDISENCHANT_DESC = "Entzaubert den Gegenstand in Euren Taschen unter dem Mauszeiger mit einer "
@@ -293,10 +288,30 @@ L.ITEMCOUNT_OTHERS_DESC = "Fügt für jeden Eurer anderen Charaktere auf diesem 
     .. "Gegenstand besitzt, eine Zeile mit seinem Namen in Klassenfarbe hinzu. Ein Charakter "
     .. "erscheint, sobald er sich mit eingeschalteter Gegenstandsanzahl angemeldet hat."
 
--- EasyDelete
+-- ItemPopups
 L.EASYDELETE_TITLE = "Einfaches Löschen"
 -- [quotes: DELETE_ITEM_CONFIRM_STRING]
 L.EASYDELETE_DESC = "Tippt beim Zerstören eines guten Gegenstands „LÖSCHEN“ für Euch ein."
+L.ITEMPOPUPS_TITLE = "Gegenstandsabfragen"
+L.ITEMPOPUPS_DESC = "Beantwortet die Abfragen des Spiels zu einem Gegenstand für Euch: „LÖSCHEN“ "
+    .. "eintippen, eine Verzauberung ersetzen und ihn an Euch binden."
+L.AUTOCONFIRM_TITLE = "Automatisch bestätigen"
+L.AUTOCONFIRM_ENCHANTS = "Verzauberungen automatisch bestätigen"
+L.AUTOCONFIRM_DESC = "Antwortet mit Ja auf das Fenster, das nachfragt, bevor eine Verzauberung die "
+    .. "vorhandene eines Gegenstands ersetzt, damit das Leveln von Verzauberkunst einen Klick pro "
+    .. "Verzauberung braucht."
+L.AUTOCONFIRM_REPLACE ="Verzauberung ersetzen"
+L.AUTOCONFIRM_REPLACE_DESC = "Bestätigt eine Verzauberung, die die vorhandene des Gegenstands ersetzt."
+L.AUTOCONFIRM_BIND = "Gegenstand binden"
+L.AUTOCONFIRM_BIND_DESC = "Bestätigt eine Verzauberung, die den Gegenstand an Euch bindet. Danach "
+    .. "kann er weder gehandelt noch im Auktionshaus verkauft werden."
+L.AUTOCONFIRM_TRADEBIND = "Binden beim Handel"
+L.AUTOCONFIRM_TRADEBIND_DESC = "Schließt die Warnung, dass eine im Handelsfenster gewirkte "
+    .. "Verzauberung den Gegenstand binden kann, damit der Handel weitergehen kann."
+L.AUTOCONFIRM_EQUIPBIND = "Anlegen automatisch bestätigen"
+L.AUTOCONFIRM_EQUIPBIND_DESC = "Bestätigt die Warnung, dass das Anlegen eines Gegenstands ihn an "
+    .. "Euch bindet, damit er sofort angelegt wird. Der Gegenstand bindet sich ohne Nachfrage an "
+    .. "Euch: Danach kann er weder gehandelt noch im Auktionshaus verkauft werden."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "Plunder für Beute löschen"
@@ -773,8 +788,9 @@ L.RECIPESHOPPING_CHECK_LISTINGS = "Preise lassen sich nicht prüfen, solange das
 
 -- Bags
 L.BAGS_TITLE = "Taschen"
-L.BAGS_DESC = "Zählt Eure freien Taschenplätze, öffnet Behälter von selbst, macht das Zerstören "
-    .. "schneller und bringt mit einem Rechtsklick einen Stein, ein Öl oder ein Gift auf Eure Waffe."
+L.BAGS_DESC = "Zählt Eure freien Taschenplätze, zeigt Eure Bank von überall, öffnet Behälter von "
+    .. "selbst und lässt Euch direkt aus den Taschen Schlösser knacken, entzaubern oder Eure Waffe "
+    .. "verstärken."
 
 -- BagSlotCounter
 L.BAGSLOTCOUNTER_TITLE = "Taschenplatz-Zähler"

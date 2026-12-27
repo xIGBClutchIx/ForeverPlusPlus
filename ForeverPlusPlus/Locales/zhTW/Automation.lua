@@ -280,20 +280,6 @@ L.WHISPERINVITE_INVITED = "已邀請密語求組的%s。" -- player name
 L.WHISPERINVITE_CONVERTED = "已將隊伍轉為團隊並邀請了%s。" -- player name
 L.WHISPERINVITE_FULL = "%s密語請求邀請，但你的隊伍已滿。" -- player name
 
--- AutoConfirm
-L.AUTOCONFIRM_TITLE = "自動確認"
-L.AUTOCONFIRM_DESC = "當附魔將取代物品原有的附魔時，自動在詢問視窗中回答「是」，"
-    .. "讓練附魔時每次附魔只需點擊一次。也可以確認裝備時會綁定在你身上的物品。"
-L.AUTOCONFIRM_REPLACE = "取代附魔"
-L.AUTOCONFIRM_REPLACE_DESC = "確認會取代物品原有附魔的附魔。"
-L.AUTOCONFIRM_BIND = "綁定物品"
-L.AUTOCONFIRM_BIND_DESC = "確認會讓物品綁定在你身上的附魔。之後該物品將無法交易或拍賣。"
-L.AUTOCONFIRM_TRADEBIND = "交易中綁定"
-L.AUTOCONFIRM_TRADEBIND_DESC = "關閉「在交易視窗中施放的附魔可能會綁定物品」的警告，讓交易繼續進行。"
-L.AUTOCONFIRM_EQUIPBIND = "裝備會綁定的物品"
-L.AUTOCONFIRM_EQUIPBIND_DESC = "確認「裝備這件物品會將它綁定在你身上」的警告，讓物品直接裝備上。物品會"
-    .. "不經詢問就綁定在你身上：之後該物品將無法交易或拍賣。"
-
 -- AutoRelease
 L.AUTORELEASE_TITLE = "自動釋放靈魂"
 L.AUTORELEASE_DESC = "在戰場中死亡時自動釋放靈魂，除非你能自己復活，或有人正在復活你。"
@@ -325,7 +311,6 @@ L.SKIPCINEMATICS_RESET_BUTTON = "清除"
 L.SKIPCINEMATICS_RESET_DESC = "忘記你看過哪些過場動畫和影片，讓每一段都再播放一次。"
 L.SKIPCINEMATICS_RESET_CONFIRM = "要忘記你看過哪些過場動畫和影片嗎？"
 L.SKIPCINEMATICS_RESET_DONE = "已清除看過的動畫紀錄。"
-
 
 -- FishingKey (Fishing): Fishing Cast and Fishing Key, its parts
 L.FISHING_TITLE = "釣魚"
@@ -380,7 +365,6 @@ L.FISHINGKEY_NO_POLE = "你的背包裡沒有釣魚竿。"
 L.FISHINGKEY_UNBOUND = "%s裝備後會與你綁定，第一次請自己裝備它。" -- an item link
 L.FISHINGKEY_BAGS_FULL = "背包已滿，%s仍穿在身上。" -- an item link
 L.FISHINGKEY_MISSING = "無法重新裝備%s：它不在你的背包裡。" -- an item link
-
 
 -- AutoWeaponBuff
 L.AUTOWEAPONBUFF_TITLE = "自動武器強化"

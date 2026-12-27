@@ -141,10 +141,6 @@ L.DISENCHANTICONS_BANK_DESC = "标记银行和公会银行中你可以分解的�
 L.DISENCHANTICONS_AUCTION_DESC = "标记拍卖行列表中你可以买来分解的物品。"
 L.DISENCHANTICONS_LOOT_DESC = "在拾取窗口和战利品掷骰中标记你可以分解的物品。"
 
--- Enchanting
-L.ENCHANTING_TITLE = "附魔"
-L.ENCHANTING_DESC = "用一个按键分解鼠标指向的物品，并替你回答附魔时弹出的确认窗口。"
-
 -- QuickDisenchant
 L.QUICKDISENCHANT_TITLE = "快速分解"
 L.QUICKDISENCHANT_DESC = "用一个按键分解背包中鼠标指向的物品，按键在“按键设置”中Forever++分类下设置。"
@@ -240,10 +236,24 @@ L.ITEMCOUNT_IN_BANK = "银行%d" -- count
 L.ITEMCOUNT_OTHERS = "其他角色"
 L.ITEMCOUNT_OTHERS_DESC = "为你在此服务器上拥有该物品的每个其他角色添加一行，名字显示为职业颜色。角色需要在开启物品数量时登录过一次才会显示。"
 
--- EasyDelete
+-- ItemPopups
 L.EASYDELETE_TITLE = "轻松摧毁"
 -- [quotes: DELETE_ITEM_CONFIRM_STRING]
 L.EASYDELETE_DESC = "摧毁优秀物品时自动替你输入DELETE。"
+L.ITEMPOPUPS_TITLE = "物品确认窗口"
+L.ITEMPOPUPS_DESC = "替你回答游戏关于物品的确认窗口：输入DELETE、替换附魔以及与你绑定。"
+L.AUTOCONFIRM_TITLE = "自动确认"
+L.AUTOCONFIRM_ENCHANTS = "自动确认附魔"
+L.AUTOCONFIRM_DESC = "附魔要替换物品原有的附魔时，自动对弹出的确认窗口回答“是”，让练习附魔时每次附魔只需点击一次。"
+L.AUTOCONFIRM_REPLACE = "替换附魔"
+L.AUTOCONFIRM_REPLACE_DESC = "确认会替换物品原有附魔的附魔。"
+L.AUTOCONFIRM_BIND = "绑定物品"
+L.AUTOCONFIRM_BIND_DESC = "确认会使物品与你绑定的附魔。之后该物品无法交易或在拍卖行出售。"
+L.AUTOCONFIRM_TRADEBIND = "交易中绑定"
+L.AUTOCONFIRM_TRADEBIND_DESC = "关闭“在交易窗口中施放的附魔可能会绑定物品”的警告，让交易继续进行。"
+L.AUTOCONFIRM_EQUIPBIND = "自动确认装备"
+L.AUTOCONFIRM_EQUIPBIND_DESC = "确认“装备该物品会使其与你绑定”的警告，让物品直接装备上。物品会不经询问"
+    .. "就与你绑定：之后该物品无法交易或在拍卖行出售。"
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "删除垃圾以拾取"
@@ -622,7 +632,7 @@ L.RECIPESHOPPING_CHECK_LISTINGS = "拍卖行显示某件物品的拍卖，或“
 
 -- Bags
 L.BAGS_TITLE = "背包"
-L.BAGS_DESC = "统计背包的剩余空格，自动打开容器，让摧毁物品更快，并通过右键点击把磨刀石、油或毒药用在武器上。"
+L.BAGS_DESC = "统计背包的剩余空格，随处查看银行，自动打开容器，并直接在背包中开锁、分解物品或强化武器。"
 
 -- BagSlotCounter
 L.BAGSLOTCOUNTER_TITLE = "背包空格计数"

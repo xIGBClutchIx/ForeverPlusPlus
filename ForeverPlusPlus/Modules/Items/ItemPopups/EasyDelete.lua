@@ -1,11 +1,11 @@
--- Bags' Easy Delete (a module of its own, EasyDelete, up to 1.10.0): types the word into Blizzard's
--- "type DELETE to confirm" box when you destroy a good item, so Yes is one click. The popup, its
+-- Item Popups' Easy Delete (a module of its own, EasyDelete, up to 1.10.0): types the word into
+-- Blizzard's "type DELETE to confirm" box when you destroy a good item, so Yes is one click. The popup, its
 -- item link, and its Yes and No buttons stay Blizzard's.
 local _, ns = ...
 
 local L = ns.L
 
-local module = ns.modules.Bags:NewPart({
+local module = ns.modules.ItemPopups:NewPart({
     key = "easyDelete", name = L.EASYDELETE_TITLE, description = L.EASYDELETE_DESC,
 }, {
     easyDelete = false,

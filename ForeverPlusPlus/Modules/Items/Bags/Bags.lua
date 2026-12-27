@@ -1,13 +1,14 @@
 -- Bags: what the addon does with the bags and the items in them, in parts: Bag Slot Counter (free
--- slots on the bag buttons), Auto Open Containers, Easy Delete (DELETE typed for you), Auto Weapon
--- Buff (a right click puts a stone, oil, or poison on the weapon), and Comprehend Scrolls (a Mage's
--- right click on a scroll). Each part is a file in this folder, written as the module it was; they
--- share nothing but this page.
+-- slots on the bag buttons), Auto Open Containers, Auto Weapon Buff (a right click puts a stone,
+-- oil, or poison on the weapon), Comprehend Scrolls (a Mage's right click on a scroll), Quick
+-- Disenchant (one key disenchants the item under the mouse), and more. Each part is a file in this
+-- folder, written as a module; they share nothing but this page.
 --
 -- Up to 1.10.0 these were modules, BagSlotCounter, AutoOpen, EasyDelete, AutoWeaponBuff, and
 -- ComprehendScrolls. The move below (layout 36) gives each old module's on/off to its part and its
--- settings to this module. A sixth, JunkDelete, goes on from here to Loot (layout 55), where it
--- wasn't yet in 2.0.0's test builds.
+-- settings to this module. Two of them go on from here in layout 55, JunkDelete to Loot and
+-- EasyDelete to Item Popups, as they do from 2.0.0's test builds, where they were parts of this
+-- module. Quick Disenchant comes from the Enchanting module those builds had.
 local _, ns = ...
 
 local L = ns.L
@@ -48,10 +49,13 @@ Store.ModuleMoved("AutoOpen", { module = "Bags", part = "autoOpen",
     title = "AUTOOPEN_TITLE", description = "AUTOOPEN_DESC",
     options = { freeSlots = "freeSlots", special = "openSpecial", pickLocks = "pickLocks",
         chat = "autoOpenChat" } })
-Store.ModuleMoved("EasyDelete", { module = "Bags", part = "easyDelete",
-    title = "EASYDELETE_TITLE", description = "EASYDELETE_DESC" })
 Store.ModuleMoved("AutoWeaponBuff", { module = "Bags", part = "autoWeaponBuff",
     title = "AUTOWEAPONBUFF_TITLE", description = "AUTOWEAPONBUFF_DESC",
     options = { warnNoFit = "warnNoFit", printSteps = "printSteps" } })
 Store.ModuleMoved("ComprehendScrolls", { module = "Bags", part = "comprehendScrolls",
     title = "COMPREHENDSCROLLS_TITLE", description = "COMPREHENDSCROLLS_DESC" })
+
+-- Layout 55: Quick Disenchant comes from Enchanting, a module only 2.0.0's test builds had
+-- (Modules/Items/ItemPopups/ItemPopups.lua).
+Store.MovePart(55, { from = "Enchanting", to = "Bags", part = "quickDisenchant", default = false,
+    keys = { disenchantQuality = "quality" } })

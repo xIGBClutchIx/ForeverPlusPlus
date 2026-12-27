@@ -73,13 +73,14 @@ Unit frames, nameplates, tooltips, and rares. 6 modules.
 
 ## Items
 
-Bags, loot, vendors, the auction house, and the mailbox. 7 modules.
+Bags, loot, vendors, the auction house, and the mailbox. 8 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
 | **Item Marks** | Already Known, Appearance Icons, Item Levels, Disenchant Icons, Upgrade Arrows (with its stat weights page), Unusable Items Tint | 3 of 6 | 74 | bag |
 | Item Tooltips | itself, with 10 of its parts: Sell Price, Repair Cost, Item Count, Disenchant, Pair Short Lines, Color Stats, Short Stat Text, New in Forever, Quests, Compare Crafted Gear. Auction Prices leaves for Auction House | on | fewer than today's 24 | itemtooltip |
-| **Bags** | Bag Slot Counter, Auto Open Containers, Easy Delete, Auto Weapon Buff, Comprehend Scrolls, Bank Snapshot, Auction Value | 2 of 7 | 18 | frame (Bag Slot Counter) |
+| **Item Popups** | Easy Delete, Auto Confirm (opens out: Auto Confirm Enchants, Auto Confirm Equipping) | 0 of 3 | 3 | none |
+| **Bags** | Bag Slot Counter, Auto Open Containers, Auto Weapon Buff, Comprehend Scrolls, Quick Disenchant (new in 2.0.0), Auction Value (new in 2.0.0), Bank Snapshot (new in 2.0.0) | 2 of 7 | 19 | frame (Bag Slot Counter) |
 | **Loot** | Loot Log, Loot Rolls, Fast Loot, Delete Junk for Loot, Auto Roll (new in 2.0.0) | 1 of 5 | 49 | frame |
 | **Vendors** | Auto Repair, Auto Sell Junk, Auto Restock, Quick Sell, Bulk Buy, Wide Vendor Window | 2 of 5 | 14 | none |
 | **Auction House** | Auction Prices (split out of Item Tooltips), Auction Totals, Quick Post, Recipe Shopping, Waylaid Crates (opens out: Bundle Costs, Auction House Category) | 3 of 5 | 7 and Auction Prices' | itemtooltip |
@@ -127,7 +128,7 @@ Chat windows, messages, and invites. 6 modules.
 
 ## Character
 
-Your gear, spells, and professions. 9 modules.
+Your gear, spells, and professions. 8 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
@@ -139,7 +140,6 @@ Your gear, spells, and professions. 9 modules.
 | Professions | itself, with its parts: Recipe Colors, Skill-Ups Left, Skill Bar, Crafting Costs, Unlearned Recipes | on | 25 | none |
 | **Gathering** | Keep Tracking On (including Pause in Battlegrounds), Gathering Skill Tooltips | 2 of 2 | 16 | itemtooltip |
 | Fishing | itself, with its parts: Double-Click Cast, Fishing Mode Key | off | 12 | frame |
-| **Enchanting** | Quick Disenchant, Auto Confirm | 0 of 2 | 5 | none |
 
 ## System
 

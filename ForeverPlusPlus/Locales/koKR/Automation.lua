@@ -318,23 +318,6 @@ L.WHISPERINVITE_INVITED = "귓속말 요청으로 초대했습니다: %s" -- pla
 L.WHISPERINVITE_CONVERTED = "파티를 공격대로 바꾸고 초대했습니다: %s" -- player name
 L.WHISPERINVITE_FULL = "귓속말로 초대를 요청했지만 파티가 가득 찼습니다: %s" -- player name
 
--- AutoConfirm
-L.AUTOCONFIRM_TITLE = "자동 확인"
-L.AUTOCONFIRM_DESC = "기존 마법부여 효과를 덮어쓸 때 확인 창에서 자동으로 '예'를 선택합니다. 마법부여 숙련도를 "
-    .. "올릴 때 마법부여 한 번에 클릭 한 번이면 됩니다. 착용하면 귀속되는 아이템을 착용할 때도 "
-    .. "확인할 수 있습니다."
-L.AUTOCONFIRM_REPLACE = "마법부여 교체"
-L.AUTOCONFIRM_REPLACE_DESC = "기존 마법부여 효과를 덮어쓸 때 확인 창에서 자동으로 '예'를 선택합니다."
-L.AUTOCONFIRM_BIND = "아이템 귀속"
-L.AUTOCONFIRM_BIND_DESC = "마법부여로 아이템이 캐릭터에 귀속될 때 자동으로 확인합니다. 귀속된 아이템은 거래하거나 "
-    .. "경매장에 올릴 수 없습니다."
-L.AUTOCONFIRM_TRADEBIND = "거래 중 귀속"
-L.AUTOCONFIRM_TRADEBIND_DESC = "거래창에서 시전한 마법부여가 아이템을 귀속시킬 수 있다는 경고를 닫아 거래가 "
-    .. "계속되게 합니다."
-L.AUTOCONFIRM_EQUIPBIND = "귀속되는 아이템 착용"
-L.AUTOCONFIRM_EQUIPBIND_DESC = "아이템을 착용하면 캐릭터에 귀속된다는 경고를 자동으로 확인해 바로 착용합니다. "
-    .. "아이템은 묻지 않고 귀속됩니다. 귀속된 아이템은 거래하거나 경매장에 올릴 수 없습니다."
-
 -- AutoRelease
 L.AUTORELEASE_TITLE = "사망 시 자동 이동"
 L.AUTORELEASE_DESC = "전장에서 사망하면 자동으로 '지금 이동'을 선택합니다. 스스로 부활할 수 있거나 다른 "
@@ -370,7 +353,6 @@ L.SKIPCINEMATICS_RESET_DESC = "어떤 인게임 영상과 동영상을 봤는지
     .. "합니다."
 L.SKIPCINEMATICS_RESET_CONFIRM = "어떤 인게임 영상과 동영상을 봤는지 기록을 지우시겠습니까?"
 L.SKIPCINEMATICS_RESET_DONE = "본 영상 기록을 지웠습니다."
-
 
 -- FishingKey (Fishing): Fishing Cast and Fishing Key, its parts
 L.FISHING_TITLE = "낚시"
@@ -433,7 +415,6 @@ L.FISHINGKEY_NO_POLE = "가방에 낚싯대가 없습니다."
 L.FISHINGKEY_UNBOUND = "%s 아이템은 착용하면 귀속되므로 처음에는 직접 착용하세요." -- an item link
 L.FISHINGKEY_BAGS_FULL = "가방이 가득 차서 %s 아이템을 그대로 착용합니다." -- an item link
 L.FISHINGKEY_MISSING = "%s 아이템을 다시 착용하지 못했습니다: 가방에 없습니다." -- an item link
-
 
 -- AutoWeaponBuff
 L.AUTOWEAPONBUFF_TITLE = "자동 무기 강화"

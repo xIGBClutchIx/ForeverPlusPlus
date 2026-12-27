@@ -1,5 +1,5 @@
--- Enchanting's Quick Disenchant: point at an item in your bags and press one key to disenchant it, instead of
--- casting Disenchant from the bar and then clicking the item. The key is in Blizzard's Key
+-- Bags' Quick Disenchant: point at an item in your bags and press one key to disenchant it, instead
+-- of casting Disenchant from the bar and then clicking the item. The key is in Blizzard's Key
 -- Bindings, under Forever++ (Bindings.xml).
 --
 -- A spell's item cursor can only be answered by a hardware event, and Forever forbids addons from
@@ -26,13 +26,12 @@ local _G = _G
 local L = ns.L
 local Disenchant = ns.Disenchant
 
--- A part of Enchanting.
-local module = ns.modules.Enchanting:NewPart({
+local module = ns.modules.Bags:NewPart({
     key = "quickDisenchant", name = L.QUICKDISENCHANT_TITLE, description = L.QUICKDISENCHANT_DESC,
     section = L.QUICKDISENCHANT_TITLE,
 }, {
     quickDisenchant = false,
-    quality = "blue", -- a key of QUALITY: the best quality the key disenchants
+    disenchantQuality = "blue", -- a key of QUALITY: the best quality the key disenchants
 })
 module.added = "2.0.0"
 
@@ -57,7 +56,7 @@ module.notice = {
 
 module:AddOptions({
     {
-        key = "quality", name = L.QUICKDISENCHANT_QUALITY, description = L.QUICKDISENCHANT_QUALITY_DESC,
+        key = "disenchantQuality", name = L.QUICKDISENCHANT_QUALITY, description = L.QUICKDISENCHANT_QUALITY_DESC,
         choices = {
             { "green", L.QUICKDISENCHANT_QUALITY_GREEN },
             { "blue", L.QUICKDISENCHANT_QUALITY_BLUE },
@@ -139,7 +138,7 @@ local function match(itemID, bag, slot)
         return nil
     end
     local _, _, quality = C_Item.GetItemInfo(itemID)
-    if not (quality and quality <= (QUALITY[module.db.quality] or QUALITY.blue)) then
+    if not (quality and quality <= (QUALITY[module.db.disenchantQuality] or QUALITY.blue)) then
         return nil
     end
     if inEquipmentSet(itemID, bag, slot) then

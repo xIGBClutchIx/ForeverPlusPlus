@@ -627,23 +627,28 @@ do
     eq(ns.modules.Trainers.perCharacter.closed, true, "trainers: Trainer Spells' closed panel is each character's")
 end
 
--- Layout 24: Enchanting ----------------------------------------------------------------------------
--- A new module: Auto Confirm (off by default) becomes its part, beside Quick Disenchant, which was
--- never released as a module.
+-- Layout 24: Auto Confirm -------------------------------------------------------------------------
+-- Auto Confirm (off by default) becomes a part of Enchanting, a module that's gone again: layout 55
+-- takes it to Item Popups, its Equipping option a part of its own.
 do
-    local function enchanting(r)
-        return { r.enabled, r.quickDisenchant, r.autoConfirm }
+    local function popups(r)
+        return { r.enabled, r.autoConfirm, r.equipBind, r.easyDelete }
     end
 
     local db = file({ AutoConfirm = { enabled = true, bind = true } })
-    local r = read(db, "Enchanting")
-    same(enchanting(r), { true, false, true }, "enchanting: Auto Confirm on is its part on")
-    same({ r.replace, r.bind }, { true, true }, "enchanting: with its settings")
-    gone(db, { "AutoConfirm" }, "enchanting")
+    local r = read(db, "ItemPopups")
+    same(popups(r), { true, true, false, false }, "auto confirm: on is its part on")
+    same({ r.replace, r.bind }, { true, true }, "auto confirm: with its settings")
+    gone(db, { "AutoConfirm", "Enchanting" }, "auto confirm")
+    same(popups(read(file({ AutoConfirm = { enabled = true, equipBind = true } }), "ItemPopups")),
+        { true, true, true, false }, "auto confirm: Equipping on is its part on")
+    same(popups(read(file({ AutoConfirm = { enabled = false, equipBind = true } }), "ItemPopups")),
+        { true, false, false, false }, "auto confirm: Equipping did nothing with Auto Confirm off")
     db = file({})
-    eq(saved(db, "Enchanting"), nil, "enchanting: nothing saved, nothing written")
-    same(import({ AutoConfirm = { enabled = true, replace = false } }).Enchanting,
-        { autoConfirm = true, replace = false }, "enchanting: an old export imports as it was")
+    eq(saved(db, "ItemPopups"), nil, "auto confirm: nothing saved, nothing written")
+    eq(saved(db, "Enchanting"), nil, "auto confirm: nothing left in the module that's gone")
+    same(import({ AutoConfirm = { enabled = true, replace = false } }).ItemPopups,
+        { autoConfirm = true, replace = false }, "auto confirm: an old export imports as it was")
 end
 
 -- Layout 25: Gathering -----------------------------------------------------------------------------
@@ -976,14 +981,13 @@ do
 end
 
 -- Layout 36: Bags ------------------------------------------------------------------------------------
--- Bag Slot Counter and Comprehend Scrolls (on by default), Auto Open Containers (off), and Easy
--- Delete and Auto Weapon Buff (off, on in Developer's Defaults) become Bags' parts. The two
--- `special`s take their part's name. Delete Junk for Loot (off, on in Developer's Defaults) goes on
--- to Loot (layout 55), its `chat` junkDeleteChat.
+-- Bag Slot Counter and Comprehend Scrolls (on by default), Auto Open Containers (off), and Auto
+-- Weapon Buff (off, on in Developer's Defaults) become Bags' parts. The two `special`s take their
+-- part's name. Easy Delete and Delete Junk for Loot (off, on in Developer's Defaults) go on to Item
+-- Popups and Loot (layout 55), Delete Junk's `chat` junkDeleteChat.
 do
     local function parts(r)
-        return { r.enabled, r.bagSlotCounter, r.autoOpen, r.easyDelete, r.autoWeaponBuff,
-            r.comprehendScrolls }
+        return { r.enabled, r.bagSlotCounter, r.autoOpen, r.autoWeaponBuff, r.comprehendScrolls }
     end
     local db = file({ BagSlotCounter = { special = false, show = "each", x = 12, scale = 130 },
         AutoOpen = { enabled = true, special = true, chat = false, freeSlots = 2 },
@@ -992,7 +996,7 @@ do
         AutoWeaponBuff = { warnNoFit = false },
         ComprehendScrolls = { enabled = false } })
     local r = read(db, "Bags")
-    same(parts(r), { true, true, true, true, false, false }, "bags: each part as its module was")
+    same(parts(r), { true, true, true, false, false }, "bags: each part as its module was")
     same({ r.countSpecial, r.show, r.x, r.scale }, { false, "each", 12, 130 },
         "bags: Bag Slot Counter's settings, its special under its own name")
     same({ r.openSpecial, r.autoOpenChat, r.freeSlots }, { true, "off", 2 }, "bags: Auto Open Containers'")
@@ -1000,6 +1004,7 @@ do
     local loot = read(db, "Loot")
     same({ loot.enabled, loot.fastLoot, loot.junkDelete, loot.junkDeleteChat, loot.place },
         { true, true, true, "off", "below" }, "bags: Delete Junk for Loot in Loot, with its settings")
+    eq(read(db, "ItemPopups").easyDelete, true, "bags: and Easy Delete in Item Popups")
     same({ saved(db, "Bags").special, saved(db, "Bags").chat }, {}, "bags: no key left shared")
     gone(db, { "BagSlotCounter", "AutoOpen", "EasyDelete", "JunkDelete", "AutoWeaponBuff", "ComprehendScrolls" },
         "bags")
@@ -1008,13 +1013,13 @@ do
     eq(read(db, "Bags").enabled, false, "bags: all off is the module off")
     db = file({})
     eq(saved(db, "Bags"), nil, "bags: nothing saved, nothing written")
-    same(parts(read(db, "Bags")), { true, true, false, false, false, true }, "bags: the defaults are the modules'")
+    same(parts(read(db, "Bags")), { true, true, false, false, true }, "bags: the defaults are the modules'")
     same(import({ AutoOpen = { enabled = true, special = true }, BagSlotCounter = { special = false } }).Bags,
         { autoOpen = true, openSpecial = true, countSpecial = false }, "bags: an old export imports as it was")
 
     db = file({}, { preset = "developer", settings = { JunkDelete = { enabled = false } } })
     r = read(db, "Bags", "p")
-    same({ r.easyDelete, r.autoWeaponBuff, r.autoOpen }, { true, true, false },
+    same({ read(db, "ItemPopups", "p").easyDelete, r.autoWeaponBuff, r.autoOpen }, { true, true, false },
         "bags: Developer's Defaults still turns the two on")
     eq(read(db, "Loot", "p").junkDelete, false, "bags: and not Delete Junk for Loot, which the player turned off")
     db = file({ JunkDelete = { enabled = true }, FastLoot = { enabled = false }, BagSlotCounter = { enabled = false },
@@ -1568,6 +1573,32 @@ do
     db = tested({ Bags = { junkDelete = true } }, nil,
         { MinimapButton = { quickToggles = { ["Bags:junkDelete"] = "loot" } } })
     same(db.data.MinimapButton.quickToggles, { ["Loot:junkDelete"] = "loot" }, "delete junk: its quick toggle goes along")
+end
+
+-- Easy Delete from Bags, and Auto Confirm from the Enchanting module that's gone, to Item Popups;
+-- Quick Disenchant from there to Bags.
+do
+    local function popups(db, id)
+        local r = read(db, "ItemPopups", id)
+        return { r.enabled, r.easyDelete, r.autoConfirm, r.equipBind }
+    end
+    local db = tested({ Bags = { easyDelete = true, freeSlots = 2 },
+        Enchanting = { autoConfirm = true, equipBind = true, bind = true, quickDisenchant = true, quality = "purple" } })
+    same(popups(db), { true, true, true, true }, "item popups: on stays on")
+    eq(read(db, "ItemPopups").bind, true, "item popups: with Auto Confirm's settings")
+    same(saved(db, "Bags"), { freeSlots = 2, quickDisenchant = true, disenchantQuality = "purple" },
+        "item popups: Quick Disenchant and its quality in Bags, which keeps its own")
+    gone(db, { "Enchanting" }, "item popups")
+    db = tested({ Enchanting = { enabled = false, autoConfirm = true, quickDisenchant = true } })
+    same(popups(db), { true, false, false, false }, "item popups: off with Enchanting off")
+    eq(read(db, "Bags").quickDisenchant, false, "item popups: Quick Disenchant too")
+    db = tested({ Bags = { enabled = false, easyDelete = true }, Enchanting = { quickDisenchant = true } })
+    same(popups(db), { true, false, false, false }, "item popups: Easy Delete off with Bags off")
+    local bags = read(db, "Bags")
+    same({ bags.enabled, bags.quickDisenchant, bags.bagSlotCounter, bags.comprehendScrolls },
+        { true, true, false, false }, "item popups: Quick Disenchant turns Bags on for itself alone")
+    db = tested({ Enchanting = { enabled = true, autoConfirm = true } }, { preset = "off" })
+    same(popups(db, "p"), { false, false, false, false }, "item popups: the other profile's stay off")
 end
 
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).

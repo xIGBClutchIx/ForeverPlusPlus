@@ -390,24 +390,6 @@ L.WHISPERINVITE_INVITED = "Invited %s, who whispered for an invite." -- player n
 L.WHISPERINVITE_CONVERTED = "Made the party a raid and invited %s." -- player name
 L.WHISPERINVITE_FULL = "%s whispered for an invite, but your group is full." -- player name
 
--- AutoConfirm
-L.AUTOCONFIRM_TITLE = "Auto Confirm"
-L.AUTOCONFIRM_DESC = "Answer Yes to the popup that asks before an enchant replaces the one an "
-    .. "item has, so leveling Enchanting takes one click per enchant. It can also confirm "
-    .. "equipping an item that binds to you when it's worn."
-L.AUTOCONFIRM_REPLACE = "Replacing an Enchant"
-L.AUTOCONFIRM_REPLACE_DESC = "Confirm an enchant that replaces the one the item already has."
-L.AUTOCONFIRM_BIND = "Binding the Item"
-L.AUTOCONFIRM_BIND_DESC = "Confirm an enchant that binds the item to you. The item can't be "
-    .. "traded or sold at auction afterwards."
-L.AUTOCONFIRM_TRADEBIND = "Binding in a Trade"
-L.AUTOCONFIRM_TRADEBIND_DESC = "Close the warning that an enchant cast in the trade window may "
-    .. "bind the item, so the trade can go on."
-L.AUTOCONFIRM_EQUIPBIND = "Equipping an Item that Binds"
-L.AUTOCONFIRM_EQUIPBIND_DESC = "Confirm the warning that equipping an item will bind it to you, so "
-    .. "it goes on at once. The item binds to you without asking: it can't be traded or sold at "
-    .. "auction afterwards."
-
 -- AutoRelease
 L.AUTORELEASE_TITLE = "Auto Release"
 L.AUTORELEASE_DESC = "Release your spirit when you die in a battleground, unless you can "
@@ -450,7 +432,6 @@ L.SKIPCINEMATICS_PRINT_DESC = "Print each cinematic's or movie's key in chat as 
     .. "whether it was seen and skipped."
 L.SKIPCINEMATICS_PRINT_LINE = "Cinematic %s: seen=%s skip=%s" -- key (movie ID or map:subzone), seen, skip
 -- [/english]
-
 
 -- FishingKey (Fishing): Double-Click Cast and Fishing Mode Key, its parts
 L.FISHING_TITLE = "Fishing"
@@ -518,7 +499,6 @@ L.FISHINGKEY_NO_POLE = "There's no fishing pole in your bags."
 L.FISHINGKEY_UNBOUND = "%s would bind to you, so put it on yourself the first time." -- an item link
 L.FISHINGKEY_BAGS_FULL = "Your bags are full, so %s stays on." -- an item link
 L.FISHINGKEY_MISSING = "Couldn't put %s back on: it isn't in your bags." -- an item link
-
 
 -- AutoWeaponBuff
 L.AUTOWEAPONBUFF_TITLE = "Auto Weapon Buff"

@@ -170,11 +170,6 @@ L.DISENCHANTICONS_BANK_DESC = "Mark items in the bank and guild bank you can dis
 L.DISENCHANTICONS_AUCTION_DESC = "Mark items in the auction house's lists you could buy to disenchant."
 L.DISENCHANTICONS_LOOT_DESC = "Mark items in the loot window and on loot rolls you can disenchant."
 
--- Enchanting (its parts are QuickDisenchant, below, and AutoConfirm, in Automation.lua)
-L.ENCHANTING_TITLE = "Enchanting" -- the profession, as the game names it
-L.ENCHANTING_DESC = "Disenchant the item under the mouse with one key, and have the popups an "
-    .. "enchant asks answered for you."
-
 -- QuickDisenchant
 L.QUICKDISENCHANT_TITLE = "Quick Disenchant"
 -- [quotes: KEY_BINDINGS]
@@ -290,10 +285,30 @@ L.ITEMCOUNT_OTHERS_DESC = "Add a line for each of your other characters on this 
     .. "the item, with its name in its class color. A character shows once it has logged in with "
     .. "Item Count on."
 
--- EasyDelete
+-- ItemPopups (its parts: EasyDelete, AutoConfirm, EquipBind)
 L.EASYDELETE_TITLE = "Easy Delete"
 -- [quotes: DELETE_ITEM_CONFIRM_STRING]
 L.EASYDELETE_DESC = "Type DELETE for you when you destroy a good item."
+L.ITEMPOPUPS_TITLE = "Item Popups"
+-- [quotes: DELETE_ITEM_CONFIRM_STRING]
+L.ITEMPOPUPS_DESC = "Answer the popups the game asks about an item for you: typing DELETE, "
+    .. "replacing an enchant, and binding it to you."
+L.AUTOCONFIRM_TITLE = "Auto Confirm"
+L.AUTOCONFIRM_ENCHANTS = "Auto Confirm Enchants"
+L.AUTOCONFIRM_DESC = "Answer Yes to the popup that asks before an enchant replaces the one an item "
+    .. "has, so leveling Enchanting takes one click per enchant."
+L.AUTOCONFIRM_REPLACE = "Replacing an Enchant"
+L.AUTOCONFIRM_REPLACE_DESC = "Confirm an enchant that replaces the one the item already has."
+L.AUTOCONFIRM_BIND = "Binding the Item"
+L.AUTOCONFIRM_BIND_DESC = "Confirm an enchant that binds the item to you. The item can't be "
+    .. "traded or sold at auction afterwards."
+L.AUTOCONFIRM_TRADEBIND = "Binding in a Trade"
+L.AUTOCONFIRM_TRADEBIND_DESC = "Close the warning that an enchant cast in the trade window may "
+    .. "bind the item, so the trade can go on."
+L.AUTOCONFIRM_EQUIPBIND = "Auto Confirm Equipping"
+L.AUTOCONFIRM_EQUIPBIND_DESC = "Confirm the warning that equipping an item will bind it to you, so "
+    .. "it goes on at once. The item binds to you without asking: it can't be traded or sold at "
+    .. "auction afterwards."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "Delete Junk for Loot"
@@ -754,8 +769,8 @@ L.RECIPESHOPPING_CHECK_LISTINGS = "Prices can't be checked while the auction hou
 
 -- Bags
 L.BAGS_TITLE = "Bags"
-L.BAGS_DESC = "Count your free bag slots, open containers by themselves, make deleting quicker, and "
-    .. "put a stone, oil, or poison on your weapon with a right click."
+L.BAGS_DESC = "Count your free bag slots, see your bank from anywhere, open containers by "
+    .. "themselves, and pick locks, disenchant, or buff your weapon straight from your bags."
 
 -- BagSlotCounter
 L.BAGSLOTCOUNTER_TITLE = "Bag Slot Counter"

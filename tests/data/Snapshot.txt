@@ -95,7 +95,6 @@ module CurrencyBar | Currency Bar | interface | off
 module DamageEstimates | Damage Estimates | units | off
 module Debug | Debug | tools | off
 module EditMode | Edit Mode | interface | on
-module Enchanting | Enchanting | character | on
 module ErrorCatcher | Error Catcher | tools | on
 module FishingKey | Fishing | character | off
 module FlightTimer | Flight Timer | map | on
@@ -106,6 +105,7 @@ module GearWarnings | Gear Warnings | character | on
 module HideAndFade | Hide and Fade | interface | on
 module Invites | Invites | chat | on
 module ItemMarks | Item Marks | items | on
+module ItemPopups | Item Popups | items | on
 module ItemTooltips | Item Tooltips | items | on
 module Loot | Loot | items | on
 module Macros | Smart Macros | character | off
@@ -196,6 +196,7 @@ option Bags.bankButton | dropdown "topright" of topright,topleft,off | part bank
 option Bags.color | checkbox true | part bagSlotCounter
 option Bags.controller | checkbox true | part bagSlotCounter
 option Bags.countSpecial | checkbox true | part bagSlotCounter
+option Bags.disenchantQuality | dropdown "blue" of green,blue,purple | part quickDisenchant
 option Bags.freeSlots | slider 4 in 1..10 step 1 | part autoOpen
 option Bags.lowSlots | slider 4 in 0..20 step 1 | part bagSlotCounter
 option Bags.openSpecial | checkbox false | part autoOpen
@@ -357,11 +358,6 @@ option EditMode.panel | checkbox true | part dimBoxes
 option EditMode.scale | slider 100 in 50..200 step 10 | part framerate
 option EditMode.sharedLayoutChat | dropdown "global" of global,off,addon,game | part sharedLayout
 option EditMode.smooth | dropdown "global" of global,on,off | part framerate
-option Enchanting.bind | checkbox false | part autoConfirm
-option Enchanting.equipBind | checkbox false | part autoConfirm
-option Enchanting.quality | dropdown "blue" of green,blue,purple | part quickDisenchant
-option Enchanting.replace | checkbox true | part autoConfirm
-option Enchanting.tradeBind | checkbox false | part autoConfirm
 option ErrorCatcher.chat | dropdown "off" of global,off,addon,game
 option ErrorCatcher.sound | dropdown "off" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
 option ErrorCatcher.taintLog | cvar taintLog | debug
@@ -614,6 +610,9 @@ option ItemMarks.upgradeTankDamage | slider 100 in 50..200 step 10 | part upgrad
 option ItemMarks.upgradeThreshold | slider 0 in 0..25 step 1 | part upgradeArrows
 option ItemMarks.upgradeTools | checkbox true | part upgradeArrows
 option ItemMarks.upgradeTooltip | dropdown "name" of name,line,off | part upgradeArrows
+option ItemPopups.bind | checkbox false | part autoConfirm
+option ItemPopups.replace | checkbox true | part autoConfirm
+option ItemPopups.tradeBind | checkbox false | part autoConfirm
 option ItemTooltips.align | dropdown "right" of right,inline
 option ItemTooltips.bank | checkbox true | part itemCount
 option ItemTooltips.craftedCompareFor | dropdown "usable" of usable,professions | part craftedCompare
@@ -1328,7 +1327,7 @@ part Bags.bagSlotCounter | checkbox true
 part Bags.bagValue | checkbox false
 part Bags.bankSnapshot | checkbox false
 part Bags.comprehendScrolls | checkbox true
-part Bags.easyDelete | checkbox false
+part Bags.quickDisenchant | checkbox false
 part CharacterWindow.hitCap | checkbox false
 part ChatText.chatFilters | checkbox false
 part ChatText.chatLevels | checkbox false
@@ -1364,8 +1363,6 @@ part DamageEstimates.learn | checkbox false
 part EditMode.dimBoxes | checkbox false
 part EditMode.framerate | checkbox false
 part EditMode.sharedLayout | checkbox false
-part Enchanting.autoConfirm | checkbox false
-part Enchanting.quickDisenchant | checkbox false
 part FishingKey.doubleClick | checkbox true
 part FishingKey.modeKey | checkbox true
 part Gathering.keepTracking | checkbox true
@@ -1394,6 +1391,9 @@ part ItemMarks.equipmentSetIcons | checkbox false
 part ItemMarks.itemLevels | checkbox false
 part ItemMarks.unusableTint | checkbox true
 part ItemMarks.upgradeArrows | checkbox false
+part ItemPopups.autoConfirm | checkbox false
+part ItemPopups.easyDelete | checkbox false
+part ItemPopups.equipBind | checkbox false
 part ItemTooltips.craftedCompare | checkbox true
 part ItemTooltips.disenchant | checkbox false
 part ItemTooltips.itemCount | checkbox false

@@ -158,11 +158,6 @@ L.DISENCHANTICONS_AUCTION_DESC = "경매장 목록에서 사서 마력을 추출
 L.DISENCHANTICONS_LOOT_DESC = "전리품창과 전리품 주사위 굴림에서 마력을 추출할 수 있는 아이템을 "
     .. "표시합니다."
 
--- Enchanting
-L.ENCHANTING_TITLE = "마법부여"
-L.ENCHANTING_DESC = "마우스가 가리키는 아이템을 키 하나로 마력 추출하고, 마법부여 때 뜨는 확인 창에 대신 "
-    .. "답합니다."
-
 -- QuickDisenchant
 L.QUICKDISENCHANT_TITLE = "빠른 마력 추출"
 L.QUICKDISENCHANT_DESC = "단축키 설정의 Forever++ 항목에서 정한 키 하나로 가방에서 가리킨 아이템의 "
@@ -268,9 +263,26 @@ L.ITEMCOUNT_OTHERS = "다른 캐릭터"
 L.ITEMCOUNT_OTHERS_DESC = "이 서버에서 이 아이템을 가진 다른 캐릭터마다 직업 색상의 이름으로 한 줄을 더합니다. 아이템 개수를 켠 채로 한 번 "
     .. "접속한 캐릭터부터 표시됩니다."
 
--- EasyDelete
+-- ItemPopups
 L.EASYDELETE_TITLE = "간편 삭제"
 L.EASYDELETE_DESC = "좋은 아이템을 파괴할 때 '지금파괴'를 대신 입력합니다."
+L.ITEMPOPUPS_TITLE = "아이템 확인 창"
+L.ITEMPOPUPS_DESC = "게임이 아이템에 대해 묻는 확인 창에 대신 답합니다. '지금파괴' 입력, 마법부여 교체, 아이템 귀속이 해당됩니다."
+L.AUTOCONFIRM_TITLE = "자동 확인"
+L.AUTOCONFIRM_ENCHANTS = "마법부여 자동 확인"
+L.AUTOCONFIRM_DESC = "기존 마법부여 효과를 덮어쓸 때 확인 창에서 자동으로 '예'를 선택합니다. 마법부여 숙련도를 올릴 때 마법부여 한 번에 클릭 한 번이면 "
+    .. "됩니다."
+L.AUTOCONFIRM_REPLACE = "마법부여 교체"
+L.AUTOCONFIRM_REPLACE_DESC = "기존 마법부여 효과를 덮어쓸 때 확인 창에서 자동으로 '예'를 선택합니다."
+L.AUTOCONFIRM_BIND = "아이템 귀속"
+L.AUTOCONFIRM_BIND_DESC = "마법부여로 아이템이 캐릭터에 귀속될 때 자동으로 확인합니다. 귀속된 아이템은 거래하거나 "
+    .. "경매장에 올릴 수 없습니다."
+L.AUTOCONFIRM_TRADEBIND = "거래 중 귀속"
+L.AUTOCONFIRM_TRADEBIND_DESC = "거래창에서 시전한 마법부여가 아이템을 귀속시킬 수 있다는 경고를 닫아 거래가 "
+    .. "계속되게 합니다."
+L.AUTOCONFIRM_EQUIPBIND = "착용 자동 확인"
+L.AUTOCONFIRM_EQUIPBIND_DESC = "아이템을 착용하면 캐릭터에 귀속된다는 경고를 자동으로 확인해 바로 착용합니다. "
+    .. "아이템은 묻지 않고 귀속됩니다. 귀속된 아이템은 거래하거나 경매장에 올릴 수 없습니다."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "전리품을 위한 잡동사니 삭제"
@@ -701,8 +713,7 @@ L.RECIPESHOPPING_CHECK_LISTINGS = "경매장이 아이템 하나의 경매 목�
 
 -- Bags
 L.BAGS_TITLE = "가방"
-L.BAGS_DESC = "가방의 빈 칸 수를 세고, 용기를 저절로 열고, 아이템을 더 빨리 파괴하며, 오른쪽 클릭으로 "
-    .. "숫돌, 기름, 독을 무기에 바릅니다."
+L.BAGS_DESC = "가방의 빈 칸 수를 세고, 어디서나 은행을 보고, 용기를 저절로 열며, 가방에서 바로 자물쇠를 따고, 마력을 추출하고, 무기를 강화합니다."
 
 -- BagSlotCounter
 L.BAGSLOTCOUNTER_TITLE = "가방 칸 계산기"

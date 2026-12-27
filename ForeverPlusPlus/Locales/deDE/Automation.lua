@@ -351,25 +351,6 @@ L.WHISPERINVITE_INVITED = "Eingeladen, nach Bitte im Flüstern: %s" -- player na
 L.WHISPERINVITE_CONVERTED = "Gruppe in Schlachtzug umgewandelt und eingeladen: %s" -- player name
 L.WHISPERINVITE_FULL = "Bitte um Einladung im Flüstern, aber Eure Gruppe ist voll: %s" -- player name
 
--- AutoConfirm
-L.AUTOCONFIRM_TITLE = "Automatisch bestätigen"
-L.AUTOCONFIRM_DESC = "Antwortet mit Ja auf das Fenster, das nachfragt, bevor eine Verzauberung die "
-    .. "vorhandene eines Gegenstands ersetzt, damit das Leveln von Verzauberkunst einen Klick pro "
-    .. "Verzauberung braucht. Kann auch das Anlegen eines Gegenstands bestätigen, der sich beim "
-    .. "Tragen an Euch bindet."
-L.AUTOCONFIRM_REPLACE ="Verzauberung ersetzen"
-L.AUTOCONFIRM_REPLACE_DESC = "Bestätigt eine Verzauberung, die die vorhandene des Gegenstands ersetzt."
-L.AUTOCONFIRM_BIND = "Gegenstand binden"
-L.AUTOCONFIRM_BIND_DESC = "Bestätigt eine Verzauberung, die den Gegenstand an Euch bindet. Danach "
-    .. "kann er weder gehandelt noch im Auktionshaus verkauft werden."
-L.AUTOCONFIRM_TRADEBIND = "Binden beim Handel"
-L.AUTOCONFIRM_TRADEBIND_DESC = "Schließt die Warnung, dass eine im Handelsfenster gewirkte "
-    .. "Verzauberung den Gegenstand binden kann, damit der Handel weitergehen kann."
-L.AUTOCONFIRM_EQUIPBIND = "Gegenstand anlegen, der bindet"
-L.AUTOCONFIRM_EQUIPBIND_DESC = "Bestätigt die Warnung, dass das Anlegen eines Gegenstands ihn an "
-    .. "Euch bindet, damit er sofort angelegt wird. Der Gegenstand bindet sich ohne Nachfrage an "
-    .. "Euch: Danach kann er weder gehandelt noch im Auktionshaus verkauft werden."
-
 -- AutoRelease
 L.AUTORELEASE_TITLE = "Geist automatisch freilassen"
 L.AUTORELEASE_DESC = "Lässt Euren Geist frei, wenn Ihr auf einem Schlachtfeld sterbt, außer Ihr könnt "
@@ -408,7 +389,6 @@ L.SKIPCINEMATICS_RESET_DESC = "Vergisst, welche Videosequenzen und Filme Ihr ges
     .. "noch einmal läuft."
 L.SKIPCINEMATICS_RESET_CONFIRM = "Vergessen, welche Videosequenzen und Filme Ihr gesehen habt?"
 L.SKIPCINEMATICS_RESET_DONE = "Gesehene Videosequenzen gelöscht."
-
 
 -- FishingKey (Fishing): Fishing Cast and Fishing Key, its parts
 L.FISHING_TITLE = "Angeln"
@@ -476,7 +456,6 @@ L.FISHINGKEY_NO_POLE = "In Euren Taschen ist keine Angelrute."
 L.FISHINGKEY_UNBOUND = "%s würde an Euch gebunden, also legt es beim ersten Mal selbst an." -- an item link
 L.FISHINGKEY_BAGS_FULL = "Eure Taschen sind voll, daher bleibt %s angelegt." -- an item link
 L.FISHINGKEY_MISSING = "%s konnte nicht wieder angelegt werden: Es ist nicht in Euren Taschen." -- an item link
-
 
 -- AutoWeaponBuff
 L.AUTOWEAPONBUFF_TITLE = "Automatische Waffenbuffs"

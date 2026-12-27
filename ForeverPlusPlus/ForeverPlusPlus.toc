@@ -252,10 +252,14 @@ Modules\Items\Bags\Bags.lua
 Modules\Items\Bags\BagSlotCounter.lua
 Modules\Items\Bags\AutoOpen.lua
 Modules\Items\Bags\AutoWeaponBuff.lua
-Modules\Items\Bags\EasyDelete.lua
 Modules\Items\Bags\ComprehendScrolls.lua
+Modules\Items\Bags\QuickDisenchant.lua
 Modules\Items\Bags\BagValue.lua
 Modules\Items\Bags\BankSnapshot.lua
+Modules\Items\ItemPopups\ItemPopups.lua
+Modules\Items\ItemPopups\EasyDelete.lua
+Modules\Items\ItemPopups\AutoConfirm.lua
+Modules\Items\ItemPopups\EquipBind.lua
 Modules\Items\ItemMarks\ItemMarks.lua
 Modules\Items\ItemMarks\AlreadyKnown.lua
 Modules\Items\ItemMarks\UnusableItemsTint.lua
@@ -306,9 +310,6 @@ Modules\Automation\Invites\Decline.lua
 Modules\Automation\Invites\WhisperInvite.lua
 Modules\Automation\Invites\WhisperRules.lua
 Modules\Automation\Invites\AutoDecline.lua
-Modules\Character\Enchanting\Enchanting.lua
-Modules\Character\Enchanting\QuickDisenchant.lua
-Modules\Character\Enchanting\AutoConfirm.lua
 Modules\Map\Mounts\Mounts.lua
 Modules\Map\Mounts\AutoDismount.lua
 Modules\Map\Mounts\MountGear.lua

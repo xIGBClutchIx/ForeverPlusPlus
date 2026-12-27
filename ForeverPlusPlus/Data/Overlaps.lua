@@ -98,7 +98,7 @@ ns.Data.overlaps = {
         on = leatrix("AutomateGossip") }, -- Automate gossip
     { addon = "Leatrix_Plus", title = "Leatrix Plus", module = "Loot", part = "fastLoot",
         on = leatrix("FasterLooting") }, -- Faster auto loot
-    { addon = "Leatrix_Plus", title = "Leatrix Plus", module = "Bags", part = "easyDelete",
+    { addon = "Leatrix_Plus", title = "Leatrix Plus", module = "ItemPopups", part = "easyDelete",
         on = leatrix("EasyItemDestroy") }, -- Easy item destroy
     { addon = "Leatrix_Plus", title = "Leatrix Plus", module = "Minimap", part = "square",
         on = leatrix("SquareMinimap", "MinimapModder") }, -- Square minimap
