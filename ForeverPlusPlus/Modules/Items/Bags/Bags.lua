@@ -2,8 +2,9 @@
 -- slots on the bag buttons), Auto Open Containers, Pick Locks on Right Click (a Rogue's right click
 -- on a lockbox), Auto Weapon Buff (one that puts a stone, oil, or poison on the weapon), Comprehend
 -- Scrolls (a Mage's right click on a scroll), Quick Disenchant (one key disenchants the item under
--- the mouse), and more. Each part is a file in this folder, written as a module; they share nothing
--- but this page.
+-- the mouse), Auction Value (what the bags would sell for, on the money's tooltip), and Bank
+-- Snapshot (the bank as last seen, from anywhere). Each part is a file in this folder, written as a
+-- module; they share nothing but this page.
 --
 -- Up to 1.10.0 these were modules, BagSlotCounter, AutoOpen, EasyDelete, AutoWeaponBuff, and
 -- ComprehendScrolls. The move below (layout 36) gives each old module's on/off to its part and its

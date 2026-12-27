@@ -177,7 +177,7 @@ L.TOOLTIPS_QUEST_LINES_ALL = "在玩家、NPC和物件上隱藏"
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "傷害估算"
-L.DAMAGEESTIMATES_DESC = "顯示對單一目標的減傷前基礎傷害估算。按完整持續時間計算，不計致命一擊和部分取決於目標的加成。"
+L.DAMAGEESTIMATES_DESC = "在法術的提示資訊中顯示對單一目標的減傷前基礎傷害估算。按完整持續時間計算，不計致命一擊和部分取決於目標的加成。"
 L.DAMAGEESTIMATES_BUILD = "目前遊戲版本不支援傷害估算。法術資料需要 Forever 版本 %s。"
 L.DAMAGEESTIMATES_PLACE = "估算值位置"
 L.DAMAGEESTIMATES_PLACE_DESC = "選擇估算值顯示在何處。只有位置確定時才會寫入遊戲本身的說明，"
@@ -543,7 +543,7 @@ L.MOVABLEWINDOWS_RESET_DONE = "所有視窗都已恢復原本的位置和大小�
 
 -- CurrencyBar
 L.CURRENCYBAR_TITLE = "通貨列"
-L.CURRENCYBAR_DESC = "在小方框中顯示你的金錢和追蹤的通貨，讓它們隨時都看得到。可在編輯模式中移動和調整大小。"
+L.CURRENCYBAR_DESC = "在小方框中、背包的金錢上，或同時在兩處顯示你的金錢和追蹤的通貨。可在編輯模式中移動方框和調整大小。"
 -- [quotes: SHOW_ON_BACKPACK, CURRENCY]
 L.CURRENCYBAR_HINT = "在「兌換通貨」分頁中勾選「顯示於背包」即可追蹤通貨。"
 L.CURRENCYBAR_BAR = "列上顯示"

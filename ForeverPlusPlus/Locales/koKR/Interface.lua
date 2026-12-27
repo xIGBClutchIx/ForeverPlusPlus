@@ -194,7 +194,8 @@ L.TOOLTIPS_QUEST_LINES_ALL = "플레이어, NPC, 물체에서 숨기기"
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "예상 피해량"
-L.DAMAGEESTIMATES_DESC = "한 대상에게 전체 지속시간 동안 입히는 피해 감소 적용 전 기본 피해량을 추정합니다. 치명타와 대상에 따라 달라지는 일부 보너스는 제외합니다."
+L.DAMAGEESTIMATES_DESC = "주문 툴팁에 한 대상에게 입히는 피해 감소 적용 전 기본 피해량의 추정치를 표시합니다. 전체 지속시간과 치명타 없음을 가정하며, "
+    .. "대상에 따라 달라지는 일부 보너스는 제외합니다."
 L.DAMAGEESTIMATES_BUILD = "현재 게임 버전에서는 예상 피해량이 비활성화됩니다. 주문 데이터에는 Forever 빌드 %s 버전이 필요합니다."
 L.DAMAGEESTIMATES_PLACE = "예상치 위치"
 L.DAMAGEESTIMATES_PLACE_DESC = "예상치를 표시할 위치를 선택합니다. 게임 설명 안에는 위치가 확실할 때만 표시하므로 "
@@ -587,8 +588,7 @@ L.MOVABLEWINDOWS_RESET_DONE = "모든 창이 원래 자리와 원래 크기로 �
 
 -- CurrencyBar
 L.CURRENCYBAR_TITLE = "화폐 막대"
-L.CURRENCYBAR_DESC = "골드와 추적 중인 화폐를 작은 상자에 표시해 늘 볼 수 있게 합니다. 편집 모드에서 위치와 "
-    .. "크기를 바꿀 수 있습니다."
+L.CURRENCYBAR_DESC = "골드와 추적 중인 화폐를 작은 상자나 가방의 소지금, 또는 둘 다에 표시합니다. 편집 모드에서 상자의 위치와 크기를 바꿀 수 있습니다."
 L.CURRENCYBAR_HINT = "화폐 탭에서 '소지품에 표시'를 선택하면 화폐를 추적합니다."
 L.CURRENCYBAR_BAR = "바에 표시"
 L.CURRENCYBAR_CHOOSE = "화폐 선택..."

@@ -177,7 +177,7 @@ L.RECIPECOLORS_TITLE = "配方颜色"
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "伤害估算"
-L.DAMAGEESTIMATES_DESC = "显示对单个目标的减伤前基础伤害估算。按完整持续时间计算，不计暴击和部分取决于目标的加成。"
+L.DAMAGEESTIMATES_DESC = "在法术的提示信息中显示对单个目标的减伤前基础伤害估算。按完整持续时间计算，不计暴击和部分取决于目标的加成。"
 L.DAMAGEESTIMATES_BUILD = "当前游戏版本不支持伤害估算。法术数据需要 Forever 版本 %s。"
 L.DAMAGEESTIMATES_PLACE = "估算值位置"
 L.DAMAGEESTIMATES_PLACE_DESC = "选择估算值显示在何处。只有位置确定时才会写入游戏自带的说明，"
@@ -535,7 +535,7 @@ L.MOVABLEWINDOWS_RESET_DONE = "所有窗口都已回到原来的位置，并恢�
 
 -- CurrencyBar
 L.CURRENCYBAR_TITLE = "货币栏"
-L.CURRENCYBAR_DESC = "在一个小框中显示你的金币和你追踪的货币，让它们始终可见。可在编辑模式中移动和调整大小。"
+L.CURRENCYBAR_DESC = "在小框中、背包的金币上，或同时在两处显示你的金币和你追踪的货币。可在编辑模式中移动小框和调整大小。"
 -- [quotes: SHOW_ON_BACKPACK, CURRENCY]
 L.CURRENCYBAR_HINT = "在“货币”标签中勾选“在行囊上显示”即可追踪货币。"
 L.CURRENCYBAR_BAR = "栏上显示"

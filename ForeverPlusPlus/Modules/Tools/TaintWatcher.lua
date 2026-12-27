@@ -145,7 +145,7 @@ local function list()
     end
 end
 
--- A debugging tool: it turns on and off on the Modules page like any module, since it keeps
+-- A debugging tool: it turns on and off on the Settings page like any module, since it keeps
 -- watching while on, but its options and button are on the Debug page, under its own title.
 module.options = {
     { key = "others", name = L.TAINTWATCHER_OTHERS, description = L.TAINTWATCHER_OTHERS_DESC, debug = true },

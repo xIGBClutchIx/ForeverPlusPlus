@@ -222,7 +222,9 @@ L.TOOLTIPS_QUEST_LINES_ALL = "Bei Spielern, NSCs und Objekten ausblenden"
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "Schadensschätzung"
-L.DAMAGEESTIMATES_DESC = "Zeigt den geschätzten Grundschaden vor Schadensminderung für ein Ziel bei voller Dauer und ohne kritische Treffer. Einige zielabhängige Boni sind ausgenommen."
+L.DAMAGEESTIMATES_DESC = "Zeigt im Tooltip eines Zaubers den geschätzten Grundschaden an einem "
+    .. "Ziel, vor Schadensminderung. Die Schätzung nimmt die volle Dauer und keine kritischen "
+    .. "Treffer an und lässt einige zielabhängige Boni aus."
 L.DAMAGEESTIMATES_BUILD = "Die Schadensschätzung ist in dieser Spielversion inaktiv. Die Zauberdaten erfordern Forever-Build %s."
 L.DAMAGEESTIMATES_PLACE = "Position der Schätzung"
 L.DAMAGEESTIMATES_PLACE_DESC = "Legt fest, wo die Schätzung steht. Im Text des Spiels steht sie nur dort, wo ihr Platz eindeutig ist. "
@@ -662,8 +664,9 @@ L.MOVABLEWINDOWS_RESET_DONE = "Jedes Fenster ist wieder an seinem üblichen Plat
 
 -- CurrencyBar
 L.CURRENCYBAR_TITLE = "Abzeichenleiste"
-L.CURRENCYBAR_DESC = "Zeigt Euer Gold und die Abzeichen, die Ihr verfolgt, in einem kleinen Kasten, "
-    .. "damit sie immer im Blick sind. Verschiebt ihn und ändert seine Größe im Bearbeitungsmodus."
+L.CURRENCYBAR_DESC = "Zeigt Euer Gold und die Abzeichen, die Ihr verfolgt, in einem kleinen "
+    .. "Kasten, am Geld in Euren Taschen oder an beidem. Verschiebt den Kasten und ändert seine "
+    .. "Größe im Bearbeitungsmodus."
 -- [quotes: SHOW_ON_BACKPACK, CURRENCY]
 L.CURRENCYBAR_HINT = "Verfolgt Abzeichen, indem Ihr im Reiter „Abzeichen“ die Option „Am Rucksack "
     .. "anzeigen“ anhakt."

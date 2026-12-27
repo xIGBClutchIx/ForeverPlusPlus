@@ -1,10 +1,10 @@
 -- Auction House: what's added to the auction house, in parts: Auction Prices (a scan when it opens,
 -- the lowest buyout in item tooltips, and the prices every other module reads through ns.Prices;
 -- AuctionPrices.lua and Scan.lua), Auction Totals, Quick Post, Recipe Shopping, and for Waylaid
--- Crates, Waylaid Crate Costs (each bundle's cost in a crate's tooltip) and Waylaid Crates Category (a
--- category listing what the crates still need). The last two are dropdowns, the rest checkboxes.
--- Each part is a file in this folder, written as the module or part it was; Crates.lua reads a
--- crate's bundles for the two crate parts, and Scan.lua shares Auction Prices' part.
+-- Crates, Waylaid Crate Costs (each bundle's cost in a crate's tooltip) and Waylaid Crates Category
+-- (a category listing what the crates still need). The last two have a Position dropdown each. Each
+-- part is a file in this folder, written as the module or part it was; Crates.lua reads a crate's
+-- bundles for the two crate parts, and Scan.lua shares Auction Prices' part.
 --
 -- Up to 1.10.0, Auction Prices was a part of Item Tooltips, Auction Totals, Quick Post, and Recipe
 -- Shopping were modules, and the two crate parts were the Waylaid Crates module's. The move below

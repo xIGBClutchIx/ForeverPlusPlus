@@ -220,7 +220,9 @@ L.TOOLTIPS_QUEST_LINES_ALL = "Hide on Players, NPCs, and Objects"
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "Damage Estimates"
-L.DAMAGEESTIMATES_DESC = "Shows estimated base damage before mitigation for one target. Assumes a full duration and no critical hits. Some bonuses depend on the target and are excluded."
+L.DAMAGEESTIMATES_DESC = "Show an estimate of the base damage a spell does to one target, before "
+    .. "mitigation, on its tooltip. It assumes the full duration and no critical hits, and leaves "
+    .. "out some bonuses that depend on the target."
 L.DAMAGEESTIMATES_BUILD = "Damage Estimates is inactive on this game version. Its spell data requires Forever build %s."
 L.DAMAGEESTIMATES_PLACE = "Estimate Placement"
 L.DAMAGEESTIMATES_PLACE_DESC = "Choose where the estimate goes. In the game's own text it only goes where its place is certain, "
@@ -672,8 +674,8 @@ L.MOVABLEWINDOWS_RESET_DONE = "Every window is back in its usual place, at its u
 
 -- CurrencyBar
 L.CURRENCYBAR_TITLE = "Currency Bar"
-L.CURRENCYBAR_DESC = "Show your gold and the currencies you track in a small box, so they are "
-    .. "always in view. Move and resize it in Edit Mode."
+L.CURRENCYBAR_DESC = "Show your gold and the currencies you track in a small box, on the money in "
+    .. "your bags, or both. Move and resize the box in Edit Mode."
 -- [quotes: SHOW_ON_BACKPACK, CURRENCY]
 L.CURRENCYBAR_HINT = "Track currencies by ticking Show on Backpack in the Currency tab."
 L.CURRENCYBAR_BAR = "On the Bar"

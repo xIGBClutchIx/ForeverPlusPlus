@@ -92,7 +92,7 @@ same(Model.Modules("items"), { "Bags", "Alpha", "Zed" },
 same(Model.Modules("character"), { "Old" }, "groups: a category that's gone leads to its group")
 same(Model.All(), { "Look", "Bags", "Alpha", "Zed", "Old", "Dev", "Peek" }, "groups: every module, in the tabs' order")
 same({ Model.GroupCount("items") }, { 2, 3 }, "groups: modules on, of modules")
-eq(Kit.GROUPS[3][2] .. ": " .. Kit.GROUPS[3][3], "Items: Bags, loot, vendors, and the auction house",
+eq(Kit.GROUPS[3][2] .. ": " .. Kit.GROUPS[3][3], "Items: Bags, loot, vendors, the auction house, and mail",
     "groups: a title and a blurb each")
 
 -- Parts.

@@ -247,18 +247,18 @@ L.CATEGORY_ITEMS = "Items"
 L.CATEGORY_MAP = "Map"
 L.CATEGORY_QUESTS = "Quests"
 L.CATEGORY_SYSTEM = "System"
-L.CATEGORY_UNITS = "Units" -- unit frames and nameplates
+L.CATEGORY_UNITS = "Units" -- unit frames, nameplates, tooltips
 L.CATEGORY_OTHER = "Other"
 L.CATEGORY_TOOLS = "Tools" -- tools for finding what's wrong (CPU Profiler, Taint Watcher), and every other module's page of its own; listed last
--- What's in each group, in a few words: a tab's tooltip, and beside the group's name on Home.
+-- What's in each group, in a few words: a tab's tooltip.
 L.GROUP_BLURB_INTERFACE = "Bars, windows, and what's on screen"
-L.GROUP_BLURB_UNITS = "Unit frames, nameplates, and unit tooltips"
-L.GROUP_BLURB_ITEMS = "Bags, loot, vendors, and the auction house"
+L.GROUP_BLURB_UNITS = "Unit frames, nameplates, tooltips, target markers, and rares"
+L.GROUP_BLURB_ITEMS = "Bags, loot, vendors, the auction house, and mail"
 L.GROUP_BLURB_MAP = "World map, minimap, and getting around"
 L.GROUP_BLURB_QUESTS = "The tracker, the log, and quest givers"
 L.GROUP_BLURB_CHAT = "Chat windows, messages, and invites"
 L.GROUP_BLURB_CHARACTER = "Your gear, spells, and professions"
-L.GROUP_BLURB_SYSTEM = "Forever++ itself and the game client"
+L.GROUP_BLURB_SYSTEM = "Forever++ itself, the game client, and other addons"
 L.GROUP_BLURB_TOOLS = "Stat weights, the gathering map, controller setups, and tools for finding what's wrong"
 L.DEBUG = "Debug"
 L.SETTINGS_AFTER_COMBAT = "Settings open after combat."

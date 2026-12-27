@@ -15,7 +15,8 @@ ns.SettingsModel = Model
 
 -- Groups and their modules ------------------------------------------------------------------------
 
--- Each group's modules, the most used first: the order of the list under its tab
+-- Each group's modules, the most used first, and those that do the same kind of thing together (the
+-- four that put icons on the world map): the order of the list under its tab
 -- (docs/settings-groups.md). A module that isn't here (one another addon added) comes after them,
 -- by title. A module's group is its own `module.group`; this is only the order.
 local ORDER = {
@@ -23,7 +24,7 @@ local ORDER = {
         "CurrencyBar" },
     units = { "UnitFrames", "Nameplates", "Tooltips", "TargetMarkers", "RareAlert" },
     items = { "ItemMarks", "ItemTooltips", "ItemPopups", "Bags", "Loot", "Vendors", "AuctionHouse", "Mail" },
-    map = { "WorldMap", "Minimap", "Townsfolk", "QuestPins", "GatheringMap", "Waypoints", "CompassBar",
+    map = { "WorldMap", "QuestPins", "GatheringMap", "Townsfolk", "Minimap", "Waypoints", "CompassBar",
         "FlightTimer", "Mounts" },
     quests = { "QuestTracker", "QuestDetails", "QuestItemButton", "QuestGivers" },
     chat = { "ChatWindow", "ChatTools", "ChatText", "ChatSounds", "WhisperWindow", "Invites" },
