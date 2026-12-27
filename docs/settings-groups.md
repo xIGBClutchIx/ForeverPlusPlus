@@ -138,7 +138,7 @@ Your gear, spells, and professions. 9 modules.
 | Health and Mana Macros | itself | off | 6 | none |
 | **Talents** | Talent Planner, Talent Gear Sets | 1 of 2 | 6 | none |
 | **Trainers** | Trainer Spells, Train All | 0 of 2 | 4 | none |
-| Professions | itself, with its parts: Recipe Colors, Skill-Ups Left, Skill Bar, Crafting Costs, Unlearned Recipes | on | 25 | none |
+| Professions | itself, with its parts: Recipe Colors, Skill-Ups Left, Skill Bar, Crafting Costs, Recipe List, Unlearned Recipes | on | 25 | none |
 | **Gathering** | Keep Tracking On (including Pause in Battlegrounds), Gathering Skill Tooltips | 2 of 2 | 16 | itemtooltip |
 | Fishing | itself, with its parts: Double-Click Cast, Fishing Mode Key | off | 12 | frame |
 

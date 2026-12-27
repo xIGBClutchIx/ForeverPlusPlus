@@ -1788,6 +1788,19 @@ do
         "social names: off with Unit Frames off")
 end
 
+-- Recipe List, Crafting Costs' options before it was a part.
+for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+    local function parts(settings, ...)
+        local p = read(make({ Professions = settings }, ...), "Professions")
+        return { p.enabled, p.crafting, p.recipeList, p.craftingSort, p.craftingFlat }
+    end
+    same(parts(nil), { true, true, true, "off", false }, "recipe list, " .. label .. ": as new")
+    same(parts({ craftingSort = "profit", craftingFlat = true }), { true, true, true, "profit", true },
+        "recipe list, " .. label .. ": its sort stays")
+    same(parts({ crafting = false, craftingSort = "cost" }), { true, false, false, "cost", false },
+        "recipe list, " .. label .. ": off with Crafting Costs off")
+end
+
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).
 do
     local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })

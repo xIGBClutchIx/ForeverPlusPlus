@@ -196,6 +196,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Talents**: Talent Planner is a part of a module named Talents, beside the new Talent Gear Sets. It stays on or off as you had it, with your plans.
 - **Buffs and Debuffs**: Buff Timers is now this module, with three parts: Buff Timers, Sort Buffs, and Hide Tracking Buffs. Sort Buffs is a checkbox with its order under it, and each part can be on without the others. Your settings carry over.
 - **Windows**: Friends and Who List Colors, which was an option of Class Colors, is a part of Windows, so it can be on without colored unit frames. It stays on or off as you had it.
+- **Professions**: Recipe List is a part of its own, with Sort Recipe List, Without Categories, and Hide Outdated Ranks, which were in Crafting Costs. It works with Crafting Costs off, and your choices carry over.
 
 ### Fixed
 

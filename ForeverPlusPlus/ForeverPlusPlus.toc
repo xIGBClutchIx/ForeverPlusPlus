@@ -331,7 +331,9 @@ Modules\Character\Professions\RecipeList.lua
 Modules\Character\Professions\RecipeColors.lua
 Modules\Character\Professions\SkillUps.lua
 Modules\Character\Professions\SkillBar.lua
+Modules\Character\Professions\CraftSums.lua
 Modules\Character\Professions\CraftingCosts.lua
+Modules\Character\Professions\RecipeOrder.lua
 Modules\Character\Professions\UnlearnedRecipes.lua
 Modules\Interface\CombatAlert.lua
 Modules\Interface\Windows\Windows.lua

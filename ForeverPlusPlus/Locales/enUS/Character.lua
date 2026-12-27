@@ -634,6 +634,12 @@ L.PROFESSIONS_OUTDATED_DESC = "Hide a recipe that can't raise your skill any mor
     .. "a stronger rank of it. A potion and an elixir aren't ranks of each other, and favorites "
     .. "always show. Also in the Filter menu."
 L.PROFESSIONS_OUTDATED_COUNT = "Hide Outdated Ranks (%d)" -- how many it hides
+L.PROFESSIONS_LIST = "Recipe List" -- The Recipe List part: Sort Recipe List, Without Categories, and Hide Outdated Ranks.
+L.PROFESSIONS_LIST_DESC = "Sort the recipe list by profit, cost, or kind, and leave out the ranks "
+    .. "you've outgrown, from here or the window's Filter menu."
+L.PROFESSIONS_SORT_NO_PRICES = "Sorting by profit or cost needs Auction House's Auction Prices."
+L.PROFESSIONS_SORT_NO_PRICES_DESC = "Without auction prices, only what merchants charge and pay "
+    .. "counts, so most recipes have no number to sort by."
 L.PROFESSIONS_VENDOR_COST = "Vendor Cost on Reagents"
 L.PROFESSIONS_VENDOR_COST_DESC = "Show vendor prices on reagent tooltips after you visit a vendor. "
     .. "Total Cost always uses the lower known price from vendors and the auction house."

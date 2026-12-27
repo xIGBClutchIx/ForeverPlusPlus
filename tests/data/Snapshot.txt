@@ -803,12 +803,12 @@ option Nameplates.questSize | slider 90 in 50..200 step 10 | part quests
 option Nameplates.questSmooth | dropdown "global" of global,on,off | part quests
 option Nameplates.questSpacing | slider 8 in 0..10 step 1 | part quests
 option Nameplates.questTestIcons | checkbox false | part quests | debug
-option Professions.craftingFlat | checkbox false | part crafting
+option Professions.craftingFlat | checkbox false | part recipeList
 option Professions.craftingGains | checkbox true | part crafting
-option Professions.craftingOutdated | checkbox false | part crafting
+option Professions.craftingOutdated | checkbox false | part recipeList
 option Professions.craftingRows | checkbox true | part crafting
 option Professions.craftingSell | dropdown "auction" of auction,vendor,best | part crafting
-option Professions.craftingSort | dropdown "off" of off,profit,cost,kind | part crafting
+option Professions.craftingSort | dropdown "off" of off,profit,cost,kind | part recipeList
 option Professions.craftingTooltip | checkbox true | part crafting
 option Professions.craftingTooltipKey | dropdown "none" of shift,ctrl,alt,none | part crafting
 option Professions.craftingVendorCost | checkbox false | part crafting
@@ -1427,6 +1427,7 @@ part Nameplates.players | checkbox true
 part Nameplates.quests | checkbox true
 part Professions.crafting | checkbox true
 part Professions.recipeColors | checkbox true
+part Professions.recipeList | checkbox true
 part Professions.skillBar | checkbox true
 part Professions.skillUps | checkbox true
 part Professions.unlearnedRecipes | checkbox true

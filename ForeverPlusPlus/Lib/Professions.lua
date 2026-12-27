@@ -817,7 +817,7 @@ function Professions.RecipeTree(recipes, categoryOf, keepEmpty, order)
 end
 
 -- A sort the player picks -------------------------------------------------------------------------
--- The recipe list sorted by something of ours (Crafting Costs' profit or cost) within each of
+-- The recipe list sorted by something of ours (Professions' Recipe List: a profit or cost) within each of
 -- Blizzard's categories, which stay as they are.
 
 ---A comparator for recipe infos: those `valueOf` gives a number first, by it (highest first with

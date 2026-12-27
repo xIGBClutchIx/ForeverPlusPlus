@@ -1,8 +1,9 @@
 -- Professions' recipe list: the one place that gives Blizzard's recipe list a tree of our own, for
 -- the parts that change what it holds or its order. Unlearned Recipes adds the recipes not known yet
--- (`List.adder`); Crafting Costs' Sort Recipe List orders each category's recipes by profit, cost,
--- or kind (`List.order`), or every recipe in one list with no categories (`List.flat`); Hide
--- Outdated Ranks leaves some out (`List.hide`). Each works alone, and together they build one tree.
+-- (`List.adder`); the Recipe List part (RecipeOrder.lua) orders each category's recipes by profit,
+-- cost, or kind (`List.order`), or every recipe in one list with no categories (`List.flat`), and its
+-- Hide Outdated Ranks leaves some out (`List.hide`). Each works alone, and together they build one
+-- tree.
 --
 -- How: Blizzard's list code already draws, sorts, collapses, and selects whatever its tree holds
 -- (Professions.GenerateCraftingDataProvider, Blizzard_ProfessionsTemplates). After Blizzard sets the
@@ -27,13 +28,13 @@ local List = {
     -- `{ learned = keep Blizzard's learned recipes, recipes = infos to add, searching = bool }`.
     -- `clear` is called whenever a build adds nothing of its.
     adder = nil,
-    -- Set by Crafting Costs: fn(recipes) -> a comparator of recipe infos (Professions.RecipeOrder,
+    -- Set by Recipe List: fn(recipes) -> a comparator of recipe infos (Professions.RecipeOrder,
     -- Professions.KindOrder), or nil for Blizzard's order. `recipes` is every recipe the tree will
     -- hold, for an order made over the whole list.
     order = nil,
-    -- Set by Crafting Costs: fn() -> true for one list in `order` with no categories under it.
+    -- Set by Recipe List: fn() -> true for one list in `order` with no categories under it.
     flat = nil,
-    -- Set by Hide Outdated Ranks: fn() -> a test of a recipe info, true to leave it out, or nil to
+    -- Set by Recipe List's Hide Outdated Ranks: fn() -> a test of a recipe info, true to leave it out, or nil to
     -- leave nothing out.
     hide = nil,
     -- How many recipes the last build left out, for the Filter menu.

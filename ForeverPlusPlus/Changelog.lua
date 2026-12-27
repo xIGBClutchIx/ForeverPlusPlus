@@ -859,6 +859,9 @@ ns.changelog = {
                 { L.WINDOWS_TITLE, "Friends and Who List Colors, which was an option of Class Colors, "
                     .. "is a part of Windows, so it can be on without colored unit frames. It stays on "
                     .. "or off as you had it." },
+                { L.PROFESSIONS_TITLE, "Recipe List is a part of its own, with Sort Recipe List, "
+                    .. "Without Categories, and Hide Outdated Ranks, which were in Crafting Costs. It "
+                    .. "works with Crafting Costs off, and your choices carry over." },
             } },
             { L.CHANGELOG_FIXED, {
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "
