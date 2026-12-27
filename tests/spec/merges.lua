@@ -977,11 +977,12 @@ end
 
 -- Layout 36: Bags ------------------------------------------------------------------------------------
 -- Bag Slot Counter and Comprehend Scrolls (on by default), Auto Open Containers (off), and Easy
--- Delete, Delete Junk for Loot, and Auto Weapon Buff (off, on in Developer's Defaults) become Bags'
--- parts. The two `special`s and the two `chat`s take their part's name.
+-- Delete and Auto Weapon Buff (off, on in Developer's Defaults) become Bags' parts. The two
+-- `special`s take their part's name. Delete Junk for Loot (off, on in Developer's Defaults) goes on
+-- to Loot (layout 55), its `chat` junkDeleteChat.
 do
     local function parts(r)
-        return { r.enabled, r.bagSlotCounter, r.autoOpen, r.easyDelete, r.junkDelete, r.autoWeaponBuff,
+        return { r.enabled, r.bagSlotCounter, r.autoOpen, r.easyDelete, r.autoWeaponBuff,
             r.comprehendScrolls }
     end
     local db = file({ BagSlotCounter = { special = false, show = "each", x = 12, scale = 130 },
@@ -991,11 +992,14 @@ do
         AutoWeaponBuff = { warnNoFit = false },
         ComprehendScrolls = { enabled = false } })
     local r = read(db, "Bags")
-    same(parts(r), { true, true, true, true, true, false, false }, "bags: each part as its module was")
+    same(parts(r), { true, true, true, true, false, false }, "bags: each part as its module was")
     same({ r.countSpecial, r.show, r.x, r.scale }, { false, "each", 12, 130 },
         "bags: Bag Slot Counter's settings, its special under its own name")
     same({ r.openSpecial, r.autoOpenChat, r.freeSlots }, { true, "off", 2 }, "bags: Auto Open Containers'")
-    same({ r.junkDeleteChat, r.place, r.warnNoFit }, { "off", "below", false }, "bags: Delete Junk's and Auto Weapon Buff's")
+    eq(r.warnNoFit, false, "bags: Auto Weapon Buff's")
+    local loot = read(db, "Loot")
+    same({ loot.enabled, loot.fastLoot, loot.junkDelete, loot.junkDeleteChat, loot.place },
+        { true, true, true, "off", "below" }, "bags: Delete Junk for Loot in Loot, with its settings")
     same({ saved(db, "Bags").special, saved(db, "Bags").chat }, {}, "bags: no key left shared")
     gone(db, { "BagSlotCounter", "AutoOpen", "EasyDelete", "JunkDelete", "AutoWeaponBuff", "ComprehendScrolls" },
         "bags")
@@ -1004,14 +1008,20 @@ do
     eq(read(db, "Bags").enabled, false, "bags: all off is the module off")
     db = file({})
     eq(saved(db, "Bags"), nil, "bags: nothing saved, nothing written")
-    same(parts(read(db, "Bags")), { true, true, false, false, false, false, true }, "bags: the defaults are the modules'")
+    same(parts(read(db, "Bags")), { true, true, false, false, false, true }, "bags: the defaults are the modules'")
     same(import({ AutoOpen = { enabled = true, special = true }, BagSlotCounter = { special = false } }).Bags,
         { autoOpen = true, openSpecial = true, countSpecial = false }, "bags: an old export imports as it was")
 
     db = file({}, { preset = "developer", settings = { JunkDelete = { enabled = false } } })
     r = read(db, "Bags", "p")
-    same({ r.easyDelete, r.junkDelete, r.autoWeaponBuff, r.autoOpen }, { true, false, true, false },
-        "bags: Developer's Defaults still turns the three on, but for what the player set")
+    same({ r.easyDelete, r.autoWeaponBuff, r.autoOpen }, { true, true, false },
+        "bags: Developer's Defaults still turns the two on")
+    eq(read(db, "Loot", "p").junkDelete, false, "bags: and not Delete Junk for Loot, which the player turned off")
+    db = file({ JunkDelete = { enabled = true }, FastLoot = { enabled = false }, BagSlotCounter = { enabled = false },
+        ComprehendScrolls = { enabled = false } })
+    r = read(db, "Loot")
+    same({ r.enabled, r.fastLoot, r.lootLog, r.junkDelete }, { true, false, false, true },
+        "bags: Delete Junk for Loot on alone is Loot on with it alone")
 
     local to = Store.MovedModule("AutoOpen")
     eq(to.module .. "." .. to.options.chat, "Bags.autoOpenChat", "bags: Auto Open's Chat Messages answers its old name")
@@ -1545,7 +1555,22 @@ do
     same(talking(db, "p"), { true, false, false, true }, "gray quest icons: on All Modules Off, it alone")
 end
 
--- Hide Macro Names, an option of Keybind Text's before it was a part (Store.OptionToPart).
+-- Delete Junk for Loot, from Bags to Loot.
+do
+    local db = tested({ Bags = { junkDelete = true, junkDeleteChat = "game", freeSlots = 2 } })
+    local r = read(db, "Loot")
+    same({ r.enabled, r.fastLoot, r.junkDelete, r.junkDeleteChat }, { true, true, true, "game" },
+        "delete junk: on stays on, with its settings")
+    same(saved(db, "Bags"), { freeSlots = 2 }, "delete junk: Bags keeps its own")
+    db = tested({}, { preset = "developer" })
+    eq(read(db, "Loot", "p").junkDelete, true, "delete junk: on where a preset has it on")
+    same(db.profiles.p.settings.Loot or {}, {}, "delete junk: with nothing written")
+    db = tested({ Bags = { junkDelete = true } }, nil,
+        { MinimapButton = { quickToggles = { ["Bags:junkDelete"] = "loot" } } })
+    same(db.data.MinimapButton.quickToggles, { ["Loot:junkDelete"] = "loot" }, "delete junk: its quick toggle goes along")
+end
+
+-- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).
 do
     local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })
     eq(read(db, "ActionBars").hideMacroNames, true, "hide macro names: on with Keybind Text stays on")

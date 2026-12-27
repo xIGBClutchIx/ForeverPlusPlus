@@ -1159,9 +1159,9 @@ L.UPGRADEARROWS_UNKNOWN_LIST = "Stats without a weight: %s"
 
 -- Loot
 L.LOOT_TITLE = "Loot"
-L.LOOT_DESC = "Take everything at once, see what you loot in a few lines on screen, place the Need, "
-    .. "Greed, and Pass rolls where you want them, and have Greed or Pass rolled for you on loot you "
-    .. "don't want."
+L.LOOT_DESC = "Take everything at once, see what you loot in a few lines on screen, place the "
+    .. "Need, Greed, and Pass rolls where you want them or have some rolled for you, and make room "
+    .. "for loot when your bags are full."
 
 -- AutoRoll
 L.AUTOROLL_TITLE = "Auto Roll"

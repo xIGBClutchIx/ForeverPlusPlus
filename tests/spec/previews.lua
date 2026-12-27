@@ -64,6 +64,6 @@ local QuestDetails = ns.modules.QuestDetails
 eq(Previews.Beside(QuestDetails, "questLevels", COLUMN), true, "previews: a quest giver's list makes a column")
 eq(Previews.Beside(QuestDetails, "bestQuestReward", COLUMN), false, "previews: the rewards alone make none")
 eq(Previews.Fits(QuestDetails, "bestQuestReward", COLUMN), true, "previews: but join the page's")
-eq(Previews.Beside(ns.modules.Bags, "junkDelete", COLUMN), true, "previews: Delete Junk's loot window goes beside")
+eq(Previews.Beside(ns.modules.Loot, "junkDelete", COLUMN), true, "previews: Delete Junk's loot window goes beside")
 eq(Previews.Beside(ns.modules.Vendors, "bulkBuy", COLUMN), true, "previews: Bulk Buy's popup goes beside")
 eq(Previews.Fits(ns.modules.Bags, "bagSlotCounter", COLUMN), true, "previews: Bag Slot Counter's joins it")

@@ -194,18 +194,13 @@ option AutoScreenshot.title | checkbox false
 option Bags.autoOpenChat | dropdown "global" of global,off,addon,game | part autoOpen
 option Bags.bankButton | dropdown "topright" of topright,topleft,off | part bankSnapshot
 option Bags.color | checkbox true | part bagSlotCounter
-option Bags.common | checkbox false | part junkDelete
-option Bags.confirm | checkbox true | part junkDelete
 option Bags.controller | checkbox true | part bagSlotCounter
 option Bags.countSpecial | checkbox true | part bagSlotCounter
 option Bags.freeSlots | slider 4 in 1..10 step 1 | part autoOpen
-option Bags.junkDeleteChat | dropdown "global" of global,off,addon,game | part junkDelete
 option Bags.lowSlots | slider 4 in 0..20 step 1 | part bagSlotCounter
-option Bags.onButton | checkbox false | part junkDelete
 option Bags.openSpecial | checkbox false | part autoOpen
 option Bags.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part bagSlotCounter
 option Bags.pickLocks | checkbox false | part autoOpen
-option Bags.place | dropdown "corner" of corner,below | part junkDelete
 option Bags.position | dropdown "bottomright" of bottomright,bottomleft,topright,topleft,bottom,top,center | part bagSlotCounter
 option Bags.printSteps | checkbox false | part autoWeaponBuff | debug
 option Bags.reagent | dropdown "own" of own,total,off | part bagSlotCounter
@@ -648,6 +643,8 @@ option Loot.border | checkbox false | part lootLog
 option Loot.borderSize | slider 100 in 50..200 step 10 | part lootLog
 option Loot.borderStyle | dropdown "tooltip" of hud,tooltip | part lootLog
 option Loot.chatDock | dropdown "off" of off,top,right | part lootLog
+option Loot.common | checkbox false | part junkDelete
+option Loot.confirm | checkbox true | part junkDelete
 option Loot.counts | checkbox true | part lootRolls
 option Loot.currency | checkbox true | part lootLog
 option Loot.duration | slider 10 in 5..60 step 5 | part lootLog
@@ -658,6 +655,7 @@ option Loot.group | checkbox false | part lootLog
 option Loot.hideInChat | checkbox false | part lootLog
 option Loot.hideWindow | checkbox false | part fastLoot
 option Loot.items | checkbox true | part lootLog
+option Loot.junkDeleteChat | dropdown "global" of global,off,addon,game | part junkDelete
 option Loot.keep | checkbox false | part lootLog
 option Loot.keepDuration | slider 30 in 15..300 step 15 | part lootLog
 option Loot.keepQuality | dropdown 3 of 0,1,2,3,4 | part lootLog
@@ -670,6 +668,8 @@ option Loot.logSmooth | dropdown "global" of global,on,off | part lootLog
 option Loot.money | checkbox true | part lootLog
 option Loot.mouse | checkbox false | part lootLog
 option Loot.names | checkbox true | part lootRolls
+option Loot.onButton | checkbox false | part junkDelete
+option Loot.place | dropdown "corner" of corner,below | part junkDelete
 option Loot.preview | slider 1 in 1..4 step 1 | part lootRolls
 option Loot.quality | dropdown 0 of 0,1,2,3,4 | part lootLog
 option Loot.reputation | checkbox false | part lootLog
@@ -1329,7 +1329,6 @@ part Bags.bagValue | checkbox false
 part Bags.bankSnapshot | checkbox false
 part Bags.comprehendScrolls | checkbox true
 part Bags.easyDelete | checkbox false
-part Bags.junkDelete | checkbox false
 part CharacterWindow.hitCap | checkbox false
 part ChatText.chatFilters | checkbox false
 part ChatText.chatLevels | checkbox false
@@ -1407,6 +1406,7 @@ part ItemTooltips.shortStats | checkbox true
 part ItemTooltips.statColors | checkbox true
 part Loot.autoRoll | checkbox false
 part Loot.fastLoot | checkbox true
+part Loot.junkDelete | checkbox false
 part Loot.lootLog | checkbox false
 part Loot.lootRolls | checkbox false
 part Macros.focusMark | checkbox false

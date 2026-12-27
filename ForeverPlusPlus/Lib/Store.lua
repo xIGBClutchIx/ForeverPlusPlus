@@ -118,8 +118,8 @@ ns.Store = Store
 -- under it.
 -- Version 54 keeps the looks of 1.10.0 for everyone who had them, where a fresh install starts with
 -- new ones (Store.Keep: the bar text, tooltips, waypoint arrow, and more).
--- Version 55 moves parts between the modules 2.0.0's merges made (Store.MovePart), and makes parts of
--- options that needed another part on (Store.OptionToPart).
+-- Version 55 moves parts between the modules 2.0.0's merges made, and makes parts of options that
+-- needed another part on (Store.MovePart).
 Store.VERSION = 55
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
@@ -946,6 +946,7 @@ end
 
 -- Parts that moved: version -> the entries Store.MovePart added.
 local partMoves = {}
+local chatDropdowns -- set with layout 47, at the end of this file
 
 -- Whether a module is on in this profile, as saved, by its preset, or by its default. For one that's
 -- gone, `entry` says the last two.
@@ -976,6 +977,10 @@ local function moveParts(root, list, db)
         if not entry.whole then
             set = Store.Was(root, entry.from, entry.was or entry.part, entry.default ~= false, entry.presets)
                 and true or false
+            local under = entry.under -- an option that did nothing with the part it was under off
+            if under and not Store.Was(root, entry.from, under.part, under.default ~= false, under.presets) then
+                set = false
+            end
         end
         -- `set` is what the part keeps while nothing here runs: a module that became a part of its
         -- own keeps the default, for the day it's turned on.
@@ -1051,7 +1056,10 @@ end
 ---ns.MigrateCharacter). With no `part` the part became the module `to` itself, and with `whole` the
 ---module `from` became the part. A `from` that's gone says what its own switch defaulted to with
 ---`fromDefault` (true unless given) and `fromPresets`; what's left of it is dropped. A `whole` whose
----`from` is `to` is a module that became one of its own parts beside others that moved in.
+---`from` is `to` is a module that became one of its own parts beside others that moved in. An
+---option that needed another part on and is a part now says so with `under`, { part, default,
+---presets } of that part: it's off where that part was, since it did nothing there. Its `from` is
+---its `to` when it stayed in its module.
 ---
 ---Every part one layout moves is read before any is written, so it doesn't matter which file says so
 ---first. A target that was off turns on for a part that was on, its other parts then off; both
@@ -1065,23 +1073,10 @@ function Store.MovePart(version, entry)
         partMoves[version] = list
         Store.Move(version, function(root, db)
             moveParts(root, list, db)
+            chatDropdowns(root)
         end)
     end
     list[#list + 1] = entry
-end
-
----For a move: an option that needed another part on (`under`) became a part of its own, with the
----same key, in one profile. It stays off where that part was off, since it did nothing there.
----@param root table
----@param name string the module both are in
----@param key string the option, now a part
----@param under string the part it was under
----@param default boolean what `under` defaulted to
----@param presets? table<string, boolean> what `under`'s presets said
-function Store.OptionToPart(root, name, key, under, default, presets)
-    if not Store.Was(root, name, under, default, presets) then
-        Store.Put(root, name, key, false)
-    end
 end
 
 ---For a move: what a module that's gone read for one of its settings in this profile, before the
@@ -1487,9 +1482,10 @@ end
 -- Layout 47: every module's Chat Messages, a checkbox up to 1.10.0 and now a dropdown (ns.ChatOption),
 -- found by its choices in each loaded module and part, so no list of keys can go stale. A false
 -- saved is Off, a true Forever++ Style. It runs after every merge's move, so each key is already
--- under the module and name it has now. A plugin's Chat Messages is still a checkbox and isn't one.
+-- under the module and name it has now, but for one a later layout moves on, which that layout's
+-- moves do again (Store.MovePart). A plugin's Chat Messages is still a checkbox and isn't one.
 local CHAT_VALUES = { [false] = "off", [true] = "addon" }
-Store.Move(47, function(root)
+function chatDropdowns(root)
     for name, module in pairs(ns.modules or {}) do
         local own = root.settings[name]
         if type(own) == "table" then
@@ -1501,4 +1497,5 @@ Store.Move(47, function(root)
             end
         end
     end
-end)
+end
+Store.Move(47, chatDropdowns)

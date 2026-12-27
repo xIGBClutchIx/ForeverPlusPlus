@@ -174,8 +174,8 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Edit Mode**: Dim Edit Mode Boxes, Shared Edit Mode Layout, and Movable Framerate are one module, Edit Mode, each a part of it with its own checkbox.
 - **Windows**: Movable Windows, AddOns List, Local Time in Calendar, and Macro Icon Search are one module, Windows, each a part of it with its own checkbox and its own options.
 - **Small Helpers**: Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, and Follow Sound Device are one module, Small Helpers, each a part of it with its own checkbox and its own options.
-- **Loot**: Fast Loot, Loot Log, and Loot Rolls are one module, Loot, each a part of it with its own checkbox and its own options.
-- **Bags**: Bag Slot Counter, Auto Open Containers, Easy Delete, Delete Junk for Loot, Auto Weapon Buff, and Comprehend Scrolls are one module, Bags, each a part of it with its own checkbox and its own options.
+- **Loot**: Fast Loot, Loot Log, Loot Rolls, and Delete Junk for Loot are one module, Loot, each a part of it with its own checkbox and its own options.
+- **Bags**: Bag Slot Counter, Auto Open Containers, Easy Delete, Auto Weapon Buff, and Comprehend Scrolls are one module, Bags, each a part of it with its own checkbox and its own options.
 - **Quest Details**: Forever Quest Icons, Quest Levels, Best Quest Reward, Quest Reputation, and Quest Item Sparkles are one module, Quest Details, each a part of it with its own checkbox and its own options.
 - **Chat Text**: Chat Levels, Short Channel Names, Chat Link Tooltips, Quest Links, and Chat Filters are one module, Chat Text, each a part of it with its own checkbox and its own options.
 - **Unit Frames**: Class Colors, Druid Mana Bar, Portrait Dragons, and Party Frame Text are one module, Unit Frames, each a part of it with its own checkbox and its own options.

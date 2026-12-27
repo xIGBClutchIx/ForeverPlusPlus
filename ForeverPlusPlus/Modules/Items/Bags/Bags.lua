@@ -1,12 +1,13 @@
 -- Bags: what the addon does with the bags and the items in them, in parts: Bag Slot Counter (free
--- slots on the bag buttons), Auto Open Containers, Easy Delete (DELETE typed for you), Delete Junk
--- for Loot (a button on the loot window), Auto Weapon Buff (a right click puts a stone, oil, or
--- poison on the weapon), and Comprehend Scrolls (a Mage's right click on a scroll). Each part is a
--- file in this folder, written as the module it was; they share nothing but this page.
+-- slots on the bag buttons), Auto Open Containers, Easy Delete (DELETE typed for you), Auto Weapon
+-- Buff (a right click puts a stone, oil, or poison on the weapon), and Comprehend Scrolls (a Mage's
+-- right click on a scroll). Each part is a file in this folder, written as the module it was; they
+-- share nothing but this page.
 --
--- Up to 1.10.0 these were six modules, BagSlotCounter, AutoOpen, EasyDelete, JunkDelete,
--- AutoWeaponBuff, and ComprehendScrolls. The move below (layout 36) gives each old module's on/off
--- to its part and its settings to this module.
+-- Up to 1.10.0 these were modules, BagSlotCounter, AutoOpen, EasyDelete, AutoWeaponBuff, and
+-- ComprehendScrolls. The move below (layout 36) gives each old module's on/off to its part and its
+-- settings to this module. A sixth, JunkDelete, goes on from here to Loot (layout 55), where it
+-- wasn't yet in 2.0.0's test builds.
 local _, ns = ...
 
 local L = ns.L
@@ -49,10 +50,6 @@ Store.ModuleMoved("AutoOpen", { module = "Bags", part = "autoOpen",
         chat = "autoOpenChat" } })
 Store.ModuleMoved("EasyDelete", { module = "Bags", part = "easyDelete",
     title = "EASYDELETE_TITLE", description = "EASYDELETE_DESC" })
-Store.ModuleMoved("JunkDelete", { module = "Bags", part = "junkDelete",
-    title = "DELETEJUNK_TITLE", description = "JUNKDELETE_DESC",
-    options = { common = "common", confirm = "confirm", place = "place", onButton = "onButton",
-        chat = "junkDeleteChat" } })
 Store.ModuleMoved("AutoWeaponBuff", { module = "Bags", part = "autoWeaponBuff",
     title = "AUTOWEAPONBUFF_TITLE", description = "AUTOWEAPONBUFF_DESC",
     options = { warnNoFit = "warnNoFit", printSteps = "printSteps" } })

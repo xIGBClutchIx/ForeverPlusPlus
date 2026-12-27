@@ -21,9 +21,8 @@ local module = ns.modules.ActionBars:NewPart({
 }, {
     hideMacroNames = false,
 })
-ns.Store.Move(55, function(root)
-    ns.Store.OptionToPart(root, "ActionBars", "hideMacroNames", "keybindText", false, { developer = true })
-end)
+ns.Store.MovePart(55, { from = "ActionBars", to = "ActionBars", part = "hideMacroNames", default = false,
+    under = { part = "keybindText", default = false, presets = { developer = true } } })
 
 local hiddenNames = setmetatable({}, { __mode = "k" }) -- a button's Name -> its alpha before we hid it
 

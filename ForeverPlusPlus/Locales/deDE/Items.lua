@@ -1169,8 +1169,8 @@ L.UPGRADEARROWS_UNKNOWN_LIST = "Werte ohne Gewicht: %s"
 -- Loot
 L.LOOT_TITLE = "Beute"
 L.LOOT_DESC = "Nimmt alles auf einmal, zeigt eure Beute in ein paar Zeilen auf dem Bildschirm, "
-    .. "platziert die Würfe für Bedarf, Gier und Passen, wo ihr sie haben wollt, und würfelt für euch Gier "
-    .. "oder Passen auf Beute, die ihr nicht wollt."
+    .. "platziert die Würfe für Bedarf, Gier und Passen, wo ihr sie haben wollt, oder würfelt "
+    .. "manche für euch und schafft Platz für Beute, wenn eure Taschen voll sind."
 
 -- AutoRoll
 L.AUTOROLL_TITLE = "Automatisch würfeln"

@@ -1,6 +1,6 @@
--- Bags' Delete Junk for Loot (a module of its own, JunkDelete, up to 1.10.0): while the loot window
--- still holds an item the bags have no room for, a button on it destroys the gray stack worth least to a vendor (ns.Bags.CheapestJunk), so there's
--- room to take the loot. White Junk Too lets the pick be a white item the game files as junk
+-- Loot's Delete Junk for Loot (a module of its own, JunkDelete, up to 1.10.0): while the loot window
+-- still holds an item the bags have no room for, a button on it destroys the gray stack worth least
+-- to a vendor (ns.Bags.CheapestJunk), so there's room to take the loot. White Junk Too lets the pick be a white item the game files as junk
 -- (ns.Bags.IsJunk says which), cheapest across gray and white. It asks nothing more than for a
 -- gray one: the rule is narrow, Confirm before Deleting is on by default, and the stack's name is
 -- in its quality's color in the tooltip and the popup, so a white one shows as white before
@@ -27,7 +27,7 @@ local DeleteCursorItem, InCombatLockdown, GameTooltip = DeleteCursorItem, InComb
 
 local L = ns.L
 
-local module = ns.modules.Bags:NewPart({
+local module = ns.modules.Loot:NewPart({
     key = "junkDelete", name = L.DELETEJUNK_TITLE, description = L.JUNKDELETE_DESC,
     section = L.DELETEJUNK_TITLE,
 }, {

@@ -786,11 +786,11 @@ ns.changelog = {
                 { L.SMALLHELPERS_TITLE, "Auto Stow, Auto Release, Skip Cinematics, Auto Summon "
                     .. "Companion, and Follow Sound Device are one module, Small Helpers, each a part "
                     .. "of it with its own checkbox and its own options." },
-                { L.LOOT_TITLE, "Fast Loot, Loot Log, and Loot Rolls are one module, Loot, each a part "
-                    .. "of it with its own checkbox and its own options." },
-                { L.BAGS_TITLE, "Bag Slot Counter, Auto Open Containers, Easy Delete, Delete Junk for "
-                    .. "Loot, Auto Weapon Buff, and Comprehend Scrolls are one module, Bags, each a "
-                    .. "part of it with its own checkbox and its own options." },
+                { L.LOOT_TITLE, "Fast Loot, Loot Log, Loot Rolls, and Delete Junk for Loot are one "
+                    .. "module, Loot, each a part of it with its own checkbox and its own options." },
+                { L.BAGS_TITLE, "Bag Slot Counter, Auto Open Containers, Easy Delete, Auto Weapon "
+                    .. "Buff, and Comprehend Scrolls are one module, Bags, each a part of it with its "
+                    .. "own checkbox and its own options." },
                 { L.QUESTDETAILS_TITLE, "Forever Quest Icons, Quest Levels, Best Quest Reward, Quest "
                     .. "Reputation, and Quest Item Sparkles are one module, Quest Details, each a part "
                     .. "of it with its own checkbox and its own options." },
