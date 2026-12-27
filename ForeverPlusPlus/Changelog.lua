@@ -733,8 +733,8 @@ ns.changelog = {
                 { L.CHANGELOG_SETTINGS, "Forever++ has a window of its own. /fpp and the Minimap Button "
                     .. "open the Settings page in it, bigger than the game's options give it, and it "
                     .. "opens in combat. Drag its bottom right corner to resize it. Profiles, "
-                    .. "Changelog, and About are under More at the right of its tab row, and a dropdown at "
-                    .. "the top switches profiles. The same page is still under Game Menu > Options > AddOns." },
+                    .. "Changelog, and About are tabs at the right of its tab row, and a dropdown at the "
+                    .. "top switches profiles. The same page is still under Game Menu > Options > AddOns." },
                 { L.CHANGELOG_SETTINGS, "The Settings page is new. A tab per group (Interface, Units, "
                     .. "Items, Map, Quests, Chat, Character, System, Developer) takes the place of the "
                     .. "long list of categories, and each tab lists its modules, with the picked "

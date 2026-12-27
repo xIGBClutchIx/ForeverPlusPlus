@@ -347,7 +347,6 @@ L.SETTINGS_EXAMPLES_DESC = "모든 모듈 페이지에 그 모듈이 바꾸는 �
 L.SETTINGS_TOOLS = "도구"
 L.SETTINGS_TOOLS_BLURB = "모듈마다 따로 있는 페이지를 한곳에" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "이 페이지를 열려면 먼저 켜야 합니다: %s" -- a module's name, or "Module > Part"
-L.SETTINGS_MORE = "더 보기" -- the last tab: a menu of Profiles, Changelog, and About
 L.SETTINGS_SEARCH_MODULES = { "모듈 %d개 검색" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "이 모듈의 설정을 기본값으로 되돌리시겠습니까?\n\n%s" -- the module's name

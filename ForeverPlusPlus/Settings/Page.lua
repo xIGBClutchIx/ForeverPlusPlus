@@ -55,9 +55,8 @@ local function setColumns(view, form, wide)
     S.setColumns(view, wide, max(form.control, min(column, wide - S.RESET_SIZE - CONTROL_NAME)))
 end
 
--- Our window's own pages, in the menu of the More tab at the right end of its tab row: a key, the
--- page's name, and the function of ns.SettingsUI that draws it (set by a file that loads after
--- this one).
+-- Our window's own pages, tabs at the right end of its tab row: a key, the tab's string, and the
+-- function of ns.SettingsUI that draws the page (set by a file that loads after this one).
 local EXTRAS = {
     { "profiles", "PROFILES", "BuildProfiles" },
     { "changelog", "CHANGELOG", "BuildChangelog" },
@@ -112,6 +111,8 @@ local TOOL_WIDTH, TOOL_HEIGHT = 615, 560 -- the panel's canvas, where it can't b
 
 local TAB_TOP, TAB_HEIGHT = 6, 24 -- the tab row, from the page's top
 local TAB_MIN_PAD = 6 -- the least room around a tab's label, where the row is short of room
+local TABS_LEFT, TABS_RIGHT = 7, 28 -- the tab row's ends, in from the page's edges
+local EXTRAS_GAP = 16 -- the least room between the groups' tabs and our window's own at the right
 local SEARCH_MIN = 90 -- the panel's search box, at its narrowest, so every tab fits beside it
 local BODY_TOP = 40 -- where the list and the page start, under the tabs
 local STRIP = 22 -- the panel's row of tool pages' tabs, over the page on the Tools tab
@@ -481,59 +482,30 @@ function S.NewPage(frame, formName)
         searching = nil
     end
     local gold = NORMAL_FONT_COLOR
-    -- In our window, one more tab at the row's right end, More: a menu of the pages that are
-    -- Blizzard's sidebar entries in the panel, each shown in the page's place, with the tab open
-    -- and named for it (those pages have no title of their own here).
+    -- In our window, three more tabs at the row's right end, apart from the groups': the pages that
+    -- are Blizzard's sidebar entries in the panel, each shown in the page's place. They're outside
+    -- the row that scrolls, so all three always show (fitTabs places them).
     local extra -- which of them shows: its key in EXTRAS
-    local extrasWidth = 0
+    local extraTabs = {} -- in EXTRAS' order
     if form.window then
-        local tab = Kit.NewTab(frame, L.SETTINGS_MORE, form.tabFont, form.tabPad, TAB_HEIGHT, 2)
-        for _, entry in ipairs(EXTRAS) do -- as wide as the widest it's named
-            tab.text:SetText(L[entry[2]])
-            tab.wide = max(tab.wide, ns.Text.Width(tab.text) + form.tabPad)
-        end
-        tab:SetWidth(tab.wide)
-        tab:SetPoint("TOPRIGHT", -28, -TAB_TOP)
-        function tab.paint()
-            local label = L.SETTINGS_MORE
-            for _, entry in ipairs(EXTRAS) do
-                if entry[1] == extra then
-                    label = L[entry[2]]
-                end
+        for _, entry in ipairs(EXTRAS) do
+            local key = entry[1]
+            local tab = Kit.NewTab(frame, L[entry[2]], form.tabFont, form.tabPad, TAB_HEIGHT, 2)
+            function tab.paint()
+                tab.SetOpen(extra == key)
             end
-            tab.text:SetText(label)
-            tab.SetOpen(extra ~= nil)
-        end
-        tab:SetScript("OnClick", function(self)
-            ns.Menus.Open(self, function(_, root)
-                for _, entry in ipairs(EXTRAS) do
-                    root:CreateRadio(L[entry[2]], function()
-                        return extra == entry[1]
-                    end, function()
-                        page.OpenExtra(entry[1])
-                    end)
-                end
+            tab:SetScript("OnClick", function()
+                page.OpenExtra(key)
             end)
-        end)
-        tabs.more = tab
-        extrasWidth = tab.wide
-    end
-    -- The group tabs' room: short of the search box where it's in the row, or of those tabs.
-    local searchWidth = form.search -- made narrower where the tabs need it (fitTabs)
-    local function roomForTabs()
-        if form.window then
-            return width - 7 - extrasWidth - 28 - 16
+            extraTabs[#extraTabs + 1] = tab
+            tabs[key] = tab
         end
-        return width - 7 - searchWidth - 44
     end
-    local tabRoom = roomForTabs()
+    local searchWidth = form.search -- made narrower in the panel where the tabs need it (fitTabs)
+    local tabRoom = 0 -- how much of the row the groups' tabs have (fitTabs)
     local tabScroll = CreateFrame("ScrollFrame", nil, frame)
-    tabScroll:SetPoint("TOPLEFT", 7, -TAB_TOP)
-    tabScroll:SetSize(tabRoom, TAB_HEIGHT)
-    if form.window then
-        -- By its right edge too, so it's never over those tabs while the window is being resized.
-        tabScroll:SetPoint("TOPRIGHT", -(extrasWidth + 28 + 16), -TAB_TOP)
-    end
+    tabScroll:SetPoint("TOPLEFT", TABS_LEFT, -TAB_TOP)
+    tabScroll:SetHeight(TAB_HEIGHT)
     local tabRow = CreateFrame("Frame", nil, tabScroll)
     tabRow:SetHeight(TAB_HEIGHT)
     tabScroll:SetScrollChild(tabRow)
@@ -541,7 +513,6 @@ function S.NewPage(frame, formName)
     local rowTabs = {} -- the row's tabs in order, laid out by fitTabs
     local function newRowTab(label)
         local tab = Kit.NewTab(tabRow, label, form.tabFont, form.tabPad, TAB_HEIGHT, 2)
-        tab.label = tab.wide - form.tabPad -- its label's width
         rowTabs[#rowTabs + 1] = tab
         return tab
     end
@@ -590,30 +561,66 @@ function S.NewPage(frame, formName)
         tabs.tools = tab
     end
     -- Lays the row out, its shown tabs: each its label and the form's room around it, less room
-    -- where that doesn't fit (down to TAB_MIN_PAD each), and in the panel the search box narrower
-    -- after that (down to SEARCH_MIN), so every tab shows in every language; scrolling the row is
-    -- what's left for a row that still doesn't fit. Again when the Tools tab shows or hides.
+    -- where that doesn't fit (down to TAB_MIN_PAD each). After that the panel's search box is
+    -- narrower (down to SEARCH_MIN), and our window's labels are in the panel's smaller font, so
+    -- every tab shows in every language; scrolling the row is what's left for a row that still
+    -- doesn't fit. Our window's own tabs at the right get the same room as the groups'. Again when
+    -- the Tools tab shows or hides. A font set anew takes its own color, so paint the tabs after.
     local function fitTabs()
-        local text, count = 0, 0
+        local shown, text = {}, 0
         for _, tab in ipairs(rowTabs) do
             if tab:IsShown() then
-                text, count = text + tab.label, count + 1
+                shown[#shown + 1] = tab
+            end
+        end
+        for _, tab in ipairs(extraTabs) do
+            shown[#shown + 1] = tab
+        end
+        local function measure(font)
+            text = 0
+            for _, tab in ipairs(shown) do
+                if tab.font ~= font then
+                    tab.font = font
+                    tab.text:SetFontObject(font)
+                    tab.label = ns.Text.Width(tab.text)
+                end
+                text = text + tab.label
             end
         end
         local function padFor(room)
-            return min(form.tabPad, max(TAB_MIN_PAD, math.floor((room - text) / count)))
+            return min(form.tabPad, max(TAB_MIN_PAD, floor((room - text) / #shown)))
         end
-        if not form.window then
+        measure(form.tabFont)
+        local pad
+        if form.window then
+            local room = width - TABS_LEFT - EXTRAS_GAP - TABS_RIGHT
+            if text + #shown * TAB_MIN_PAD > room then
+                measure(FORMS.panel.tabFont)
+            end
+            pad = padFor(room)
+            local right = TABS_RIGHT
+            for i = #extraTabs, 1, -1 do
+                local tab = extraTabs[i]
+                tab:SetSize(tab.label + pad, TAB_HEIGHT)
+                tab:SetPoint("TOPRIGHT", -right, -TAB_TOP)
+                right = right + tab.label + pad
+            end
+            tabRoom = width - TABS_LEFT - EXTRAS_GAP - right
+            -- By its right edge too, so it's never over those tabs while the window is being resized.
+            tabScroll:SetPoint("TOPRIGHT", -(right + EXTRAS_GAP), -TAB_TOP)
+        else
+            local function room()
+                return width - TABS_LEFT - searchWidth - 44
+            end
             searchWidth = form.search
-            tabRoom = roomForTabs()
+            pad = padFor(room())
+            if text + #shown * pad > room() then
+                searchWidth = max(SEARCH_MIN, form.search - (text + #shown * pad - room()))
+                pad = padFor(room())
+            end
+            tabRoom = room()
+            tabScroll:SetWidth(tabRoom)
         end
-        local pad = padFor(tabRoom)
-        if not form.window and text + count * pad > tabRoom then
-            searchWidth = max(SEARCH_MIN, form.search - (text + count * pad - tabRoom))
-            tabRoom = roomForTabs()
-            pad = padFor(tabRoom)
-        end
-        tabScroll:SetWidth(tabRoom)
         if search then
             search:SetWidth(searchWidth)
         end
@@ -648,8 +655,8 @@ function S.NewPage(frame, formName)
     local divider = frame:CreateTexture(nil, "ARTWORK")
     divider:SetColorTexture(gold.r, gold.g, gold.b, 0.25)
     divider:SetHeight(1)
-    divider:SetPoint("TOPLEFT", 7, -(TAB_TOP + TAB_HEIGHT + 1))
-    divider:SetPoint("TOPRIGHT", -28, -(TAB_TOP + TAB_HEIGHT + 1))
+    divider:SetPoint("TOPLEFT", TABS_LEFT, -(TAB_TOP + TAB_HEIGHT + 1))
+    divider:SetPoint("TOPRIGHT", -TABS_RIGHT, -(TAB_TOP + TAB_HEIGHT + 1))
 
     -- The list ---------------------------------------------------------------------------------
     local listScroll = Kit.NewScroll(frame, true)
@@ -2512,8 +2519,6 @@ function S.NewPage(frame, formName)
         width = now
         paneWidth = width - paneLeft - paneRight
         viewWidth = paneWidth
-        tabRoom = roomForTabs()
-        tabScroll:SetWidth(tabRoom)
         fitTabs()
         scrollTabs(tabScroll:GetHorizontalScroll())
         head:SetWidth(paneWidth)

@@ -359,7 +359,6 @@ L.SETTINGS_EXAMPLES_DESC = "Zeigt auf der Seite jedes Moduls eine Vorschau desse
 L.SETTINGS_TOOLS = "Werkzeuge"
 L.SETTINGS_TOOLS_BLURB = "Jede eigene Seite eines Moduls, an einem Ort" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "Schalte „%s“ ein, um diese Seite zu öffnen." -- a module's name, or "Module > Part"
-L.SETTINGS_MORE = "Mehr" -- the last tab: a menu of Profiles, Changelog, and About
 L.SETTINGS_SEARCH_MODULES = { "%d Modul durchsuchen", "%d Module durchsuchen" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "Die Optionen dieses Moduls auf die Standardwerte zurücksetzen?\n\n%s" -- the module's name

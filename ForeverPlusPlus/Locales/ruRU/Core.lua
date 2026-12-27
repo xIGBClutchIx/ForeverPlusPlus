@@ -357,7 +357,6 @@ L.SETTINGS_EXAMPLES_DESC = "Показывать на странице кажд�
 L.SETTINGS_TOOLS = "Инструменты"
 L.SETTINGS_TOOLS_BLURB = "Все собственные страницы модулей в одном месте" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "Чтобы открыть эту страницу, включите «%s»." -- a module's name, or "Module > Part"
-L.SETTINGS_MORE = "Ещё" -- the last tab: a menu of Profiles, Changelog, and About
 L.SETTINGS_SEARCH_MODULES = { "Поиск в %d модуле", "Поиск в %d модулях", "Поиск в %d модулях" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "Сбросить параметры этого модуля до значений по умолчанию?\n\n%s" -- the module's name

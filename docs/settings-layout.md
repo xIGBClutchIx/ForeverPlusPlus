@@ -23,8 +23,9 @@ options. The controller form is not built: it's the one part of this file that i
 - The head has no "on of total", and Reset Page, a link, in place of Defaults. The window has no
   Defaults of its own: Reset... on the Profiles page is the one for everything.
 - Links open things; red buttons do things.
-- The strip under the window's title has a profile dropdown and a wider search box, and Profiles,
-  Changelog, and About are in the menu of one tab, More.
+- The strip under the window's title has a profile dropdown and a wider search box. (Profiles,
+  Changelog, and About went into the menu of one tab, More, and came back out on 2026-12-26 before
+  it shipped: they are three tabs again.)
 
 **No On This Page.** The dropdown in the panel and the rail of part names in the window were built
 and taken out on 2026-12-03: the list's rows under the picked module already lead to each part.
@@ -33,7 +34,7 @@ The diagrams and tables below that show either are from before that.
 **No Home tab.** Home, Favorites, and the What's New tour were built and then taken out on
 2026-12-03: the tabs are the nine groups, and since 2026-12-06 the Tools tab after them (every
 tool page, see The Tools tab), and the diagrams below that still show a Home tab are from before
-that. In the window, Profiles, Changelog, and About are in the menu of the More tab at the right end
+that. In the window, Profiles, Changelog, and About are three tabs at the right end
 of the tab row, each opening its page inside the window, and the search box and the profile in use
 are in the strip under the title. [settings-groups.md](settings-groups.md) says what goes on the page.
 Sizes are in game units, taken from the mock-ups, and are to be checked in game.
@@ -166,8 +167,8 @@ panel. Both can be open at once, and both redraw from the same data.
   at the top of a page belongs to the whole page, never to one part. Since 2026-12-06, from a
   player's report of Bulk Buy's popup over Vendors' repair and junk options. Every part's sample
   in its band, on a stage they all share, made a page of boxes: those stay one at the top.
-- Profiles, Changelog, and About have no sidebar here. They are in the menu of the More tab at the
-  right end of the tab row, and each opens its page inside the window.
+- Profiles, Changelog, and About have no sidebar here. They are three tabs at the right end of the
+  tab row, and each opens its page inside the window.
 - The search box is in the strip under the window's title, at its right, with the profile in use at
   its left.
 
@@ -428,7 +429,7 @@ what's already showing.
 | Tabs | small, in the canvas | full size | full size, LB and RB |
 | Part names | On This Page dropdown | a rail beside the page | LT and RT |
 | Shelf | on top, 116 tall | side or top, the player's choice | on top |
-| Profiles, Changelog, About | Blizzard's sidebar | the More tab's menu | the More tab's menu |
+| Profiles, Changelog, About | Blizzard's sidebar | tabs at the row's right end | tabs at the row's right end |
 | Opened by | the game menu's AddOns | `/fpp`, the Minimap Button | the same |
 
 One renderer, three hosts. A row is drawn by one function that is given a width and a row size,

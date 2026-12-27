@@ -342,7 +342,6 @@ L.SETTINGS_EXAMPLES_DESC = "在每個模組的頁面上顯示它所改變內容�
 L.SETTINGS_TOOLS = "工具"
 L.SETTINGS_TOOLS_BLURB = "各模組自己的頁面，集中在一處" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "開啟「%s」後才能開啟此頁面。" -- a module's name, or "Module > Part"
-L.SETTINGS_MORE = "更多" -- the last tab: a menu of Profiles, Changelog, and About
 L.SETTINGS_SEARCH_MODULES = { "搜尋%d個模組" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "要將這個模組的選項重置為預設值嗎？\n\n%s" -- the module's name
