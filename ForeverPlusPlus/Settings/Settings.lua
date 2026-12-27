@@ -3,7 +3,7 @@
 --   Forever++        the Settings page (Page.lua): a tab per group, the group's modules in a list
 --                    with their parts, and the picked module's page. The only place modules turn on
 --                    and off. Every tool page a module draws itself (`BuildPage`) is on its
---                    Tools tab, after the groups' tabs.
+--                    Tools tab, the last of the groups' tabs.
 --     Profiles       which profile this character and new characters use, and the profiles with
 --                    who uses each, to make, rename, delete, share, and move characters between
 --                    (Profiles.lua)
@@ -1089,7 +1089,7 @@ local DEBUG_CONTROL = 170
 ---@param frame table the empty page
 function S.BuildDebugPage(frame)
     local module = ns.modules.Debug
-    Kit.AddPageTitle(frame, module.pageTitle or module.title)
+    Kit.AddPageTitle(frame, module.pageTitle or module.title, nil, module)
     local scroll = Kit.NewScroll(frame)
     scroll:SetPoint("TOPLEFT", 4, -60)
     scroll:SetPoint("BOTTOMRIGHT", -28, 8)
@@ -1326,9 +1326,9 @@ function ns.OpenSettings(name, key)
 end
 
 ---Opens a module's tool page (`BuildPage`), or a part's, on the Settings page's Tools tab, where
----a page whose module or part is off says what to turn on, with a button that does. A Developer
----group page whose module is off isn't on the tab: its module opens instead, on the Developer
----tab, where it's turned on.
+---one that's off is turned on: a tool of the tab's own (Console Variables) shows its options then,
+---and another tab's module's page says what to turn on, with a button that does. A page the tab
+---doesn't list (a locked part's) opens its module instead.
 ---@param name string a module
 ---@param partKey? string the part whose page it is
 ---@return boolean opened false when this client's Settings can't open to it

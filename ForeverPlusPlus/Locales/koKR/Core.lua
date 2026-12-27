@@ -202,7 +202,7 @@ L.CATEGORY_QUESTS = "퀘스트"
 L.CATEGORY_SYSTEM = "시스템"
 L.CATEGORY_UNITS = "개체" -- unit frames and nameplates
 L.CATEGORY_OTHER = "기타"
-L.CATEGORY_DEVELOPER = "개발자"
+L.CATEGORY_TOOLS = "도구"
 L.GROUP_BLURB_INTERFACE = "단축바, 창, 화면에 보이는 것들"
 L.GROUP_BLURB_UNITS = "개체창, 이름표, 개체 툴팁"
 L.GROUP_BLURB_ITEMS = "가방, 전리품, 상인, 경매장"
@@ -211,7 +211,7 @@ L.GROUP_BLURB_QUESTS = "퀘스트 추적기, 퀘스트 목록, 퀘스트 NPC"
 L.GROUP_BLURB_CHAT = "대화창, 메시지, 초대"
 L.GROUP_BLURB_CHARACTER = "내 장비, 주문, 전문 기술"
 L.GROUP_BLURB_SYSTEM = "Forever++ 자체와 게임 클라이언트"
-L.GROUP_BLURB_DEVELOPER = "문제를 찾는 도구"
+L.GROUP_BLURB_TOOLS = "능력치 가중치, 채집 지도, 문제를 찾는 도구"
 L.DEBUG = "디버그"
 L.SETTINGS_AFTER_COMBAT = "전투가 끝나면 설정이 열립니다."
 L.ABOUT = "정보" -- the page with the version, links, credits, and commands
@@ -236,7 +236,7 @@ L.STATUSBARS_SOLID_DESC = "막대의 구분선을 없애 하나로 이어진 막
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "꺼짐 및 잠김: 게임이 바뀌어 이 모듈의 기능이 작동하지 않습니다. 자세한 내용은 설정에 "
     .. "있습니다."
-L.SETTINGS_OPTIONS = "설정" -- the header over its options
+L.SETTINGS_OPTIONS = "설정" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "이 모듈에는 설정이 없습니다."
 L.SETTINGS_EXTRAS = "추가 기능" -- the header over a module's parts that are a checkbox and nothing more
 L.SETTINGS_LOOK_TEXT = "글자 표시" -- one row that stands for a text's outline and Smooth Text
@@ -344,8 +344,6 @@ L.SETTINGS_RESET_PAGE = "페이지 초기화" -- in a module's head: puts the mo
 L.SETTINGS_RESET_PAGE_DESC = "이 모듈과 그 설정을 기본값으로 되돌립니다. 먼저 확인합니다."
 L.SETTINGS_EXAMPLES = "예시" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "모든 모듈 페이지에 그 모듈이 바꾸는 것의 미리 보기와 채팅에 남기는 말을 표시합니다."
-L.SETTINGS_TOOLS = "도구"
-L.SETTINGS_TOOLS_BLURB = "모듈마다 따로 있는 페이지를 한곳에" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "이 페이지를 열려면 먼저 켜야 합니다: %s" -- a module's name, or "Module > Part"
 L.SETTINGS_SEARCH_MODULES = { "모듈 %d개 검색" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.

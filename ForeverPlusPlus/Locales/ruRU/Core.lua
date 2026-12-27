@@ -210,7 +210,7 @@ L.CATEGORY_QUESTS = "Задания"
 L.CATEGORY_SYSTEM = "Система"
 L.CATEGORY_UNITS = "Рамки и индикаторы"
 L.CATEGORY_OTHER = "Прочее"
-L.CATEGORY_DEVELOPER = "Разработка"
+L.CATEGORY_TOOLS = "Инструменты"
 L.GROUP_BLURB_INTERFACE = "Панели, окна и всё, что на экране"
 L.GROUP_BLURB_UNITS = "Рамки юнитов, индикаторы здоровья и подсказки о юнитах"
 L.GROUP_BLURB_ITEMS = "Сумки, добыча, торговцы и аукцион"
@@ -219,7 +219,7 @@ L.GROUP_BLURB_QUESTS = "Список заданий, журнал и те, кт�
 L.GROUP_BLURB_CHAT = "Окна чата, сообщения и приглашения"
 L.GROUP_BLURB_CHARACTER = "Ваше снаряжение, заклинания и профессии"
 L.GROUP_BLURB_SYSTEM = "Сам Forever++ и клиент игры"
-L.GROUP_BLURB_DEVELOPER = "Инструменты, чтобы найти, что не так"
+L.GROUP_BLURB_TOOLS = "Веса характеристик, карта сбора и средства поиска неполадок"
 L.DEBUG = "Отладка"
 L.SETTINGS_AFTER_COMBAT = "Настройки откроются после боя."
 L.ABOUT = "О модификации" -- the page with the version, links, credits, and commands
@@ -244,7 +244,7 @@ L.STATUSBARS_SOLID_DESC = "Убрать с полосы разделительн
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "Выключен и заблокирован: игра сломала то, что делает этот модуль. Подробнее – "
     .. "в его настройках."
-L.SETTINGS_OPTIONS = "Параметры" -- the header over its options
+L.SETTINGS_OPTIONS = "Параметры" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "У этого модуля нет параметров."
 L.SETTINGS_EXTRAS = "Дополнительно" -- the header over a module's parts that are a checkbox and nothing more
 L.SETTINGS_LOOK_TEXT = "Вид текста" -- one row that stands for a text's outline and Smooth Text
@@ -354,8 +354,6 @@ L.SETTINGS_RESET_PAGE_DESC = "Вернуть этому модулю и его �
     .. "Сначала спросит."
 L.SETTINGS_EXAMPLES = "Примеры" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Показывать на странице каждого модуля предпросмотр того, что он меняет, и что он пишет в чат."
-L.SETTINGS_TOOLS = "Инструменты"
-L.SETTINGS_TOOLS_BLURB = "Все собственные страницы модулей в одном месте" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "Чтобы открыть эту страницу, включите «%s»." -- a module's name, or "Module > Part"
 L.SETTINGS_SEARCH_MODULES = { "Поиск в %d модуле", "Поиск в %d модулях", "Поиск в %d модулях" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.

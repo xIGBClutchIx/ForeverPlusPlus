@@ -89,11 +89,11 @@ module CombatAlert | Combat Alert | interface | off
 module Commands | Command Shortcuts | system | on
 module CompassBar | Compass Bar | map | off
 module CompatibleAddons | Use Installed Addons | system | on
-module ConsoleVariables | Console Variables | developer | off
+module ConsoleVariables | Console Variables | tools | off
 module ControllerMode | Controller Mode | system | off
 module CurrencyBar | Currency Bar | interface | off
 module DamageEstimates | Damage Estimates | units | off
-module Debug | Debug | developer | off
+module Debug | Debug | tools | off
 module EditMode | Edit Mode | interface | on
 module Enchanting | Enchanting | character | on
 module ErrorCatcher | Error Catcher | system | on
@@ -116,7 +116,7 @@ module MinimapButton | Minimap Button | system | on
 module Mounts | Mounts | map | on
 module Nameplates | Nameplates | units | on
 module Professions | Professions | character | on
-module Profiler | CPU Profiler | developer | off
+module Profiler | CPU Profiler | tools | off
 module QuestDetails | Quest Details | quests | on
 module QuestGivers | Quest Givers | quests | on
 module QuestItemButton | Quest Item Button | quests | off
@@ -126,7 +126,7 @@ module RareAlert | Rare Alert | units | off
 module Screenshots | Screenshots | nil | always
 module SelfTest | Self Test | nil | always
 module SmallHelpers | Small Helpers | system | on
-module TaintWatcher | Taint Watcher | developer | off
+module TaintWatcher | Taint Watcher | tools | off
 module TalentPlanner | Talent Planner | character | on
 module TargetMarkers | Target Markers | units | off
 module TextStyle | Text Style | interface | off

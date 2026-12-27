@@ -1,6 +1,6 @@
 -- What the Settings page shows, worked out with no frames: the groups and each one's modules in
 -- order, a module's parts and how many are on, its rows (a band per part, section headers, options,
--- conflicts, buttons), the Tools tab's pages, what differs from the profile's base, what's marked
+-- conflicts, buttons), the Tools tab's rows, what differs from the profile's base, what's marked
 -- NEW, the search, and where a name from any release leads. Settings/Page.lua draws what this says, so the decisions are
 -- here, where the offline tests reach them (tests/spec/settings_model.lua).
 local _, ns = ...
@@ -31,7 +31,7 @@ local ORDER = {
         "Gathering", "FishingKey", "Enchanting" },
     system = { "MinimapButton", "Commands", "ErrorCatcher", "ControllerMode", "AutoScreenshot", "SmallHelpers",
         "CompatibleAddons", "APICompatibility" },
-    developer = { "ConsoleVariables", "Profiler", "TaintWatcher", "Debug" },
+    tools = { "ConsoleVariables", "Profiler", "TaintWatcher", "Debug" },
 }
 Model.ORDER = ORDER
 
@@ -310,17 +310,20 @@ function Model.PageOpen(module, part)
 end
 
 -- The Tools tab ---------------------------------------------------------------------------------
--- A tab of its own after the nine groups, not a tenth group: every tool page there is, in one
--- list, so a page is the tab and a click away. Its pages come in the page's order (Model.All: the
--- groups' order, then each group's), a module's own before its parts', which puts the pages
--- players use (Upgrade Arrows' weights, Gathering Map, Controller Mode) before the Developer
--- group's. A Developer group page is listed only while its module is on: its module is turned on
--- on the Developer tab, and listing it on both made it a module twice over. Every other page
--- stays listed while off, with a checkbox that is its module's (or its part's) own switch, and
--- says what to turn on. One of a locked module or part, or one this client doesn't get, isn't
--- listed at all.
+-- The last group's tab lists more than its own modules (the tools for finding what's wrong: Console
+-- Variables, CPU Profiler, Taint Watcher, Debug). Every page another group's module draws itself
+-- (Upgrade Arrows' weights, Gathering Map, Controller Mode) is there too, before them, so a page is
+-- the tab and a click away. All of them are always listed, each with a checkbox: a tool's is its
+-- module's one switch, and a page's its module's (or its part's) own a second time. Picking a tool
+-- shows its page while that can open, else its options, where it's turned on. A page of a locked
+-- module or part, or one this client doesn't get, isn't listed.
+--
+-- Up to 2026-12-27 the group was a Developer tab of its own beside Tools, and a tool's page was on
+-- Tools only once its module was turned on there: a player had to go to one tab to turn it on and
+-- to the other to use it.
+local TOOLS = "tools" -- the group's key
 
----A tool page's key in the Tools tab: its module's name, and its part's after a slash.
+---A tool's key in the Tools tab: its module's name, and its part's after a slash.
 ---@param name string
 ---@param partKey? string
 ---@return string
@@ -328,37 +331,35 @@ function Model.ToolKey(name, partKey)
     return partKey and format("%s/%s", name, partKey) or name
 end
 
----Every tool page the Tools tab lists now, in its order: each `{ key, name, part, owner, title,
----ownerTitle, developer, check }`, with `developer` true for a Developer group module's page, `name` its module's, `part` its part's key (nil for the module's
----own), `owner` what draws it (Model.Pages), `ownerTitle` the module's or part's name where it
----isn't the page's title too (the weights' "Upgrade Arrows"), nil where it is, and `check` true
----where its row has a checkbox (Model.ToolOn, Model.SetToolOn): every page but a Developer
----group one, which is listed only while on. With `all`, those Developer group pages too while
----they're off: every page the tab can come to list.
----@param all? boolean
+---Every row of the Tools tab, in its order: the other groups' tool pages in the page's order
+---(Model.All), a module's own before its parts', then the Tools group's modules. Each is `{ key,
+---name, part, owner, title, ownerTitle, own }`: `name` its module's, `part` its part's key (nil for
+---the module's own), `owner` what draws its page (Model.Pages; nil for a tool with none), and
+---`own` true for one of the group's modules. `ownerTitle` is the module's or part's name where it
+---isn't the page's title too (the weights' "Upgrade Arrows"), nil where it is.
 ---@return table[] tools
-function Model.Tools(all)
+function Model.Tools()
     local tools = {}
     for _, name in ipairs(Model.All()) do
         local module = ns.modules[name]
-        local developer = Kit.GroupOf(module) == "developer"
-        if not module.locked then
-            for _, entry in ipairs(Model.Pages(module)) do
-                local part = entry.part and module.partsByKey and module.partsByKey[entry.part]
-                local hidden = developer and not all and not Model.PageOpen(module, entry.part)
-                if not (part and part.locked) and not hidden then
-                    local owner = part and (part.toggle.name or entry.part) or module.title or name
-                    tools[#tools + 1] = { key = Model.ToolKey(name, entry.part), name = name, part = entry.part,
-                        owner = entry.owner, title = entry.title, ownerTitle = owner ~= entry.title and owner or nil,
-                        developer = developer, check = not developer }
-                end
+        local own = Kit.GroupOf(module) == TOOLS
+        if own then
+            tools[#tools + 1] = { key = Model.ToolKey(name), name = name, title = module.title or name,
+                owner = module.BuildPage and module or nil, own = true }
+        end
+        for _, entry in ipairs(not module.locked and Model.Pages(module) or {}) do
+            local part = entry.part and module.partsByKey and module.partsByKey[entry.part]
+            if not (part and part.locked) and (part or not own) then
+                local owner = part and (part.toggle.name or entry.part) or module.title or name
+                tools[#tools + 1] = { key = Model.ToolKey(name, entry.part), name = name, part = entry.part,
+                    owner = entry.owner, title = entry.title, ownerTitle = owner ~= entry.title and owner or nil }
             end
         end
     end
     return tools
 end
 
----One of the Tools tab's pages by its key (Model.ToolKey), nil when it isn't listed.
+---One of the Tools tab's rows by its key (Model.ToolKey), nil when it isn't listed.
 ---@param key? string
 ---@return table? tool
 function Model.Tool(key)
@@ -369,8 +370,15 @@ function Model.Tool(key)
     end
 end
 
----The page the Tools tab opens on: `last`, the one picked last this session, while it's listed,
----else the first that can open, else the first.
+---Whether a tool's page can open: it has one, and what draws it is on.
+---@param tool table one of Model.Tools
+---@return boolean
+function Model.ToolOpens(tool)
+    return tool.owner ~= nil and Model.PageOpen(ns.modules[tool.name], tool.part)
+end
+
+---What the Tools tab opens on: `last`, the one picked last this session, while it's listed, else
+---the first whose page can open, else the first.
 ---@param last? string a key
 ---@return table? tool nil when there are none
 function Model.ToolToOpen(last)
@@ -381,20 +389,20 @@ function Model.ToolToOpen(last)
         end
     end
     for _, tool in ipairs(tools) do
-        if Model.PageOpen(ns.modules[tool.name], tool.part) then
+        if Model.ToolOpens(tool) then
             return tool
         end
     end
     return tools[1]
 end
 
----What a page that can't open needs turned on, as the gray line its place shows (nil while it can
----open).
+---What another group's page that can't open needs turned on, as the gray line its place shows (nil
+---while it can open, and for one of the group's own modules, whose options show in its place).
 ---@param tool table one of Model.Tools
 ---@return string? text
 function Model.ToolNeeds(tool)
     local module = ns.modules[tool.name]
-    if Model.PageOpen(module, tool.part) then
+    if tool.own or Model.ToolOpens(tool) then
         return nil
     end
     -- Name the requested feature even if its dormant checkbox defaults to on.
@@ -406,15 +414,14 @@ function Model.ToolNeeds(tool)
     return format(L.SETTINGS_TOOL_NEEDS, what)
 end
 
----Whether a tool page's row shows its checkbox ticked: the page can open, its module on and its
----part too.
+---Whether a tool's row shows its checkbox ticked: its module is on, and its part.
 ---@param tool table one of Model.Tools
 ---@return boolean
 function Model.ToolOn(tool)
     return Model.PageOpen(ns.modules[tool.name], tool.part)
 end
 
----The same activation as the part or module checkbox, from either Tools control.
+---The same activation as the part or module checkbox, from the row's checkbox or Turn On.
 ---@param tool table one of Model.Tools
 function Model.TurnOnTool(tool)
     local switch = tool.part and ns.Switch(tool.name .. ":" .. tool.part)
@@ -428,7 +435,7 @@ end
 ---A tool page's row's checkbox, clicked: ticked turns on what the page needs (Model.TurnOnTool);
 ---unticked turns off the page's own owner only, the part for a part's page (Upgrade Arrows, not
 ---all of Item Marks), the module for a module's own.
----@param tool table one of Model.Tools, with `check`
+---@param tool table one of Model.Tools
 ---@param on boolean
 function Model.SetToolOn(tool, on)
     if on then
@@ -1403,8 +1410,7 @@ local KIND_ORDER = { module = 1, part = 2, page = 3, option = 4, key = 5 }
 ---`state` ("on", "off", "changed", "new"), only what is in that state, and with no text everything
 ---that is, in the page's order: modules and parts for on and off, options too for changed and new.
 ---A page is found only by text, and never as changed or new: it has no settings of its own. A
----page's result opens it on the Tools tab, as every way to a tool page does, so only a page the
----tab lists now is found (Model.Tools). A key binding (kind "key", `key` its binding and `entry`
+---page's result opens it on the Tools tab, as every way to a tool page does. A key binding (kind "key", `key` its binding and `entry`
 ---its declaration) is found the same way, by its name and by the words Key Binding.
 ---@param text? string
 ---@param state? string
@@ -1442,8 +1448,7 @@ function Model.Search(text, state)
         end
         if find and not module.locked and state ~= "changed" and state ~= "new" then
             for _, entry in ipairs(Model.Pages(module)) do
-                -- Only one the Tools tab lists now, where its result opens it: not a Developer
-                -- group page whose module is off, found as the module itself instead.
+                -- Only one the Tools tab lists, where its result opens it: not a locked part's.
                 if Model.Tool(Model.ToolKey(name, entry.part)) and lower(entry.title):find(find, 1, true)
                     and inState(state, module, entry.part) then
                     add({ kind = "page", name = name, partKey = entry.part, title = entry.title,

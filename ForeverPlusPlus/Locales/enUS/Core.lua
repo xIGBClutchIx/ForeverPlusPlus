@@ -249,7 +249,7 @@ L.CATEGORY_QUESTS = "Quests"
 L.CATEGORY_SYSTEM = "System"
 L.CATEGORY_UNITS = "Units" -- unit frames and nameplates
 L.CATEGORY_OTHER = "Other"
-L.CATEGORY_DEVELOPER = "Developer" -- tools for finding what's wrong (CPU Profiler, Taint Watcher), listed last
+L.CATEGORY_TOOLS = "Tools" -- tools for finding what's wrong (CPU Profiler, Taint Watcher), and every other module's page of its own; listed last
 -- What's in each group, in a few words: a tab's tooltip, and beside the group's name on Home.
 L.GROUP_BLURB_INTERFACE = "Bars, windows, and what's on screen"
 L.GROUP_BLURB_UNITS = "Unit frames, nameplates, and unit tooltips"
@@ -259,7 +259,7 @@ L.GROUP_BLURB_QUESTS = "The tracker, the log, and quest givers"
 L.GROUP_BLURB_CHAT = "Chat windows, messages, and invites"
 L.GROUP_BLURB_CHARACTER = "Your gear, spells, and professions"
 L.GROUP_BLURB_SYSTEM = "Forever++ itself and the game client"
-L.GROUP_BLURB_DEVELOPER = "Tools for finding what's wrong"
+L.GROUP_BLURB_TOOLS = "Stat weights, the gathering map, and tools for finding what's wrong"
 L.DEBUG = "Debug"
 L.SETTINGS_AFTER_COMBAT = "Settings open after combat."
 L.ABOUT = "About" -- the page with the version, links, credits, and commands
@@ -283,7 +283,7 @@ L.STATUSBARS_SOLID = "Solid Bar"
 L.STATUSBARS_SOLID_DESC = "Take the divider lines off the bar, so it's one solid bar."
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED ="Turned off and locked: the game broke what this module does. Its settings say more."
-L.SETTINGS_OPTIONS = "Options" -- the header over its options
+L.SETTINGS_OPTIONS = "Options" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "This module has no options."
 L.SETTINGS_EXTRAS = "Extras" -- the header over a module's parts that are a checkbox and nothing more
 L.SETTINGS_LOOK_TEXT = "Text Look" -- one row that stands for a text's outline and Smooth Text
@@ -406,10 +406,6 @@ L.SETTINGS_RESET_PAGE = "Reset Page" -- in a module's head: puts the module back
 L.SETTINGS_RESET_PAGE_DESC = "Put this module and its options back to their defaults. Asks first."
 L.SETTINGS_EXAMPLES = "Examples" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Show a preview of what each module changes, and what it says in chat, on every module's page."
--- The Settings page's tab of every module's page of its own (stat weights, Gathering Map, the
--- developer tools), after the groups' tabs
-L.SETTINGS_TOOLS = "Tools"
-L.SETTINGS_TOOLS_BLURB = "Every page of its own a module has, in one place" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "To open this page, turn on %s." -- a module's name, or "Module > Part"
 L.SETTINGS_SEARCH_MODULES = { "Search %d module", "Search %d modules" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.

@@ -212,7 +212,7 @@ L.CATEGORY_QUESTS = "Quests"
 L.CATEGORY_SYSTEM = "System"
 L.CATEGORY_UNITS = "Einheiten" -- unit frames and nameplates
 L.CATEGORY_OTHER = "Sonstiges"
-L.CATEGORY_DEVELOPER = "Entwickler"
+L.CATEGORY_TOOLS = "Werkzeuge"
 L.GROUP_BLURB_INTERFACE = "Leisten, Fenster und was auf dem Bildschirm ist"
 L.GROUP_BLURB_UNITS = "Einheitenfenster, Namensplaketten und Einheiten-Tooltips"
 L.GROUP_BLURB_ITEMS = "Taschen, Beute, Händler und das Auktionshaus"
@@ -221,7 +221,7 @@ L.GROUP_BLURB_QUESTS = "Questverfolgung, Questlog und Questgeber"
 L.GROUP_BLURB_CHAT = "Chatfenster, Nachrichten und Einladungen"
 L.GROUP_BLURB_CHARACTER = "Eure Ausrüstung, Zauber und Berufe"
 L.GROUP_BLURB_SYSTEM = "Forever++ selbst und der Spielclient"
-L.GROUP_BLURB_DEVELOPER = "Werkzeuge zur Fehlersuche"
+L.GROUP_BLURB_TOOLS = "Wertegewichtung, Sammelkarte und Werkzeuge zur Fehlersuche"
 L.DEBUG = "Debug"
 L.SETTINGS_AFTER_COMBAT = "Die Einstellungen öffnen sich nach dem Kampf."
 L.ABOUT = "Über" -- the page with the version, links, credits, and commands
@@ -246,7 +246,7 @@ L.STATUSBARS_SOLID_DESC = "Entfernt die Trennlinien, sodass die Leiste durchgehe
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "Ausgeschaltet und gesperrt: Das Spiel hat beschädigt, was dieses Modul tut. "
     .. "Seine Einstellungen sagen mehr dazu."
-L.SETTINGS_OPTIONS = "Optionen" -- the header over its options
+L.SETTINGS_OPTIONS = "Optionen" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "Dieses Modul hat keine Optionen."
 L.SETTINGS_EXTRAS = "Extras" -- the header over a module's parts that are a checkbox and nothing more
 L.SETTINGS_LOOK_TEXT = "Aussehen des Textes" -- one row that stands for a text's outline and Smooth Text
@@ -356,8 +356,6 @@ L.SETTINGS_RESET_PAGE_DESC = "Setzt dieses Modul und seine Optionen auf die Stan
     .. "zurück. Fragt vorher nach."
 L.SETTINGS_EXAMPLES = "Beispiele" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Zeigt auf der Seite jedes Moduls eine Vorschau dessen, was es ändert, und was es im Chat schreibt."
-L.SETTINGS_TOOLS = "Werkzeuge"
-L.SETTINGS_TOOLS_BLURB = "Jede eigene Seite eines Moduls, an einem Ort" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "Schalte „%s“ ein, um diese Seite zu öffnen." -- a module's name, or "Module > Part"
 L.SETTINGS_SEARCH_MODULES = { "%d Modul durchsuchen", "%d Module durchsuchen" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.

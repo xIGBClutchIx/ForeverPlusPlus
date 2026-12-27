@@ -41,9 +41,9 @@ Kit.ART = ART
 -- Groups ----------------------------------------------------------------------------------------
 -- The Settings page's groups, its tabs:a module's `group`, its label, and a line
 -- saying what's in it, in the order of the tabs (by place on screen, then Forever++ itself, then
--- the tools for finding what's wrong, which most players never open). Here rather than in
--- Settings, so a module that lists modules by group (the Minimap Button's quick toggles) groups
--- them the same way.
+-- the tools: those for finding what's wrong, and on the tab every other module's own page too,
+-- Model.Tools). Here rather than in Settings, so a module that lists modules by group (the Minimap
+-- Button's quick toggles) groups them the same way.
 local L = ns.L
 local GROUPS = {
     { "interface", L.CATEGORY_INTERFACE, L.GROUP_BLURB_INTERFACE },
@@ -54,7 +54,7 @@ local GROUPS = {
     { "chat", L.CATEGORY_CHAT, L.GROUP_BLURB_CHAT },
     { "character", L.CATEGORY_CHARACTER, L.GROUP_BLURB_CHARACTER },
     { "system", L.CATEGORY_SYSTEM, L.GROUP_BLURB_SYSTEM },
-    { "developer", L.CATEGORY_DEVELOPER, L.GROUP_BLURB_DEVELOPER },
+    { "tools", L.CATEGORY_TOOLS, L.GROUP_BLURB_TOOLS },
 }
 local GROUP_NAMES, GROUP_RANKS = {}, {} -- by `group`: its label, its place in that order
 for i, group in ipairs(GROUPS) do
@@ -85,8 +85,11 @@ end
 ---@param frame table the page
 ---@param text string
 ---@param shape? table nothing is drawn with one: in our window the open tab names the page
----@return table? title the title's font string, for a note beside it
-function Kit.AddPageTitle(frame, text, shape)
+---@param module? table the module whose page it is, for a gold Options link after the title that
+---opens its options. For one of the Tools group's modules, whose row opens this page and not them.
+---@return table? title the title's font string
+---@return table? link the Options link, for a note beside it
+function Kit.AddPageTitle(frame, text, shape, module)
     if shape then
         return
     end
@@ -100,7 +103,14 @@ function Kit.AddPageTitle(frame, text, shape)
     divider:SetAtlas(ART.divider, true)
     divider:SetPoint("TOPLEFT", 7, -50)
     divider:SetPoint("TOPRIGHT", -28, -50)
-    return title
+    if not module then
+        return title
+    end
+    local link = Kit.NewLink(frame, L.SETTINGS_OPTIONS, function()
+        ns.OpenSettings(module.name)
+    end)
+    link:SetPoint("LEFT", title, "RIGHT", 14, -1)
+    return title, link
 end
 
 ---A scrolling area for a drawn page. Probe: falls back to the older template if Mainline's (the

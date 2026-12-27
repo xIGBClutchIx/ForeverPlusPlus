@@ -79,7 +79,7 @@ do
 end
 
 local GROUPS = { interface = true, units = true, items = true, map = true, quests = true, chat = true,
-    character = true, system = true, developer = true }
+    character = true, system = true, tools = true }
 local function version(text)
     return type(text) == "string" and text:match("^%d+%.%d+%.%d+$") ~= nil
         or type(text) == "string" and text:match("^%d+%.%d+%.%d+%-[%w%.]+$") ~= nil
@@ -410,7 +410,7 @@ eq(none.healthBar, nil, "modules: no saved checkbox leaves Health Bar at its def
 -- The Settings page's groups, which the Minimap Button's Customize submenu shares.
 local Kit = ns.SettingsKit
 eq(Kit.GROUPS[1][1], "interface", "modules: Interface is the first group")
-eq(Kit.GROUPS[#Kit.GROUPS][1], "developer", "modules: Developer is the last group")
+eq(Kit.GROUPS[#Kit.GROUPS][1], "tools", "modules: Tools is the last group")
 eq(#Kit.GROUPS, 9, "modules: nine groups")
 eq(Kit.GroupOf({ group = "units" }), "units", "modules: a module's own group")
 eq(Kit.GroupOf({ category = "map" }), "map", "modules: a category from before 2.0.0 that is a group still")

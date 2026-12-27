@@ -157,9 +157,9 @@ Forever++ itself, the game client, and the other addons beside it. 8 modules.
 | **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
 | **Provide Addon APIs** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
 
-## Developer
+## Tools
 
-Tools for finding what's wrong. 4 modules.
+Tools for finding what's wrong. 4 modules, listed after every other group's tool page (see Pages that aren't modules). It was called Developer until 2026-12-27, with the pages on a Tools tab of their own after it.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
@@ -172,11 +172,10 @@ Tools for finding what's wrong. 4 modules.
 
 - **Profiles, Changelog, About** stay pages of their own under Forever++ in Blizzard's list.
 - **A module's tool page** (Upgrade Arrows' Stat Weights, Gathering Map, Controller Mode, Console
-  Variables, CPU Profiler, Debug) is on the Tools tab after the nine groups' (not a group of its
-  own: no module's `group` is Tools), and no longer needs a sidebar entry that comes and goes with
-  the module's switch. A Developer group page is listed there only while its module is on, so the
-  Developer tab is where those modules are turned on; the others are always listed, each with its
-  module's (or part's) checkbox a second time.
+  Variables, CPU Profiler, Debug) is on the Tools tab, and no longer needs a sidebar entry that
+  comes and goes with the module's switch. The first three are other groups' modules', so the tab
+  lists their pages before its own modules, each with its module's (or part's) checkbox a second
+  time. Everything on the tab is always listed, so a tool is turned on where it's used.
 
 ## The count
 
@@ -190,7 +189,7 @@ Tools for finding what's wrong. 4 modules.
 | Chat | 6 | 4 | 20 |
 | Character | 9 | 4 | 13 |
 | System | 8 | 1 | 10 |
-| Developer | 4 | 0 | 4 |
+| Tools | 4 | 0 | 4 |
 | **All** | **62** | **29** | **131**, and the four Debug tools make 135 |
 
 ## What changed from the artifact's map

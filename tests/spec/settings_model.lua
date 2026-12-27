@@ -66,10 +66,12 @@ tool.alwaysOn = true
 local old = core.NewModule("Old", "Old.", { enabled = true })
 old.title, old.category = "Old", "professions"
 function old:BuildPage() end
--- A Developer group module with a page of its own, off.
+-- Two of the Tools group's own modules, off: one with a page, one without.
 local dev = core.NewModule("Dev", "Dev.", { enabled = false })
-dev.title, dev.group, dev.pageTitle = "Dev", "developer", "Dev Page"
+dev.title, dev.group, dev.pageTitle = "Dev", "tools", "Dev Page"
 function dev:BuildPage() end
+local peek = core.NewModule("Peek", "Peek.", { enabled = false })
+peek.title, peek.group = "Peek", "tools"
 -- One in another group, for the search's ranking.
 local look = core.NewModule("Look", "Draws text with an outline.", { enabled = true, outline = false,
     textOutline = false, glow = false })
@@ -88,7 +90,7 @@ c.Login()
 same(Model.Modules("items"), { "Bags", "Alpha", "Zed" },
     "groups: the order's modules first, then the rest by title, and no tool")
 same(Model.Modules("character"), { "Old" }, "groups: a category that's gone leads to its group")
-same(Model.All(), { "Look", "Bags", "Alpha", "Zed", "Old", "Dev" },"groups: every module, in the tabs' order")
+same(Model.All(), { "Look", "Bags", "Alpha", "Zed", "Old", "Dev", "Peek" }, "groups: every module, in the tabs' order")
 same({ Model.GroupCount("items") }, { 2, 3 }, "groups: modules on, of modules")
 eq(Kit.GROUPS[3][2] .. ": " .. Kit.GROUPS[3][3], "Items: Bags, loot, vendors, and the auction house",
     "groups: a title and a blurb each")
@@ -109,7 +111,8 @@ core.SetOption("Bags", "counter", false)
 eq(Model.PageOpen(bags, "counter"), false, "pages: not while it's off")
 core.ResetOption("Bags", "counter")
 
--- The Tools tab: every tool page in the page's order, a module's own before its parts'.
+-- The Tools tab: the other groups' tool pages in the page's order, a module's own before its
+-- parts', then the group's own modules, on or off.
 local function tools()
     local list = {}
     for i, tool in ipairs(Model.Tools()) do
@@ -117,8 +120,8 @@ local function tools()
     end
     return list
 end
-same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old" },
-    "tools: each page by its title in the page's order, the owner's name where it isn't the title")
+same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old", "Dev=Dev", "Peek=Peek" },
+    "tools: each page by its title in the page's order, the owner's name where it isn't the title, then its modules")
 eq(Model.ToolKey("Bags", "counter") .. " " .. Model.ToolKey("Old"), "Bags/counter Old", "tools: a page's key")
 eq(Model.Tool("Bags/counter").owner, counter, "tools: a page by its key, drawn by its part")
 eq(Model.Tool("Bags/junk"), nil, "tools: nothing for a part with no page")
@@ -129,7 +132,7 @@ eq(Model.ToolNeeds(Model.Tool("Old")), nil, "tools: a page that can open needs n
 do
     -- Off, a page stays listed and says what to turn on; Turn On turns that on, and only that.
     core.SetOption("Bags", "counter", false)
-    eq(#Model.Tools(), 2, "tools: a page whose part is off stays listed")
+    eq(#Model.Tools(), 4, "tools: a page whose part is off stays listed")
     eq(Model.ToolToOpen().key, "Old", "tools: the first page that can open, past one that can't")
     local tool = Model.Tool("Bags/counter")
     local text = Model.ToolNeeds(tool)
@@ -149,31 +152,44 @@ do
     bags.db.enabled = nil
     -- A page of a locked module or part isn't listed, nor one of a module this client doesn't get.
     old.locked = true
-    same(tools(), { "Bags/counter=Counts (Slot Counter)" }, "tools: no page of a locked module")
+    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Dev=Dev", "Peek=Peek" }, "tools: no page of a locked module")
     old.locked = nil
     counter.locked = true
-    same(tools(), { "Old=Old" }, "tools: no page of a locked part")
+    same(tools(), { "Old=Old", "Dev=Dev", "Peek=Peek" }, "tools: no page of a locked part")
     counter.locked = nil
     old.unavailable = true
-    same(tools(), { "Bags/counter=Counts (Slot Counter)" }, "tools: no page of a module this client doesn't get")
+    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Dev=Dev", "Peek=Peek" },
+        "tools: no page of a module this client doesn't get")
     old.unavailable = nil
+    dev.locked, peek.unavailable = true, true
+    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old", "Dev=Dev" },
+        "tools: a module of its own is listed while it's locked, as in any group, but not one this client doesn't get")
+    eq(Model.ToolOpens(Model.Tool("Dev")), false, "tools: with no page to open while it's locked")
+    dev.locked, peek.unavailable = nil, nil
 end
 do
-    -- A Developer group page is listed only while its module is on, with no checkbox: its module
-    -- is turned on on the Developer tab. Every other page has one.
-    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old" }, "tools: no Developer page while its module is off")
-    eq(#Model.Tools(true), 3, "tools: but every page the tab can list has it")
-    eq(Model.Tools(true)[3].key .. tostring(Model.Tools(true)[3].developer), "Devtrue", "tools: marked a Developer page")
-    eq(Model.Tool("Dev"), nil, "tools: so ns.OpenPage opens its module instead, on the Developer tab")
-    core.SetEnabled("Dev", true)
-    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old", "Dev=Dev Page (Dev)" },
-        "tools: a Developer page listed while its module is on, last")
-    local checks = {}
-    for i, tool in ipairs(Model.Tools()) do
-        checks[i] = tostring(tool.check)
-    end
-    same(checks, { "true", "true", "false" }, "tools: a checkbox on every row but a Developer page's")
-    -- The search finds a page only while the tab lists it, where its result opens it.
+    -- One of the group's own modules is always listed, on or off, and its page opens while it's on:
+    -- till then its options show, so nothing says what to turn on.
+    local devTool, peekTool = Model.Tool("Dev"), Model.Tool("Peek")
+    eq(devTool.own and peekTool.own, true, "tools: the group's own modules are marked so")
+    eq(Model.Tool("Old").own or Model.Tool("Bags/counter").own, nil, "tools: and another group's page isn't")
+    eq(Model.ToolOpens(devTool), false, "tools: no page while its module is off")
+    eq(Model.ToolNeeds(devTool), nil, "tools: whose options show in its place")
+    eq(Model.ToolToOpen("Dev").key, "Dev", "tools: and which the tab still opens on when it's picked")
+    Model.SetToolOn(devTool, true)
+    eq(dev.db.enabled and Model.ToolOn(devTool) and Model.ToolOpens(devTool), true,
+        "tools: turned on where it's listed, its page opens")
+    Model.SetToolOn(peekTool, true)
+    eq(Model.ToolOn(peekTool), true, "tools: one with no page is turned on the same way")
+    eq(Model.ToolOpens(peekTool), false, "tools: and has only its options")
+    core.SetOption("Bags", "counter", false)
+    core.SetEnabled("Old", false)
+    eq(Model.ToolToOpen().key, "Dev", "tools: the tab opens on the first with a page to open")
+    core.SetEnabled("Dev", false)
+    eq(Model.ToolToOpen().key, "Bags/counter", "tools: not on one with none, but on the first")
+    core.ResetOption("Bags", "counter")
+    old.db.enabled, dev.db.enabled, peek.db.enabled = nil, nil, nil
+    -- The search finds a page while it's off too, since its result opens where it's turned on.
     local function pagesFound(text)
         local found = {}
         for _, result in ipairs(Model.Search(text)) do
@@ -183,12 +199,8 @@ do
         end
         return found
     end
-    same(pagesFound("dev page"), { "Dev Page" }, "tools: the search finds a Developer page while it's listed")
-    -- Turned off while picked: the tab falls back to the first page that can open.
-    core.SetEnabled("Dev", false)
-    same(pagesFound("dev page"), {}, "tools: and not while its module is off")
-    eq(Model.ToolToOpen("Dev").key, "Bags/counter", "tools: a Developer page turned off gives way to the first")
-    dev.db.enabled = nil
+    same(pagesFound("dev page"), { "Dev Page" }, "tools: the search finds a tool's page while it's off")
+    same(pagesFound("peek"), {}, "tools: and none for a module with no page")
 
     -- The checkbox: ticked while the page can open; ticking turns on what it needs, unticking
     -- turns off only the page's own owner.
@@ -386,7 +398,7 @@ end
 same(found("big"), { "option:Bags/counter.counterBig" }, "search: a part's option, with its part")
 same(found("trace"), {}, "search: not a Debug page option")
 eq(Model.Search("big")[1].path, "Items > Bags > Slot Counter", "search: a path of group, module, and part")
-same(found("a", "off"), { "module:Zed" }, "search: only what is off")
+same(found("a", "off"), { "page:Dev", "module:Zed" }, "search: only what is off, a tool's page too")
 same(found(nil, "changed"), { "module:Bags", "option:Bags.sort", "part:Bags/junk" },
     "search: everything changed, with no text")
 same(found(nil, "new"), { "module:Bags", "part:Bags/counter", "option:Bags/counter.counterBig" },

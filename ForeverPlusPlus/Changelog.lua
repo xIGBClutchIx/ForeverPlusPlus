@@ -545,14 +545,15 @@ ns.changelog = {
                     .. "wear." },
                 { L.QUICKPOST_TITLE, "A commodity's row has a quantity box, so you can post only "
                     .. "some of a stack. It starts at all of them, as before." },
-                { L.CHANGELOG_SETTINGS, "Every tool page (Stat Weights, Gathering Map, Controller "
-                    .. "Mode, Console Variables, CPU Profiler, and Debug) is on a new Tools tab after "
-                    .. "the groups, two clicks from opening Settings, each filling the window. Stat "
-                    .. "Weights, Gathering Map, and Controller Mode have their checkbox there too, and "
-                    .. "say so with a button that turns them on while they're off; Console Variables, "
-                    .. "CPU Profiler, and Debug are listed while they're on. The search finds them by name, and "
-                    .. "new commands open the rest: /fpp nodes, /fpp controller, and, with Debug on, "
-                    .. "/fpp debug." },
+                { L.CHANGELOG_SETTINGS, "Every tool is on a new Tools tab, the last of the groups, "
+                    .. "two clicks from opening Settings: the Stat Weights, Gathering Map, Controller "
+                    .. "Mode, Console Variables, CPU Profiler, and Debug pages, and Taint Watcher. "
+                    .. "Each has its checkbox there, on or off, so you turn a tool on where you use "
+                    .. "it. Options, beside the title of Console Variables, CPU Profiler, or Debug, "
+                    .. "goes to that module's options and checkbox. The search finds the pages by "
+                    .. "name, and new commands open the rest: /fpp nodes, /fpp controller, and, with "
+                    .. "Debug on, /fpp debug. "
+                    .. "Thanks to xh43k for the idea of a single tab." },
                 { L.CHANGELOG_SETTINGS, "A part's preview sits in that part's section, above its "
                     .. "options, and the preview at the top of a page is only one that belongs to the "
                     .. "whole module, so Vendors no longer shows Bulk Buy's popup over the repair and "
@@ -736,7 +737,7 @@ ns.changelog = {
                     .. "Profiles, Changelog, and About are tabs at the right of its tab row, and a "
                     .. "dropdown at the top switches profiles. The same page is still under Game Menu > Options > AddOns." },
                 { L.CHANGELOG_SETTINGS, "The Settings page is new. A tab per group (Interface, Units, "
-                    .. "Items, Map, Quests, Chat, Character, System, Developer) takes the place of the "
+                    .. "Items, Map, Quests, Chat, Character, System, Tools) takes the place of the "
                     .. "long list of categories, and each tab lists its modules, with the picked "
                     .. "module's parts under it. A module's page has each part under a checkbox of its "
                     .. "own, and Reset Page for that module alone. Parts fold away and stay folded, and "

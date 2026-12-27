@@ -18,7 +18,7 @@ Forever++ isn't a UI replacement: no new unit frames, action bars, or skins. It 
 
 Type `/fpp` or click the Minimap Button for the Forever++ window, or open Game Menu > Options > AddOns > Forever++ for the same page in the game's options.
 
-- **Forever++**: every module with a checkbox, under a tab per group (Interface, Units, Items, Map, Quests, Chat, Character, System, Developer). Click a module for what it does and its options, with each of its parts under a checkbox of its own. The search box finds a module, a part, or an option in any group, and each result can be changed right in the list.
+- **Forever++**: every module with a checkbox, under a tab per group (Interface, Units, Items, Map, Quests, Chat, Character, System, Tools). Click a module for what it does and its options, with each of its parts under a checkbox of its own. The search box finds a module, a part, or an option in any group, and each result can be changed right in the list.
 - **Tools**: the last tab of the Forever++ page, with every page a module has of its own: Stat Weights (Upgrade Arrows'), Gathering Map, Controller Mode, Console Variables, CPU Profiler, and Debug. A page whose module is off says so, with a button that turns it on.
 - **Profiles**: sets of settings for different characters. Everyone starts on Default. Make more, pick which one each character uses, switch live with no reload, and Export or Import one as a line of text.
 - **Changelog**: what changed in each release.
@@ -140,7 +140,7 @@ Choose an individual feature to start it on its own. If you previously enabled o
 - **Target Markers**: Hold a key and a ring of raid icons opens at your mouse, like the ping wheel: point at one and let go to mark your target, or hold Shift for a world marker. Works in combat. Off by default.
 - **Unit Frames**: Six parts. Taller Health Bar (off by default) makes your health bar more than twice as tall and moves your name above it. Class Colors colors players' health bars, and optionally names, by class on the unit frames, NPCs' bars by reaction, and names in the friends and who lists by class. Druid Mana Bar (druids only) shows your mana under the energy or rage bar while in Cat or Bear Form. Portrait Dragons (off by default) puts the target frame's elite or rare dragon around your own portrait, and around a player you target if you pick one for them, and draws the level circle on the player or target frame smaller. Party Frame Text (off by default) sizes the text on the health and mana bars of Blizzard's own party frames. Click Cast Exceptions (off by default) leaves the unit frames you pick (the player and target frames to start with) out of Blizzard's click casting, so a plain left click targets and a right click opens the menu there while your party and raid frames keep their healing clicks.
 
-### Developer
+### Tools
 
 - **Console Variables**: A Settings page to browse and change the game's console variables, with a Popular group, favorites, a padlock that keeps one at its value, and Save and Restore to roll them all back. Off by default.
 - **CPU Profiler**: A Settings page that records how much CPU and memory each module takes, with the worst frames listed as spikes. Nothing is timed until you press Record. Off by default.
