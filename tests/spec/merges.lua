@@ -1545,6 +1545,16 @@ do
     same(talking(db, "p"), { true, false, false, true }, "gray quest icons: on All Modules Off, it alone")
 end
 
+-- Hide Macro Names, an option of Keybind Text's before it was a part (Store.OptionToPart).
+do
+    local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })
+    eq(read(db, "ActionBars").hideMacroNames, true, "hide macro names: on with Keybind Text stays on")
+    db = tested({ ActionBars = { hideMacroNames = true } })
+    eq(read(db, "ActionBars").hideMacroNames, false, "hide macro names: off with Keybind Text off, as it was")
+    db = tested({}, { preset = "developer", settings = { ActionBars = { hideMacroNames = true } } })
+    eq(read(db, "ActionBars", "p").hideMacroNames, true, "hide macro names: on where a preset had Keybind Text on")
+end
+
 -- Old names ---------------------------------------------------------------------------------------
 -- Auto Decline's Party Invites went with its module, to Party Invites' Decline Other Invites.
 do

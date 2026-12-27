@@ -281,12 +281,14 @@ L.SHORTKEYBINDS_DESC = "Write the keys on your action buttons in short, so they 
 
 -- KeybindText
 L.KEYBINDTEXT_TITLE = "Keybind Text"
-L.KEYBINDTEXT_DESC = "Write the keys on your action buttons in short so they fit, set their size, "
-    .. "outline, and Smooth Text, and hide macro names."
+L.KEYBINDTEXT_DESC = "Write the keys on your action buttons in short so they fit, and set their "
+    .. "size, outline, and Smooth Text."
 L.KEYBINDTEXT_SIZE = "Text Size"
 L.KEYBINDTEXT_SIZE_DESC = "How big the keys are, compared with the game's own size."
-L.KEYBINDTEXT_MACRO_NAMES = "Hide Macro Names"
-L.KEYBINDTEXT_MACRO_NAMES_DESC = "Hide the macro names written along the bottom of your action "
+
+-- MacroNames
+L.MACRONAMES_TITLE = "Hide Macro Names"
+L.MACRONAMES_DESC = "Hide the macro names written along the bottom of your action "
     .. "buttons."
 
 -- CooldownNumbers

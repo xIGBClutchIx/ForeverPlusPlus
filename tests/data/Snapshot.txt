@@ -143,7 +143,6 @@ module XPRepBars | XP and Reputation Bars | interface | on
 option ActionBars.cooldownSize | slider 100 in 50..200 step 10 | part cooldownNumbers
 option ActionBars.corner | dropdown "TOPRIGHT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part spellRanks
 option ActionBars.fit | checkbox true | part cooldownNumbers
-option ActionBars.hideMacroNames | checkbox false | part keybindText
 option ActionBars.keybindOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part keybindText
 option ActionBars.keybindSize | slider 100 in 50..200 step 10 | part keybindText
 option ActionBars.keybindSmooth | dropdown "global" of global,on,off | part keybindText
@@ -1314,6 +1313,7 @@ part APICompatibility.pawn | checkbox false
 part APICompatibility.tomtom | checkbox false
 part ActionBars.colors | checkbox false
 part ActionBars.cooldownNumbers | checkbox false
+part ActionBars.hideMacroNames | checkbox false
 part ActionBars.keybindText | checkbox false
 part ActionBars.spellRanks | checkbox true
 part AuctionHouse.auctionPrices | checkbox true

@@ -227,11 +227,13 @@ L.SHORTKEYBINDS_DESC = "將快捷按鈕上的按鍵寫得更短，以便放得�
 
 -- KeybindText
 L.KEYBINDTEXT_TITLE = "按鍵文字"
-L.KEYBINDTEXT_DESC = "把快捷按鈕上的按鍵文字寫成簡短形式以便放下，設定其大小、外框和平滑文字，並可隱藏巨集名稱。"
+L.KEYBINDTEXT_DESC = "把快捷按鈕上的按鍵文字寫成簡短形式以便放下，並設定其大小、外框和平滑文字。"
 L.KEYBINDTEXT_SIZE = "文字大小"
 L.KEYBINDTEXT_SIZE_DESC = "按鍵文字相對於遊戲本身大小的比例。"
-L.KEYBINDTEXT_MACRO_NAMES = "隱藏巨集名稱"
-L.KEYBINDTEXT_MACRO_NAMES_DESC = "隱藏快捷按鈕底部顯示的巨集名稱。"
+
+-- MacroNames
+L.MACRONAMES_TITLE = "隱藏巨集名稱"
+L.MACRONAMES_DESC = "隱藏快捷按鈕底部顯示的巨集名稱。"
 
 -- CooldownNumbers
 L.COOLDOWNNUMBERS_TITLE = "冷卻數字"

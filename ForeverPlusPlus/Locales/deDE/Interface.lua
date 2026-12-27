@@ -281,12 +281,14 @@ L.SHORTKEYBINDS_DESC = "Schreibt die Tasten auf Euren Aktionsbuttons kurz, damit
 
 -- KeybindText
 L.KEYBINDTEXT_TITLE = "Tastentext"
-L.KEYBINDTEXT_DESC = "Schreibt die Tasten auf Euren Aktionsbuttons kurz, damit sie passen, stellt "
-    .. "ihre Größe, ihren Umriss und glatte Schrift ein und blendet Makronamen aus."
+L.KEYBINDTEXT_DESC = "Schreibt die Tasten auf Euren Aktionsbuttons kurz, damit sie passen, und "
+    .. "stellt ihre Größe, ihren Umriss und glatte Schrift ein."
 L.KEYBINDTEXT_SIZE = "Textgröße"
 L.KEYBINDTEXT_SIZE_DESC = "Wie groß die Tasten sind, verglichen mit der Größe des Spiels."
-L.KEYBINDTEXT_MACRO_NAMES = "Makronamen ausblenden"
-L.KEYBINDTEXT_MACRO_NAMES_DESC = "Blendet die Makronamen unten auf Euren Aktionsbuttons aus."
+
+-- MacroNames
+L.MACRONAMES_TITLE = "Makronamen ausblenden"
+L.MACRONAMES_DESC = "Blendet die Makronamen unten auf Euren Aktionsbuttons aus."
 
 -- CooldownNumbers
 L.COOLDOWNNUMBERS_TITLE = "Abklingzeit-Zahlen"

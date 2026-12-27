@@ -653,7 +653,7 @@ local MANUAL = {
         .. "mouse and can be clicked, shows in combat with its keys working, and shows while dragging a spell, with "
         .. "the spellbook open, and with a flyout (a Mage's portals) open from it. Set Layout Visibility's Action "
         .. "Bar 1 to Hidden and check the mouse doesn't bring it back.",
-    "MANUAL macro names: turn on Keybind Text's Hide Macro Names, check a macro's name is gone from its button, "
+    "MANUAL macro names: turn on Action Bars' Hide Macro Names, check a macro's name is gone from its button, "
         .. "in combat too, and back when it's turned off.",
     "MANUAL stand and shapeshift: sit, then /cast a spell that needs standing; note whether autoStand "
         .. "stands you, and the cvar.autoStand default logged above.",

@@ -480,7 +480,7 @@ What `Lib/IconStyle.lua` draws our own icon buttons with:
 
 ## Fading the action bars
 
-What Hide and Fade's action bar fader (`BarFader.lua`, for Layout Visibility's Action Bar 1 and Fade Action Bars) and Keybind Text's Hide Macro Names rely on:
+What Hide and Fade's action bar fader (`BarFader.lua`, for Layout Visibility's Action Bar 1 and Fade Action Bars) and Action Bars' Hide Macro Names rely on:
 
 - Edit Mode's Visible dropdown for an action bar offers Always, In Combat, Out of Combat, and Hidden, and nothing for the mouse; there is no Edit Mode setting for macro names either (its action bar settings are Orientation, Rows, Icons, Icon Size, Padding, Visible, Always Show Buttons, Hide Bar Art, Hide Bar Scrolling). **[source]** (the `forever` UI source, `Blizzard_EditMode/Shared/EditModeSettingDisplayInfo.lua:36-125`, read 2026-12-06)
 - Nothing of Blizzard's sets the alpha of `MultiBarBottomLeft`, `MultiBarBottomRight`, `MultiBarRight`, `MultiBarLeft`, `MultiBar5` to `MultiBar7` (each an `EditModeActionBarTemplate`), or `PetActionBar`: `Blizzard_ActionBar`'s `MultiActionBars.lua`, `ActionBar.lua`, and `PetActionBar.lua` set only a checked texture's, and Edit Mode's Opacity setting is the unit frames', auras', and other systems', never an action bar's (`EditModeSystemTemplates.lua`). **[source]** (same branch, read 2026-12-06) The fader holds each bar's alpha with `Frames.HoldAlpha` (a `hooksecurefunc` on the bar's `SetAlpha`). **Unverified** in game: that fading these bars, and holding their alpha that way, taints nothing and blocks nothing in combat, and that their keys work while a bar is faded and its mouse is off.

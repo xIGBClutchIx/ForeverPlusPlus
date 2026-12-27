@@ -253,11 +253,13 @@ L.SHORTKEYBINDS_DESC = "행동 단축 버튼의 단축키를 짧게 써서 버�
 
 -- KeybindText
 L.KEYBINDTEXT_TITLE = "단축키 글자"
-L.KEYBINDTEXT_DESC = "행동 단축 버튼의 단축키 글자를 들어가도록 짧게 쓰고, 크기, 외곽선, 부드러운 글자를 정하며, 매크로 이름을 숨깁니다."
+L.KEYBINDTEXT_DESC = "행동 단축 버튼의 단축키 글자를 들어가도록 짧게 쓰고, 크기, 외곽선, 부드러운 글자를 정합니다."
 L.KEYBINDTEXT_SIZE = "글자 크기"
 L.KEYBINDTEXT_SIZE_DESC = "게임 기본 크기와 비교한 단축키 글자의 크기입니다."
-L.KEYBINDTEXT_MACRO_NAMES = "매크로 이름 숨기기"
-L.KEYBINDTEXT_MACRO_NAMES_DESC = "행동 단축 버튼 아래쪽에 표시되는 매크로 이름을 숨깁니다."
+
+-- MacroNames
+L.MACRONAMES_TITLE = "매크로 이름 숨기기"
+L.MACRONAMES_DESC = "행동 단축 버튼 아래쪽에 표시되는 매크로 이름을 숨깁니다."
 
 -- CooldownNumbers
 L.COOLDOWNNUMBERS_TITLE = "재사용 대기시간 숫자"

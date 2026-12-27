@@ -224,11 +224,13 @@ L.SHORTKEYBINDS_DESC = "将动作按钮上的按键写得更短，以便放得�
 
 -- KeybindText
 L.KEYBINDTEXT_TITLE = "按键文字"
-L.KEYBINDTEXT_DESC = "把动作按钮上的按键文字写成简短形式以便放下，设置其大小、轮廓线和平滑文字，并可隐藏宏名称。"
+L.KEYBINDTEXT_DESC = "把动作按钮上的按键文字写成简短形式以便放下，并设置其大小、轮廓线和平滑文字。"
 L.KEYBINDTEXT_SIZE = "文字大小"
 L.KEYBINDTEXT_SIZE_DESC = "按键文字相对于游戏自身大小的比例。"
-L.KEYBINDTEXT_MACRO_NAMES = "隐藏宏名称"
-L.KEYBINDTEXT_MACRO_NAMES_DESC = "隐藏动作按钮底部显示的宏名称。"
+
+-- MacroNames
+L.MACRONAMES_TITLE = "隐藏宏名称"
+L.MACRONAMES_DESC = "隐藏动作按钮底部显示的宏名称。"
 
 -- CooldownNumbers
 L.COOLDOWNNUMBERS_TITLE = "冷却数字"

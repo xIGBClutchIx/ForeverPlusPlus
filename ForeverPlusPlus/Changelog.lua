@@ -321,8 +321,8 @@ ns.changelog = {
                 { L.HIDEANDFADE_TITLE, "Hide Unit Frames' Show with a Target, off by default, "
                     .. "shows the player and target frames while you have a target, as Fade Action "
                     .. "Bars' option of that name does for the bars. Thanks to xh43k for the idea." },
-                { L.CATEGORY_ACTIONBARS, "Keybind Text's Hide Macro Names, off by default, takes "
-                    .. "the macro names off your action buttons." },
+                { L.CATEGORY_ACTIONBARS, "Hide Macro Names, a new part, off by default, takes the "
+                    .. "macro names off your action buttons." },
                 { L.TOOLTIPS_TITLE, "Targeted By, off by default, shows up to three party or raid "
                     .. "members targeting you on your own tooltip, each in their class color, and a count "
                     .. "of the rest." },

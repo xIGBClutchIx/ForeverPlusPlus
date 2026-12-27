@@ -348,6 +348,7 @@ Modules\Interface\ActionBars\ActionBars.lua
 Modules\Interface\ActionBars\SpellRanks.lua
 Modules\Interface\ActionBars\Colors.lua
 Modules\Interface\ActionBars\KeybindText.lua
+Modules\Interface\ActionBars\MacroNames.lua
 Modules\Interface\ActionBars\CooldownNumbers.lua
 Modules\Interface\HideAndFade\HideAndFade.lua
 Modules\Interface\HideAndFade\BarFader.lua
