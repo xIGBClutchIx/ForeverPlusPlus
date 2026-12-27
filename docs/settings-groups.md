@@ -33,7 +33,7 @@ A new account and a blank profile use All Modules Off. The default columns below
    its tab without knowing our module names.
 2. A family of small modules about one thing becomes one module with parts (the seven nameplate
    modules, the six item marks).
-3. Something automatic goes where it acts: Auto Repair at Vendors, Auto Quest at Quest Givers. Only
+3. Something automatic goes where it acts: Auto Repair at Vendors, Auto Quest at Talking to NPCs. Only
    helpers with no place on screen are left together, under System.
 4. Nine tabs, and no list longer than nine modules, so nothing needs a scroll bar.
 
@@ -108,9 +108,9 @@ The tracker, the log, and quest givers. 4 modules.
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
 | Quest Tracker | itself | on | 41 | questtracker |
-| **Quest Details** | Quest Names (opens out: Forever Quest Icons, Quest Levels, Gray Quest Icons), Best Quest Reward, Quest Reputation, Quest Item Sparkles | 2 of 4 | 14 | questtracker |
+| **Quest Details** | Quest Names (opens out: Forever Quest Icons, Quest Levels), Best Quest Reward, Quest Reputation, Quest Item Sparkles | 2 of 4 | 14 | questtracker |
 | Quest Item Button | itself | off | 10 | frame |
-| **Quest Givers** | Auto Quest, Auto Gossip | 0 of 2 | 14 | none |
+| **Talking to NPCs** (`QuestGivers`) | Auto Quest, Auto Gossip, Gray Quest Icons | 0 of 3 | 14 | gossip |
 
 ## Chat
 

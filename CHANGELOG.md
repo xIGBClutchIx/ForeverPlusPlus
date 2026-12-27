@@ -125,6 +125,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Tooltips**: Away and Busy, off by default, shows after a player's name when they are away or busy, on your own tooltip too.
 - **Item Marks**: Unusable Items Tint, Already Known, Appearance Icons, Item Levels, Disenchant Icons, Bind on Equip Marks, and Upgrade Arrows mark the items in the guild bank too. Each follows its Bank checkbox, Already Known its Bags.
 - **Settings**: Set Forever++'s keys right on its Settings page. A module with a key shows it on its page, and the new Key Bindings tab lists them all, with both keys of each and a Turn On button for what's off. Click a key and press a new one, or right-click to clear it. If something else uses that key, you're asked first. The keys are still in the game's Key Bindings too.
+- **Talking to NPCs**: Gray Quest Icons, a new part, off by default, shows a quest you've taken but not finished with a gray ? in a quest giver's list, as in Classic, instead of the ellipsis.
 
 ### Changed
 
@@ -161,7 +162,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Auto Screenshot**: Off by default again. If it was on in 1.10.0, it stays on.
 - **Mounts**: Auto Dismount and Mount Speed Gear are one module, Mounts, each a part of it with its own checkbox.
 - **Minimap**: Square Minimap and Hide Minimap Buttons are one module, Minimap, each a part of it with its own checkbox.
-- **Quest Givers**: Auto Quest and Auto Gossip are one module, Quest Givers, each a part of it with its own checkbox.
+- **Talking to NPCs**: Auto Quest and Auto Gossip are one module, Talking to NPCs, each a part of it with its own checkbox.
 - **Trainers**: Train All is a part of the new Trainers module, beside Trainer Spells.
 - **Enchanting**: Auto Confirm is a part of the new Enchanting module, beside Quick Disenchant.
 - **Gathering**: Keep Tracking On and Gathering Skill Tooltips are one module, Gathering, each a part of it with its own checkbox.
@@ -175,7 +176,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Small Helpers**: Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, and Follow Sound Device are one module, Small Helpers, each a part of it with its own checkbox and its own options.
 - **Loot**: Fast Loot, Loot Log, and Loot Rolls are one module, Loot, each a part of it with its own checkbox and its own options.
 - **Bags**: Bag Slot Counter, Auto Open Containers, Easy Delete, Delete Junk for Loot, Auto Weapon Buff, and Comprehend Scrolls are one module, Bags, each a part of it with its own checkbox and its own options.
-- **Quest Details**: Forever Quest Icons, Quest Levels, Gray Quest Icons, Best Quest Reward, Quest Reputation, and Quest Item Sparkles are one module, Quest Details, each a part of it with its own checkbox and its own options.
+- **Quest Details**: Forever Quest Icons, Quest Levels, Best Quest Reward, Quest Reputation, and Quest Item Sparkles are one module, Quest Details, each a part of it with its own checkbox and its own options.
 - **Chat Text**: Chat Levels, Short Channel Names, Chat Link Tooltips, Quest Links, and Chat Filters are one module, Chat Text, each a part of it with its own checkbox and its own options.
 - **Unit Frames**: Class Colors, Druid Mana Bar, Portrait Dragons, and Party Frame Text are one module, Unit Frames, each a part of it with its own checkbox and its own options.
 - **Auction House**: Item Tooltips' Auction Prices, Auction Totals, Quick Post, Recipe Shopping, and Waylaid Crates' Bundle Costs and Auction House Category are one module, Auction House, each a part of it with its own checkbox and its own options (Bundle Costs' and Auction House Category's Position among them). Auction Prices' line still counts and sits as Item Tooltips' Price For and Alignment say.

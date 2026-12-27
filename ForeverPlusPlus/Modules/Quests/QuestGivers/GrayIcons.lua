@@ -1,4 +1,4 @@
--- Quest Details' Gray Quest Icons: at a quest giver, a quest the player has taken but not finished
+-- Talking to NPCs' Gray Quest Icons: at a quest giver, a quest the player has taken but not finished
 -- shows a gray ?, as original Classic showed it, instead of the ellipsis Forever shows (issue #67).
 --
 -- Blizzard picks the icon in QuestUtil.GetQuestIconActive (Blizzard_FrameXMLUtil, Mainline
@@ -17,7 +17,7 @@ local setmetatable, type, select, ipairs = setmetatable, type, select, ipairs
 
 local L = ns.L
 
-local module = ns.modules.QuestDetails:NewPart({
+local module = ns.modules.QuestGivers:NewPart({
     key = "grayIcons", name = L.GRAYQUESTICONS_TITLE, description = L.GRAYQUESTICONS_DESC,
     added = "2.0.0",
 }, {
@@ -83,10 +83,9 @@ local function inProgress(info)
 end
 
 -- Its preview: the quest giver's list Quest Levels' preview draws (Lib/PreviewWindow.lua), the
--- quest taken and not finished with the gray ?. The page shows that preview, under Quest Levels.
+-- quest taken and not finished with the gray ?.
 module.preview = {
     stage = "window", kind = "gossip", title = ns.Previews.GiverTitle, rows = ns.Previews.GiverQuests,
-    tab = L.QUESTGIVERS_TITLE,
     paint = function(stage, on)
         for _, row in ipairs(stage.rows) do
             apply(row, on and row.spec.active and inProgress(row.info) or false)

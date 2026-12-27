@@ -189,9 +189,8 @@ L.QUESTREPUTATION_ICON_BANNER = "Banner Eurer Fraktion"
 -- QuestDetails: Forever Quest Icons, Quest Levels, and Gray Quest Icons here, and Best Quest Reward,
 -- Quest Reputation, and Quest Item Sparkles, its parts
 L.QUESTDETAILS_TITLE = "Questdetails"
-L.QUESTDETAILS_DESC = "Zeigt mehr zu einer Quest: ein Symbol für Quests, die in Forever neu sind, die "
-    .. "Stufe der Quest, ein graues ? für eine angenommene, aber nicht abgeschlossene Quest, die "
-    .. "wertvollste Belohnung und den Ruf, den sie bringt."
+L.QUESTDETAILS_DESC = "Zeigt mehr zu einer Quest: ein Symbol für Quests, die in Forever neu sind, "
+    .. "die Stufe der Quest, die wertvollste Belohnung und den Ruf, den sie bringt."
 L.FOREVERQUESTICONS_TITLE = "Forever-Questsymbole"
 L.FOREVERQUESTICONS_DESC = "Markiert Quests, die in Forever neu sind, mit einem Symbol hinter ihrem "
     .. "Namen: im Questlog, in der Questzielverfolgung, in den Listen der Questgeber und in den "
@@ -220,9 +219,10 @@ L.FOREVERQUESTICONS_COLOR_GOLD = "Gold"
 L.FOREVERQUESTICONS_COLOR_BLUE = "Forever-Blau"
 
 -- QuestGivers
-L.QUESTGIVERS_TITLE = "Questgeber"
-L.QUESTGIVERS_DESC = "Nimmt Quests an und gibt sie ab, wenn Ihr mit Questgebern sprecht, und wählt die "
-    .. "einzige Option eines NSCs für Euch."
+L.QUESTGIVERS_TITLE = "Gespräche mit NSCs"
+L.QUESTGIVERS_DESC = "Nimmt Quests an und gibt sie ab, wenn Ihr mit Questgebern sprecht, wählt die "
+    .. "einzige Option eines NSCs für Euch und zeigt ein graues ? für eine nicht abgeschlossene "
+    .. "Quest."
 
 -- AutoQuest
 L.AUTOQUEST_TITLE = "Automatische Quests"

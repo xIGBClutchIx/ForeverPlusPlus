@@ -158,8 +158,7 @@ L.QUESTREPUTATION_ICON_BANNER = "你的阵营旗帜"
 -- QuestDetails: Forever Quest Icons, Quest Levels, and Gray Quest Icons here, and Best Quest Reward,
 -- Quest Reputation, and Quest Item Sparkles, its parts
 L.QUESTDETAILS_TITLE = "任务详情"
-L.QUESTDETAILS_DESC = "显示任务的更多信息：Forever新增任务的图标、任务等级、已接取但未完成任务的灰色?、"
-    .. "最值钱的奖励，以及任务给予的声望。"
+L.QUESTDETAILS_DESC = "显示任务的更多信息：Forever新增任务的图标、任务等级、最值钱的奖励，以及任务给予的声望。"
 L.FOREVERQUESTICONS_TITLE = "Forever任务图标"
 L.FOREVERQUESTICONS_DESC = "在任务日志、目标追踪栏、任务NPC的列表和任务窗口中，于Forever新增任务的名称后"
     .. "显示一个图标。"
@@ -184,8 +183,8 @@ L.FOREVERQUESTICONS_COLOR_GOLD = "金色"
 L.FOREVERQUESTICONS_COLOR_BLUE = "Forever蓝"
 
 -- QuestGivers
-L.QUESTGIVERS_TITLE = "任务NPC"
-L.QUESTGIVERS_DESC = "与任务NPC交谈时自动接受并交付任务，并替你选择NPC唯一的对话选项。"
+L.QUESTGIVERS_TITLE = "与NPC对话"
+L.QUESTGIVERS_DESC = "与任务NPC交谈时自动接受并交付任务，替你选择NPC唯一的对话选项，并为未完成的任务显示灰色?。"
 
 -- AutoQuest
 L.AUTOQUEST_TITLE = "自动任务"

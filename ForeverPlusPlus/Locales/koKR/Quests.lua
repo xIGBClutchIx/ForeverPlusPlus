@@ -172,8 +172,7 @@ L.QUESTREPUTATION_ICON_BANNER = "내 진영 깃발"
 -- QuestDetails: Forever Quest Icons, Quest Levels, and Gray Quest Icons here, and Best Quest Reward,
 -- Quest Reputation, and Quest Item Sparkles, its parts
 L.QUESTDETAILS_TITLE = "퀘스트 세부 정보"
-L.QUESTDETAILS_DESC = "퀘스트에 대해 더 보여 줍니다: Forever에서 새로 생긴 퀘스트의 아이콘, 퀘스트 레벨, "
-    .. "받았지만 끝내지 않은 퀘스트의 회색 ?, 가장 값진 보상, 퀘스트가 주는 평판입니다."
+L.QUESTDETAILS_DESC = "퀘스트에 대해 더 보여 줍니다: Forever에서 새로 생긴 퀘스트의 아이콘, 퀘스트 레벨, 가장 값진 보상, 퀘스트가 주는 평판입니다."
 L.FOREVERQUESTICONS_TITLE = "Forever 퀘스트 아이콘"
 L.FOREVERQUESTICONS_DESC = "Forever에 새로 생긴 퀘스트를 퀘스트 목록, 목표 추적기, 퀘스트 NPC의 목록, 퀘스트 "
     .. "창에서 이름 뒤의 아이콘으로 표시합니다."
@@ -201,8 +200,8 @@ L.FOREVERQUESTICONS_COLOR_GOLD = "금색"
 L.FOREVERQUESTICONS_COLOR_BLUE = "Forever 푸른색"
 
 -- QuestGivers
-L.QUESTGIVERS_TITLE = "퀘스트 NPC"
-L.QUESTGIVERS_DESC = "퀘스트 NPC와 대화하면 퀘스트를 수락하고 보고하며, NPC의 유일한 선택지를 대신 고릅니다."
+L.QUESTGIVERS_TITLE = "NPC와의 대화"
+L.QUESTGIVERS_DESC = "퀘스트 NPC와 대화하면 퀘스트를 수락하고 보고하며, NPC의 유일한 선택지를 대신 고르고, 끝내지 않은 퀘스트에 회색 ?를 표시합니다."
 
 -- AutoQuest
 L.AUTOQUEST_TITLE = "자동 퀘스트"

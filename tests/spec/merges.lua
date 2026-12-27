@@ -363,19 +363,20 @@ end
 -- E7 (layout 18) and layout 37: Quest Details ------------------------------------------------------
 -- Layout 18 made Quest Levels a part of Forever Quest Icons (ForeverQuestIcons, then titled Quest
 -- Names), its `color` checkbox `levelColor` (the icons' `color` is a dropdown). Layout 37 opens
--- that out: Forever Quest Icons and Quest Levels (on by default) and Gray Quest Icons (never
--- released, off) become Quest Details' parts beside Best Quest Reward (on), Quest Reputation, and
--- Quest Item Sparkles (off, on in Developer's Defaults). The two `icon`s take their part's name.
+-- that out: Forever Quest Icons and Quest Levels (on by default) become Quest Details' parts beside
+-- Best Quest Reward (on), Quest Reputation, and Quest Item Sparkles (off, on in Developer's
+-- Defaults). The two `icon`s take their part's name. Quest Names' third part, Gray Quest Icons
+-- (never released, off), goes on to Talking to NPCs (layout 55).
 do
     local function names(r)
-        return { r.enabled, r.foreverIcons, r.questLevels, r.grayIcons, r.bestQuestReward, r.questReputation,
+        return { r.enabled, r.foreverIcons, r.questLevels, r.bestQuestReward, r.questReputation,
             r.questItemSparkles }
     end
     local db = file({ ForeverQuestIcons = { color = "gold", log = false, icon = "star" },
         QuestLevels = { color = true }, BestQuestReward = { corner = "TOPRIGHT" },
         QuestReputation = { enabled = true, icon = "banner", show = "description" } })
     local r = read(db, "QuestDetails")
-    same(names(r), { true, true, true, false, true, true, false }, "quest details: each part as its module was")
+    same(names(r), { true, true, true, true, true, false }, "quest details: each part as its module was")
     same({ r.color, r.log, r.foreverIcon }, { "gold", false, "star" },
         "quest details: the icons' settings, their icon under its own name")
     eq(r.levelColor, true, "quest details: Quest Levels' color is levelColor")
@@ -388,14 +389,14 @@ do
         "quest details")
 
     db = file({ ForeverQuestIcons = { enabled = false } })
-    same(names(read(db, "QuestDetails")), { true, false, true, false, true, false, false },
+    same(names(read(db, "QuestDetails")), { true, false, true, true, false, false },
         "quest details: the icons off alone")
     db = file({ QuestLevels = { enabled = false }, BestQuestReward = { enabled = false } })
-    same(names(read(db, "QuestDetails")), { true, true, false, false, false, false, false },
+    same(names(read(db, "QuestDetails")), { true, true, false, false, false, false },
         "quest details: the icons on alone")
     db = file({ ForeverQuestIcons = { enabled = false }, QuestLevels = { enabled = false, color = true },
         BestQuestReward = { enabled = false } })
-    same(names(read(db, "QuestDetails")), { false, true, true, false, true, false, false },
+    same(names(read(db, "QuestDetails")), { false, true, true, true, false, false },
         "quest details: all off is the module off, its parts as new")
     eq(read(db, "QuestDetails").levelColor, true, "quest details: keeping Quest Levels' color")
     db = file({})
@@ -404,11 +405,11 @@ do
     same(import({ ForeverQuestIcons = { enabled = false }, QuestLevels = { color = true } }).QuestDetails,
         { foreverIcons = false, levelColor = true }, "quest details: an old export imports as it was")
     db = file({}, { preset = "off", settings = { QuestLevels = { enabled = true } } })
-    same(names(read(db, "QuestDetails", "p")), { true, false, true, false, false, false, false },
+    same(names(read(db, "QuestDetails", "p")), { true, false, true, false, false, false },
         "quest details: on All Modules Off, Quest Levels alone on is Quest Levels alone")
     db = file({}, { preset = "developer", settings = { QuestItemSparkles = { enabled = false } } })
     r = read(db, "QuestDetails", "p")
-    same({ r.questReputation, r.questItemSparkles, r.grayIcons }, { true, false, false },
+    same({ r.questReputation, r.questItemSparkles }, { true, false },
         "quest details: Developer's Defaults still turns the two on, but for what the player set")
 
     -- The player's own CVar value Quest Item Sparkles kept goes along, to be put back.
@@ -422,13 +423,15 @@ do
     db = { version = 18, settings = { ForeverQuestIcons = { questLevels = false, grayIcons = true, icon = "coin" } } }
     Store.Upgrade(db, { version = 18 })
     r = read(db, "QuestDetails")
-    same(names(r), { true, true, false, true, true, false, false }, "quest details: Quest Names' parts open out")
+    same(names(r), { true, true, false, true, false, false }, "quest details: Quest Names' parts open out")
     eq(r.foreverIcon, "coin", "quest details: with its settings")
+    eq(read(db, "QuestGivers").grayIcons, true, "quest details: Gray Quest Icons on in Talking to NPCs")
     db = { version = 18, settings = { ForeverQuestIcons = { enabled = false, grayIcons = true },
         QuestReputation = { enabled = true } } }
     Store.Upgrade(db, { version = 18 })
-    same(names(read(db, "QuestDetails")), { true, false, false, false, true, true, false },
+    same(names(read(db, "QuestDetails")), { true, false, false, true, true, false },
         "quest details: Quest Names off is its parts off")
+    eq(read(db, "QuestGivers").grayIcons, false, "quest details: Gray Quest Icons with them")
 
     local to = Store.MovedModule("ForeverQuestIcons")
     eq(to.module .. "." .. to.part .. "." .. to.options.icon, "QuestDetails.foreverIcons.foreverIcon",
@@ -1505,6 +1508,41 @@ do
     to = Store.MovedModule("DungeonNameplates")
     same({ to.part, to.options.minions }, { "dungeons", "dungeonMinions" }, "nameplates: Dungeon Nameplates")
     eq(Store.MovedModule("NameplateHighlight"), nil, "nameplates: nothing answers for Nameplate Highlight")
+end
+
+-- Layout 55: parts that moved ----------------------------------------------------------------------
+-- 2.0.0's test builds had these parts in another module (Store.MovePart). A 1.10.0 file goes through
+-- both moves, which the sections above check where the part shipped; here is a test build's file.
+-- `tested` is one: layout 54, and optionally a profile `p`, as `file` has it.
+local function tested(settings, profile, data)
+    local db = { version = 54, settings = settings or {}, data = data or {} }
+    if profile then
+        db.profiles = { p = { name = "P", preset = profile.preset, settings = profile.settings or {}, data = {} } }
+    end
+    Store.Upgrade(db, { version = 54 })
+    return db
+end
+
+-- Gray Quest Icons, from Quest Details to Talking to NPCs: a part off by default.
+do
+    local function talking(db, id)
+        local r = read(db, "QuestGivers", id)
+        return { r.enabled, r.autoQuest, r.autoGossip, r.grayIcons }
+    end
+    local db = tested({ QuestDetails = { grayIcons = true, levelColor = true } })
+    same(talking(db), { true, false, false, true }, "gray quest icons: on stays on")
+    same(saved(db, "QuestDetails"), { levelColor = true }, "gray quest icons: Quest Details keeps its own")
+    db = tested({ QuestDetails = { grayIcons = true }, QuestGivers = { enabled = false, autoQuest = true } })
+    same(talking(db), { true, false, false, true },
+        "gray quest icons: it turns its module on, and not the parts that did nothing in it")
+    db = tested({ QuestDetails = { enabled = false, grayIcons = true }, QuestGivers = { autoQuest = true } })
+    same(talking(db), { true, true, false, false }, "gray quest icons: off with Quest Details stays off")
+    db = tested({ QuestDetails = { enabled = false, grayIcons = true }, QuestGivers = { enabled = false } })
+    same(talking(db), { false, false, false, true }, "gray quest icons: with both off it keeps its choice")
+    db = tested({})
+    same({ saved(db, "QuestDetails"), saved(db, "QuestGivers") }, {}, "gray quest icons: nothing saved, nothing written")
+    db = tested({}, { preset = "off", settings = { QuestDetails = { enabled = true, grayIcons = true } } })
+    same(talking(db, "p"), { true, false, false, true }, "gray quest icons: on All Modules Off, it alone")
 end
 
 -- Old names ---------------------------------------------------------------------------------------

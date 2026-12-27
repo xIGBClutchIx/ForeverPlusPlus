@@ -299,6 +299,7 @@ Modules\Automation\SmallHelpers\MuteCreatureSounds.lua
 Modules\Quests\QuestGivers\QuestGivers.lua
 Modules\Quests\QuestGivers\AutoQuest.lua
 Modules\Quests\QuestGivers\AutoGossip.lua
+Modules\Quests\QuestGivers\GrayIcons.lua
 Modules\Automation\Invites\Invites.lua
 Modules\Automation\Invites\PartyInvites.lua
 Modules\Automation\Invites\Decline.lua
@@ -377,7 +378,6 @@ Modules\Character\GearWarnings\LowReagents.lua
 Modules\Quests\QuestDetails\QuestDetails.lua
 Modules\Quests\QuestDetails\ForeverIcons.lua
 Modules\Quests\QuestDetails\QuestLevels.lua
-Modules\Quests\QuestDetails\GrayIcons.lua
 Modules\Quests\QuestDetails\BestQuestReward.lua
 Modules\Quests\QuestDetails\QuestReputation.lua
 Modules\Quests\QuestDetails\QuestItemSparkles.lua

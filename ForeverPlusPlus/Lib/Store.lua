@@ -76,7 +76,7 @@ ns.Store = Store
 -- Version 19 merges Auto Repair, Auto Sell Junk, Bulk Buy, and Wide Vendor Window into Vendors.
 -- Version 20 merges Auto Dismount and Mount Speed Gear into Mounts.
 -- Version 21 merges Square Minimap and Hide Minimap Buttons into Minimap.
--- Version 22 merges Auto Quest and Auto Gossip into Quest Givers.
+-- Version 22 merges Auto Quest and Auto Gossip into Quest Givers (now Talking to NPCs).
 -- Version 23 makes Train All a part of Trainers.
 -- Version 24 makes Auto Confirm a part of Enchanting.
 -- Version 25 merges Keep Tracking On and Gathering Skill Tooltips into Gathering.
@@ -118,7 +118,9 @@ ns.Store = Store
 -- under it.
 -- Version 54 keeps the looks of 1.10.0 for everyone who had them, where a fresh install starts with
 -- new ones (Store.Keep: the bar text, tooltips, waypoint arrow, and more).
-Store.VERSION = 54
+-- Version 55 moves parts between the modules 2.0.0's merges made (Store.MovePart), and makes parts of
+-- options that needed another part on (Store.OptionToPart).
+Store.VERSION = 55
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?
@@ -939,6 +941,146 @@ function Store.MergeParts(root, new, parts, db)
             end
             Store.MoveModule(root, each.old, new, each.keys or {}, db)
         end
+    end
+end
+
+-- Parts that moved: version -> the entries Store.MovePart added.
+local partMoves = {}
+
+-- Whether a module is on in this profile, as saved, by its preset, or by its default. For one that's
+-- gone, `entry` says the last two.
+local function moduleOn(root, name, entry)
+    local module = ns.modules and ns.modules[name]
+    if module then
+        local settings = root.settings[name]
+        if type(settings) == "table" and settings.enabled ~= nil then
+            return settings.enabled and true or false
+        end
+        return Store.Base(root, nil, name, "enabled", module.defaults) and true or false
+    end
+    local presets = { off = false }
+    for preset, value in pairs(entry.fromPresets or {}) do
+        presets[preset] = value
+    end
+    return Store.Was(root, name, "enabled", entry.fromDefault ~= false, presets) and true or false
+end
+
+-- One layout's moved parts, in one profile: every switch is read before any is written, so a module
+-- that both gives a part away and takes one in is read as it was.
+local function moveParts(root, list, db)
+    local targets, order = {}, {}
+    local switches = {}
+    for i, entry in ipairs(list) do
+        local on = moduleOn(root, entry.from, entry)
+        local set = true -- the part's own checkbox; a whole module that became a part has only its own
+        if not entry.whole then
+            set = Store.Was(root, entry.from, entry.was or entry.part, entry.default ~= false, entry.presets)
+                and true or false
+        end
+        -- `set` is what the part keeps while nothing here runs: a module that became a part of its
+        -- own keeps the default, for the day it's turned on.
+        local kept = set
+        if entry.whole then
+            kept = on
+            if entry.from == entry.to then
+                kept = entry.default ~= false
+            end
+        end
+        switches[i] = { entry = entry, on = on and set, set = kept }
+        local target = targets[entry.to]
+        if not target then
+            target = { on = moduleOn(root, entry.to, entry), any = false, moved = {} }
+            targets[entry.to] = target
+            order[#order + 1] = entry.to
+        end
+        target.any = target.any or switches[i].on
+        if entry.part then
+            target.moved[entry.part] = true
+        end
+    end
+    -- A module that was off turns on for a part that was on, and for that part alone.
+    for _, name in ipairs(order) do
+        local target = targets[name]
+        if target.any and not target.on then
+            Store.Put(root, name, "enabled", true)
+            for _, part in ipairs(ns.modules[name].parts or {}) do
+                if not target.moved[part.key] then
+                    Store.Put(root, name, part.key, false)
+                end
+            end
+        end
+    end
+    for _, switch in ipairs(switches) do
+        local entry = switch.entry
+        local target = targets[entry.to]
+        if entry.part then
+            -- With both modules off nothing runs, so the part keeps how it was set for later.
+            local value = switch.on
+            if not (target.on or target.any) then
+                value = switch.set
+            end
+            Store.Put(root, entry.to, entry.part, value)
+        else
+            Store.Put(root, entry.to, "enabled", switch.on)
+        end
+        if entry.from ~= entry.to then
+            local old = entry.from .. (entry.whole and "" or ":" .. (entry.was or entry.part))
+            Store.Rekey(root, old, entry.to .. (entry.part and ":" .. entry.part or ""))
+            Store.MoveKeys(root, entry.from, entry.to, entry.keys or {})
+        end
+        local settings = root.settings[entry.from]
+        if type(settings) == "table" and not entry.whole and entry.from ~= entry.to then
+            settings[entry.was or entry.part] = nil
+            if next(settings) == nil then
+                root.settings[entry.from] = nil
+            end
+        end
+    end
+    for _, entry in ipairs(list) do
+        if not (ns.modules and ns.modules[entry.from]) then
+            Store.MoveModule(root, entry.from, entry.to, {}, db) -- what's left of a module that's gone
+        end
+    end
+end
+
+---Adds a part that moved from one module to another in layout `version`: it's on where it was on,
+---and nothing else turns on or off. `entry` is { from, to, part, was, default, presets, keys }: the
+---module it was in and the one that has it now, its key there and its key before (`was`, when that
+---differs), what it defaulted to before (true unless given) and what its presets said, and `keys` as
+---Store.MoveModule takes them, for the settings and account data that go along (a character's need
+---ns.MigrateCharacter). With no `part` the part became the module `to` itself, and with `whole` the
+---module `from` became the part. A `from` that's gone says what its own switch defaulted to with
+---`fromDefault` (true unless given) and `fromPresets`; what's left of it is dropped. A `whole` whose
+---`from` is `to` is a module that became one of its own parts beside others that moved in.
+---
+---Every part one layout moves is read before any is written, so it doesn't matter which file says so
+---first. A target that was off turns on for a part that was on, its other parts then off; both
+---modules must have their parts in ns.modules by login, as every file does.
+---@param version integer
+---@param entry table
+function Store.MovePart(version, entry)
+    local list = partMoves[version]
+    if not list then
+        list = {}
+        partMoves[version] = list
+        Store.Move(version, function(root, db)
+            moveParts(root, list, db)
+        end)
+    end
+    list[#list + 1] = entry
+end
+
+---For a move: an option that needed another part on (`under`) became a part of its own, with the
+---same key, in one profile. It stays off where that part was off, since it did nothing there.
+---@param root table
+---@param name string the module both are in
+---@param key string the option, now a part
+---@param under string the part it was under
+---@param default boolean what `under` defaulted to
+---@param presets? table<string, boolean> what `under`'s presets said
+function Store.OptionToPart(root, name, key, under, default, presets)
+    if not Store.Was(root, name, under, default, presets) then
+        Store.Put(root, name, key, false)
     end
 end
 

@@ -118,7 +118,7 @@ module Nameplates | Nameplates | units | on
 module Professions | Professions | character | on
 module Profiler | CPU Profiler | tools | off
 module QuestDetails | Quest Details | quests | on
-module QuestGivers | Quest Givers | quests | on
+module QuestGivers | Talking to NPCs | quests | on
 module QuestItemButton | Quest Item Button | quests | off
 module QuestPins | Quest Pins | map | off
 module QuestTracker | Quest Tracker | quests | on
@@ -1436,12 +1436,12 @@ part Professions.skillUps | checkbox true
 part Professions.unlearnedRecipes | checkbox true
 part QuestDetails.bestQuestReward | checkbox true
 part QuestDetails.foreverIcons | checkbox true
-part QuestDetails.grayIcons | checkbox false
 part QuestDetails.questItemSparkles | checkbox false
 part QuestDetails.questLevels | checkbox true
 part QuestDetails.questReputation | checkbox false
 part QuestGivers.autoGossip | checkbox false
 part QuestGivers.autoQuest | checkbox false
+part QuestGivers.grayIcons | checkbox false
 part QuestPins.npcTooltips | checkbox true
 part QuestPins.objectiveAreas | checkbox false
 part QuestPins.pins | checkbox true

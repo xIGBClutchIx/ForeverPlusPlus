@@ -634,6 +634,9 @@ ns.changelog = {
                     .. "and a Turn On button for what's off. Click a key and press a new one, or "
                     .. "right-click to clear it. If something else uses that key, you're asked first. "
                     .. "The keys are still in the game's Key Bindings too." },
+                { L.QUESTGIVERS_TITLE, "Gray Quest Icons, a new part, off by default, shows a quest "
+                    .. "you've taken but not finished with a gray ? in a quest giver's list, as in "
+                    .. "Classic, instead of the ellipsis." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.AUCTIONHOUSE_TITLE, "Quick Post's Group Items lists what's ready to post "
@@ -756,8 +759,8 @@ ns.changelog = {
                     .. "part of it with its own checkbox." },
                 { L.MINIMAP_TITLE, "Square Minimap and Hide Minimap Buttons are one module, Minimap, "
                     .. "each a part of it with its own checkbox." },
-                { L.QUESTGIVERS_TITLE, "Auto Quest and Auto Gossip are one module, Quest Givers, each "
-                    .. "a part of it with its own checkbox." },
+                { L.QUESTGIVERS_TITLE, "Auto Quest and Auto Gossip are one module, Talking to NPCs, "
+                    .. "each a part of it with its own checkbox." },
                 { L.TRAINERS_TITLE, "Train All is a part of the new Trainers module, beside Trainer "
                     .. "Spells." },
                 { L.ENCHANTING_TITLE, "Auto Confirm is a part of the new Enchanting module, beside "
@@ -787,9 +790,9 @@ ns.changelog = {
                 { L.BAGS_TITLE, "Bag Slot Counter, Auto Open Containers, Easy Delete, Delete Junk for "
                     .. "Loot, Auto Weapon Buff, and Comprehend Scrolls are one module, Bags, each a "
                     .. "part of it with its own checkbox and its own options." },
-                { L.QUESTDETAILS_TITLE, "Forever Quest Icons, Quest Levels, Gray Quest Icons, Best Quest "
-                    .. "Reward, Quest Reputation, and Quest Item Sparkles are one module, Quest "
-                    .. "Details, each a part of it with its own checkbox and its own options." },
+                { L.QUESTDETAILS_TITLE, "Forever Quest Icons, Quest Levels, Best Quest Reward, Quest "
+                    .. "Reputation, and Quest Item Sparkles are one module, Quest Details, each a part "
+                    .. "of it with its own checkbox and its own options." },
                 { L.CHATTEXT_TITLE, "Chat Levels, Short Channel Names, Chat Link Tooltips, Quest Links, "
                     .. "and Chat Filters are one module, Chat Text, each a part of it with its own "
                     .. "checkbox and its own options." },

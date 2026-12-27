@@ -194,7 +194,7 @@ end
 ---once each. `bands` is the parts with a sample in their band (`[key] = true`), drawn over their
 ---options: a stage only that part paints on this page, a stage of its own (the frame stage), or a
 ---stage some of the parts paint but not all, in the first one's band (Quest Details' quest giver
----list, under Quest Levels; Gray Quest Icons, which paints it too, has none of its own). A part
+---list, under Quest Levels; Forever Quest Icons paints it too). A part
 ---on the stage of the module's own preview has no shelf of its own.
 ---`listed`, the parts that have a band on the page (`[key] = true`), leaves the others out.
 ---@param module table

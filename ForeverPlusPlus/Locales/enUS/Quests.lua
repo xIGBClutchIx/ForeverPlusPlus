@@ -209,8 +209,8 @@ L.QUESTREPUTATION_ICON_BANNER = "Your Faction's Banner"
 -- QuestDetails: Forever Quest Icons, Quest Levels, and Gray Quest Icons here, and Best Quest Reward,
 -- Quest Reputation, and Quest Item Sparkles, its parts
 L.QUESTDETAILS_TITLE = "Quest Details"
-L.QUESTDETAILS_DESC = "Show more about a quest: an icon for quests new to Forever, the quest's level, "
-    .. "a gray ? for one you've taken but not finished, the reward worth most, and the reputation it gives."
+L.QUESTDETAILS_DESC = "Show more about a quest: an icon for quests new to Forever, the quest's "
+    .. "level, the reward worth most, and the reputation it gives."
 L.FOREVERQUESTICONS_TITLE = "Forever Quest Icons"
 L.FOREVERQUESTICONS_DESC = "Mark quests new to Forever with an icon after their name, in the quest "
     .. "log, the objective tracker, quest givers' lists, and the quest windows."
@@ -241,9 +241,9 @@ L.FOREVERQUESTICONS_COLOR_GOLD = "Gold"
 L.FOREVERQUESTICONS_COLOR_BLUE = "Forever Blue"
 
 -- QuestGivers (its parts are AutoQuest, below, and AutoGossip, in Automation.lua)
-L.QUESTGIVERS_TITLE = "Quest Givers"
-L.QUESTGIVERS_DESC = "Accept and turn in quests as you talk to quest givers, and have an NPC's only "
-    .. "option picked for you."
+L.QUESTGIVERS_TITLE = "Talking to NPCs"
+L.QUESTGIVERS_DESC = "Accept and turn in quests as you talk to quest givers, have an NPC's only "
+    .. "option picked for you, and show a gray ? for a quest you haven't finished."
 
 -- AutoQuest
 L.AUTOQUEST_TITLE = "Auto Quest"
