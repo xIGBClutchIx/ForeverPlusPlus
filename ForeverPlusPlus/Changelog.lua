@@ -195,7 +195,7 @@ ns.changelog = {
                     .. "plays a sound. Only whole words count, in any case, never inside a link or a "
                     .. "web address, and never in your own lines. Pick the color and the sound, and "
                     .. "Flash Taskbar flashes the game's icon on your taskbar too." },
-                { L.CHATTOOLS_TITLE, "Web Links, a new part, off by default, makes web addresses in "
+                { L.CHATTEXT_TITLE, "Web Links, a new part, off by default, makes web addresses in "
                     .. "chat (http://, https://, or www.) links in the game's link color. Click one "
                     .. "and the address shows in a box, selected, ready to copy with Ctrl+C." },
                 { L.UNITFRAMES_TITLE, "Click Cast Exceptions, a new part, off by default, leaves the unit "
@@ -772,8 +772,8 @@ ns.changelog = {
                 { L.GEARWARNINGS_TITLE, "Durability Warning is a part of the new Gear Warnings "
                     .. "module, beside Low Ammo Warning." },
                 { L.WORLDMAP_TITLE, "Hide Filter Reset is a part of World Map, with its own checkbox." },
-                { L.CHATTOOLS_TITLE, "Chat Copy, Chat History, and Chat Arrow Keys are one module, "
-                    .. "Chat Tools, each a part of it with its own checkbox." },
+                { L.CHATTOOLS_TITLE, "Chat Copy, Chat History, Chat Arrow Keys, and Chat Link Tooltips "
+                    .. "are one module, Chat Tools, each a part of it with its own checkbox." },
                 { L.XPREPBARS_TITLE, "XP Bar Text and Reputation Bar Text are one module, XP and "
                     .. "Reputation Bars, each a part of it with its own checkbox and its own options." },
                 { L.CATEGORY_ACTIONBARS, "Spell Ranks, Action Bar Colors, Keybind Text, and Cooldown "
@@ -795,9 +795,9 @@ ns.changelog = {
                 { L.QUESTDETAILS_TITLE, "Forever Quest Icons, Quest Levels, Best Quest Reward, Quest "
                     .. "Reputation, and Quest Item Sparkles are one module, Quest Details, each a part "
                     .. "of it with its own checkbox and its own options." },
-                { L.CHATTEXT_TITLE, "Chat Levels, Short Channel Names, Chat Link Tooltips, Quest Links, "
-                    .. "and Chat Filters are one module, Chat Text, each a part of it with its own "
-                    .. "checkbox and its own options." },
+                { L.CHATTEXT_TITLE, "Chat Levels, Short Channel Names, Quest Links, and Chat Filters "
+                    .. "are one module, Chat Text, each a part of it with its own checkbox and its own "
+                    .. "options." },
                 { L.UNITFRAMES_TITLE, "Class Colors, Druid Mana Bar, Portrait Dragons, and Party Frame "
                     .. "Text are one module, Unit Frames, each a part of it with its own checkbox and "
                     .. "its own options." },

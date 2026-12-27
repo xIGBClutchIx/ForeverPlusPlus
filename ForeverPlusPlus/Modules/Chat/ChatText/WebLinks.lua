@@ -1,4 +1,4 @@
--- Chat Tools' Web Links: a web address in chat (http://, https://, or www.) becomes a link of our
+-- Chat Text's Web Links: a web address in chat (http://, https://, or www.) becomes a link of our
 -- own, in the game's link color; a click shows it in a popup, selected, to copy with Ctrl+C. The
 -- game opens no browser and an addon can't copy for the player (CopyToClipboard is protected), so
 -- the popup is as far as it goes, as with Chat Copy's Click Timestamps. Forever's chat makes no
@@ -20,7 +20,7 @@ local find, format, gsub, match = string.find, string.format, string.gsub, strin
 local L = ns.L
 local Chat = ns.Chat
 
-local module = ns.modules.ChatTools:NewPart({
+local module = ns.modules.ChatText:NewPart({
     key = "webLinks", name = L.WEBLINKS_TITLE, description = L.WEBLINKS_DESC, section = L.WEBLINKS_TITLE,
 }, {
     webLinks = false,

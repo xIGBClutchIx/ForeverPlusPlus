@@ -6,8 +6,9 @@ end
 
 -- ChatTools (its parts are ChatCopy, below, ChatHistory, and ChatArrowKeys)
 L.CHATTOOLS_TITLE = "Chatwerkzeuge"
-L.CHATTOOLS_DESC = "Kopiert den Chat oder eine Webadresse darin als Text, behält seine letzten Zeilen über das "
-    .. "Einloggen hinweg und lässt Euch die Pfeiltasten im Chatfeld nutzen, ohne Alt zu halten."
+L.CHATTOOLS_DESC = "Kopiert den Chat als Text, zeigt den Tooltip eines Links unter der Maus, "
+    .. "behält die letzten Zeilen über das Einloggen hinweg und lässt Euch die Pfeiltasten im "
+    .. "Chatfeld nutzen, ohne Alt zu halten."
 
 -- ChatCopy
 L.CHATCOPY_TITLE = "Chat kopieren"
@@ -49,8 +50,8 @@ L.CHATSOUNDS_SOUND_DESC = "Der abgespielte Sound. Zeilen, die innerhalb von zwei
 
 -- ChatText
 L.CHATTEXT_TITLE = "Chattext"
-L.CHATTEXT_DESC = "Ändert, was Chatzeilen sagen: Stufen der Spieler, kurze Kanalnamen, Tooltips für "
-    .. "Links, Questlinks, Euren Namen in Farbe und den spieleigenen Chatlärm, der draußen bleibt."
+L.CHATTEXT_DESC = "Ändert, was Chatzeilen sagen: Stufen der Spieler, kurze Kanalnamen, Quest- und "
+    .. "Weblinks, Euren Namen in Farbe und den spieleigenen Chatlärm, der draußen bleibt."
 
 -- ChatLevels
 L.CHATLEVELS_TITLE = "Stufen im Chat"

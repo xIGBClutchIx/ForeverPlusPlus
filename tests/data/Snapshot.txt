@@ -248,10 +248,10 @@ option ChatText.mentionFlash | checkbox false | part mentions
 option ChatText.mentionName | checkbox true | part mentions
 option ChatText.mentionSound | dropdown "whisper" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck | part mentions
 option ChatText.online | checkbox false | part chatFilters
-option ChatText.position | dropdown "cursor" of cursor,default | part chatLinkTooltips
 option ChatText.style | dropdown "numberInitials" of number,letter,initials,name,both,numberInitials,numberName | part shortChannelNames
 option ChatTools.divider | checkbox true | part history
 option ChatTools.lines | slider 100 in 25..125 step 25 | part history
+option ChatTools.position | dropdown "cursor" of cursor,default | part chatLinkTooltips
 option ChatTools.stamps | checkbox false | part copy
 option ChatWindow.borderColor | dropdown "default" of default,class,gold,gray,black,blue,green,red,#rrggbb | part chatBorder
 option ChatWindow.borderEditBox | checkbox true | part chatBorder
@@ -1331,14 +1331,14 @@ part Bags.quickDisenchant | checkbox false
 part CharacterWindow.hitCap | checkbox false
 part ChatText.chatFilters | checkbox false
 part ChatText.chatLevels | checkbox false
-part ChatText.chatLinkTooltips | checkbox true
 part ChatText.mentions | checkbox false
 part ChatText.questLinks | checkbox true
 part ChatText.shortChannelNames | checkbox false
+part ChatText.webLinks | checkbox false
 part ChatTools.arrowKeys | checkbox true
+part ChatTools.chatLinkTooltips | checkbox true
 part ChatTools.copy | checkbox true
 part ChatTools.history | checkbox true
-part ChatTools.webLinks | checkbox false
 part ChatWindow.chatBorder | checkbox false
 part ChatWindow.chatFont | checkbox true
 part ChatWindow.chatToggle | checkbox false

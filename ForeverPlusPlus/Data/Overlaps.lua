@@ -158,6 +158,6 @@ ns.Data.overlaps = {
             local db = module and type(module.db) == "table" and module.db.profile
             return type(db) == "table" and db.level == true
         end },
-    { addon = "Prat-3.0", title = "Prat", module = "ChatText", part = "chatLinkTooltips",
+    { addon = "Prat-3.0", title = "Prat", module = "ChatTools", part = "chatLinkTooltips",
         on = function() return pratModule("HoverTips") ~= nil end },
 }

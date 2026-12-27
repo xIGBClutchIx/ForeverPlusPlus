@@ -754,7 +754,9 @@ do
     db = file({ ChatHistory = { enabled = false }, ChatArrowKeys = { enabled = false } })
     same(tools(read(db, "ChatTools")), { true, true, false, false }, "chattools: Chat Copy alone")
     db = file({ ChatCopy = { enabled = false }, ChatHistory = { enabled = false }, ChatArrowKeys = { enabled = false } })
-    same(tools(read(db, "ChatTools")), { false, true, true, true }, "chattools: all off stays off")
+    r = read(db, "ChatTools")
+    same(tools(r), { true, false, false, false }, "chattools: all off stays off")
+    eq(r.chatLinkTooltips, true, "chattools: beside Chat Link Tooltips, on by default and from Chat Text (layout 55)")
     db = file({})
     eq(saved(db, "ChatTools"), nil, "chattools: nothing saved, nothing written")
     same(import({ ChatArrowKeys = { enabled = false } }).ChatTools, { arrowKeys = false },
@@ -1033,12 +1035,12 @@ do
 end
 
 -- Layout 38: Chat Text -------------------------------------------------------------------------------
--- Chat Link Tooltips and Quest Links (on by default), Chat Levels and Chat Filters (off), and Short
--- Channel Names (off, on in Developer's Defaults) become Chat Text's parts, every setting under
--- the name it had.
+-- Quest Links (on by default), Chat Levels and Chat Filters (off), and Short Channel Names (off, on
+-- in Developer's Defaults) become Chat Text's parts, every setting under the name it had. Chat Link
+-- Tooltips (on by default) goes on to Chat Tools (layout 55).
 do
     local function parts(r)
-        return { r.enabled, r.chatLevels, r.shortChannelNames, r.chatLinkTooltips, r.questLinks, r.chatFilters }
+        return { r.enabled, r.chatLevels, r.shortChannelNames, r.questLinks, r.chatFilters }
     end
     local db = file({ ChatLevels = { enabled = true, lookup = false },
         ShortChannelNames = { enabled = true, style = "number" },
@@ -1046,16 +1048,21 @@ do
         QuestLinks = { levels = true },
         ChatFilters = { enabled = true, online = true, duels = false } })
     local r = read(db, "ChatText")
-    same(parts(r), { true, true, true, false, true, true }, "chat text: each part as its module was")
-    same({ r.lookup, r.style, r.position, r.levels, r.online, r.duels },
-        { false, "number", "default", true, true, false }, "chat text: every setting under its name")
+    same(parts(r), { true, true, true, true, true }, "chat text: each part as its module was")
+    same({ r.lookup, r.style, r.levels, r.online, r.duels },
+        { false, "number", true, true, false }, "chat text: every setting under its name")
+    local tools = read(db, "ChatTools")
+    same({ tools.enabled, tools.copy, tools.chatLinkTooltips, tools.position }, { true, true, false, "default" },
+        "chat text: Chat Link Tooltips in Chat Tools, with its setting")
     gone(db, { "ChatLevels", "ShortChannelNames", "ChatLinkTooltips", "QuestLinks", "ChatFilters" }, "chat text")
 
     db = file({ ChatLinkTooltips = { enabled = false }, QuestLinks = { enabled = false } })
-    same(parts(read(db, "ChatText")), { false, false, false, true, true, false },
+    same(parts(read(db, "ChatText")), { false, false, false, true, false },
         "chat text: all off is the module off, its parts as new")
+    eq(read(db, "ChatTools").chatLinkTooltips, false, "chat text: and Chat Link Tooltips off in Chat Tools")
     db = file({})
     eq(saved(db, "ChatText"), nil, "chat text: nothing saved, nothing written")
+    eq(read(db, "ChatTools").chatLinkTooltips, true, "chat text: Chat Link Tooltips on as it was")
     same(import({ ChatFilters = { enabled = true, away = true } }).ChatText,
         { chatFilters = true, away = true }, "chat text: an old export imports as it was")
 
@@ -1612,6 +1619,26 @@ do
         "pick locks: it did nothing with Auto Open Containers off")
     same(picks(file({ AutoOpen = { enabled = true, pickLocks = true } })), { true, true }, "pick locks: 1.10.0's on")
     same(picks(file({ AutoOpen = { pickLocks = true } })), { false, false }, "pick locks: 1.10.0's, with it off")
+end
+
+-- Chat Link Tooltips, on by default, from Chat Text to Chat Tools, and Web Links the other way.
+do
+    local function chat(db, id)
+        local text, tools = read(db, "ChatText", id), read(db, "ChatTools", id)
+        return { text.enabled, text.questLinks, text.webLinks, tools.enabled, tools.copy, tools.chatLinkTooltips }
+    end
+    same(chat(tested({})), { true, true, false, true, true, true }, "chat links: as new")
+    local db = tested({ ChatText = { position = "default" }, ChatTools = { webLinks = true } })
+    same(chat(db), { true, true, true, true, true, true }, "chat links: on stays on")
+    eq(read(db, "ChatTools").position, "default", "chat links: with its setting")
+    same(chat(tested({ ChatText = { enabled = false }, ChatTools = { webLinks = true } })),
+        { true, false, true, true, true, false }, "chat links: Web Links turns Chat Text on for itself alone")
+    same(chat(tested({ ChatTools = { enabled = false, webLinks = true } })),
+        { true, true, false, true, false, true }, "chat links: Chat Link Tooltips turns Chat Tools on for itself alone")
+    same(chat(tested({ ChatText = { enabled = false }, ChatTools = { enabled = false } })),
+        { false, true, false, false, true, true }, "chat links: with both off they keep their choices")
+    same(chat(tested({}, { preset = "off" }), "p"), { false, true, false, false, true, true },
+        "chat links: All Modules Off stays off")
 end
 
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).

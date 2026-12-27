@@ -6,7 +6,7 @@ end
 
 -- ChatTools (its parts are ChatCopy, below, ChatHistory, and ChatArrowKeys)
 L.CHATTOOLS_TITLE = "대화 도구"
-L.CHATTOOLS_DESC = "대화나 그 안의 웹 주소를 텍스트로 복사하고, 다시 접속해도 최근 대화를 유지하며, Alt를 누르지 않고 대화 입력창에서 "
+L.CHATTOOLS_DESC = "대화를 텍스트로 복사하고, 마우스가 가리키는 링크의 툴팁을 보고, 다시 접속해도 최근 대화를 유지하며, Alt를 누르지 않고 대화 입력창에서 "
     .. "방향키를 사용합니다."
 
 -- ChatCopy
@@ -46,8 +46,8 @@ L.CHATSOUNDS_SOUND_DESC = "재생할 소리입니다. 소리가 난 뒤 2초 안
 
 -- ChatText
 L.CHATTEXT_TITLE = "대화 글"
-L.CHATTEXT_DESC = "대화 줄에 적히는 내용을 바꿉니다: 플레이어 레벨, 짧은 채널 이름, 링크 툴팁, 퀘스트 "
-    .. "링크, 내 이름 색상 표시, 그리고 게임의 잡다한 메시지 감추기."
+L.CHATTEXT_DESC = "대화 줄에 적히는 내용을 바꿉니다: 플레이어 레벨, 짧은 채널 이름, 퀘스트 링크와 웹 링크, 내 이름 색상 표시, 그리고 게임의 잡다한 "
+    .. "메시지 감추기."
 
 -- ChatLevels
 L.CHATLEVELS_TITLE = "대화 레벨"

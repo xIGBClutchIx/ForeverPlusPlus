@@ -6,7 +6,7 @@ end
 
 -- ChatTools (its parts are ChatCopy, below, ChatHistory, and ChatArrowKeys)
 L.CHATTOOLS_TITLE = "聊天工具"
-L.CHATTOOLS_DESC = "把聊天或其中的网址复制为文本，登录后保留最近的聊天内容，并且不用按住Alt就能在聊天输入框中使用方向键。"
+L.CHATTOOLS_DESC = "把聊天复制为文本，查看鼠标指向的链接的提示信息，登录后保留最近的聊天内容，并且不用按住Alt就能在聊天输入框中使用方向键。"
 
 -- ChatCopy
 L.CHATCOPY_TITLE = "复制聊天"
@@ -41,7 +41,7 @@ L.CHATSOUNDS_SOUND_DESC = "播放的声音。在一次声音后两秒内出现�
 
 -- ChatText
 L.CHATTEXT_TITLE = "聊天文字"
-L.CHATTEXT_DESC = "改变聊天行的内容：玩家等级、简短频道名称、链接的提示信息、任务链接、为你的名字着色，并挡住游戏自身的杂讯。"
+L.CHATTEXT_DESC = "改变聊天行的内容：玩家等级、简短频道名称、任务链接和网址链接、为你的名字着色，并挡住游戏自身的杂讯。"
 
 -- ChatLevels
 L.CHATLEVELS_TITLE = "聊天等级"

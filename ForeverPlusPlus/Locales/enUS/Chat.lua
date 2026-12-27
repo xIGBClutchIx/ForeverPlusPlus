@@ -8,8 +8,8 @@ end
 
 -- ChatTools (its parts are ChatCopy, below, ChatHistory, and ChatArrowKeys)
 L.CHATTOOLS_TITLE = "Chat Tools"
-L.CHATTOOLS_DESC = "Copy chat, or a web address in it, as text, keep its latest lines across a login, "
-    .. "and use the arrow keys in the chat box without holding Alt."
+L.CHATTOOLS_DESC = "Copy chat as text, see a link's tooltip under the mouse, keep the latest lines "
+    .. "across a login, and use the arrow keys in the chat box without holding Alt."
 
 -- ChatCopy
 L.CHATCOPY_TITLE = "Chat Copy"
@@ -50,8 +50,8 @@ L.CHATSOUNDS_SOUND_DESC = "The sound played. Lines that come within two seconds 
 
 -- ChatText
 L.CHATTEXT_TITLE = "Chat Text"
-L.CHATTEXT_DESC = "Change what chat lines say: players' levels, short channel names, tooltips for "
-    .. "links, quest links, your name in color, and the game's own noise kept out."
+L.CHATTEXT_DESC = "Change what chat lines say: players' levels, short channel names, quest and web "
+    .. "links, your name in color, and the game's own noise kept out."
 
 -- ChatLevels
 L.CHATLEVELS_TITLE = "Chat Levels"

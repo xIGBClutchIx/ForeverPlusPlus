@@ -1,4 +1,4 @@
--- Chat Text's Chat Link Tooltips (a module of its own, ChatLinkTooltips, up to 1.10.0): the tooltip
+-- Chat Tools' Chat Link Tooltips (a module of its own, ChatLinkTooltips, up to 1.10.0): the tooltip
 -- of an item, spell, quest, or other link in chat shows while the mouse is over it, with no click.
 --
 -- Blizzard's chat windows show nothing as the mouse comes over a link: ChatFrameMixin's
@@ -17,7 +17,7 @@ local GameTooltip = GameTooltip
 local L = ns.L
 local Chat = ns.Chat
 
-local module = ns.modules.ChatText:NewPart({
+local module = ns.modules.ChatTools:NewPart({
     key = "chatLinkTooltips", name = L.CHATLINKTOOLTIPS_TITLE, description = L.CHATLINKTOOLTIPS_DESC,
     section = L.CHATLINKTOOLTIPS_TITLE,
 }, {
