@@ -56,8 +56,11 @@ local function setColumns(view, form, wide)
 end
 
 -- Our window's own pages, tabs at the right end of its tab row: a key, the tab's string, and the
--- function of ns.SettingsUI that draws the page (set by a file that loads after this one).
+-- function of ns.SettingsUI that draws the page (set by a file that loads after this one). One with
+-- `fits` lays itself out again at every size of its frame, so it's made once; the others are made
+-- again at each width. The panel has only Key Bindings, behind a link under its list.
 local EXTRAS = {
+    { "keys", "SETTINGS_KEYS", "BuildKeys", fits = true },
     { "profiles", "PROFILES", "BuildProfiles" },
     { "changelog", "CHANGELOG", "BuildChangelog" },
     { "about", "ABOUT", "BuildAbout" },
@@ -111,6 +114,7 @@ local TOOL_WIDTH, TOOL_HEIGHT = 615, 560 -- the panel's canvas, where it can't b
 
 local TAB_TOP, TAB_HEIGHT = 6, 24 -- the tab row, from the page's top
 local TAB_MIN_PAD = 6 -- the least room around a tab's label, where the row is short of room
+local TAB_EASY_PAD = 12 -- and in our window, where the labels get smaller and the window stays wider first
 local TABS_LEFT, TABS_RIGHT = 7, 28 -- the tab row's ends, in from the page's edges
 local EXTRAS_GAP = 16 -- the least room between the groups' tabs and our window's own at the right
 local SEARCH_MIN = 90 -- the panel's search box, at its narrowest, so every tab fits beside it
@@ -158,6 +162,27 @@ local STATES = {
 
 local RESULT_INDENT = 18 -- a search result's row, in from its module's bar
 
+---The least width our window's page has room for every tab at, in the smaller of its fonts and with
+---TAB_EASY_PAD each, so the window isn't made narrower than that (Window.lua): every tab shows in
+---every language.
+---@return number width
+function S.LeastWidth()
+    local label = CreateFrame("Frame"):CreateFontString(nil, "ARTWORK", FORMS.panel.tabFont)
+    local total = TABS_LEFT + EXTRAS_GAP + TABS_RIGHT
+    local function add(text)
+        label:SetText(text)
+        total = total + ns.Text.Width(label) + TAB_EASY_PAD
+    end
+    for _, entry in ipairs(Kit.GROUPS) do
+        add(entry[2])
+    end
+    add(L.SETTINGS_TOOLS)
+    for _, entry in ipairs(EXTRAS) do
+        add(L[entry[2]])
+    end
+    return math.ceil(total)
+end
+
 ---Draws a Settings page in `frame` and returns it: `Open(name, partKey, key)` shows a module,
 ---scrolled to a part or an option of it; `OpenTool(name, partKey)` shows its tool page, or a
 ---part's, on the Tools tab; `Relayout()` lays it out again after something changed.
@@ -180,8 +205,8 @@ function S.NewPage(frame, formName)
     local selected -- the module on the right
     local lastIn = {} -- group -> the module last picked in it
     local viewing -- the module the player is looking at, to call seen once they move on
-    local searching -- the search text while there is one, "" for the Key Bindings list with none
-    local state -- the state the search is narrowed to (one of STATES, or "keys"), nil for any
+    local searching -- the search text while there is one
+    local state -- the state the search is narrowed to (one of STATES), nil for any
     local onTools = false -- the Tools tab is open
     local toolKey -- the tool page picked on it, for the session (Model.ToolKey)
     local tabs, lists, rows, views = {}, {}, {}, {}
@@ -193,7 +218,7 @@ function S.NewPage(frame, formName)
     -- button, and `at`, which of its previews shows. Kept here since the view is built again.
     local previewState = {}
     local choose, setGroup, arrange, drawHead, openTools
-    local keysButton -- lists every key binding (page.ToggleKeys)
+    local keysLink -- the panel's way to Key Bindings
 
     -- Places -----------------------------------------------------------------------------------
     -- A list of places on the page (Model.SearchLayout's items), laid out by where they are: a
@@ -470,21 +495,18 @@ function S.NewPage(frame, formName)
     -- "tools" while a search was started on the Tools tab, so clearing it goes back there; nil
     -- once something else is opened.
     local searchedFrom
-    -- Out of a search or the Key Bindings list, for whatever opens instead.
+    -- Out of a search, for whatever opens instead.
     local function leaveSearch()
         searchedFrom = nil
-        if state == "keys" then
-            state = nil
-        end
         if search and (searching or search:GetText() ~= "") then
             search:SetText("")
         end
         searching = nil
     end
     local gold = NORMAL_FONT_COLOR
-    -- In our window, three more tabs at the row's right end, apart from the groups': the pages that
-    -- are Blizzard's sidebar entries in the panel, each shown in the page's place. They're outside
-    -- the row that scrolls, so all three always show (fitTabs places them).
+    -- In our window, four more tabs at the row's right end, apart from the groups': Key Bindings, and
+    -- the pages that are Blizzard's sidebar entries in the panel, each shown in the page's place.
+    -- They're outside the row that scrolls, so all four always show (fitTabs places them).
     local extra -- which of them shows: its key in EXTRAS
     local extraTabs = {} -- in EXTRAS' order
     if form.window then
@@ -560,13 +582,17 @@ function S.NewPage(frame, formName)
         tab:SetShown(#Model.Tools() > 0)
         tabs.tools = tab
     end
+    local labelWidths = {} -- font -> tab -> its label's width, measured once
     -- Lays the row out, its shown tabs: each its label and the form's room around it, less room
     -- where that doesn't fit (down to TAB_MIN_PAD each). After that the panel's search box is
-    -- narrower (down to SEARCH_MIN), and our window's labels are in the panel's smaller font, so
-    -- every tab shows in every language; scrolling the row is what's left for a row that still
-    -- doesn't fit. Our window's own tabs at the right get the same room as the groups'. Again when
-    -- the Tools tab shows or hides. A font set anew takes its own color, so paint the tabs after.
-    local function fitTabs()
+    -- narrower (down to SEARCH_MIN). Our window's labels are in the panel's smaller font sooner,
+    -- where they'd have less than TAB_EASY_PAD, and the window gets no narrower than they fit at
+    -- (S.LeastWidth), so every tab shows in every language; scrolling the row is what's left for a
+    -- row that still doesn't fit. Our window's own tabs get the same room as the groups'. Again when
+    -- the Tools tab shows or hides, and as our window is dragged to another size (`wide`, before the
+    -- page itself is fitted to it). A font set anew takes its own color, so paint the tabs after.
+    local function fitTabs(wide)
+        wide = wide or width
         local shown, text = {}, 0
         for _, tab in ipairs(rowTabs) do
             if tab:IsShown() then
@@ -577,25 +603,29 @@ function S.NewPage(frame, formName)
             shown[#shown + 1] = tab
         end
         local function measure(font)
+            local widths = labelWidths[font] or {}
+            labelWidths[font] = widths
             text = 0
             for _, tab in ipairs(shown) do
-                if tab.font ~= font then
+                if not widths[tab] then
                     tab.font = font
                     tab.text:SetFontObject(font)
-                    tab.label = ns.Text.Width(tab.text)
+                    widths[tab] = ns.Text.Width(tab.text)
                 end
+                tab.label = widths[tab]
                 text = text + tab.label
             end
+            return font
         end
         local function padFor(room)
             return min(form.tabPad, max(TAB_MIN_PAD, floor((room - text) / #shown)))
         end
-        measure(form.tabFont)
+        local font = measure(form.tabFont)
         local pad
         if form.window then
-            local room = width - TABS_LEFT - EXTRAS_GAP - TABS_RIGHT
-            if text + #shown * TAB_MIN_PAD > room then
-                measure(FORMS.panel.tabFont)
+            local room = wide - TABS_LEFT - EXTRAS_GAP - TABS_RIGHT
+            if text + #shown * TAB_EASY_PAD > room then
+                font = measure(FORMS.panel.tabFont)
             end
             pad = padFor(room)
             local right = TABS_RIGHT
@@ -605,12 +635,12 @@ function S.NewPage(frame, formName)
                 tab:SetPoint("TOPRIGHT", -right, -TAB_TOP)
                 right = right + tab.label + pad
             end
-            tabRoom = width - TABS_LEFT - EXTRAS_GAP - right
+            tabRoom = wide - TABS_LEFT - EXTRAS_GAP - right
             -- By its right edge too, so it's never over those tabs while the window is being resized.
             tabScroll:SetPoint("TOPRIGHT", -(right + EXTRAS_GAP), -TAB_TOP)
         else
             local function room()
-                return width - TABS_LEFT - searchWidth - 44
+                return wide - TABS_LEFT - searchWidth - 44
             end
             searchWidth = form.search
             pad = padFor(room())
@@ -620,6 +650,12 @@ function S.NewPage(frame, formName)
             end
             tabRoom = room()
             tabScroll:SetWidth(tabRoom)
+        end
+        for _, tab in ipairs(shown) do
+            if tab.font ~= font then
+                tab.font = font
+                tab.text:SetFontObject(font)
+            end
         end
         if search then
             search:SetWidth(searchWidth)
@@ -639,6 +675,23 @@ function S.NewPage(frame, formName)
     fitTabs()
     local function scrollTabs(to)
         tabScroll:SetHorizontalScroll(min(max(to, 0), max(tabsWidth - tabRoom, 0)))
+    end
+    if form.window then
+        -- The page waits until a drag of the window's corner settles (page.Resize), since its rows
+        -- are made anew at each width. The tabs are only moved, so they keep up with the drag.
+        frame:HookScript("OnSizeChanged", function()
+            local wide, font = frame:GetWidth(), rowTabs[1].font
+            if wide <= 0 then
+                return
+            end
+            fitTabs(wide)
+            scrollTabs(tabScroll:GetHorizontalScroll())
+            if rowTabs[1].font ~= font then
+                for _, tab in pairs(tabs) do
+                    tab.paint()
+                end
+            end
+        end)
     end
     -- Scrolls the row so a tab is in sight, where the row doesn't fit.
     local function bringTab(tab)
@@ -673,7 +726,9 @@ function S.NewPage(frame, formName)
     edge:SetPoint("BOTTOMLEFT", paneLeft - 10, 14)
     -- In our own window the list and the page each sit in one of Blizzard's sunken boxes, as the
     -- lists in the game's own windows do, in place of the line between them: the panel has
-    -- Blizzard's background behind it, the window nothing.
+    -- Blizzard's background behind it, the window nothing. Key Bindings has no list beside it, and
+    -- sits in one box across both.
+    local listBox, pageBox, wideBox
     if form.window then
         edge:SetAlpha(0)
         local function box(shade)
@@ -686,11 +741,14 @@ function S.NewPage(frame, formName)
             end
             return inset
         end
-        local listBox, pageBox = box(0.4), box(0.25)
+        listBox, pageBox, wideBox = box(0.4), box(0.25), box(0.25)
         listBox:SetPoint("TOPLEFT", 2, -(BODY_TOP - 2))
         listBox:SetPoint("BOTTOMRIGHT", frame, "BOTTOMLEFT", paneLeft - 14, 2)
         pageBox:SetPoint("TOPLEFT", paneLeft - 10, -(BODY_TOP - 2))
         pageBox:SetPoint("BOTTOMRIGHT", -2, 2)
+        wideBox:SetPoint("TOPLEFT", 2, -(BODY_TOP - 2))
+        wideBox:SetPoint("BOTTOMRIGHT", -2, 2)
+        wideBox:Hide()
     end
 
     -- "Profile: Raid" while there is more than one profile, so the player knows which one the
@@ -1788,6 +1846,7 @@ function S.NewPage(frame, formName)
             end
         end)
         found.view:SetPoint("TOPLEFT")
+        found.view.clip = pane
         found.view:Hide()
     end
     newFound()
@@ -1814,11 +1873,6 @@ function S.NewPage(frame, formName)
             chip.SetOpen((state or "all") == key)
         end
         chip:SetScript("OnClick", function()
-            if key == "all" and searching == "" then
-                state = nil
-                page.ToggleKeys(true) -- all of no search: back to the page
-                return
-            end
             state = key ~= "all" and key or nil
             showAll = false
             pane:SetVerticalScroll(0)
@@ -1896,13 +1950,7 @@ function S.NewPage(frame, formName)
         end
         found.Set(items, showAll and math.huge or MAX_RESULTS, function(shown)
             if total == 0 then
-                local text = searching or ""
-                for _, entry in ipairs(STATES) do
-                    if text == "" and entry[1] == state then
-                        text = entry[2]
-                    end
-                end
-                return format(L.SETTINGS_NO_MATCH, text)
+                return format(L.SETTINGS_NO_MATCH, searching or "")
             elseif shown < total then
                 return format(L.SETTINGS_MORE_RESULTS, total - shown), function()
                     showAll = true
@@ -1910,7 +1958,7 @@ function S.NewPage(frame, formName)
                 end
             end
         end)
-        resultsTitle:SetText(format("%s (%d)", state == "keys" and L.SETTINGS_KEYS or _G.SEARCH or "", total))
+        resultsTitle:SetText(format("%s (%d)", _G.SEARCH or "", total))
         content:SetHeight(found.view:GetHeight())
         for _, chip in ipairs(chips) do
             chip.paint()
@@ -1924,11 +1972,19 @@ function S.NewPage(frame, formName)
     end, 0.2)
 
     -- Our window's own pages ------------------------------------------------------------------------
-    -- One of our window's own Profiles, Changelog, and About pages (EXTRAS), drawn the first time
-    -- its tab is clicked by the function that draws Blizzard's sidebar entry of it: a second one
-    -- of the page, as wide as this one, laid out by `shape` as this page is, a list in the left
-    -- box and the rest in the right one. Made again after the window's width changes (Resize).
+    -- One of our window's own pages (EXTRAS), drawn the first time its tab is clicked. Profiles, the
+    -- Changelog, and About are drawn by the function that draws Blizzard's sidebar entry of each: a
+    -- second one of the page, as wide as this one, laid out by `shape` as this page is, a list in
+    -- the left box and the rest in the right one. Made again after the window's width changes
+    -- (Resize), but for Key Bindings, which fits itself to it.
     local extras = {}
+    local function extraEntry(key)
+        for _, entry in ipairs(EXTRAS) do
+            if entry[1] == key then
+                return entry
+            end
+        end
+    end
     local function extraFrame(key)
         local holder = extras[key]
         if holder then
@@ -1936,17 +1992,15 @@ function S.NewPage(frame, formName)
         end
         holder = CreateFrame("Frame", nil, frame)
         holder:SetPoint("TOPLEFT", 0, -BODY_TOP)
-        holder:SetPoint("BOTTOMRIGHT", 0, 0)
+        holder:SetPoint("BOTTOMRIGHT", 0, form.window and 4 or 28) -- over the panel's Key Bindings link
         holder:Hide()
-        local build
-        for _, entry in ipairs(EXTRAS) do
-            if entry[1] == key then
-                build = entry[3]
-            end
-        end
-        -- Where the list and the page beside it are, so the page puts its own list and pane there.
+        local build = extraEntry(key)[3]
+        -- Where the list and the page beside it are, so the page puts its own list and pane there,
+        -- and the edges of a page that's across both.
         local shape = { list = form.list, row = form.row, top = 4 + pad, paneLeft = paneLeft,
-            paneRight = paneRight }
+            paneRight = paneRight, left = form.window and 16 or 7, right = paneRight, open = function(...)
+                page.Open(...)
+            end }
         local inner = S.canvasFrame(function(self)
             S[build](self, shape)
         end)
@@ -2272,8 +2326,12 @@ function S.NewPage(frame, formName)
                 return
             end
         end
-        for _, holder in pairs(extras) do
-            holder:Hide()
+        for key, holder in pairs(extras) do
+            -- Hidden and shown again, a page is drawn again as things are now. Key Bindings keeps up
+            -- by itself: this would end its wait for a key, and list its rows in another order.
+            if key ~= extra or not extraEntry(key).fits then
+                holder:Hide()
+            end
         end
         local tools = onTools and not extra
         local plain = not tools and not extra -- the list and the page beside it
@@ -2294,7 +2352,14 @@ function S.NewPage(frame, formName)
         local second = searching or not form.window
         placePane(second and 2 or 1)
         profile:SetAlpha((plain or form.window) and 1 or 0)
-        keysButton:SetShown(plain or form.window)
+        if keysLink then
+            keysLink:SetShown(plain or extra == "keys")
+        end
+        if wideBox then
+            wideBox:SetShown(extra == "keys")
+            listBox:SetShown(extra ~= "keys")
+            pageBox:SetShown(extra ~= "keys")
+        end
         listScroll:SetAlpha(searching and 0.4 or 1)
         resultsTitle:SetShown(plain and searching ~= nil)
         chipRow:SetShown(plain and searching ~= nil)
@@ -2385,8 +2450,7 @@ function S.NewPage(frame, formName)
     end
 
     local function searchFor(text)
-        -- With no text the Key Bindings list stays, if that's what it was narrowed to.
-        searching = text ~= "" and text or (state == "keys" and "" or nil)
+        searching = text ~= "" and text or nil
         showAll = false
         if searching then
             -- Its results show in the page's place from any tab, as from a group's.
@@ -2417,37 +2481,20 @@ function S.NewPage(frame, formName)
         search:SetWidth(searchWidth)
     end
 
-    ---Lists every key binding of the addon's in the page's place, by module, to set right there: the
-    ---search narrowed to them, with no text. While that shows, or with `close`, goes back to what
-    ---was open.
-    ---@param close? boolean
-    function page.ToggleKeys(close)
-        local from = (onTools or searchedFrom == "tools") and "tools" or nil
-        local open = close or (searching == "" and state == "keys")
-        leaveSearch()
-        extra = nil
-        if open then
-            onTools = from ~= nil
-        else
-            searchedFrom, state, groupKey, showAll, searching = from, "keys", nil, false, ""
-            onTools = false
-            pane:SetVerticalScroll(0)
-            drawResults()
-        end
-        arrange()
+    -- The panel's way to Key Bindings, under its list: its tab row has no room for another tab. A
+    -- second click goes back to the page.
+    if not form.window then
+        keysLink = Kit.NewLink(frame, L.SETTINGS_KEYS, function()
+            if extra == "keys" then
+                extra = nil
+                arrange()
+            else
+                page.OpenExtra("keys")
+            end
+        end)
+        keysLink:SetPoint("BOTTOMLEFT", 9, 6)
+        Kit.AddTooltip(keysLink, L.SETTINGS_KEYS, L.SETTINGS_KEYS_DESC)
     end
-    -- Its link: left of the search box in our window's strip, and under the list in the panel.
-    keysButton = Kit.NewLink(frame, L.SETTINGS_KEYS, function()
-        page.ToggleKeys()
-    end)
-    if form.window and search then
-        keysButton:SetPoint("RIGHT", search, "LEFT", -22, 0)
-    elseif form.window then
-        keysButton:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -30, 8)
-    else
-        keysButton:SetPoint("BOTTOMLEFT", 9, 6)
-    end
-    Kit.AddTooltip(keysButton, L.SETTINGS_KEYS, L.SETTINGS_KEYS_DESC)
 
     ---Shows a module, scrolled to one of its parts or options, which lights up for a moment.
     ---@param name string a module on the page
@@ -2465,16 +2512,12 @@ function S.NewPage(frame, formName)
         goTo(key or partKey, partKey)
     end
 
-    ---Shows one of our window's own pages in the page's place: "profiles", "changelog", or
-    ---"about". Nothing in a form without them (the panel, where they're Blizzard's entries).
+    ---Shows one of our window's own pages in the page's place: "keys", "profiles", "changelog", or
+    ---"about". The panel has only "keys": the rest are Blizzard's entries there.
     ---@param key string
     ---@return boolean shown
     function page.OpenExtra(key)
-        local known = false
-        for _, entry in ipairs(EXTRAS) do
-            known = known or entry[1] == key
-        end
-        if not (form.window and known) then
+        if not extraEntry(key) or not (form.window or key == "keys") then
             return false
         end
         leaveSearch()
@@ -2532,11 +2575,13 @@ function S.NewPage(frame, formName)
             view:Hide()
         end
         wipe(views)
-        for _, holder in pairs(extras) do
-            holder:Hide()
-            S.dropPage(holder.inner)
+        for key, holder in pairs(extras) do
+            if not extraEntry(key).fits then
+                holder:Hide()
+                S.dropPage(holder.inner)
+                extras[key] = nil
+            end
         end
-        wipe(extras)
         found.Release()
         newFound()
         if searching then

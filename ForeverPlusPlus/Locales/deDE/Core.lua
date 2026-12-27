@@ -373,6 +373,10 @@ L.SETTINGS_KEY_DESC = "Klickt und drückt dann eine Taste oder Maustaste. Escape
 L.SETTINGS_KEY_PRESS = "Taste drücken ..." -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s ist bereits mit „%s“ belegt.\n\nStattdessen für „%s“ verwenden?" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "%s muss eingeschaltet sein." -- an option's name
+L.SETTINGS_KEY_OFF = "%s ist aus" -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "Modul" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "Dieselben Tasten wie unter Optionen > Tastaturbelegung > Forever++"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "Zeigt alle Tasten von Forever++ nach Modul, um sie gleich hier festzulegen. "
     .. "Die „Tastaturbelegung“ des Spiels hat dieselben Tasten unter Forever++."

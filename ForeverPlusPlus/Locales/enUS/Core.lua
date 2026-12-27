@@ -426,10 +426,19 @@ L.SETTINGS_KEYS = "Key Bindings" -- [game: KEY_BINDINGS]
 L.SETTINGS_KEY_NONE = "Not Bound" -- [game: NOT_BOUND]
 L.SETTINGS_KEY_UNBIND = "<Right click to unbind>" -- [game: KEY_BINDING_TOOLTIP]
 L.SETTINGS_KEY_WHEEL = "Can't bind mousewheel to actions with up and down states" -- [game: KEYBINDINGFRAME_MOUSEWHEEL_ERROR]
+L.SETTINGS_KEY_COMMAND = "Command" -- [game: COMMAND]
+L.SETTINGS_KEY_FIRST = "Key 1" -- [game: KEY1]
+L.SETTINGS_KEY_SECOND = "Key 2" -- [game: KEY2]
+L.SETTINGS_KEY_BOUND = "Key Bound Successfully" -- [game: KEY_BOUND]
+L.SETTINGS_KEY_ASSIGN = "Assign Binding for \"%s\" or Press %s to Cancel" -- [game: SETTINGS_BIND_KEY_TO_COMMAND_OR_CANCEL]
 L.SETTINGS_KEY_DESC = "Click, then press a key or mouse button. Escape or a plain click cancels."
 L.SETTINGS_KEY_PRESS = "Press a key..." -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s is already bound to \"%s\".\n\nUse it for \"%s\" instead?" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "Needs %s turned on." -- an option's name
+L.SETTINGS_KEY_OFF = "%s is off" -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "Module" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "The same keys as Options > Keybindings > Forever++"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "List every key Forever++ has, by module, to set right here. "
     .. "The game's Key Bindings has the same keys under Forever++."

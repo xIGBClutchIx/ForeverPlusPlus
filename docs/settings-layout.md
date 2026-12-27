@@ -34,7 +34,7 @@ The diagrams and tables below that show either are from before that.
 **No Home tab.** Home, Favorites, and the What's New tour were built and then taken out on
 2026-12-03: the tabs are the nine groups, and since 2026-12-06 the Tools tab after them (every
 tool page, see The Tools tab), and the diagrams below that still show a Home tab are from before
-that. In the window, Profiles, Changelog, and About are three tabs at the right end
+that. In the window, Key Bindings, Profiles, Changelog, and About are four tabs at the right end
 of the tab row, each opening its page inside the window, and the search box and the profile in use
 are in the strip under the title. [settings-groups.md](settings-groups.md) says what goes on the page.
 Sizes are in game units, taken from the mock-ups, and are to be checked in game.
@@ -167,8 +167,8 @@ panel. Both can be open at once, and both redraw from the same data.
   at the top of a page belongs to the whole page, never to one part. Since 2026-12-06, from a
   player's report of Bulk Buy's popup over Vendors' repair and junk options. Every part's sample
   in its band, on a stage they all share, made a page of boxes: those stay one at the top.
-- Profiles, Changelog, and About have no sidebar here. They are three tabs at the right end of the
-  tab row, and each opens its page inside the window.
+- Profiles, Changelog, and About have no sidebar here. They are tabs at the right end of the tab
+  row, after Key Bindings, and each opens its page inside the window.
 - The search box is in the strip under the window's title, at its right, with the profile in use at
   its left.
 
@@ -321,7 +321,7 @@ stay as the way around it, with On This Page or the rail.
 ## The Tools tab
 
 Every tool page (`BuildPage`) in one place, so Stat Weights is Settings, Tools, Stat Weights: a
-tab after the nine groups' (in the window, before Profiles, Changelog, and About). Built on
+tab after the nine groups' (in the window, before Key Bindings, Profiles, Changelog, and About). Built on
 2026-12-06; [settings.md](settings.md#tool-pages) has the rules. Not a group: it lists pages, not
 modules, so the nine-modules rule, NEW, and the search's group chips don't reach it.
 
@@ -429,6 +429,7 @@ what's already showing.
 | Tabs | small, in the canvas | full size | full size, LB and RB |
 | Part names | On This Page dropdown | a rail beside the page | LT and RT |
 | Shelf | on top, 116 tall | side or top, the player's choice | on top |
+| Key Bindings | a link under the list | a tab at the row's right end | a tab at the row's right end |
 | Profiles, Changelog, About | Blizzard's sidebar | tabs at the row's right end | tabs at the row's right end |
 | Opened by | the game menu's AddOns | `/fpp`, the Minimap Button | the same |
 

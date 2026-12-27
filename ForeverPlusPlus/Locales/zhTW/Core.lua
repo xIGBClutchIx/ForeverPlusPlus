@@ -356,6 +356,10 @@ L.SETTINGS_KEY_DESC = "點擊後按下一個按鍵或滑鼠按鍵。按Esc或再
 L.SETTINGS_KEY_PRESS = "請按鍵……" -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s已設定給「%s」。\n\n要改為用於「%s」嗎？" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "需要開啟%s。" -- an option's name
+L.SETTINGS_KEY_OFF = "%s已關閉" -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "模組" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "與選項 > 按鍵綁定 > Forever++中的按鍵相同"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "依模組列出Forever++的所有按鍵，可直接在此設定。"
     .. "遊戲的「按鍵設定」中Forever++底下也有這些按鍵。"

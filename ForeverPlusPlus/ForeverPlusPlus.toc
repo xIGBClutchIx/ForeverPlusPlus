@@ -486,6 +486,7 @@ Changelog.lua
 Settings\Model.lua
 Settings\Settings.lua
 Settings\Page.lua
+Settings\Keys.lua
 Settings\Window.lua
 Settings\Welcome.lua
 Settings\Profiles.lua

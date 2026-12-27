@@ -952,6 +952,46 @@ function Model.ConflictShown(module, row)
     return row.conflict.when(module.db) and true or false
 end
 
+---What stands in the way of a key binding, for its row on the Key Bindings page: "on" (nothing, it
+---works), "off" (its module or part is, which Model.TurnOnKey turns on), or "needs" (an option of
+---theirs, `needs`: the player's to choose on their page, since it may change more than the key).
+---@param module table
+---@param entry table one of `module.keys`
+---@return string state
+function Model.KeyState(module, entry)
+    if entry.available and not entry.available() then
+        return "needs"
+    end
+    return Model.KeyOn(module, entry) and "on" or "off"
+end
+
+---Every key binding of the addon's, for the Key Bindings page: those that work now, then the rest,
+---each in the Settings page's order. Each is `{ name, module, entry, owner }`: the module's name,
+---the module, its entry in `module.keys`, and the title of what turns it on, its part or the module.
+---@return table[] keys
+function Model.Keys()
+    local keys, rest = {}, {}
+    for _, name in ipairs(Model.All()) do
+        local module = ns.modules[name]
+        for _, entry in ipairs(not module.locked and module.keys or {}) do
+            local part = entry.part and Model.Option(module, entry.part)
+            local list = Model.KeyState(module, entry) == "on" and keys or rest
+            list[#list + 1] = { name = name, module = module, entry = entry,
+                owner = part and part.name or module.title or name }
+        end
+    end
+    for _, key in ipairs(rest) do
+        keys[#keys + 1] = key
+    end
+    return keys
+end
+
+---Turns on what a key binding belongs to, as its own checkbox does: its part, or its module.
+---@param key table one of Model.Keys
+function Model.TurnOnKey(key)
+    ns.Switch(key.entry.part and key.name .. ":" .. key.entry.part or key.name).Set(true)
+end
+
 ---Whether a key binding does anything as things are set: its module and part on and what it needs
 ---there (`available`), or always for one that works with the module off (`always`).
 ---@param module table
@@ -1365,8 +1405,7 @@ local KIND_ORDER = { module = 1, part = 2, page = 3, option = 4, key = 5 }
 ---A page is found only by text, and never as changed or new: it has no settings of its own. A
 ---page's result opens it on the Tools tab, as every way to a tool page does, so only a page the
 ---tab lists now is found (Model.Tools). A key binding (kind "key", `key` its binding and `entry`
----its declaration) is found by its name and by the words Key Binding, and the state "keys" is every
----one of them and nothing else, by its module's name too.
+---its declaration) is found the same way, by its name and by the words Key Binding.
 ---@param text? string
 ---@param state? string
 ---@return table[] results
@@ -1376,7 +1415,6 @@ function Model.Search(text, state)
     if not find and (not state or state == "all") then
         return results
     end
-    local keysOnly = state == "keys"
     local withOptions = find or state == "changed" or state == "new"
     local function has(haystack)
         return not find or haystack:find(find, 1, true) ~= nil
@@ -1392,21 +1430,17 @@ function Model.Search(text, state)
         for _, notice in ipairs(Model.Notices(module)) do
             own[#own + 1] = Model.NoticeText(notice)
         end
-        for _, entry in ipairs(not module.locked and state ~= "changed" and state ~= "new" and (find or keysOnly)
+        for _, entry in ipairs(find and not module.locked and state ~= "changed" and state ~= "new"
             and module.keys or {}) do
-            if has(lower(entry.name, L.SETTINGS_KEY, keysOnly and (module.title or name) or nil))
-                and (keysOnly or inState(state, module, entry.part)) then
+            if has(lower(entry.name, L.SETTINGS_KEY)) and inState(state, module, entry.part) then
                 add({ kind = "key", name = name, partKey = entry.part, key = entry.binding, entry = entry,
                     title = entry.name, path = Model.Path(module, entry.part) })
             end
         end
-        if keysOnly then
-            own = nil -- nothing else of the module
-        end
-        if own and has(table.concat(own, "\n")) and inState(state, module) then
+        if has(table.concat(own, "\n")) and inState(state, module) then
             add({ kind = "module", name = name, title = module.title or name, path = Model.Path(module) })
         end
-        if own and find and not module.locked and state ~= "changed" and state ~= "new" then
+        if find and not module.locked and state ~= "changed" and state ~= "new" then
             for _, entry in ipairs(Model.Pages(module)) do
                 -- Only one the Tools tab lists now, where its result opens it: not a Developer
                 -- group page whose module is off, found as the module itself instead.
@@ -1417,7 +1451,7 @@ function Model.Search(text, state)
                 end
             end
         end
-        for _, option in ipairs(own and not module.locked and shownOptions(module) or {}) do
+        for _, option in ipairs(not module.locked and shownOptions(module) or {}) do
             if has(Model.OptionText(option)) then
                 if option.toggle then
                     if inState(state, module, option.key) then

@@ -371,6 +371,10 @@ L.SETTINGS_KEY_DESC = "Щелкните, затем нажмите клавиш�
 L.SETTINGS_KEY_PRESS = "Нажмите клавишу..." -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s уже назначено: «%s».\n\nИспользовать для «%s»?" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "Нужно включить: %s." -- an option's name
+L.SETTINGS_KEY_OFF = "%s: выкл." -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "Модуль" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "Те же клавиши: Параметры > Назначение клавиш > Forever++"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "Показать все клавиши Forever++ по модулям и назначить их прямо здесь. "
     .. "В игре те же клавиши есть в меню «Назначение клавиш», в разделе Forever++."

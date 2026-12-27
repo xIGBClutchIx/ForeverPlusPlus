@@ -900,50 +900,73 @@ local function addButtonRow(view, text, on, shown, button, fn, tooltip, title, i
     return row
 end
 
--- Sets a key, and says why when the game won't take it.
-local function bindKey(entry, key)
-    if ns.Bindings.Set(entry.binding, key) then
-        return
+-- What a key button says when nothing else shows it: only that something went wrong, in the middle
+-- of the screen as the game says it.
+local function sayError(text, bad)
+    if bad then
+        ns.Frames.ErrorMessage(text)
     end
-    ns.Frames.ErrorMessage(InCombatLockdown() and _G.ERR_NOT_IN_COMBAT or L.SETTINGS_KEY_WHEEL)
 end
 
--- A row with a key binding of the module's (`entry`, one of `module.keys`), on a button like those
--- of Blizzard's Key Bindings: a click waits for a key, a right click takes the key off. A key
--- something else uses is asked about first. `name` is the row's label.
-local function addKeyRow(view, module, entry, indent, name)
+---A button with one of a key binding's keys (`entry`, one of `module.keys`), as those of Blizzard's
+---Key Bindings: a click waits for a key, a right click takes the key off, and a click on another
+---one goes on to it. A key something else uses is asked about first. `button.paint()` shows the key
+---it has now, greyed out while `on()` is false, and `button.SetRoom(width)` sizes it.
+---@param parent table
+---@param entry table
+---@param slot number which of its keys: 1 or 2
+---@param width number
+---@param on fun(): boolean
+---@param within? table the scroll frame it's in, if any
+---@param say? fun(text: string?, bad: boolean?) shows what's being bound and how it went, nil for nothing now; without it only errors show, in the middle of the screen
+---@return table button
+function S.newKeyButton(parent, entry, slot, width, on, within, say)
     local Bindings = ns.Bindings
-    local function on()
-        return Model.KeyOn(module, entry)
-    end
-    local row = addRow(view, name, indent or 0, on)
-    view.optionRows[entry.binding] = addFound(view, row)
-    local left = controlLeft(view)
+    say = say or sayError
     local template = "KeyBindingFrameBindingButtonTemplate"
     local native = ns.Frames.HasTemplate(template)
-    local button = CreateFrame("Button", nil, row, native and template or "UIPanelButtonTemplate")
-    button:SetSize(min(180, rowWidth(view) - left - 16), 22)
-    button:SetPoint("LEFT", left + 6, 0)
+    local button = CreateFrame("Button", nil, parent, native and template or "UIPanelButtonTemplate")
     button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-    local function paint()
-        local waiting = Bindings.Waiting() == entry.binding
+    Bindings.AddButton(button, entry.binding, slot, within)
+    function button.SetRoom(room)
+        button:SetSize(room, 22)
+        -- The template's label and glow are made for its own list's button, 160 wide.
+        if native and button.Text then
+            button.Text:SetWidth(room - 10)
+        end
+        if button.SelectedHighlight then
+            button.SelectedHighlight:SetWidth(room)
+        end
+    end
+    button.SetRoom(width)
+    function button.paint()
+        local binding, at = Bindings.Waiting()
+        local waiting = binding == entry.binding and at == slot
         if waiting then
             button:SetText(L.SETTINGS_KEY_PRESS)
         else
-            button:SetText(Bindings.Text(entry.binding) or ns.Colors.Gray(L.SETTINGS_KEY_NONE))
+            button:SetText(Bindings.Text(entry.binding, slot) or ns.Colors.Gray(L.SETTINGS_KEY_NONE))
         end
         if button.SelectedHighlight then
             button.SelectedHighlight:SetShown(waiting)
         end
         button:SetEnabled(on())
     end
+    local function bindKey(key)
+        if Bindings.Set(entry.binding, key, slot) then
+            say(L.SETTINGS_KEY_BOUND)
+        else
+            say(InCombatLockdown() and _G.ERR_NOT_IN_COMBAT or L.SETTINGS_KEY_WHEEL, true)
+        end
+    end
     button:SetScript("OnClick", function(_, mouseButton)
         if InCombatLockdown() then
-            ns.Frames.ErrorMessage(_G.ERR_NOT_IN_COMBAT)
+            say(_G.ERR_NOT_IN_COMBAT, true)
             return
         elseif mouseButton == "RightButton" then
-            Bindings.Clear(entry.binding)
-            paint()
+            Bindings.Clear(entry.binding, slot)
+            say(nil)
+            button.paint()
             return
         end
         if PlaySound and SOUNDKIT then
@@ -953,18 +976,45 @@ local function addKeyRow(view, module, entry, indent, name)
             local used = Bindings.UsedBy(key, entry.binding)
             if used then
                 ns.Confirm("SETTINGS_KEY", "%s", function()
-                    bindKey(entry, key)
+                    bindKey(key)
                 end, format(L.SETTINGS_KEY_ASK, GetBindingText(key) or key, used, entry.name))
             else
-                bindKey(entry, key)
+                bindKey(key)
             end
-        end, paint)
-        paint()
+        end, function()
+            say(nil)
+            button.paint()
+        end, slot)
+        say(format(L.SETTINGS_KEY_ASSIGN, entry.name, GetBindingText("ESCAPE") or "ESCAPE"))
+        button.paint()
     end)
-    view.updates[#view.updates + 1] = paint
-    local description = format("%s\n\n|cff20ff20%s|r", L.SETTINGS_KEY_DESC, L.SETTINGS_KEY_UNBIND)
-    addTooltip(row, entry.name, S.optionDescription({ description = description, available = entry.available,
-        needs = entry.needs }), button)
+    return button
+end
+
+---What a key button's tooltip says it does, and in red what the key needs first (`needs`).
+---@param entry table one of `module.keys`
+---@return string|function|nil
+function S.keyDescription(entry)
+    return S.optionDescription({
+        description = format("%s\n\n|cff20ff20%s|r", L.SETTINGS_KEY_DESC, L.SETTINGS_KEY_UNBIND),
+        available = entry.available, needs = entry.needs,
+    })
+end
+
+-- A row with a key binding of the module's (`entry`, one of `module.keys`), its first key on a
+-- button; the Key Bindings page (Keys.lua) has both. `name` is the row's label.
+local function addKeyRow(view, module, entry, indent, name)
+    local function on()
+        return Model.KeyOn(module, entry)
+    end
+    local row = addRow(view, name, indent or 0, on)
+    view.optionRows[entry.binding] = addFound(view, row)
+    local left = controlLeft(view)
+    local button = S.newKeyButton(row, entry, 1, min(180, rowWidth(view) - left - 16), on,
+        view.scroll or view.clip)
+    button:SetPoint("LEFT", left + 6, 0)
+    view.updates[#view.updates + 1] = button.paint
+    addTooltip(row, entry.name, S.keyDescription(entry), button)
     return row
 end
 S.addKeyRow = addKeyRow

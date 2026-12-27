@@ -580,11 +580,17 @@ do
         end
         return out
     end
-    same(names(Model3.Search("", "keys")), { "key:RING", "key:LATER", "key:PET" },
-        "keys: the state lists each, on or off, but an unavailable part's")
-    same(names(Model3.Search("call", "keys")), { "key:PET" }, "keys: narrowed by text")
-    eq(#Model3.Search("marks", "keys"), 3, "keys: or by the module's name")
-    same(names(Model3.Search("call pet")), { "key:PET" }, "keys: a plain search finds one by name")
+    -- The Key Bindings page's list, as "binding:state:what it belongs to".
+    local function listed()
+        local out = {}
+        for i, key in ipairs(Model3.Keys()) do
+            out[i] = key.entry.binding .. ":" .. Model3.KeyState(key.module, key.entry) .. ":" .. key.owner
+        end
+        return out
+    end
+    same(listed(), { "LATER:on:Marks", "RING:off:Marks", "PET:needs:Pets" },
+        "keys: what works first, then the rest, but an unavailable part's")
+    same(names(Model3.Search("call pet")), { "key:PET" }, "keys: a search finds one by name")
     eq(#Model3.Search("call pet", "new"), 0, "keys: never as new or changed")
 
     local ring, later, pet = marks.keys[1], marks.keys[2], marks.keys[3]
@@ -597,6 +603,16 @@ do
     eq(Model3.KeyOn(marks, pet), true, "keys: live once it is")
     ns3.SetOption("Marks", "pets", false)
     eq(Model3.KeyOn(marks, pet), false, "keys: greyed with the part")
+    same(listed(), { "RING:on:Marks", "LATER:on:Marks", "PET:off:Pets" }, "keys: off with the part")
+    Model3.TurnOnKey(Model3.Keys()[3])
+    same(listed(), { "RING:on:Marks", "LATER:on:Marks", "PET:on:Pets" }, "keys: its part turned on")
+    ns3.SetEnabled("Marks", false)
+    for _, key in ipairs(Model3.Keys()) do
+        if key.entry == ring then
+            Model3.TurnOnKey(key)
+        end
+    end
+    eq(marks.db.enabled, true, "keys: a module's own turns the module on")
 end
 
 -- Plain parts under a section they share, the look options folded into one row, which bands start

@@ -628,10 +628,10 @@ ns.changelog = {
                     .. "Icons, Bind on Equip Marks, and Upgrade Arrows mark the items in the guild "
                     .. "bank too. Each follows its Bank checkbox, Already Known its Bags." },
                 { L.CHANGELOG_SETTINGS, "Set Forever++'s keys right on its Settings page. A module with a key shows it "
-                    .. "on its page, and the new Key Bindings button lists them all in one place. "
-                    .. "Click a key and press a new one, or right-click to clear it. If something else "
-                    .. "uses that key, you're asked first. The keys are still in the game's Key "
-                    .. "Bindings too." },
+                    .. "on its page, and the new Key Bindings tab lists them all, with both keys of each "
+                    .. "and a Turn On button for what's off. Click a key and press a new one, or "
+                    .. "right-click to clear it. If something else uses that key, you're asked first. "
+                    .. "The keys are still in the game's Key Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.AUCTIONHOUSE_TITLE, "Quick Post's Group Items lists what's ready to post "
@@ -732,9 +732,9 @@ ns.changelog = {
                     .. "until you set a new map pin." },
                 { L.CHANGELOG_SETTINGS, "Forever++ has a window of its own. /fpp and the Minimap Button "
                     .. "open the Settings page in it, bigger than the game's options give it, and it "
-                    .. "opens in combat. Drag its bottom right corner to resize it. Profiles, "
-                    .. "Changelog, and About are tabs at the right of its tab row, and a dropdown at the "
-                    .. "top switches profiles. The same page is still under Game Menu > Options > AddOns." },
+                    .. "opens in combat. Drag its bottom right corner to resize it. Key Bindings, "
+                    .. "Profiles, Changelog, and About are tabs at the right of its tab row, and a "
+                    .. "dropdown at the top switches profiles. The same page is still under Game Menu > Options > AddOns." },
                 { L.CHANGELOG_SETTINGS, "The Settings page is new. A tab per group (Interface, Units, "
                     .. "Items, Map, Quests, Chat, Character, System, Developer) takes the place of the "
                     .. "long list of categories, and each tab lists its modules, with the picked "
