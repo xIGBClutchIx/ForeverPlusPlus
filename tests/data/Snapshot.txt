@@ -1132,10 +1132,8 @@ option UnitFrames.liftColors | checkbox false | part classColors
 option UnitFrames.nameBackgrounds | checkbox true | part classColors
 option UnitFrames.nameColor | dropdown "default" of default,white,class,#rrggbb | part classColors
 option UnitFrames.npcBars | checkbox true | part classColors
-option UnitFrames.offlineFriends | checkbox true | part classColors
 option UnitFrames.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part druidManaBar
 option UnitFrames.smooth | dropdown "global" of global,on,off | part druidManaBar
-option UnitFrames.socialNames | checkbox true | part classColors
 option UnitFrames.targetChain | dropdown "off" of off,elite,rare,rareelite | part portraitDragons
 option UnitFrames.targetLevelPlayers | checkbox false | part portraitDragons
 option UnitFrames.targetLevelSize | slider 100 in 50..200 step 10 | part portraitDragons
@@ -1192,6 +1190,7 @@ option Windows.enabledFirst | checkbox true | part addonsList
 option Windows.localTime | cvar timeMgrUseLocalTime | part localCalendar
 option Windows.moveKey | dropdown "shift" of shift,ctrl,alt,none | part movableWindows
 option Windows.notes | checkbox true | part addonsList
+option Windows.offlineFriends | checkbox true | part socialNames
 option Windows.remember | dropdown "always" of always,session,never | part movableWindows
 option Windows.resetClick | dropdown "right" of right,middle,left,off | part movableWindows
 option Windows.resetKey | dropdown "ctrl" of shift,ctrl,alt,none | part movableWindows
@@ -1473,6 +1472,7 @@ part Windows.addonsList | checkbox true
 part Windows.localCalendar | checkbox true
 part Windows.macroIconSearch | checkbox true
 part Windows.movableWindows | checkbox false
+part Windows.socialNames | checkbox true
 part WorldMap.coordinates | checkbox true
 part WorldMap.gameIcons | checkbox false
 part WorldMap.hideFilterReset | checkbox true

@@ -895,7 +895,7 @@ do
     gone(db, { "MovableWindows", "AddOnsList" }, "windows: data")
 
     db = file({ AddOnsList = { enabled = false }, LocalTime = { enabled = false },
-        MacroIconSearch = { enabled = false } })
+        MacroIconSearch = { enabled = false }, ClassColors = { enabled = false } })
     eq(read(db, "Windows").enabled, false, "windows: all off is the module off")
     db = file({})
     eq(saved(db, "Windows"), nil, "windows: nothing saved, nothing written")
@@ -1753,6 +1753,39 @@ do
     end
     same(import({ BuffTimers = { sort = "right" } }).BuffTimers, { sort = true, sortSide = "right" },
         "buffs: an import's too")
+end
+
+-- Friends and Who List Colors, an option of Class Colors before it was a part of Windows.
+do
+    local function names(db, id)
+        local w, u = read(db, "Windows", id), read(db, "UnitFrames", id)
+        return { w.enabled, w.socialNames, w.offlineFriends, u.enabled, u.classColors }
+    end
+    for label, make in pairs({
+        ["1.10.0"] = function(colors, ...)
+            return file({ ClassColors = colors }, ...)
+        end,
+        tested = function(colors, ...)
+            local settings = colors and { UnitFrames = { classColors = colors.enabled,
+                socialNames = colors.socialNames, offlineFriends = colors.offlineFriends } } or {}
+            return tested(settings, ...)
+        end,
+    }) do
+        same(names(make(nil)), { true, true, true, true, true }, "social names, " .. label .. ": as new")
+        same(names(make({ socialNames = false })), { true, false, true, true, true },
+            "social names, " .. label .. ": off stays off")
+        same(names(make({ offlineFriends = false })), { true, true, false, true, true },
+            "social names, " .. label .. ": with its option")
+        same({ read(make({ enabled = false }), "Windows").socialNames }, { false },
+            "social names, " .. label .. ": off with Class Colors off")
+    end
+    local db = tested({ Windows = { enabled = false } })
+    same(names(db), { true, true, true, true, true }, "social names: Windows turns on for it")
+    local r = read(db, "Windows")
+    same({ r.movableWindows, r.addonsList, r.localCalendar, r.macroIconSearch }, { false, false, false, false },
+        "social names: and for it alone")
+    same(names(tested({ UnitFrames = { enabled = false } })), { true, false, true, false, true },
+        "social names: off with Unit Frames off")
 end
 
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).

@@ -162,8 +162,7 @@ L.HIDEUNITFRAMES_ALPHA_DESC = "How solid a hidden frame is. Lower lets the world
 -- ClassColors
 L.CLASSCOLORS_TITLE = "Class Colors" -- [game: CLASS_COLORS]
 L.CLASSCOLORS_DESC = "Show players' health bars and names in their class color on the player, "
-    .. "target, focus, party, and target-of-target frames, NPCs' bars by reaction, and names in "
-    .. "the friends and who lists."
+    .. "target, focus, party, and target-of-target frames, and NPCs' bars by reaction."
 L.CLASSCOLORS_FRIENDLY_BARS_OFF = "Friendly nameplate bars aren't in class colors." -- a gray row, with a button
 L.CLASSCOLORS_FRIENDLY_BARS_OFF_DESC = "Blizzard's nameplates show friendly players' health bars in "
     .. "blue, not their class color."
@@ -196,12 +195,6 @@ L.CLASSCOLORS_NAMES_CLASS = "Class Color"
 L.CLASSCOLORS_NAME_BG = "Name Backgrounds"
 L.CLASSCOLORS_NAME_BG_DESC = "Color the bar behind a player's name by their class instead of "
     .. "Blizzard's faction color. Target and focus frames only."
-L.CLASSCOLORS_SOCIAL = "Friends and Who List"
-L.CLASSCOLORS_SOCIAL_DESC = "Show online friends' names in the friends list and names in the "
-    .. "who list in their class color."
-L.CLASSCOLORS_OFFLINE = "Offline Friends"
-L.CLASSCOLORS_OFFLINE_DESC = "Show offline friends' names in the class Forever++ last saw them "
-    .. "as, from your group, guild, chat, and players nearby."
 L.CLASSCOLORS_PLAYER = "Player"
 L.CLASSCOLORS_PLAYER_DESC = "Your own frame."
 L.CLASSCOLORS_TARGET = "Target"

@@ -1564,7 +1564,13 @@ end
 ---@return string? optionKey the option to scroll to
 function Model.Resolve(name, key)
     local partKey
-    if not ns.modules[name] then
+    local newModule, newKey
+    if key and not (ns.modules[name] and optionOf(ns.modules[name], key)) then
+        newModule, newKey = ns.Store.MovedOption(name, key)
+    end
+    if newModule then
+        name, key = newModule, newKey
+    elseif not ns.modules[name] then
         local to = ns.Store.MovedModule(name)
         if not to then
             return nil
@@ -1574,11 +1580,6 @@ function Model.Resolve(name, key)
             key = to.options and to.options[key] or key
         elseif to.option then
             key = to.option
-        end
-    elseif key and not optionOf(ns.modules[name], key) then
-        local newModule, newKey = ns.Store.MovedOption(name, key)
-        if newModule then
-            name, key = newModule, newKey
         end
     end
     local module = ns.modules[name]

@@ -856,6 +856,9 @@ ns.changelog = {
                     .. "Timers, Sort Buffs, and Hide Tracking Buffs. Sort Buffs is a checkbox with its "
                     .. "order under it, and each part can be on without the others. Your settings "
                     .. "carry over." },
+                { L.WINDOWS_TITLE, "Friends and Who List Colors, which was an option of Class Colors, "
+                    .. "is a part of Windows, so it can be on without colored unit frames. It stays on "
+                    .. "or off as you had it." },
             } },
             { L.CHANGELOG_FIXED, {
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "

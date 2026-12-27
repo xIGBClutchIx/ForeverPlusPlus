@@ -372,9 +372,16 @@ L.MACROICONSEARCH_BOX = "法术或物品"
 L.MACROICONSEARCH_TIP = "显示名称中含有此文字的、你已学会的法术以及你携带或穿着的物品的图标。清空即可重新"
     .. "看到所有图标。"
 
+-- SocialNames: Windows' Friends and Who List Colors
+L.SOCIALNAMES_TITLE = "好友和查询列表颜色"
+L.SOCIALNAMES_DESC = "在好友名单中以职业颜色显示在线好友的名字，查询列表中的名字也是如此。"
+L.SOCIALNAMES_OFFLINE = "离线好友"
+L.SOCIALNAMES_OFFLINE_DESC = "以Forever++上次见到他们时的职业颜色显示离线好友的名字，信息来自你的队伍、"
+    .. "公会、聊天和附近的玩家。"
+
 -- Windows
 L.WINDOWS_TITLE = "窗口"
-L.WINDOWS_DESC = "移动暴雪的窗口并调整其大小，整理插件列表，按你自己的时间显示日历，并搜索宏图标。"
+L.WINDOWS_DESC = "移动暴雪的窗口并调整其大小，整理插件列表，按你自己的时间显示日历，搜索宏图标，并按职业为好友名单和查询列表着色。"
 
 -- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
 -- Tracking Buffs

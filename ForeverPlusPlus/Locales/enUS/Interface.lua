@@ -473,10 +473,18 @@ L.MACROICONSEARCH_BOX = "Spell or Item"
 L.MACROICONSEARCH_TIP = "Shows the icons of the spells you know and the items you carry or wear "
     .. "whose name has this in it. Clear it to see every icon again."
 
+-- SocialNames: Windows' Friends and Who List Colors
+L.SOCIALNAMES_TITLE = "Friends and Who List Colors"
+L.SOCIALNAMES_DESC = "Show online friends' names in the friends list and names in the "
+    .. "who list in their class color."
+L.SOCIALNAMES_OFFLINE = "Offline Friends"
+L.SOCIALNAMES_OFFLINE_DESC = "Show offline friends' names in the class Forever++ last saw them "
+    .. "as, from your group, guild, chat, and players nearby."
+
 -- Windows
 L.WINDOWS_TITLE = "Windows"
 L.WINDOWS_DESC = "Move and resize Blizzard's windows, tidy the AddOns list, show the calendar in "
-    .. "your own time, and search the macro icons."
+    .. "your own time, search the macro icons, and color the friends and who lists by class."
 
 -- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
 -- Tracking Buffs

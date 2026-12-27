@@ -339,6 +339,7 @@ Modules\Interface\Windows\MovableWindows.lua
 Modules\Interface\Windows\AddOnsList.lua
 Modules\Interface\Windows\LocalTime.lua
 Modules\Interface\Windows\MacroIconSearch.lua
+Modules\Interface\Windows\SocialNames.lua
 Modules\Character\XPRepBars\XPRepBars.lua
 Modules\Character\XPRepBars\XPBarText.lua
 Modules\Character\XPRepBars\RepBarText.lua

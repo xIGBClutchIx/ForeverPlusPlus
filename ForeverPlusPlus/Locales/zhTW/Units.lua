@@ -118,8 +118,7 @@ L.HIDEUNITFRAMES_POWER_DESC = "在你的法力或能量未滿，或仍有怒氣�
 L.HIDEUNITFRAMES_ALPHA = "隱藏時的不透明度"
 L.HIDEUNITFRAMES_ALPHA_DESC = "隱藏的框架的不透明程度。數值越低，越能透出遊戲世界；為0%時，在滑鼠指向它之前完全看不見。"
 -- ClassColors
-L.CLASSCOLORS_DESC = "在玩家、目標、專注目標、隊伍和目標的目標框架上，以職業顏色顯示玩家的生命條和名字，"
-    .. "NPC的生命條依態度著色，好友名單和查詢名單中的名字也以職業顏色顯示。"
+L.CLASSCOLORS_DESC = "在玩家、目標、專注目標、隊伍和目標的目標框架上，以職業顏色顯示玩家的生命條和名字，NPC的生命條依態度著色。"
 L.CLASSCOLORS_FRIENDLY_BARS_OFF = "友方名條的生命條未使用職業顏色。" -- a gray row, with a button
 L.CLASSCOLORS_FRIENDLY_BARS_OFF_DESC = "暴雪的名條以藍色而非職業顏色顯示友方玩家的生命條。"
 L.CLASSCOLORS_ENEMY_BARS_OFF = "敵方名條的生命條未使用職業顏色。" -- a gray row, with a button
@@ -147,11 +146,6 @@ L.CLASSCOLORS_NAMES_WHITE = "白色"
 L.CLASSCOLORS_NAMES_CLASS = "職業顏色"
 L.CLASSCOLORS_NAME_BG = "名字背景"
 L.CLASSCOLORS_NAME_BG_DESC = "依職業為玩家名字後方的底條著色，取代暴雪的陣營顏色。僅限目標和專注目標框架。"
-L.CLASSCOLORS_SOCIAL = "好友和查詢名單"
-L.CLASSCOLORS_SOCIAL_DESC = "以職業顏色顯示好友名單中在線好友的名字，以及查詢名單中的名字。"
-L.CLASSCOLORS_OFFLINE = "離線好友"
-L.CLASSCOLORS_OFFLINE_DESC = "以Forever++最後一次從你的隊伍、公會、聊天和附近玩家中看到的職業，"
-    .. "顯示離線好友的名字。"
 L.CLASSCOLORS_PLAYER = "玩家"
 L.CLASSCOLORS_PLAYER_DESC = "你自己的框架。"
 L.CLASSCOLORS_TARGET = "目標"

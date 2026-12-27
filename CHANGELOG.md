@@ -195,6 +195,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Bags**: Pick Locks on Right Click is a part of its own, so a Rogue can have it without Auto Open Containers.
 - **Talents**: Talent Planner is a part of a module named Talents, beside the new Talent Gear Sets. It stays on or off as you had it, with your plans.
 - **Buffs and Debuffs**: Buff Timers is now this module, with three parts: Buff Timers, Sort Buffs, and Hide Tracking Buffs. Sort Buffs is a checkbox with its order under it, and each part can be on without the others. Your settings carry over.
+- **Windows**: Friends and Who List Colors, which was an option of Class Colors, is a part of Windows, so it can be on without colored unit frames. It stays on or off as you had it.
 
 ### Fixed
 

@@ -464,10 +464,19 @@ L.MACROICONSEARCH_BOX = "Zauber oder Gegenstand"
 L.MACROICONSEARCH_TIP = "Zeigt die Symbole der Zauber, die Ihr kennt, und der Gegenstände, die Ihr "
     .. "dabeihabt oder tragt, deren Name dies enthält. Leert das Feld, um wieder jedes Symbol zu sehen."
 
+-- SocialNames: Windows' Friends and Who List Colors
+L.SOCIALNAMES_TITLE = "Farben in Freundes- und Wer-Liste"
+L.SOCIALNAMES_DESC = "Zeigt die Namen von Freunden, die online sind, in der Freundesliste und "
+    .. "die Namen in der Wer-Liste in ihrer Klassenfarbe."
+L.SOCIALNAMES_OFFLINE = "Freunde offline"
+L.SOCIALNAMES_OFFLINE_DESC = "Zeigt die Namen von Freunden, die offline sind, in der Klasse, in der "
+    .. "Forever++ sie zuletzt gesehen hat: in Eurer Gruppe, Gilde, im Chat oder in der Nähe."
+
 -- Windows
 L.WINDOWS_TITLE = "Fenster"
 L.WINDOWS_DESC = "Verschiebt Blizzards Fenster und ändert ihre Größe, räumt die Addon-Liste auf, "
-    .. "zeigt den Kalender in Eurer eigenen Zeit und durchsucht die Makrosymbole."
+    .. "zeigt den Kalender in Eurer eigenen Zeit, durchsucht die Makrosymbole und färbt Freundes- "
+    .. "und Wer-Liste nach Klasse."
 
 -- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
 -- Tracking Buffs

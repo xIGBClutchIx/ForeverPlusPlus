@@ -416,10 +416,18 @@ L.MACROICONSEARCH_BOX = "주문 또는 아이템"
 L.MACROICONSEARCH_TIP = "이름에 이 글자가 들어 있는, 내가 아는 주문과 가지고 있거나 착용한 아이템의 아이콘을 "
     .. "보여 줍니다. 지우면 모든 아이콘이 다시 보입니다."
 
+-- SocialNames: Windows' Friends and Who List Colors
+L.SOCIALNAMES_TITLE = "친구 및 누구 목록 색상"
+L.SOCIALNAMES_DESC = "친구 목록의 접속 중인 친구 이름과 누구 목록의 이름을 직업 색상으로 "
+    .. "표시합니다."
+L.SOCIALNAMES_OFFLINE = "오프라인 친구"
+L.SOCIALNAMES_OFFLINE_DESC = "오프라인 친구의 이름을 Forever++가 파티, 길드, 대화, 주변 플레이어에서 "
+    .. "마지막으로 확인한 직업의 색상으로 표시합니다."
+
 -- Windows
 L.WINDOWS_TITLE = "창"
-L.WINDOWS_DESC = "블리자드 창을 옮기고 크기를 바꾸며, 애드온 목록을 정리하고, 달력을 내 시간으로 "
-    .. "표시하고, 매크로 아이콘을 검색합니다."
+L.WINDOWS_DESC = "블리자드 창을 옮기고 크기를 바꾸며, 애드온 목록을 정리하고, 달력을 내 시간으로 표시하고, 매크로 아이콘을 검색하고, 친구 목록과 누구 목록을 "
+    .. "직업 색상으로 표시합니다."
 
 -- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
 -- Tracking Buffs

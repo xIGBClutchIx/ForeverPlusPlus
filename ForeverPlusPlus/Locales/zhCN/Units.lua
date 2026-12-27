@@ -119,8 +119,7 @@ L.HIDEUNITFRAMES_POWER_DESC = "在你的法力值或能量未满，或仍有怒�
 L.HIDEUNITFRAMES_ALPHA = "隐藏时的不透明度"
 L.HIDEUNITFRAMES_ALPHA_DESC = "隐藏的框体的不透明程度。数值越低，越能透出游戏世界；为0%时，在鼠标指向它之前完全看不见。"
 -- ClassColors
-L.CLASSCOLORS_DESC = "在玩家、目标、焦点、小队和目标的目标框体上，以职业颜色显示玩家的生命条和名字，NPC的"
-    .. "生命条按其态度着色；好友名单和查询列表中的名字也使用职业颜色。"
+L.CLASSCOLORS_DESC = "在玩家、目标、焦点、小队和目标的目标框体上，以职业颜色显示玩家的生命条和名字，NPC的生命条按其态度着色。"
 L.CLASSCOLORS_FRIENDLY_BARS_OFF = "友方姓名板的生命条未使用职业颜色。" -- a gray row, with a button
 L.CLASSCOLORS_FRIENDLY_BARS_OFF_DESC = "暴雪的姓名板将友方玩家的生命条显示为蓝色，而不是其职业颜色。"
 L.CLASSCOLORS_ENEMY_BARS_OFF = "敌方姓名板的生命条未使用职业颜色。" -- a gray row, with a button
@@ -147,11 +146,6 @@ L.CLASSCOLORS_NAMES_WHITE = "白色"
 L.CLASSCOLORS_NAMES_CLASS = "职业颜色"
 L.CLASSCOLORS_NAME_BG = "名字背景"
 L.CLASSCOLORS_NAME_BG_DESC = "将玩家名字后面的底条按其职业着色，而不是暴雪的阵营颜色。仅限目标框体和焦点框体。"
-L.CLASSCOLORS_SOCIAL = "好友和查询列表"
-L.CLASSCOLORS_SOCIAL_DESC = "在好友名单中以职业颜色显示在线好友的名字，查询列表中的名字也是如此。"
-L.CLASSCOLORS_OFFLINE = "离线好友"
-L.CLASSCOLORS_OFFLINE_DESC = "以Forever++上次见到他们时的职业颜色显示离线好友的名字，信息来自你的队伍、"
-    .. "公会、聊天和附近的玩家。"
 L.CLASSCOLORS_PLAYER = "玩家"
 L.CLASSCOLORS_PLAYER_DESC = "你自己的框体。"
 L.CLASSCOLORS_TARGET = "目标"

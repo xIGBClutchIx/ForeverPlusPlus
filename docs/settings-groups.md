@@ -53,7 +53,7 @@ Bars, windows, and what's on screen. 8 modules.
 | **XP and Reputation Bars** | XP Bar Text, Reputation Bar Text | 2 of 2 | 20 | statusbar |
 | **Hide and Fade** | Hide Bag and Menu Bars, Hide Stance Bar, Fade Action Bars, Hide Unit Frames, Hide Damage Meter, Hide Swing Timer, Hide Zone Text, Hide Error Messages, Hide Beta Feedback, Layout Visibility | 0 of 10 | 48 | none |
 | **Edit Mode** | Dim Edit Mode Boxes, Shared Edit Mode Layout, Movable Framerate | 0 of 3 | 7 | frame (Movable Framerate) |
-| **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search | 3 of 4 | 14 | none |
+| **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search, Friends and Who List Colors | 4 of 5 | 15 | none |
 | **Buffs and Debuffs** | Buff Timers, Sort Buffs, Hide Tracking Buffs | 1 of 3 | 4 | buffs |
 | Combat Alert | itself | off | 9 | frame |
 | Currency Bar | itself | off | 15 | frame |
@@ -64,7 +64,7 @@ Unit frames, nameplates, tooltips, and rares. 6 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | 2 of 6 | 30 | unitframes |
+| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | 2 of 6 | 28 | unitframes |
 | **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | 4 of 7 | 69 | nameplate |
 | Tooltips | itself, including Targeted By | on | 47 | unittooltip |
 | Damage Estimates (new in 2.0.0) | itself, with its part Learn observed damage | off | 1 | |
