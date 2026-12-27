@@ -390,7 +390,6 @@ L.QUESTITEMBUTTON_NONE_HIDDEN = "No hidden quest items on this character."
 L.QUESTPINS_TITLE = "Quest Pins"
 L.QUESTPINS_DESC = "Put a ! on the world map where each quest you can still take starts, and a ? "
     .. "where each finished quest is handed in, from the QuestieDB addon's data."
-L.QUESTPINS_SECTION_PINS = "Pins"
 L.QUESTPINS_SECTION_KINDS = "Show Quests"
 L.QUESTPINS_SECTION_LEVELS = "Levels"
 L.QUESTPINS_PINS = "Available Quest Pins" -- the ! pins; not the module's own name

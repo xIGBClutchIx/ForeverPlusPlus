@@ -370,7 +370,6 @@ L.QUESTITEMBUTTON_NONE_HIDDEN = "На этом персонаже нет скр�
 L.QUESTPINS_TITLE = "Значки заданий на карте"
 L.QUESTPINS_DESC = "Ставить на карте мира «!» там, где начинается каждое задание, которое вы еще "
     .. "можете взять, и «?» там, где сдается каждое выполненное, по данным модификации QuestieDB."
-L.QUESTPINS_SECTION_PINS = "Значки"
 L.QUESTPINS_SECTION_KINDS = "Показывать задания"
 L.QUESTPINS_SECTION_LEVELS = "Уровни"
 L.QUESTPINS_PINS = "Значки доступных заданий"

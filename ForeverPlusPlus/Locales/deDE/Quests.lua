@@ -377,7 +377,6 @@ L.QUESTITEMBUTTON_NONE_HIDDEN = "Keine ausgeblendeten Questgegenstände auf dies
 L.QUESTPINS_TITLE = "Questnadeln"
 L.QUESTPINS_DESC = "Setzt ein ! auf die Weltkarte, wo jede Quest beginnt, die Ihr noch annehmen könnt, "
     .. "und ein ?, wo jede erledigte Quest abgegeben wird, nach den Daten des Addons QuestieDB."
-L.QUESTPINS_SECTION_PINS = "Nadeln"
 L.QUESTPINS_SECTION_KINDS = "Quests einblenden"
 L.QUESTPINS_SECTION_LEVELS = "Stufen"
 L.QUESTPINS_PINS = "Nadeln für verfügbare Quests"

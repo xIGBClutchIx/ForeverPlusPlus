@@ -336,7 +336,6 @@ L.QUESTITEMBUTTON_NONE_HIDDEN = "이 캐릭터에는 숨긴 퀘스트 아이템�
 L.QUESTPINS_TITLE = "퀘스트 핀"
 L.QUESTPINS_DESC = "QuestieDB 애드온의 데이터로, 아직 받을 수 있는 퀘스트가 시작되는 곳마다 세계 지도에 !를 "
     .. "놓고, 끝낸 퀘스트마다 보고하는 곳에 ?를 놓습니다."
-L.QUESTPINS_SECTION_PINS = "핀"
 L.QUESTPINS_SECTION_KINDS = "퀘스트 표시"
 L.QUESTPINS_SECTION_LEVELS = "레벨"
 L.QUESTPINS_PINS = "받을 수 있는 퀘스트 핀"

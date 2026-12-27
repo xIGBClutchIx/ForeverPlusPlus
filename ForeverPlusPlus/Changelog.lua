@@ -841,6 +841,9 @@ ns.changelog = {
                     .. "others, its tooltip saying your class doesn't have it, where before it was "
                     .. "left off the page: Bags' Pick Locks, and Smart Buff's Tank Buffs, Summon "
                     .. "Your Pet, and Recast In Combat." },
+                { L.QUESTPINS_TITLE, "Available Quest Pins, Turn-In Pins, and NPC Tooltip Lines are "
+                    .. "parts beside Quest Objective Areas, each with its own checkbox, so you can "
+                    .. "have the dots without the pins. Your choices carry over." },
             } },
             { L.CHANGELOG_FIXED, {
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "
