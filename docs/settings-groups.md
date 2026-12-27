@@ -80,7 +80,7 @@ Bags, loot, vendors, the auction house, and the mailbox. 8 modules.
 | **Item Marks** | Already Known, Appearance Icons, Item Levels, Disenchant Icons, Upgrade Arrows (with its stat weights page), Unusable Items Tint | 3 of 6 | 74 | bag |
 | Item Tooltips | itself, with 10 of its parts: Sell Price, Repair Cost, Item Count, Disenchant, Pair Short Lines, Color Stats, Short Stat Text, New in Forever, Quests, Compare Crafted Gear. Auction Prices leaves for Auction House | on | fewer than today's 24 | itemtooltip |
 | **Item Popups** | Easy Delete, Auto Confirm (opens out: Auto Confirm Enchants, Auto Confirm Equipping) | 0 of 3 | 3 | none |
-| **Bags** | Bag Slot Counter, Auto Open Containers, Auto Weapon Buff, Comprehend Scrolls, Quick Disenchant (new in 2.0.0), Auction Value (new in 2.0.0), Bank Snapshot (new in 2.0.0) | 2 of 7 | 19 | frame (Bag Slot Counter) |
+| **Bags** | Bag Slot Counter, Auto Open Containers (opens out: Pick Locks on Right Click), Auto Weapon Buff, Comprehend Scrolls, Quick Disenchant (new in 2.0.0), Auction Value (new in 2.0.0), Bank Snapshot (new in 2.0.0) | 2 of 8 | 18 | frame (Bag Slot Counter) |
 | **Loot** | Loot Log, Loot Rolls, Fast Loot, Delete Junk for Loot, Auto Roll (new in 2.0.0) | 1 of 5 | 49 | frame |
 | **Vendors** | Auto Repair, Auto Sell Junk, Auto Restock, Quick Sell, Bulk Buy, Wide Vendor Window | 2 of 5 | 14 | none |
 | **Auction House** | Auction Prices (split out of Item Tooltips), Auction Totals, Quick Post, Recipe Shopping, Waylaid Crates (opens out: Bundle Costs, Auction House Category) | 3 of 5 | 7 and Auction Prices' | itemtooltip |

@@ -844,11 +844,13 @@ ns.changelog = {
                     .. "for any class but Druids." },
                 { L.CHANGELOG_SETTINGS, "An option only some classes have shows greyed out on the "
                     .. "others, its tooltip saying your class doesn't have it, where before it was "
-                    .. "left off the page: Bags' Pick Locks, and Smart Buff's Tank Buffs, Summon "
-                    .. "Your Pet, and Recast In Combat." },
+                    .. "left off the page: Smart Buff's Tank Buffs, Summon Your Pet, and Recast In "
+                    .. "Combat." },
                 { L.QUESTPINS_TITLE, "Available Quest Pins, Turn-In Pins, and NPC Tooltip Lines are "
                     .. "parts beside Quest Objective Areas, each with its own checkbox, so you can "
                     .. "have the dots without the pins. Your choices carry over." },
+                { L.BAGS_TITLE, "Pick Locks on Right Click is a part of its own, so a Rogue can have "
+                    .. "it without Auto Open Containers." },
             } },
             { L.CHANGELOG_FIXED, {
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "

@@ -1601,6 +1601,19 @@ do
     same(popups(db, "p"), { false, false, false, false }, "item popups: the other profile's stay off")
 end
 
+-- Pick Locks on Right Click, an option of Auto Open Containers' in 1.10.0, is a part of Bags beside it.
+do
+    local function picks(db)
+        local r = read(db, "Bags")
+        return { r.autoOpen, r.pickLocks }
+    end
+    same(picks(tested({ Bags = { autoOpen = true, pickLocks = true } })), { true, true }, "pick locks: on stays on")
+    same(picks(tested({ Bags = { autoOpen = false, pickLocks = true } })), { false, false },
+        "pick locks: it did nothing with Auto Open Containers off")
+    same(picks(file({ AutoOpen = { enabled = true, pickLocks = true } })), { true, true }, "pick locks: 1.10.0's on")
+    same(picks(file({ AutoOpen = { pickLocks = true } })), { false, false }, "pick locks: 1.10.0's, with it off")
+end
+
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).
 do
     local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })

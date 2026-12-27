@@ -189,8 +189,9 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Compass Bar**: The selected quest shows for Classic quests too, where the QuestieDB addon says it is, and All on Map adds your other quests nearby the same way.
 - **Nameplate Combo Points**: Shows in Settings on every class, with a note on a character that has no combo points. It was left out of Settings for any class but Rogues and Druids.
 - **Unit Frames**: Druid Mana Bar shows in Settings on every class, with a note on a character that doesn't change form. It was left out of Settings for any class but Druids.
-- **Settings**: An option only some classes have shows greyed out on the others, its tooltip saying your class doesn't have it, where before it was left off the page: Bags' Pick Locks, and Smart Buff's Tank Buffs, Summon Your Pet, and Recast In Combat.
+- **Settings**: An option only some classes have shows greyed out on the others, its tooltip saying your class doesn't have it, where before it was left off the page: Smart Buff's Tank Buffs, Summon Your Pet, and Recast In Combat.
 - **Quest Pins**: Available Quest Pins, Turn-In Pins, and NPC Tooltip Lines are parts beside Quest Objective Areas, each with its own checkbox, so you can have the dots without the pins. Your choices carry over.
+- **Bags**: Pick Locks on Right Click is a part of its own, so a Rogue can have it without Auto Open Containers.
 
 ### Fixed
 

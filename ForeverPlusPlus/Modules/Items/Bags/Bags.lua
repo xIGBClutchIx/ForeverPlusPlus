@@ -1,8 +1,9 @@
 -- Bags: what the addon does with the bags and the items in them, in parts: Bag Slot Counter (free
--- slots on the bag buttons), Auto Open Containers, Auto Weapon Buff (a right click puts a stone,
--- oil, or poison on the weapon), Comprehend Scrolls (a Mage's right click on a scroll), Quick
--- Disenchant (one key disenchants the item under the mouse), and more. Each part is a file in this
--- folder, written as a module; they share nothing but this page.
+-- slots on the bag buttons), Auto Open Containers, Pick Locks on Right Click (a Rogue's right click
+-- on a lockbox), Auto Weapon Buff (one that puts a stone, oil, or poison on the weapon), Comprehend
+-- Scrolls (a Mage's right click on a scroll), Quick Disenchant (one key disenchants the item under
+-- the mouse), and more. Each part is a file in this folder, written as a module; they share nothing
+-- but this page.
 --
 -- Up to 1.10.0 these were modules, BagSlotCounter, AutoOpen, EasyDelete, AutoWeaponBuff, and
 -- ComprehendScrolls. The move below (layout 36) gives each old module's on/off to its part and its
@@ -59,3 +60,6 @@ Store.ModuleMoved("ComprehendScrolls", { module = "Bags", part = "comprehendScro
 -- (Modules/Items/ItemPopups/ItemPopups.lua).
 Store.MovePart(55, { from = "Enchanting", to = "Bags", part = "quickDisenchant", default = false,
     keys = { disenchantQuality = "quality" } })
+-- Pick Locks on Right Click was an option of Auto Open Containers', in 1.10.0 too.
+Store.MovePart(55, { from = "Bags", to = "Bags", part = "pickLocks", default = false,
+    under = { part = "autoOpen", default = false } })

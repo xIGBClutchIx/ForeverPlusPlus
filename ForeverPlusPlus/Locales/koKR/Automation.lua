@@ -47,8 +47,9 @@ L.AUTOOPEN_SPECIAL = "특별한 용기도 열기"
 L.AUTOOPEN_SPECIAL_DESC = "보통은 직접 결정하도록 남겨 두는 몇몇 용기도 엽니다. 공격대와 필드 우두머리의 보석 "
     .. "자루, 명절 선물, 그리고 퀘스트 아이템이나 제조법, 장비가 든 궤짝과 상자입니다."
 L.AUTOOPEN_PICK_LOCKS = "오른쪽 클릭으로 자물쇠 따기"
-L.AUTOOPEN_PICK_LOCKS_DESC = "가방에서 잠긴 금고를 오른쪽 클릭하면 자물쇠 따기를 시전하고, 이어서 "
-    .. "엽니다."
+L.AUTOOPEN_PICK_LOCKS_DESC = "가방에서 잠긴 금고를 오른쪽 클릭하면 자물쇠 따기를 시전합니다. '용기 자동 열기' 기능이 켜져 있으면 이어서 저절로 "
+    .. "열립니다."
+L.PICKLOCKS_CLASS = "이 캐릭터는 자물쇠를 딸 수 없으므로 아무것도 바뀌지 않습니다."
 L.AUTOOPEN_CHAT_DESC = "무엇을 열었는지 대화창에 알립니다."
 L.AUTOOPEN_OPENED = "열었습니다: %s." -- one or more item links, each maybe with a count
 L.AUTOOPEN_COUNT = "%s x%d" -- item link, how many

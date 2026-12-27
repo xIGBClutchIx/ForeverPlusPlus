@@ -251,6 +251,7 @@ Modules\Items\AuctionHouse\CrateCategory.lua
 Modules\Items\Bags\Bags.lua
 Modules\Items\Bags\BagSlotCounter.lua
 Modules\Items\Bags\AutoOpen.lua
+Modules\Items\Bags\PickLocks.lua
 Modules\Items\Bags\AutoWeaponBuff.lua
 Modules\Items\Bags\ComprehendScrolls.lua
 Modules\Items\Bags\QuickDisenchant.lua

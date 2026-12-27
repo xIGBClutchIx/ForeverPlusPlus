@@ -42,7 +42,8 @@ L.AUTOOPEN_SPECIAL = "打开特殊容器"
 L.AUTOOPEN_SPECIAL_DESC = "也打开少数通常留给你自己决定的容器：团队副本和世界首领掉落的宝石袋、节日礼物，"
     .. "以及装有任务物品、配方或装备的箱子和板条箱。"
 L.AUTOOPEN_PICK_LOCKS = "右键点击开锁"
-L.AUTOOPEN_PICK_LOCKS_DESC = "右键点击背包中上锁的宝箱即可对它施放开锁，之后它会被打开。"
+L.AUTOOPEN_PICK_LOCKS_DESC = "右键点击背包中上锁的宝箱即可对它施放开锁。启用“自动打开容器”时，之后它会自动打开。"
+L.PICKLOCKS_CLASS = "该角色不会开锁，因此不会有任何变化。"
 L.AUTOOPEN_CHAT_DESC = "在聊天中说明打开了什么。"
 L.AUTOOPEN_OPENED = "已打开%s。" -- one or more item links, each maybe with a count
 L.AUTOOPEN_COUNT = "%s x%d" -- item link, how many

@@ -54,7 +54,9 @@ L.AUTOOPEN_SPECIAL_DESC = "Öffnet auch die wenigen Behälter, über die Ihr son
     .. "mit einem Questgegenstand, einem Rezept oder einem Ausrüstungsteil."
 L.AUTOOPEN_PICK_LOCKS = "Schlösser per Rechtsklick knacken"
 L.AUTOOPEN_PICK_LOCKS_DESC = "Rechtsklickt eine verschlossene Schließkassette in Euren Taschen, um "
-    .. "„Schloss knacken“ darauf zu wirken; danach wird sie geöffnet."
+    .. "„Schloss knacken“ darauf zu wirken. Mit „Behälter automatisch öffnen“ öffnet sie sich "
+    .. "danach von selbst."
+L.PICKLOCKS_CLASS = "Dieser Charakter kann keine Schlösser knacken, daher ändert sich nichts."
 L.AUTOOPEN_CHAT_DESC = "Nennt im Chat, was geöffnet wurde."
 L.AUTOOPEN_OPENED = "Geöffnet: %s" -- one or more item links, each maybe with a count
 L.AUTOOPEN_COUNT = "%s x%d" -- item link, how many

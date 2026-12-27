@@ -73,8 +73,9 @@ L.AUTOOPEN_SPECIAL_DESC = "Also open the few containers usually left for you to 
     .. "and world boss sacks of gems, holiday gifts, and trunks and crates that hold a quest item, "
     .. "a recipe, or a piece of gear."
 L.AUTOOPEN_PICK_LOCKS = "Pick Locks on Right Click"
-L.AUTOOPEN_PICK_LOCKS_DESC = "Right-click a locked lockbox in your bags to cast Pick Lock on it, "
-    .. "then it's opened."
+L.AUTOOPEN_PICK_LOCKS_DESC = "Right-click a locked lockbox in your bags to cast Pick Lock on it. "
+    .. "With Auto Open Containers on, it then opens by itself."
+L.PICKLOCKS_CLASS = "This character can't pick locks, so nothing changes." -- a notice, on any class but Rogue
 L.AUTOOPEN_CHAT_DESC ="Say in chat what was opened."
 L.AUTOOPEN_OPENED = "Opened %s." -- one or more item links, each maybe with a count
 L.AUTOOPEN_COUNT = "%s x%d" -- item link, how many
