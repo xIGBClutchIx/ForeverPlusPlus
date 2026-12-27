@@ -455,7 +455,9 @@ L.QUESTPINS_HIDE_HIGH_DESC = "Hide quests that are this many levels or more abov
 L.QUESTPINS_HIGH_GAP = "Levels Above"
 L.QUESTPINS_HIGH_GAP_DESC = "How many levels above you a quest is when its pin is hidden."
 L.QUESTPINS_NPC_TOOLTIPS = "NPC Tooltip Lines"
-L.QUESTPINS_NPC_TOOLTIPS_DESC = "Add the quests an NPC offers that you can take (!) and the ones you can turn in to it (?) to its tooltip."
+L.QUESTPINS_NPC_TOOLTIPS_DESC = "Add the quests an NPC offers that you can take (!) and the ones "
+    .. "you can turn in to it (?) to its tooltip. Show Quests and Levels pick which quests you can "
+    .. "take it lists."
 L.QUESTPINS_CHAT_DESC = "Say in chat when pins are hidden."
 -- [english]
 L.QUESTPINS_DEBUG = "Quest Pin Details"

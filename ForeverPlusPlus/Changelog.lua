@@ -1125,6 +1125,9 @@ ns.changelog = {
                 { L.NAMEPLATES_TITLE, "Quest Nameplates marks quest creatures in dungeons and raids, such as "
                     .. "Dire Maul's ogres for Falrin's Vendetta. The icon shows there without your "
                     .. "progress, which the game keeps from addons. Thanks to xh43k for the report." },
+                { L.QUESTPINS_TITLE, "With both kinds of map pin turned off, the quest kinds under "
+                    .. "Show Quests were greyed out but still decided which quests an NPC's tooltip "
+                    .. "listed. You can change them now." },
             } },
         },
     },

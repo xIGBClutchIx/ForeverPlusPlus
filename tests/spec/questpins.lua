@@ -425,6 +425,12 @@ local pins = addon.modules.QuestPins
 pins.enabled, pins.db = true, pins.defaults
 pins.db.minimap = true
 local rules = pins.internal
+-- What decides both the pins and the lists on NPC tooltips isn't greyed out by the pins' checkbox.
+for _, option in ipairs(pins.options) do
+    if option.section == addon.L.QUESTPINS_SECTION_KINDS or option.section == addon.L.QUESTPINS_SECTION_LEVELS then
+        eq(option.requires ~= "pins", true, "options: " .. option.key .. " works with the pins off")
+    end
+end
 -- A quest handed in is done, one that can be taken again only until it's offered again: with the
 -- pins off too, for the lists on NPC tooltips.
 local events
