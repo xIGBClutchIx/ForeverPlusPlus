@@ -129,7 +129,7 @@ module SmallHelpers | Small Helpers | system | on
 module TaintWatcher | Taint Watcher | tools | off
 module TalentPlanner | Talent Planner | character | on
 module TargetMarkers | Target Markers | units | off
-module TextStyle | Text Style | interface | off
+module TextStyle | Text Style | system | off
 module Tooltips | Tooltips | units | on
 module Townsfolk | Townsfolk | map | off
 module Trainers | Trainers | character | on

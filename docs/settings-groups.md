@@ -45,7 +45,7 @@ did.
 
 ## Interface
 
-Bars, windows, and what's on screen. 9 modules.
+Bars, windows, and what's on screen. 8 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
@@ -57,7 +57,6 @@ Bars, windows, and what's on screen. 9 modules.
 | Buff Timers | itself | on | 5 | buffs |
 | Combat Alert | itself | off | 9 | frame |
 | Currency Bar | itself | off | 15 | frame |
-| Text Style | itself | off | 3 | frame |
 
 ## Units
 
@@ -144,11 +143,12 @@ Your gear, spells, and professions. 9 modules.
 
 ## System
 
-Forever++ itself, the game client, and the other addons beside it. 6 modules.
+Forever++ itself, the game client, and the other addons beside it. 7 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
 | Minimap Button | itself | on | 10 | frame |
+| Text Style (new in 2.0.0) | itself | off | 4 | frame |
 | Slash Commands | itself | on | 4 | none |
 | Auto Screenshot | itself | off | 15 | none |
 | **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 18 | none |
@@ -181,14 +181,14 @@ Controller Mode, and the tools for finding what's wrong. 6 modules, listed after
 
 | Group | Modules | Of them new names | Today's modules inside |
 | --- | --- | --- | --- |
-| Interface | 9 | 5 | 26 |
+| Interface | 8 | 5 | 25 |
 | Units | 6 | 4 | 14 |
 | Items | 7 | 6 | 24 |
 | Map | 9 | 3 | 12 |
 | Quests | 4 | 2 | 8 |
 | Chat | 6 | 4 | 20 |
 | Character | 9 | 4 | 13 |
-| System | 6 | 1 | 8 |
+| System | 7 | 1 | 9 |
 | Tools | 6 | 0 | 6 |
 | **All** | **62** | **29** | **131**, and the four Debug tools make 135 |
 

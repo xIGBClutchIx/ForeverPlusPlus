@@ -20,7 +20,7 @@ ns.SettingsModel = Model
 -- by title. A module's group is its own `module.group`; this is only the order.
 local ORDER = {
     interface = { "ActionBars", "XPRepBars", "HideAndFade", "EditMode", "Windows", "BuffTimers", "CombatAlert",
-        "CurrencyBar", "TextStyle" },
+        "CurrencyBar" },
     units = { "UnitFrames", "Nameplates", "Tooltips", "DamageEstimates", "TargetMarkers", "RareAlert" },
     items = { "ItemMarks", "ItemTooltips", "Bags", "Loot", "Vendors", "AuctionHouse", "Mail" },
     map = { "WorldMap", "Minimap", "Townsfolk", "QuestPins", "GatheringMap", "Waypoints", "CompassBar",
@@ -29,8 +29,8 @@ local ORDER = {
     chat = { "ChatWindow", "ChatTools", "ChatText", "ChatSounds", "WhisperWindow", "Invites" },
     character = { "CharacterWindow", "GearWarnings", "Macros", "TalentPlanner", "Trainers", "Professions",
         "Gathering", "FishingKey", "Enchanting" },
-    system = { "MinimapButton", "Commands", "AutoScreenshot", "SmallHelpers", "CompatibleAddons",
-        "APICompatibility" },
+    system = { "MinimapButton", "TextStyle", "Commands", "AutoScreenshot", "SmallHelpers",
+        "CompatibleAddons", "APICompatibility" },
     tools = { "ControllerMode", "ErrorCatcher", "ConsoleVariables", "Profiler", "TaintWatcher", "Debug" },
 }
 Model.ORDER = ORDER
