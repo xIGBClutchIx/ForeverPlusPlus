@@ -69,20 +69,19 @@ ns.changelog = {
                     .. "on an action bar, or bind Focus and Mark under Forever++ in Key Bindings. Key "
                     .. "Only skips the macro. The ring of raid icons is a part beside it, Marker Ring, "
                     .. "so either works without the other." },
-                { L.DAMAGEESTIMATES_TITLE, "A new module, off by default, that adds a line for "
-                    .. "estimated damage before mitigation to supported ability tooltips across "
-                    .. "all nine classes. The original wording stays in place. Learn observed "
-                    .. "damage is a separate checkbox, also off by default. It remembers recent "
-                    .. "single hits from solo fights for up to 30 minutes. A change of gear, "
-                    .. "talents, level, group, or zone clears them. Damage Type Colors, off by "
-                    .. "default, colors damage by its type and healing green, in the estimate "
-                    .. "and in the game's own text for spells. Estimate Placement can put the "
-                    .. "estimate in the game's own text, for spells and attacks of every class, "
-                    .. "after its numbers, as in 150% (62 - 89) weapon damage, or in place of "
-                    .. "them, as in 62 - 89 damage. Where its place isn't certain it keeps its "
-                    .. "own line. Damage per Tick, off by default, writes over-time damage in the "
-                    .. "game's own text for each tick, as in 3 Fire damage every 2 sec over 8 "
-                    .. "sec. Thanks to xh43k for the idea." },
+                { L.DAMAGEESTIMATES_TITLE, "A new part of Tooltips, off by default, that adds a line "
+                    .. "for estimated damage before mitigation to supported ability tooltips across "
+                    .. "all nine classes. The original wording stays in place. Learn Observed Damage "
+                    .. "is an option of its own, also off by default. It remembers recent single hits "
+                    .. "from solo fights for up to 30 minutes. A change of gear, talents, level, "
+                    .. "group, or zone clears them. Damage Type Colors, off by default, colors damage "
+                    .. "by its type and healing green, in the estimate and in the game's own text for "
+                    .. "spells. Estimate Placement can put the estimate in the game's own text, for "
+                    .. "spells and attacks of every class, after its numbers, as in 150% (62 - 89) "
+                    .. "weapon damage, or in place of them, as in 62 - 89 damage. Where its place "
+                    .. "isn't certain it keeps its own line. Damage per Tick, off by default, writes "
+                    .. "over-time damage in the game's own text for each tick, as in 3 Fire damage "
+                    .. "every 2 sec over 8 sec. Thanks to xh43k for the idea." },
                 { L.AUTOCOMPANION_TITLE, "A new part of Small Helpers, off by default, that brings out a "
                     .. "companion pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "
@@ -865,6 +864,10 @@ ns.changelog = {
                 { L.XPREPBARS_TITLE, "Solid Bars and Watch Faction You Gain With are parts of their "
                     .. "own, so either works without our text on the bar. Solid Bars has a checkbox "
                     .. "for each bar. Your bars stay as you had them." },
+                { L.TOOLTIPS_TITLE, "Its options are in parts, each with its own checkbox: Unit "
+                    .. "Tooltips, Health Bar, Quest Objectives, Icons and Quality Border, Position and "
+                    .. "Size, and Hide Tooltips, so you can turn off a whole kind of change at once. "
+                    .. "All six are on, with your settings as they were." },
             } },
             { L.CHANGELOG_FIXED, {
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "

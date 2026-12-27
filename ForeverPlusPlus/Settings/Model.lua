@@ -21,7 +21,7 @@ ns.SettingsModel = Model
 local ORDER = {
     interface = { "ActionBars", "XPRepBars", "HideAndFade", "EditMode", "Windows", "BuffTimers", "CombatAlert",
         "CurrencyBar" },
-    units = { "UnitFrames", "Nameplates", "Tooltips", "DamageEstimates", "TargetMarkers", "RareAlert" },
+    units = { "UnitFrames", "Nameplates", "Tooltips", "TargetMarkers", "RareAlert" },
     items = { "ItemMarks", "ItemTooltips", "ItemPopups", "Bags", "Loot", "Vendors", "AuctionHouse", "Mail" },
     map = { "WorldMap", "Minimap", "Townsfolk", "QuestPins", "GatheringMap", "Waypoints", "CompassBar",
         "FlightTimer", "Mounts" },

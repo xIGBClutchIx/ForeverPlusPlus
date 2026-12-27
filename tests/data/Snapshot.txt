@@ -90,7 +90,6 @@ module CompatibleAddons | Use Installed Addons | system | on
 module ConsoleVariables | Console Variables | tools | off
 module ControllerMode | Controller Mode | tools | off
 module CurrencyBar | Currency Bar | interface | off
-module DamageEstimates | Damage Estimates | units | off
 module Debug | Debug | tools | off
 module EditMode | Edit Mode | interface | on
 module ErrorCatcher | Error Catcher | tools | on
@@ -345,9 +344,6 @@ option CurrencyBar.smooth | dropdown "global" of global,on,off
 option CurrencyBar.tooltip | checkbox true
 option CurrencyBar.tooltipOn | dropdown "bar" of bar,bags,both
 option CurrencyBar.vertical | checkbox false
-option DamageEstimates.place | dropdown "line" of line,after,replace
-option DamageEstimates.schoolColors | checkbox false
-option DamageEstimates.ticks | checkbox false
 option EditMode.byProfile | checkbox false | part sharedLayout
 option EditMode.opacity | slider 40 in 0..100 step 5 | part dimBoxes
 option EditMode.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part framerate
@@ -1041,54 +1037,58 @@ option TextStyle.chatStyle | dropdown "addon" of addon,game
 option TextStyle.font | dropdown "default" of default,Fonts\FRIZQT__.TTF,Fonts\ARIALN.TTF,Fonts\skurri.ttf,Fonts\MORPHEUS.TTF
 option TextStyle.outline | dropdown "default" of default,,OUTLINE,THICKOUTLINE
 option TextStyle.smooth | checkbox false
-option Tooltips.anchorCursor | checkbox false
-option Tooltips.away | checkbox false
-option Tooltips.border | dropdown "class" of class,reaction,off
-option Tooltips.classColor | checkbox true
-option Tooltips.classSide | checkbox true
-option Tooltips.cursorCombat | checkbox false
-option Tooltips.cursorInstances | checkbox false
-option Tooltips.cursorSide | dropdown "TOP" of TOP,BOTTOM,LEFT,RIGHT,TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT
-option Tooltips.cursorX | slider 0 in -100..100 step 2
-option Tooltips.cursorY | slider 0 in -100..100 step 2
-option Tooltips.dropChance | checkbox true
-option Tooltips.factionColor | checkbox true
-option Tooltips.friends | checkbox true
-option Tooltips.guildColor | dropdown "all" of mine,all,off
-option Tooltips.guildRank | checkbox false
-option Tooltips.guildRankColor | dropdown "same" of same,gray,white,#rrggbb
-option Tooltips.guildRankMine | checkbox false
-option Tooltips.guildRankStyle | dropdown "brackets" of brackets,dash,before
-option Tooltips.healthFit | dropdown "shorten" of shorten,widen
-option Tooltips.healthOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
-option Tooltips.healthSmooth | dropdown "global" of global,on,off
-option Tooltips.healthText | dropdown "both" of off,percent,value,both
-option Tooltips.hideClass | checkbox false
-option Tooltips.hideClickHint | checkbox false
-option Tooltips.hideFishing | checkbox false
-option Tooltips.hideHealthBar | checkbox false
-option Tooltips.hideInCombat | checkbox false
-option Tooltips.hideTabTooltip | checkbox false
-option Tooltips.inspectFar | checkbox false
-option Tooltips.inspectLast | checkbox false
-option Tooltips.itemBorder | checkbox true
-option Tooltips.itemLevel | checkbox false
-option Tooltips.itemLevelColor | checkbox true
-option Tooltips.levelColor | checkbox true
-option Tooltips.levelLine | dropdown "game" of game,race,class
-option Tooltips.lineAlign | dropdown "right" of right,inline
-option Tooltips.nameColor | dropdown "class" of class,reaction,off
-option Tooltips.nameIcon | checkbox true
-option Tooltips.questCounts | checkbox false
-option Tooltips.questLines | dropdown "show" of show,party,units,all
-option Tooltips.scale | slider 100 in 50..200 step 10
-option Tooltips.shortLabels | checkbox false
-option Tooltips.sideIcon | checkbox false
-option Tooltips.spec | checkbox true
-option Tooltips.specText | dropdown "both" of both,name,icon,points
-option Tooltips.target | checkbox true
-option Tooltips.targetedBy | checkbox false
-option Tooltips.title | checkbox true
+option Tooltips.anchorCursor | checkbox false | part position
+option Tooltips.away | checkbox false | part unitTooltips
+option Tooltips.border | dropdown "class" of class,reaction,off | part unitTooltips
+option Tooltips.classColor | checkbox true | part unitTooltips
+option Tooltips.classSide | checkbox true | part unitTooltips
+option Tooltips.cursorCombat | checkbox false | part position
+option Tooltips.cursorInstances | checkbox false | part position
+option Tooltips.cursorSide | dropdown "TOP" of TOP,BOTTOM,LEFT,RIGHT,TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part position
+option Tooltips.cursorX | slider 0 in -100..100 step 2 | part position
+option Tooltips.cursorY | slider 0 in -100..100 step 2 | part position
+option Tooltips.damageColors | checkbox false | part damageEstimates
+option Tooltips.damageLearn | checkbox false | part damageEstimates
+option Tooltips.damagePlace | dropdown "line" of line,after,replace | part damageEstimates
+option Tooltips.damageTicks | checkbox false | part damageEstimates
+option Tooltips.dropChance | checkbox true | part questObjectives
+option Tooltips.factionColor | checkbox true | part unitTooltips
+option Tooltips.friends | checkbox true | part unitTooltips
+option Tooltips.guildColor | dropdown "all" of mine,all,off | part unitTooltips
+option Tooltips.guildRank | checkbox false | part unitTooltips
+option Tooltips.guildRankColor | dropdown "same" of same,gray,white,#rrggbb | part unitTooltips
+option Tooltips.guildRankMine | checkbox false | part unitTooltips
+option Tooltips.guildRankStyle | dropdown "brackets" of brackets,dash,before | part unitTooltips
+option Tooltips.healthFit | dropdown "shorten" of shorten,widen | part healthBar
+option Tooltips.healthOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part healthBar
+option Tooltips.healthSmooth | dropdown "global" of global,on,off | part healthBar
+option Tooltips.healthText | dropdown "both" of off,percent,value,both | part healthBar
+option Tooltips.hideClass | checkbox false | part unitTooltips
+option Tooltips.hideClickHint | checkbox false | part hide
+option Tooltips.hideFishing | checkbox false | part hide
+option Tooltips.hideHealthBar | checkbox false | part healthBar
+option Tooltips.hideInCombat | checkbox false | part hide
+option Tooltips.hideTabTooltip | checkbox false | part hide
+option Tooltips.inspectFar | checkbox false | part unitTooltips
+option Tooltips.inspectLast | checkbox false | part unitTooltips
+option Tooltips.itemBorder | checkbox true | part iconsBorder
+option Tooltips.itemLevel | checkbox false | part unitTooltips
+option Tooltips.itemLevelColor | checkbox true | part unitTooltips
+option Tooltips.levelColor | checkbox true | part unitTooltips
+option Tooltips.levelLine | dropdown "game" of game,race,class | part unitTooltips
+option Tooltips.lineAlign | dropdown "right" of right,inline | part unitTooltips
+option Tooltips.nameColor | dropdown "class" of class,reaction,off | part unitTooltips
+option Tooltips.nameIcon | checkbox true | part iconsBorder
+option Tooltips.questCounts | checkbox false | part questObjectives
+option Tooltips.questLines | dropdown "show" of show,party,units,all | part questObjectives
+option Tooltips.scale | slider 100 in 50..200 step 10 | part position
+option Tooltips.shortLabels | checkbox false | part unitTooltips
+option Tooltips.sideIcon | checkbox false | part unitTooltips
+option Tooltips.spec | checkbox true | part unitTooltips
+option Tooltips.specText | dropdown "both" of both,name,icon,points | part unitTooltips
+option Tooltips.target | checkbox true | part unitTooltips
+option Tooltips.targetedBy | checkbox false | part unitTooltips
+option Tooltips.title | checkbox true | part unitTooltips
 option Townsfolk.allProfessions | checkbox false
 option Townsfolk.alpha | slider 100 in 10..100 step 5
 option Townsfolk.ammo | checkbox false
@@ -1358,7 +1358,6 @@ part CompatibleAddons.polestar | checkbox false
 part CompatibleAddons.questNames | checkbox true
 part CompatibleAddons.questieDB | checkbox true
 part CompatibleAddons.totalRP3 | checkbox true
-part DamageEstimates.learn | checkbox false
 part EditMode.dimBoxes | checkbox false
 part EditMode.framerate | checkbox false
 part EditMode.sharedLayout | checkbox false
@@ -1453,6 +1452,13 @@ part TalentPlanner.planner | checkbox true
 part TalentPlanner.talentGear | checkbox false
 part TargetMarkers.focusMark | checkbox false
 part TargetMarkers.ring | checkbox true
+part Tooltips.damageEstimates | checkbox false
+part Tooltips.healthBar | checkbox true
+part Tooltips.hide | checkbox true
+part Tooltips.iconsBorder | checkbox true
+part Tooltips.position | checkbox true
+part Tooltips.questObjectives | checkbox true
+part Tooltips.unitTooltips | checkbox true
 part Trainers.trainAll | checkbox false
 part Trainers.trainerSpells | checkbox false
 part UnitFrames.classColors | checkbox true

@@ -17,7 +17,7 @@ A new account and a blank profile use All Modules Off. The default columns below
 | Level | In the layout | Count |
 | --- | --- | --- |
 | Group | A tab across the top | 9 |
-| Module | A row in the left list, with a checkbox and "on / total" for its parts | 63 |
+| Module | A row in the left list, with a checkbox and "on / total" for its parts | 62 |
 | Part | A checkbox under its module and in the band heading | 131 of today's modules, plus the parts some already have |
 | Option | A row under its part, under the part's section headers | as today |
 
@@ -60,14 +60,13 @@ Bars, windows, and what's on screen. 8 modules.
 
 ## Units
 
-Unit frames, nameplates, tooltips, and rares. 6 modules.
+Unit frames, nameplates, tooltips, and rares. 5 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
 | **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | 2 of 6 | 28 | unitframes |
 | **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | 4 of 7 | 69 | nameplate |
-| Tooltips | itself, including Targeted By | on | 47 | unittooltip |
-| Damage Estimates (new in 2.0.0) | itself, with its part Learn observed damage | off | 1 | |
+| **Tooltips** | Unit Tooltips, Health Bar, Quest Objectives, Icons and Quality Border, Position and Size, Hide Tooltips, Damage Estimates (new in 2.0.0) | 6 of 7 | 52 | unittooltip |
 | **Target Markers** | Marker Ring, Focus and Mark | 1 of 2, and the module off | 6 | frame |
 | Rare Alert (new in 2.0.0) | itself | off | 9 | frame |
 

@@ -11,22 +11,37 @@ local readable = ns.IsReadable
 local spells = ns.GameData.New("damageEstimates", ns.TableData.damageEstimates, { kind = "spell" })
 local heals = ns.GameData.New("healSpells", ns.TableData.healSpells, { kind = "spell" })
 
-local module = ns.NewModule("DamageEstimates", L.DAMAGEESTIMATES_DESC, {
-    enabled = false,
+-- A module of its own in 2.0.0's test builds (layout 55, Tooltips.lua).
+local module = ns.modules.Tooltips:NewPart({
+    key = "damageEstimates", name = L.DAMAGEESTIMATES_TITLE, description = L.DAMAGEESTIMATES_DESC,
+    section = L.DAMAGEESTIMATES_TITLE, added = "2.0.0",
+}, {
+    damageEstimates = false,
     -- "line", a line of its own; "after" the game's numbers in its description; or "replace", in
     -- place of them. The last two only where the place is certain, else a line of its own, as is
     -- what doesn't fit there (a proc, a bonus against some targets).
-    place = "line",
-    ticks = false, -- over-time damage in the game's text per tick instead of in total
-    schoolColors = false, -- the numbers in their damage school's color, a spell's own text too
+    damagePlace = "line",
+    damageTicks = false, -- over-time damage in the game's text per tick instead of in total
+    damageColors = false, -- the numbers in their damage school's color, a spell's own text too
+    damageLearn = false, -- the last observed hit where there's no estimate (ObservedDamage.lua)
 })
-module.title = L.DAMAGEESTIMATES_TITLE
-module.group = "units"
-module.hasBaseFeature = true -- formulas work without the optional damage meter listener
-module.added = "2.0.0"
-module.options = {
+
+---Whether this client is the build the spell data was made from.
+---@return boolean
+function module:SupportsBuild()
+    if not GetBuildInfo then return false end
+    local version, build = GetBuildInfo()
+    return ns.IsText(version) and ns.IsText(build) and version .. "." .. build == ns.TableData.damageBuild
+end
+
+module.notice = {
+    text = L.DAMAGEESTIMATES_BUILD:format(ns.TableData.damageBuild),
+    shown = function() return not module:SupportsBuild() end,
+}
+
+module:AddOptions({
     {
-        key = "place",
+        key = "damagePlace",
         name = L.DAMAGEESTIMATES_PLACE,
         description = L.DAMAGEESTIMATES_PLACE_DESC,
         choices = {
@@ -35,9 +50,13 @@ module.options = {
             { "replace", L.DAMAGEESTIMATES_PLACE_REPLACE },
         },
     },
-    { key = "ticks", name = L.DAMAGEESTIMATES_TICK, description = L.DAMAGEESTIMATES_TICK_DESC },
-    { key = "schoolColors", name = L.DAMAGEESTIMATES_COLORS, description = L.DAMAGEESTIMATES_COLORS_DESC },
-}
+    { key = "damageTicks", name = L.DAMAGEESTIMATES_TICK, description = L.DAMAGEESTIMATES_TICK_DESC },
+    { key = "damageColors", name = L.DAMAGEESTIMATES_COLORS, description = L.DAMAGEESTIMATES_COLORS_DESC },
+    {
+        key = "damageLearn", name = L.DAMAGEESTIMATES_LEARN, description = L.DAMAGEESTIMATES_LEARN_DESC,
+        available = function() return module:CanLearn() end, needs = L.SETTINGS_NEEDS_CLIENT,
+    },
+})
 
 ---@secret-guard value accessible
 local function finite(value)
@@ -436,7 +455,7 @@ end
 
 -- The same, in the school's color with Damage Type Colors on. No rule mixes schools.
 local function colored(low, high, school)
-    local color = module.db.schoolColors and ns.Colors.SCHOOLS[school]
+    local color = module.db.damageColors and ns.Colors.SCHOOLS[school]
     local text = range(low, high)
     return color and ns.Colors.Text(color, text) or text
 end
@@ -578,7 +597,7 @@ local function describe(rule, text, value)
         value = "|cffffffff" .. value .. "|r"
     end
     local first, last, flat, to = findPhrase(p, rule.check, plain)
-    if module.db.place == "replace" then
+    if module.db.damagePlace == "replace" then
         return first and splice(text, starts[first], ends[last], (to:gsub("{v}", function() return value end)))
     end
     if first then
@@ -741,7 +760,7 @@ end
 -- Estimate Placement, and one that's the total of `ticks` is written per tick. One with a color code in
 -- it, or right before it, already has a color and keeps it. Nil when an estimate can't go in its place.
 local function dress(id, text, plain, starts, ends, found)
-    if module.db.schoolColors and heals:Get(id) then
+    if module.db.damageColors and heals:Get(id) then
         healNumbers(plain, found)
         table.sort(found, function(a, b) return a[1] < b[1] end)
     end
@@ -754,7 +773,7 @@ local function dress(id, text, plain, starts, ends, found)
                 ticks = n.ticks
             end
         end
-        local value = n.low and module.db.place ~= "line" and range(n.low / ticks, n.high / ticks)
+        local value = n.low and module.db.damagePlace ~= "line" and range(n.low / ticks, n.high / ticks)
         local first, last, stop = starts[n[1]], ends[n[2]], ends[n[4]]
         local shown, rest = text:sub(first, last), text:sub(last + 1, stop)
         if ticks > 1 then
@@ -764,11 +783,11 @@ local function dress(id, text, plain, starts, ends, found)
         else
             left, right = "", ""
         end
-        local color = module.db.schoolColors and (value or n[3] ~= 1)
+        local color = module.db.damageColors and (value or n[3] ~= 1)
             and (n[3] == "heal" and ns.Colors.HEALING or ns.Colors.SCHOOLS[n[3]])
         local bare = not text:sub(first, stop):find("|", 1, true)
             and not text:sub(1, first - 1):find("|c%x%x%x%x%x%x%x%x$")
-        local replace = module.db.place == "replace"
+        local replace = module.db.damagePlace == "replace"
         if color and bare then
             if value then
                 shown = replace and value or shown .. " (" .. value .. ")"
@@ -831,7 +850,7 @@ end
 -- where they grow (a ramp isn't a whole number of them), or one would show as nothing.
 local function split(n, plain, item, ticks)
     local low = bounds(plain, n)
-    if module.db.ticks and item.part.period and ticks and ticks > 1 and ticks == floor(ticks)
+    if module.db.damageTicks and item.part.period and ticks and ticks > 1 and ticks == floor(ticks)
         and low and low / ticks >= 0.5 and (not n.low or n.low / ticks >= 0.5) then
         n.ticks, n.period = ticks, item.part.period
     end
@@ -902,7 +921,7 @@ end
 local function estimate(id, lines)
     local rule = spells:Get(id)
     if not rule then
-        if module.Observed and module.db.learn and matches(lines, {}) then
+        if module.db.damageLearn and matches(lines, {}) then
             return module:Observed(id)
         end
         return nil
@@ -917,7 +936,7 @@ local function estimate(id, lines)
     if rule.rank > 0 and ns.Spellbook.Rank(id) ~= rule.rank then
         return nil
     end
-    if rule.parts[1].model == "icezero" and module.Observed and module.db.learn and spellPower(5) > 0 then
+    if rule.parts[1].model == "icezero" and module.db.damageLearn and spellPower(5) > 0 then
         return module:Observed(id)
     end
     local proc
@@ -950,8 +969,8 @@ local function estimate(id, lines)
     local place
     if rule.tag ~= "limit" then
         if inWords(rule) then
-            place = module.db.place ~= "line" and { rule = rule, words = value } or nil
-        elseif numbered and (module.db.place ~= "line" or module.db.ticks) then
+            place = module.db.damagePlace ~= "line" and { rule = rule, words = value } or nil
+        elseif numbered and (module.db.damagePlace ~= "line" or module.db.damageTicks) then
             place = { items = items, school = school }
         end
     end
@@ -1106,11 +1125,11 @@ local function append(tooltip, data, macro)
         done, placed = pcall(putInText, tooltip, id, data.lines, place)
     end
     if done and placed then
-        if module.db.place ~= "line" then
+        if module.db.damagePlace ~= "line" then
             value = place.rest
         end
         added = true
-    elseif module.db.schoolColors then
+    elseif module.db.damageColors then
         pcall(colorText, tooltip, id, data.lines)
     end
     if value then
@@ -1129,21 +1148,11 @@ local function onMacro(tooltip, data)
     append(tooltip, data, true)
 end
 
-function module:SupportsBuild()
-    if not GetBuildInfo then return false end
-    local version, build = GetBuildInfo()
-    return ns.IsText(version) and ns.IsText(build) and version .. "." .. build == ns.TableData.damageBuild
-end
-
-module.notice = {
-    text = L.DAMAGEESTIMATES_BUILD:format(ns.TableData.damageBuild),
-    shown = function() return not module:SupportsBuild() end,
-}
-
 function module:OnEnable()
     if not self:SupportsBuild() then
         return
     end
+    self:SyncLearning()
     self:HookScript(GameTooltip, "OnTooltipCleared", cleared)
     self:TooltipPostCall(Enum.TooltipDataType.Spell, onSpell)
     if Enum.TooltipDataType.Macro then
@@ -1152,5 +1161,12 @@ function module:OnEnable()
 end
 
 function module:OnDisable()
+    self:SyncLearning()
     cleared()
+end
+
+function module:OnOptionChanged(key)
+    if key == "damageLearn" then
+        self:SyncLearning()
+    end
 end

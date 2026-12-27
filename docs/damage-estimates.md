@@ -1,6 +1,6 @@
 # Damage Estimates
 
-Enable **Units → Damage Estimates** in `/fpp`. The default is off. Hover a learned spell in
+Enable **Units → Tooltips → Damage Estimates** in `/fpp`. The default is off. Hover a learned spell in
 the spellbook or on an action bar. A white row estimates one noncritical hit on one target,
 before armor, resistance, absorbs and other target effects. The spell description stays intact unless **Estimate
 Placement**, **Damage per Tick**, or **Damage Type Colors** changes it.
@@ -133,16 +133,16 @@ For example, Wrack includes its own channel only. Equipment and aura changes are
 tooltip fill. A restricted API, a missing input, an unknown spell or rank, a conflicting checked
 percentage or another client build can suppress the entire row.
 
-## Learn observed damage
+## Learn Observed Damage
 
-**Learn observed damage** is a second checkbox under **Units → Damage Estimates**. Both start
+**Learn Observed Damage** is an option of Damage Estimates. Both start
 off. With both on, a spell without a usable formula can show **Last observed hit (n=2)** and
 the most recent matching amount. The count includes all matching hits still in memory.
 The amount includes whatever happened on that hit, including a possible critical strike,
 the target's mitigation, buffs and target conditions. It cannot predict the next target.
 A usable estimate always wins. No observation supplies a coefficient or changes a formula.
 
-**Clear observed hits** clears this character's observations and cancels any pending sample.
+**Clear Observed Hits** clears this character's observations and cancels any pending sample.
 Turning either switch off stops the listeners and clears the data. Reload, logout, world entry,
 a group change, a level, gear or talent change, or a meter reset clears it too.
 Up to 32 samples across all spells are kept in memory. Only hits less than 30 minutes old
@@ -200,7 +200,7 @@ the sample. The feature never changes Blizzard's meter settings.
 1. Check `/dump GetBuildInfo()` for 1.60.1 and 71619. Verify the built-in meter works.
    With a fresh profile, check that neither switch is on. Enable Damage Estimates alone.
    Hover Shield Slam rank 2 (23923) in the spellbook and on the bar. Expect no learned row.
-2. Enable Learn observed damage. While solo outdoors, start a fight with an ordinary attack.
+2. Enable Learn Observed Damage. While solo outdoors, start a fight with an ordinary attack.
    Use that rank exactly once on the targeted creature, without a killing blow. Finish with
    auto attacks. Keep gear, stance, talents, block and AP unchanged. Wait at least three
    seconds out of combat. Check the player's Damage Done breakdown for that fight.
@@ -216,7 +216,7 @@ the sample. The feature never changes Blizzard's meter settings.
    twice one second apart. Use the actual sourceCreatureID if supplied. Confirm rank IDs,
    totals, creatureName, overkill and combatSpellDetails against one hit. A collapsed rank,
    hidden field or different session lifetime needs investigation before broadening support.
-5. Try Clear observed hits, each switch independently, a reload, and an equipment change.
+5. Try Clear Observed Hits, each switch independently, a reload, and an equipment change.
    Verify removal, no new samples while disabled, unchanged native lines and no UI errors.
    Recheck after same-build server hotfixes. Offline replay cannot establish live readability,
    event order, meter grouping or actual server damage.

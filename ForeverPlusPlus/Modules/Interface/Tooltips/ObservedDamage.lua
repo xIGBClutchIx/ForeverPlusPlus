@@ -1,30 +1,30 @@
+-- Damage Estimates' Learn Observed Damage: the last hit of a spell there's no estimate for.
+--
 -- DamageDone is a sum by source and spell, with no hit or tick count. Only a new
 -- solo session containing exactly one independently witnessed single-hit cast can
 -- supply a sample. Never divide the sum, estimate a coefficient or seed a formula.
 local _, ns = ...
 local L = ns.L
-local parent = ns.modules.DamageEstimates
-local part = parent:NewPart({
-    key = "learn", name = L.DAMAGEESTIMATES_LEARN, section = L.DAMAGEESTIMATES_LEARN,
-    description = L.DAMAGEESTIMATES_LEARN_DESC,
-}, { learn = false })
-part.added = "2.0.0"
+local module = ns.modules.Tooltips.partsByKey.damageEstimates
 
 local singles = ns.GameData.New("damageSingles", ns.TableData.damageSingles, { kind = "spell" })
-local timer = ns.Frames.Timer(part)
+local timer = ns.Frames.Timer(module)
 local meter, read = C_DamageMeter, ns.IsReadable
 local assert, type, ipairs, pairs, pcall = assert, type, ipairs, pairs, pcall
 local floor, huge, concat = math.floor, math.huge, table.concat
 local previous, pull, recent
+local listening = false
 local LIMIT, LIFETIME = 32, 1800
 
 local function active()
-    return parent.enabled and part.enabled and parent.db.enabled == true and parent.db.learn == true
+    return listening and module.enabled and module.db.damageLearn == true
 end
 
-function part:IsAvailable()
+---Whether this client has a damage meter to learn from, and is the build the spell data is for.
+---@return boolean
+function module:CanLearn()
     local types = Enum and Enum.DamageMeterType
-    return parent:SupportsBuild()
+    return module:SupportsBuild()
         and types and ns.IsNumber(types.DamageDone) and meter and meter.IsDamageMeterAvailable
         and meter.GetAvailableCombatSessions and meter.GetCombatSessionFromID
         and meter.GetCombatSessionSourceFromID and true or false
@@ -158,7 +158,7 @@ end
 
 -- This session only. The displayed number is the last actual outcome including
 -- mitigation and possible crits. Never combine different outcomes into a hit.
-function parent:Observed(id)
+function module:Observed(id)
     if not active() or not recent or #recent == 0 then return end
     local rule = singles:Get(id)
     if not rule or not rule.eligible then return end
@@ -214,11 +214,11 @@ end
 local function reset()
     if not active() then return end
     recent = {}
-    parent:RefreshObserved()
+    module:RefreshObserved()
     baseline()
 end
 
-part.actions = { {
+module.actions = { {
     name = L.DAMAGEESTIMATES_CLEAR, button = L.DAMAGEESTIMATES_CLEAR,
     fn = function() if active() then reset() end end,
 } }
@@ -314,7 +314,7 @@ local function record(event, unit, a, b, c)
         for i = #recent, 1, -1 do
             if recent[i].session == sid then
                 table.remove(recent, i)
-                parent:RefreshObserved()
+                module:RefreshObserved()
             end
         end
         if not pull then
@@ -365,23 +365,44 @@ local function handle(...)
     if active() and not pcall(record, ...) then invalidate() end
 end
 
-function part:OnEnable()
-    reset()
-    self:OnUnit("UNIT_SPELLCAST_SENT", { "player" }, handle)
-    self:OnUnit("UNIT_SPELLCAST_SUCCEEDED", { "player" }, handle)
-    for _, event in ipairs({ "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED",
-        "DAMAGE_METER_COMBAT_SESSION_UPDATED", "PLAYER_TARGET_CHANGED" }) do
-        self:On(event, handle)
-    end
-    for _, event in ipairs({ "DAMAGE_METER_RESET", "PLAYER_ENTERING_WORLD", "PLAYER_EQUIPMENT_CHANGED",
-        "TRAIT_CONFIG_UPDATED", "PLAYER_LEVEL_UP", "GROUP_ROSTER_UPDATE" }) do
-        self:On(event, reset)
-    end
-end
+local UNIT_EVENTS = { "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_SUCCEEDED" }
+local EVENTS = { "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "DAMAGE_METER_COMBAT_SESSION_UPDATED",
+    "PLAYER_TARGET_CHANGED" }
+local RESETS = { "DAMAGE_METER_RESET", "PLAYER_ENTERING_WORLD", "PLAYER_EQUIPMENT_CHANGED",
+    "TRAIT_CONFIG_UPDATED", "PLAYER_LEVEL_UP", "GROUP_ROSTER_UPDATE" }
 
-function part:OnDisable()
+---Starts listening to the damage meter while the part and its option are on, and stops and forgets
+---every hit once either is off.
+function module:SyncLearning()
+    local on = self.enabled and self.db.damageLearn == true and self:CanLearn()
+    if on == listening then
+        return
+    end
+    listening = on
+    if on then
+        reset()
+        for _, event in ipairs(UNIT_EVENTS) do
+            self:OnUnit(event, { "player" }, handle)
+        end
+        for _, event in ipairs(EVENTS) do
+            self:On(event, handle)
+        end
+        for _, event in ipairs(RESETS) do
+            self:On(event, reset)
+        end
+        return
+    end
+    for _, event in ipairs(UNIT_EVENTS) do
+        self:Off(event, handle)
+    end
+    for _, event in ipairs(EVENTS) do
+        self:Off(event, handle)
+    end
+    for _, event in ipairs(RESETS) do
+        self:Off(event, reset)
+    end
     timer:Cancel()
     invalidate()
     recent = nil
-    parent:RefreshObserved()
+    self:RefreshObserved()
 end

@@ -1840,6 +1840,46 @@ do
     same({ r.solidBars, r.xpSolid, r.repSolid }, { true, true, false }, "solid bars: but for one it turned off")
 end
 
+-- Damage Estimates, a module of its own in the test builds, in Tooltips.
+do
+    local KEYS = { "damageEstimates", "damagePlace", "damageTicks", "damageColors", "damageLearn" }
+    local PARTS = { "enabled", "unitTooltips", "healthBar", "questObjectives", "iconsBorder", "position", "hide" }
+    local function pick(r, keys)
+        local list = {}
+        for i, key in ipairs(keys) do
+            list[i] = r[key]
+        end
+        return list
+    end
+    local ON = { true, true, true, true, true, true, true }
+    for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+        local db = make({ Tooltips = { hideInCombat = true, border = "off", scale = 120 } })
+        local r = read(db, "Tooltips")
+        same(pick(r, PARTS), ON, "tooltips, " .. label .. ": every part that was there is on")
+        same({ r.hideInCombat, r.border, r.scale }, { true, "off", 120 }, "tooltips, " .. label .. ": its settings stay")
+        same(pick(r, KEYS), { false, "line", false, false, false }, "tooltips, " .. label .. ": Damage Estimates off")
+        eq(read(make({ Tooltips = { enabled = false } }), "Tooltips").enabled, false,
+            "tooltips, " .. label .. ": off stays off")
+    end
+    eq(saved(tested({}), "Tooltips"), nil, "damage estimates: nothing saved, nothing written")
+    local function set() -- a new table each time: a move empties the one it's given
+        return { enabled = true, place = "after", ticks = true, schoolColors = true, learn = true }
+    end
+    local db = tested({ DamageEstimates = set() })
+    local r = read(db, "Tooltips")
+    same(pick(r, KEYS), { true, "after", true, true, true }, "damage estimates: on with every setting")
+    same(pick(r, PARTS), ON, "damage estimates: beside the rest of Tooltips")
+    gone(db, { "DamageEstimates" }, "damage estimates")
+    r = read(tested({ DamageEstimates = set(), Tooltips = { enabled = false } }), "Tooltips")
+    same(pick(r, KEYS), { true, "after", true, true, true }, "damage estimates: turns Tooltips on")
+    same(pick(r, PARTS), { true, false, false, false, false, false, false }, "damage estimates: for itself alone")
+    r = read(tested({ DamageEstimates = { place = "replace", learn = true } }), "Tooltips")
+    same(pick(r, KEYS), { false, "replace", false, false, true }, "damage estimates: off keeps its settings")
+    r = read(tested({}, { preset = "developer", settings = { DamageEstimates = set() } }), "Tooltips", "p")
+    same(pick(r, KEYS), { true, "after", true, true, true }, "damage estimates: in a profile on a preset")
+    same({ r.sideIcon, r.hideClickHint }, { true, true }, "damage estimates: with the preset's own tooltips")
+end
+
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).
 do
     local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })

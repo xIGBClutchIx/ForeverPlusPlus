@@ -591,7 +591,7 @@ end
 ---@return boolean
 function ItemTooltip.BorderEnabled()
     local owner = ns.modules.Tooltips
-    return owner and owner.enabled and owner.db.itemBorder or false
+    return owner and owner.enabled and ns.PartOn(owner, "iconsBorder") and owner.db.itemBorder or false
 end
 
 local borderColors = {} -- fn(item) -> r, g, b, in the order added
