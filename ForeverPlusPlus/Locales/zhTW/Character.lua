@@ -527,36 +527,6 @@ L.TRAINALL_BUTTON = "全部訓練"
 L.TRAINALL_TOOLTIP = { "以%2$s學習%1$d項技能。" } -- count, money
 L.TRAINALL_NOTHING = "這裡沒有你能學且付得起的技能。"
 
--- BuffTimers
-L.BUFFTIMERS_TITLE = "增益計時"
-L.BUFFTIMERS_DESC = "以時鐘格式（例如1:23）顯示增益和減益效果的剩餘時間，取代「2分」這類四捨五入的分鐘數。"
-    .. "它也能依剩餘時間排序你的增益，並把追蹤類增益移出增益列。"
-L.BUFFTIMERS_NOTICE = "戰鬥中可能會改為顯示暴雪本身的計時。" -- a gray row atop the module
-L.BUFFTIMERS_NOTICE_DESC = "戰鬥中遊戲可能會對插件隱藏光環時間。這時會顯示暴雪四捨五入的計時，"
-    .. "直到能再次讀取為止。"
-L.BUFFTIMERS_BLIZZARD_OFF = "遊戲的增益持續時間已關閉。" -- a gray row atop the module, with a button
-L.BUFFTIMERS_BLIZZARD_OFF_DESC = "你的增益和減益效果下方不會顯示時間，包括我們的。"
-L.BUFFTIMERS_LIMIT = "顯示時鐘"
-L.BUFFTIMERS_LIMIT_DESC = "哪些光環使用時鐘格式。較長的光環維持暴雪的計時。"
-L.BUFFTIMERS_LIMIT_1M = "少於1分鐘"
-L.BUFFTIMERS_LIMIT_10M = "少於10分鐘"
-L.BUFFTIMERS_LIMIT_1H = "少於1小時"
-L.BUFFTIMERS_LIMIT_ALL = "永遠"
-L.BUFFTIMERS_SORT = "增益排序"
-L.BUFFTIMERS_SORT_DESC = "依剩餘時間排列你的增益，讓最快結束的在一端、永不結束的在另一端。"
-    .. "在垂直排列的增益列中，左側即為上方。"
-L.BUFFTIMERS_SORT_OFF = "關閉"
-L.BUFFTIMERS_SORT_LEFT = "最短的在左"
-L.BUFFTIMERS_SORT_RIGHT = "最短的在右"
-L.BUFFTIMERS_SORT_NOTICE = "戰鬥中增益可能會恢復暴雪的順序。" -- a gray row atop the module
-L.BUFFTIMERS_SORT_NOTICE_DESC = "戰鬥中遊戲可能會對插件隱藏增益時間。這時獲得或失去增益，"
-    .. "會讓你的增益恢復暴雪的順序，直到能再次讀取時間為止。"
-L.BUFFTIMERS_HIDE_TRACKING = "隱藏追蹤增益"
-L.BUFFTIMERS_HIDE_TRACKING_DESC = "不在增益列顯示小地圖追蹤，例如尋找草藥和尋找礦物。"
-    .. "追蹤仍會運作，你可以從小地圖的追蹤選單變更。"
-L.BUFFTIMERS_HIDE_NOTICE = "戰鬥中追蹤增益可能會再次出現。" -- a gray row atop the module
-L.BUFFTIMERS_HIDE_NOTICE_DESC = "戰鬥中遊戲可能會對插件隱藏哪個增益是哪個。這時獲得或失去增益，"
-    .. "會顯示追蹤增益，直到能再次讀取為止。"
 
 -- XPRepBars (its parts are XPBarText and RepBarText, below)
 L.XPREPBARS_TITLE = "經驗條和聲望條"

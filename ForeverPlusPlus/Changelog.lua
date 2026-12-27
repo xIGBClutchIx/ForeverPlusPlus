@@ -852,6 +852,10 @@ ns.changelog = {
                     .. "it without Auto Open Containers." },
                 { L.TALENTS_TITLE, "Talent Planner is a part of a module named Talents, beside the new "
                     .. "Talent Gear Sets. It stays on or off as you had it, with your plans." },
+                { L.BUFFTIMERS_MODULE_TITLE, "Buff Timers is now this module, with three parts: Buff "
+                    .. "Timers, Sort Buffs, and Hide Tracking Buffs. Sort Buffs is a checkbox with its "
+                    .. "order under it, and each part can be on without the others. Your settings "
+                    .. "carry over." },
             } },
             { L.CHANGELOG_FIXED, {
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "

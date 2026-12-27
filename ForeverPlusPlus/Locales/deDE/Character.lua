@@ -658,40 +658,6 @@ L.TRAINALL_BUTTON = "Alles erlernen"
 L.TRAINALL_TOOLTIP = { "%d Fertigkeit für %s erlernen.", "%d Fertigkeiten für %s erlernen." } -- count, money
 L.TRAINALL_NOTHING = "Hier gibt es nichts, was Ihr erlernen und bezahlen könnt."
 
--- BuffTimers
-L.BUFFTIMERS_TITLE = "Buff-Timer"
-L.BUFFTIMERS_DESC = "Zeigt die Restzeit Eurer Stärkungs- und Schwächungszauber als Uhr, etwa 1:23, "
-    .. "statt gerundeter Minuten wie 2 Min. Es kann Eure Buffs auch nach Restzeit sortieren und "
-    .. "Aufspür-Buffs aus der Leiste fernhalten."
-L.BUFFTIMERS_NOTICE = "Im Kampf erscheint eventuell Blizzards eigener Timer." -- a gray row atop the module
-L.BUFFTIMERS_NOTICE_DESC = "Im Kampf verbirgt das Spiel eventuell Aurazeiten vor Addons. Dann "
-    .. "erscheint Blizzards gerundeter Timer, bis sie wieder lesbar sind."
-L.BUFFTIMERS_BLIZZARD_OFF = "Die Stärkungszauberdauer des Spiels ist aus." -- a gray row atop the module, with a button
-L.BUFFTIMERS_BLIZZARD_OFF_DESC = "Unter Euren Stärkungs- und Schwächungszaubern steht keine Zeit, "
-    .. "auch nicht unsere."
-L.BUFFTIMERS_LIMIT = "Uhr zeigen"
-L.BUFFTIMERS_LIMIT_DESC = "Welche Auren eine Uhr bekommen. Längere behalten Blizzards Timer."
-L.BUFFTIMERS_LIMIT_1M = "Unter 1 Minute"
-L.BUFFTIMERS_LIMIT_10M = "Unter 10 Minuten"
-L.BUFFTIMERS_LIMIT_1H = "Unter 1 Stunde"
-L.BUFFTIMERS_LIMIT_ALL = "Immer"
-L.BUFFTIMERS_SORT = "Buffs sortieren"
-L.BUFFTIMERS_SORT_DESC = "Ordnet Eure Buffs nach Restzeit, sodass der nächste ablaufende an einem Ende "
-    .. "sitzt und Buffs ohne Ablauf am anderen. In einer senkrechten Leiste ist links oben."
-L.BUFFTIMERS_SORT_OFF = "Aus"
-L.BUFFTIMERS_SORT_LEFT = "Kürzeste links"
-L.BUFFTIMERS_SORT_RIGHT = "Kürzeste rechts"
-L.BUFFTIMERS_SORT_NOTICE = "Im Kampf kehren Buffs eventuell zu Blizzards Reihenfolge zurück." -- a gray row atop the module
-L.BUFFTIMERS_SORT_NOTICE_DESC = "Im Kampf verbirgt das Spiel eventuell Buffzeiten vor Addons. Ein dann "
-    .. "gewonnener oder verlorener Buff setzt Eure Buffs auf Blizzards Reihenfolge zurück, bis die "
-    .. "Zeiten wieder lesbar sind."
-L.BUFFTIMERS_HIDE_TRACKING = "Aufspür-Buffs ausblenden"
-L.BUFFTIMERS_HIDE_TRACKING_DESC = "Hält das Aufspüren der Minikarte, etwa Kräutersuche und "
-    .. "Mineraliensuche, aus Eurer Buffleiste fern. Es spürt weiter auf, und Ihr ändert es im "
-    .. "Aufspürmenü der Minikarte."
-L.BUFFTIMERS_HIDE_NOTICE = "Im Kampf erscheint ein Aufspür-Buff eventuell wieder." -- a gray row atop the module
-L.BUFFTIMERS_HIDE_NOTICE_DESC = "Im Kampf verbirgt das Spiel eventuell vor Addons, welcher Buff welcher "
-    .. "ist. Ein dann gewonnener oder verlorener Buff zeigt den Aufspür-Buff, bis sie wieder lesbar sind."
 
 -- XPRepBars (its parts are XPBarText and RepBarText, below)
 L.XPREPBARS_TITLE = "EP- und Rufleisten"

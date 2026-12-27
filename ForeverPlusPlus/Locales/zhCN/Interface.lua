@@ -376,6 +376,38 @@ L.MACROICONSEARCH_TIP = "显示名称中含有此文字的、你已学会的法�
 L.WINDOWS_TITLE = "窗口"
 L.WINDOWS_DESC = "移动暴雪的窗口并调整其大小，整理插件列表，按你自己的时间显示日历，并搜索宏图标。"
 
+-- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
+-- Tracking Buffs
+L.BUFFTIMERS_MODULE_TITLE = "增益和负面效果"
+L.BUFFTIMERS_MODULE_DESC = "以时钟形式显示增益和负面效果的剩余时间，按剩余时间排序你的增益，并隐藏追踪增益。"
+L.BUFFTIMERS_TITLE = "增益计时"
+L.BUFFTIMERS_DESC = "以时钟形式（例如1:23）显示增益和负面效果的剩余时间，而不是“2分”这样取整的分钟数。"
+L.BUFFTIMERS_NOTICE = "战斗中可能会改为显示暴雪自己的计时。" -- a gray row atop the module
+L.BUFFTIMERS_NOTICE_DESC = "战斗中游戏可能会对插件隐藏光环的时间。此时会显示暴雪取整的计时，直到能再次读取为止。"
+L.BUFFTIMERS_BLIZZARD_OFF = "游戏的增益持续时间已关闭。" -- a gray row atop the module, with a button
+L.BUFFTIMERS_BLIZZARD_OFF_DESC = "增益和负面效果下方不显示时间，我们的也不例外。"
+L.BUFFTIMERS_LIMIT = "显示时钟"
+L.BUFFTIMERS_LIMIT_DESC = "哪些光环显示时钟。更长的保留暴雪的计时。"
+L.BUFFTIMERS_LIMIT_1M = "1分钟以下"
+L.BUFFTIMERS_LIMIT_10M = "10分钟以下"
+L.BUFFTIMERS_LIMIT_1H = "1小时以下"
+L.BUFFTIMERS_LIMIT_ALL = "总是"
+L.BUFFTIMERS_SORT = "增益排序"
+L.BUFFTIMERS_SORT_DESC = "按剩余时间排列你的增益，让最先结束的位于一端，永不结束的位于另一端。"
+L.BUFFTIMERS_SORT_SIDE = "顺序"
+L.BUFFTIMERS_SORT_SIDE_DESC = "选择最先结束的增益位于哪一端。在垂直的增益栏中，左侧即顶部。"
+L.BUFFTIMERS_SORT_LEFT = "最短的在左"
+L.BUFFTIMERS_SORT_RIGHT = "最短的在右"
+L.BUFFTIMERS_SORT_NOTICE = "战斗中增益可能会恢复暴雪的顺序。" -- a gray row atop the module
+L.BUFFTIMERS_SORT_NOTICE_DESC = "战斗中游戏可能会对插件隐藏增益的时间。此时获得或失去增益会使你的增益恢复暴雪的"
+    .. "顺序，直到能再次读取时间为止。"
+L.BUFFTIMERS_HIDE_TRACKING = "隐藏追踪增益"
+L.BUFFTIMERS_HIDE_TRACKING_DESC = "不在增益栏中显示小地图追踪（例如寻找草药和寻找矿物）。追踪仍然有效，可在小地图的"
+    .. "追踪菜单中更改。"
+L.BUFFTIMERS_HIDE_NOTICE = "战斗中追踪增益可能会再次显示。" -- a gray row atop the module
+L.BUFFTIMERS_HIDE_NOTICE_DESC = "战斗中游戏可能会对插件隐藏哪个增益是哪个。此时获得或失去增益会显示追踪增益，直到"
+    .. "能再次读取为止。"
+
 -- MovableWindows
 L.MOVABLEWINDOWS_TITLE = "可移动窗口"
 L.MOVABLEWINDOWS_DESC = "按住移动键并拖动暴雪的窗口（例如角色、法术书、专业、好友和背包），把它们放到你想要的"

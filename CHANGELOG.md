@@ -194,6 +194,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Quest Pins**: Available Quest Pins, Turn-In Pins, and NPC Tooltip Lines are parts beside Quest Objective Areas, each with its own checkbox, so you can have the dots without the pins. Your choices carry over.
 - **Bags**: Pick Locks on Right Click is a part of its own, so a Rogue can have it without Auto Open Containers.
 - **Talents**: Talent Planner is a part of a module named Talents, beside the new Talent Gear Sets. It stays on or off as you had it, with your plans.
+- **Buffs and Debuffs**: Buff Timers is now this module, with three parts: Buff Timers, Sort Buffs, and Hide Tracking Buffs. Sort Buffs is a checkbox with its order under it, and each part can be on without the others. Your settings carry over.
 
 ### Fixed
 

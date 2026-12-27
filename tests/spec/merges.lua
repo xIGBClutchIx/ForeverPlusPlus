@@ -1730,6 +1730,31 @@ do
         "talents: a character's sets go along, and the companion stays")
 end
 
+-- Buff Timers is a part of its own module, titled Buffs and Debuffs now, and its Sort Buffs dropdown a
+-- checkbox part with the side under it.
+do
+    local function buffs(db, id)
+        local r = read(db, "BuffTimers", id)
+        return { r.enabled, r.timers, r.sort, r.sortSide, r.hideTracking }
+    end
+    for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+        same(buffs(make({})), { true, true, false, "left", false }, "buffs, " .. label .. ": as new")
+        local db = make({ BuffTimers = { enabled = true, limit = "all", sort = "right", hideTracking = true } })
+        same(buffs(db), { true, true, true, "right", true }, "buffs, " .. label .. ": each option its part")
+        eq(read(db, "BuffTimers").limit, "all", "buffs, " .. label .. ": the clocks' own setting stays")
+        same(buffs(make({ BuffTimers = { sort = "left" } })), { true, true, true, "left", false },
+            "buffs, " .. label .. ": sorted to the left")
+        same(buffs(make({ BuffTimers = { sort = "off" } })), { true, true, false, "left", false },
+            "buffs, " .. label .. ": Off is off")
+        same(buffs(make({ BuffTimers = { enabled = false, sort = "right" } })), { false, true, true, "right", false },
+            "buffs, " .. label .. ": off stays off, with its choice kept")
+        same(buffs(make({}, { preset = "developer" }), "p"), { true, true, false, "left", true },
+            "buffs, " .. label .. ": Developer's Defaults hides tracking")
+    end
+    same(import({ BuffTimers = { sort = "right" } }).BuffTimers, { sort = true, sortSide = "right" },
+        "buffs: an import's too")
+end
+
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).
 do
     local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })

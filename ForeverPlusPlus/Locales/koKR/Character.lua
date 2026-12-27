@@ -580,36 +580,6 @@ L.TRAINALL_BUTTON = "모두 배우기"
 L.TRAINALL_TOOLTIP = { "기술 %d개를 %s에 배웁니다." } -- count, money
 L.TRAINALL_NOTHING = "여기에는 배울 수 있고 비용을 낼 수 있는 것이 없습니다."
 
--- BuffTimers
-L.BUFFTIMERS_TITLE = "강화 효과 타이머"
-L.BUFFTIMERS_DESC = "강화 효과와 약화 효과의 남은 시간을 2분처럼 반올림한 분 대신 1:23 같은 시계로 표시합니다. "
-    .. "강화 효과를 남은 시간순으로 정렬하고, 추적 강화 효과를 막대에서 빼 둘 수도 있습니다."
-L.BUFFTIMERS_NOTICE = "전투 중에는 블리자드 기본 타이머가 대신 표시될 수 있습니다." -- a gray row atop the module
-L.BUFFTIMERS_NOTICE_DESC = "전투 중에 게임이 애드온에 효과 시간을 숨길 수 있습니다. 그러면 다시 읽을 수 있을 "
-    .. "때까지 블리자드의 반올림한 타이머가 표시됩니다."
-L.BUFFTIMERS_BLIZZARD_OFF = "게임의 마법효과 지속시간이 꺼져 있습니다." -- a gray row atop the module, with a button
-L.BUFFTIMERS_BLIZZARD_OFF_DESC = "이 모듈의 것을 포함해 강화 효과와 약화 효과 아래에 시간이 표시되지 않습니다."
-L.BUFFTIMERS_LIMIT = "시계 표시"
-L.BUFFTIMERS_LIMIT_DESC = "시계를 붙일 효과입니다. 더 긴 효과는 블리자드 타이머를 그대로 씁니다."
-L.BUFFTIMERS_LIMIT_1M = "1분 미만"
-L.BUFFTIMERS_LIMIT_10M = "10분 미만"
-L.BUFFTIMERS_LIMIT_1H = "1시간 미만"
-L.BUFFTIMERS_LIMIT_ALL = "항상"
-L.BUFFTIMERS_SORT = "강화 효과 정렬"
-L.BUFFTIMERS_SORT_DESC = "강화 효과를 남은 시간순으로 정렬해, 곧 끝나는 것을 한쪽 끝에, 끝나지 않는 것을 다른 "
-    .. "끝에 둡니다. 세로 막대에서는 왼쪽이 위입니다."
-L.BUFFTIMERS_SORT_OFF = "끄기"
-L.BUFFTIMERS_SORT_LEFT = "짧은 것을 왼쪽에"
-L.BUFFTIMERS_SORT_RIGHT = "짧은 것을 오른쪽에"
-L.BUFFTIMERS_SORT_NOTICE = "전투 중에는 강화 효과가 블리자드 순서로 돌아갈 수 있습니다." -- a gray row atop the module
-L.BUFFTIMERS_SORT_NOTICE_DESC = "전투 중에 게임이 애드온에 강화 효과 시간을 숨길 수 있습니다. 그때 강화 효과를 얻거나 "
-    .. "잃으면 시간을 다시 읽을 수 있을 때까지 강화 효과가 블리자드 순서로 돌아갑니다."
-L.BUFFTIMERS_HIDE_TRACKING = "추적 강화 효과 숨기기"
-L.BUFFTIMERS_HIDE_TRACKING_DESC = "약초 찾기나 광물 찾기 같은 미니맵 추적을 강화 효과 막대에서 뺍니다. 추적은 "
-    .. "계속되며, 미니맵 추적 메뉴에서 바꿀 수 있습니다."
-L.BUFFTIMERS_HIDE_NOTICE = "전투 중에는 추적 강화 효과가 다시 보일 수 있습니다." -- a gray row atop the module
-L.BUFFTIMERS_HIDE_NOTICE_DESC = "전투 중에 게임이 애드온에 어떤 강화 효과인지 숨길 수 있습니다. 그때 강화 효과를 "
-    .. "얻거나 잃으면 다시 읽을 수 있을 때까지 추적 강화 효과가 표시됩니다."
 
 -- XPRepBars (its parts are XPBarText and RepBarText, below)
 L.XPREPBARS_TITLE = "경험치와 평판 막대"

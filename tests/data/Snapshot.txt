@@ -77,7 +77,7 @@ module ActionBars | Action Bars | interface | on
 module AuctionHouse | Auction House | items | on
 module AutoScreenshot | Auto Screenshot | system | off
 module Bags | Bags | items | on
-module BuffTimers | Buff Timers | interface | on
+module BuffTimers | Buffs and Debuffs | interface | on
 module CharacterWindow | Character Window | character | on
 module ChatSounds | Chat Sounds | chat | off
 module ChatText | Chat Text | chat | on
@@ -208,11 +208,10 @@ option Bags.show | dropdown "backpack" of backpack,each | part bagSlotCounter
 option Bags.size | dropdown "large" of small,normal,large,huge | part bagSlotCounter
 option Bags.smooth | dropdown "global" of global,on,off | part bagSlotCounter
 option Bags.warnNoFit | checkbox true | part autoWeaponBuff
-option BuffTimers.hideTracking | checkbox false
-option BuffTimers.limit | dropdown "10m" of 1m,10m,hour,all
-option BuffTimers.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
-option BuffTimers.smooth | dropdown "global" of global,on,off
-option BuffTimers.sort | dropdown "off" of off,left,right
+option BuffTimers.limit | dropdown "10m" of 1m,10m,hour,all | part timers
+option BuffTimers.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part timers
+option BuffTimers.smooth | dropdown "global" of global,on,off | part timers
+option BuffTimers.sortSide | dropdown "left" of left,right | part sort
 option CharacterWindow.colorTitle | checkbox true
 option CharacterWindow.durability | dropdown "always" of always,worn,half,quarter,off
 option CharacterWindow.enchants | checkbox false
@@ -1327,6 +1326,9 @@ part Bags.bankSnapshot | checkbox false
 part Bags.comprehendScrolls | checkbox true
 part Bags.pickLocks | checkbox false
 part Bags.quickDisenchant | checkbox false
+part BuffTimers.hideTracking | checkbox false
+part BuffTimers.sort | checkbox false
+part BuffTimers.timers | checkbox true
 part CharacterWindow.hitCap | checkbox false
 part ChatText.chatFilters | checkbox false
 part ChatText.chatLevels | checkbox false

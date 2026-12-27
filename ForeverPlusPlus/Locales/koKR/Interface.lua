@@ -421,6 +421,39 @@ L.WINDOWS_TITLE = "창"
 L.WINDOWS_DESC = "블리자드 창을 옮기고 크기를 바꾸며, 애드온 목록을 정리하고, 달력을 내 시간으로 "
     .. "표시하고, 매크로 아이콘을 검색합니다."
 
+-- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
+-- Tracking Buffs
+L.BUFFTIMERS_MODULE_TITLE = "강화 및 약화 효과"
+L.BUFFTIMERS_MODULE_DESC = "강화 효과와 약화 효과의 남은 시간을 시계로 표시하고, 강화 효과를 남은 시간순으로 정렬하고, 추적 강화 효과를 숨깁니다."
+L.BUFFTIMERS_TITLE = "강화 효과 타이머"
+L.BUFFTIMERS_DESC = "강화 효과와 약화 효과의 남은 시간을 2분처럼 반올림한 분 대신 1:23 같은 시계로 표시합니다."
+L.BUFFTIMERS_NOTICE = "전투 중에는 블리자드 기본 타이머가 대신 표시될 수 있습니다." -- a gray row atop the module
+L.BUFFTIMERS_NOTICE_DESC = "전투 중에 게임이 애드온에 효과 시간을 숨길 수 있습니다. 그러면 다시 읽을 수 있을 "
+    .. "때까지 블리자드의 반올림한 타이머가 표시됩니다."
+L.BUFFTIMERS_BLIZZARD_OFF = "게임의 마법효과 지속시간이 꺼져 있습니다." -- a gray row atop the module, with a button
+L.BUFFTIMERS_BLIZZARD_OFF_DESC = "이 모듈의 것을 포함해 강화 효과와 약화 효과 아래에 시간이 표시되지 않습니다."
+L.BUFFTIMERS_LIMIT = "시계 표시"
+L.BUFFTIMERS_LIMIT_DESC = "시계를 붙일 효과입니다. 더 긴 효과는 블리자드 타이머를 그대로 씁니다."
+L.BUFFTIMERS_LIMIT_1M = "1분 미만"
+L.BUFFTIMERS_LIMIT_10M = "10분 미만"
+L.BUFFTIMERS_LIMIT_1H = "1시간 미만"
+L.BUFFTIMERS_LIMIT_ALL = "항상"
+L.BUFFTIMERS_SORT = "강화 효과 정렬"
+L.BUFFTIMERS_SORT_DESC = "강화 효과를 남은 시간순으로 정렬해, 곧 끝나는 것을 한쪽 끝에, 끝나지 않는 것을 다른 끝에 둡니다."
+L.BUFFTIMERS_SORT_SIDE = "순서"
+L.BUFFTIMERS_SORT_SIDE_DESC = "다음에 끝나는 강화 효과를 어느 쪽 끝에 둘지 선택합니다. 세로 막대에서는 왼쪽이 위입니다."
+L.BUFFTIMERS_SORT_LEFT = "짧은 것을 왼쪽에"
+L.BUFFTIMERS_SORT_RIGHT = "짧은 것을 오른쪽에"
+L.BUFFTIMERS_SORT_NOTICE = "전투 중에는 강화 효과가 블리자드 순서로 돌아갈 수 있습니다." -- a gray row atop the module
+L.BUFFTIMERS_SORT_NOTICE_DESC = "전투 중에 게임이 애드온에 강화 효과 시간을 숨길 수 있습니다. 그때 강화 효과를 얻거나 "
+    .. "잃으면 시간을 다시 읽을 수 있을 때까지 강화 효과가 블리자드 순서로 돌아갑니다."
+L.BUFFTIMERS_HIDE_TRACKING = "추적 강화 효과 숨기기"
+L.BUFFTIMERS_HIDE_TRACKING_DESC = "약초 찾기나 광물 찾기 같은 미니맵 추적을 강화 효과 막대에서 뺍니다. 추적은 "
+    .. "계속되며, 미니맵 추적 메뉴에서 바꿀 수 있습니다."
+L.BUFFTIMERS_HIDE_NOTICE = "전투 중에는 추적 강화 효과가 다시 보일 수 있습니다." -- a gray row atop the module
+L.BUFFTIMERS_HIDE_NOTICE_DESC = "전투 중에 게임이 애드온에 어떤 강화 효과인지 숨길 수 있습니다. 그때 강화 효과를 "
+    .. "얻거나 잃으면 다시 읽을 수 있을 때까지 추적 강화 효과가 표시됩니다."
+
 -- MovableWindows
 L.MOVABLEWINDOWS_TITLE = "창 이동"
 L.MOVABLEWINDOWS_DESC = "이동 키를 누른 채 캐릭터, 마법책, 전문 기술, 친구, 가방 같은 블리자드 창을 끌어 원하는 "

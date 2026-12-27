@@ -54,7 +54,7 @@ Bars, windows, and what's on screen. 8 modules.
 | **Hide and Fade** | Hide Bag and Menu Bars, Hide Stance Bar, Fade Action Bars, Hide Unit Frames, Hide Damage Meter, Hide Swing Timer, Hide Zone Text, Hide Error Messages, Hide Beta Feedback, Layout Visibility | 0 of 10 | 48 | none |
 | **Edit Mode** | Dim Edit Mode Boxes, Shared Edit Mode Layout, Movable Framerate | 0 of 3 | 7 | frame (Movable Framerate) |
 | **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search | 3 of 4 | 14 | none |
-| Buff Timers | itself | on | 5 | buffs |
+| **Buffs and Debuffs** | Buff Timers, Sort Buffs, Hide Tracking Buffs | 1 of 3 | 4 | buffs |
 | Combat Alert | itself | off | 9 | frame |
 | Currency Bar | itself | off | 15 | frame |
 
@@ -216,4 +216,4 @@ Controller Mode, and the tools for finding what's wrong. 6 modules, listed after
 | Hide Unit Frames | In Hide and Fade, with Layout Visibility, which drives it. |
 | Small Helpers | Keeps the name and Auto Summon Companion, a pet being no way of getting around. |
 | Gathering in two tabs | Left: Gathering Map is a map, the rest are about the character's professions. |
-| Buff Timers | Interface. |
+| Buff Timers | Interface, as a part of Buffs and Debuffs beside Sort Buffs and Hide Tracking Buffs. |

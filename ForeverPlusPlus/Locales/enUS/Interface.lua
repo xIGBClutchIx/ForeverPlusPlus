@@ -478,6 +478,43 @@ L.WINDOWS_TITLE = "Windows"
 L.WINDOWS_DESC = "Move and resize Blizzard's windows, tidy the AddOns list, show the calendar in "
     .. "your own time, and search the macro icons."
 
+-- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
+-- Tracking Buffs
+L.BUFFTIMERS_MODULE_TITLE = "Buffs and Debuffs"
+L.BUFFTIMERS_MODULE_DESC = "Show the time left on your buffs and debuffs as a clock, sort your "
+    .. "buffs by time left, and hide tracking buffs."
+L.BUFFTIMERS_TITLE = "Buff Timers"
+L.BUFFTIMERS_DESC = "Show the time left on your buffs and debuffs as a clock, like 1:23, instead "
+    .. "of rounded minutes like 2 m."
+L.BUFFTIMERS_NOTICE = "In combat, Blizzard's own timer may show instead." -- a gray row atop the module
+L.BUFFTIMERS_NOTICE_DESC = "In combat the game may hide aura times from addons. Then Blizzard's "
+    .. "rounded timer shows until it can read them again."
+L.BUFFTIMERS_BLIZZARD_OFF = "The game's buff durations are off." -- a gray row atop the module, with a button
+L.BUFFTIMERS_BLIZZARD_OFF_DESC = "No time shows under your buffs and debuffs, ours included."
+L.BUFFTIMERS_LIMIT = "Show Clock"
+L.BUFFTIMERS_LIMIT_DESC = "Which auras get a clock. Longer ones keep Blizzard's timer."
+L.BUFFTIMERS_LIMIT_1M = "Under 1 Minute"
+L.BUFFTIMERS_LIMIT_10M = "Under 10 Minutes"
+L.BUFFTIMERS_LIMIT_1H = "Under 1 Hour"
+L.BUFFTIMERS_LIMIT_ALL = "Always"
+L.BUFFTIMERS_SORT = "Sort Buffs"
+L.BUFFTIMERS_SORT_DESC = "Order your buffs by time left, so the next to run out sits at one end "
+    .. "and buffs that never run out at the other."
+L.BUFFTIMERS_SORT_SIDE = "Order"
+L.BUFFTIMERS_SORT_SIDE_DESC = "Choose which end the next buff to run out sits at. In a vertical "
+    .. "bar, left is the top."
+L.BUFFTIMERS_SORT_LEFT = "Shortest on the Left"
+L.BUFFTIMERS_SORT_RIGHT = "Shortest on the Right"
+L.BUFFTIMERS_SORT_NOTICE = "In combat, buffs may go back to Blizzard's order." -- a gray row atop the module
+L.BUFFTIMERS_SORT_NOTICE_DESC = "In combat the game may hide buff times from addons. A buff gained or "
+    .. "lost then puts your buffs back in Blizzard's order until the times can be read again."
+L.BUFFTIMERS_HIDE_TRACKING = "Hide Tracking Buffs"
+L.BUFFTIMERS_HIDE_TRACKING_DESC = "Leave minimap tracking, such as Find Herbs and Find Minerals, off "
+    .. "your buff bar. It still tracks, and you change it from the minimap's tracking menu."
+L.BUFFTIMERS_HIDE_NOTICE = "In combat, a tracking buff may show again." -- a gray row atop the module
+L.BUFFTIMERS_HIDE_NOTICE_DESC = "In combat the game may hide which buff is which from addons. A buff "
+    .. "gained or lost then shows the tracking buff until they can be read again."
+
 -- MovableWindows
 L.MOVABLEWINDOWS_TITLE = "Movable Windows"
 L.MOVABLEWINDOWS_DESC = "Hold the move key and drag Blizzard's windows, like your character, "

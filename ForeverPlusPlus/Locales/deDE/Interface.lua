@@ -469,6 +469,46 @@ L.WINDOWS_TITLE = "Fenster"
 L.WINDOWS_DESC = "Verschiebt Blizzards Fenster und ändert ihre Größe, räumt die Addon-Liste auf, "
     .. "zeigt den Kalender in Eurer eigenen Zeit und durchsucht die Makrosymbole."
 
+-- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
+-- Tracking Buffs
+L.BUFFTIMERS_MODULE_TITLE = "Stärkungs- und Schwächungszauber"
+L.BUFFTIMERS_MODULE_DESC = "Zeigt die Restzeit Eurer Stärkungs- und Schwächungszauber als Uhr, "
+    .. "sortiert Eure Buffs nach Restzeit und blendet Aufspür-Buffs aus."
+L.BUFFTIMERS_TITLE = "Buff-Timer"
+L.BUFFTIMERS_DESC = "Zeigt die Restzeit Eurer Stärkungs- und Schwächungszauber als Uhr, etwa 1:23, "
+    .. "statt gerundeter Minuten wie 2 Min."
+L.BUFFTIMERS_NOTICE = "Im Kampf erscheint eventuell Blizzards eigener Timer." -- a gray row atop the module
+L.BUFFTIMERS_NOTICE_DESC = "Im Kampf verbirgt das Spiel eventuell Aurazeiten vor Addons. Dann "
+    .. "erscheint Blizzards gerundeter Timer, bis sie wieder lesbar sind."
+L.BUFFTIMERS_BLIZZARD_OFF = "Die Stärkungszauberdauer des Spiels ist aus." -- a gray row atop the module, with a button
+L.BUFFTIMERS_BLIZZARD_OFF_DESC = "Unter Euren Stärkungs- und Schwächungszaubern steht keine Zeit, "
+    .. "auch nicht unsere."
+L.BUFFTIMERS_LIMIT = "Uhr zeigen"
+L.BUFFTIMERS_LIMIT_DESC = "Welche Auren eine Uhr bekommen. Längere behalten Blizzards Timer."
+L.BUFFTIMERS_LIMIT_1M = "Unter 1 Minute"
+L.BUFFTIMERS_LIMIT_10M = "Unter 10 Minuten"
+L.BUFFTIMERS_LIMIT_1H = "Unter 1 Stunde"
+L.BUFFTIMERS_LIMIT_ALL = "Immer"
+L.BUFFTIMERS_SORT = "Buffs sortieren"
+L.BUFFTIMERS_SORT_DESC = "Ordnet Eure Buffs nach Restzeit, sodass der nächste ablaufende an einem "
+    .. "Ende sitzt und Buffs ohne Ablauf am anderen."
+L.BUFFTIMERS_SORT_SIDE = "Reihenfolge"
+L.BUFFTIMERS_SORT_SIDE_DESC = "Wählt, an welchem Ende der nächste ablaufende Buff sitzt. In einer "
+    .. "senkrechten Leiste ist links oben."
+L.BUFFTIMERS_SORT_LEFT = "Kürzeste links"
+L.BUFFTIMERS_SORT_RIGHT = "Kürzeste rechts"
+L.BUFFTIMERS_SORT_NOTICE = "Im Kampf kehren Buffs eventuell zu Blizzards Reihenfolge zurück." -- a gray row atop the module
+L.BUFFTIMERS_SORT_NOTICE_DESC = "Im Kampf verbirgt das Spiel eventuell Buffzeiten vor Addons. Ein dann "
+    .. "gewonnener oder verlorener Buff setzt Eure Buffs auf Blizzards Reihenfolge zurück, bis die "
+    .. "Zeiten wieder lesbar sind."
+L.BUFFTIMERS_HIDE_TRACKING = "Aufspür-Buffs ausblenden"
+L.BUFFTIMERS_HIDE_TRACKING_DESC = "Hält das Aufspüren der Minikarte, etwa Kräutersuche und "
+    .. "Mineraliensuche, aus Eurer Buffleiste fern. Es spürt weiter auf, und Ihr ändert es im "
+    .. "Aufspürmenü der Minikarte."
+L.BUFFTIMERS_HIDE_NOTICE = "Im Kampf erscheint ein Aufspür-Buff eventuell wieder." -- a gray row atop the module
+L.BUFFTIMERS_HIDE_NOTICE_DESC = "Im Kampf verbirgt das Spiel eventuell vor Addons, welcher Buff welcher "
+    .. "ist. Ein dann gewonnener oder verlorener Buff zeigt den Aufspür-Buff, bis sie wieder lesbar sind."
+
 -- MovableWindows
 L.MOVABLEWINDOWS_TITLE = "Bewegliche Fenster"
 L.MOVABLEWINDOWS_DESC = "Haltet die Verschiebetaste und zieht Blizzards Fenster, etwa Charakter, "
