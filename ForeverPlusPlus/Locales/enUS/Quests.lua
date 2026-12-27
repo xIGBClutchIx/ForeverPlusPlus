@@ -68,10 +68,11 @@ L.QUESTTRACKER_ZONE_BELOW = "Space Below Zones"
 L.QUESTTRACKER_ZONE_BELOW_DESC = "How much room sits between each zone's name and its first quest."
 -- A zone header over tracked quests the quest log files under no header
 L.QUESTTRACKER_ZONE_HEADERS_OTHER = "Other"
--- A gray row atop the module while Zone Headers is on
-L.QUESTTRACKER_ZONE_HEADERS_NOTICE = "Zone headers show only while the tracker has room for all of them."
-L.QUESTTRACKER_ZONE_HEADERS_NOTICE_DESC = "The game decides how many quests fit without them, so "
-    .. "a full tracker shows its quests without headers."
+-- A gray row under Zone Headers' checkbox while it's on
+L.QUESTTRACKER_ZONE_HEADERS_NOTICE = "With more quests than the tracker has room for, the last "
+    .. "ones are left out."
+L.QUESTTRACKER_ZONE_HEADERS_NOTICE_DESC = "The game decides how many quests fit without counting "
+    .. "the zone headers, so the quests at the bottom that no longer fit are hidden."
 L.QUESTTRACKER_ZONE = "Only Current Zone"
 L.QUESTTRACKER_ZONE_DESC = "Track only the quests of the zone you're in, and track the rest again "
     .. "when you get there. The quest your map follows always shows."

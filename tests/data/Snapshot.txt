@@ -994,18 +994,17 @@ option QuestTracker.tooltip | checkbox false
 option QuestTracker.waypointStyle | checkbox false
 option QuestTracker.waypointStyleSwap | checkbox false
 option QuestTracker.zone | checkbox false
-option QuestTracker.zoneAlign | dropdown "left" of left,quest,center
-option QuestTracker.zoneBelow | slider 5 in 0..20 step 1
-option QuestTracker.zoneCollapse | dropdown "right" of off,left,right
-option QuestTracker.zoneColor | dropdown "gold" of white,gold,gray,#rrggbb
-option QuestTracker.zoneCount | dropdown "name" of off,before,name,right
-option QuestTracker.zoneHeaders | checkbox false
-option QuestTracker.zoneLine | checkbox true
-option QuestTracker.zoneLone | checkbox false
-option QuestTracker.zoneOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
-option QuestTracker.zoneSize | slider 110 in 50..200 step 10
-option QuestTracker.zoneSmooth | dropdown "global" of global,on,off
-option QuestTracker.zoneSpace | slider 2 in 0..20 step 1
+option QuestTracker.zoneAlign | dropdown "left" of left,quest,center | part zoneHeaders
+option QuestTracker.zoneBelow | slider 5 in 0..20 step 1 | part zoneHeaders
+option QuestTracker.zoneCollapse | dropdown "right" of off,left,right | part zoneHeaders
+option QuestTracker.zoneColor | dropdown "gold" of white,gold,gray,#rrggbb | part zoneHeaders
+option QuestTracker.zoneCount | dropdown "name" of off,before,name,right | part zoneHeaders
+option QuestTracker.zoneLine | checkbox true | part zoneHeaders
+option QuestTracker.zoneLone | checkbox false | part zoneHeaders
+option QuestTracker.zoneOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part zoneHeaders
+option QuestTracker.zoneSize | slider 110 in 50..200 step 10 | part zoneHeaders
+option QuestTracker.zoneSmooth | dropdown "global" of global,on,off | part zoneHeaders
+option QuestTracker.zoneSpace | slider 2 in 0..20 step 1 | part zoneHeaders
 option QuestTracker.zones | checkbox false
 option RareAlert.chat | dropdown "global" of global,off,addon,game
 option RareAlert.eliteOnly | checkbox false
@@ -1446,6 +1445,7 @@ part QuestPins.npcTooltips | checkbox true
 part QuestPins.objectiveAreas | checkbox false
 part QuestPins.pins | checkbox true
 part QuestPins.turnIns | checkbox true
+part QuestTracker.zoneHeaders | checkbox false
 part SmallHelpers.autoCompanion | checkbox false
 part SmallHelpers.autoRelease | checkbox false
 part SmallHelpers.autoStow | checkbox true

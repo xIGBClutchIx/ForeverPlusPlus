@@ -107,7 +107,7 @@ The tracker, the log, and quest givers. 4 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| Quest Tracker | itself | on | 41 | questtracker |
+| Quest Tracker | itself, with its part: Zone Headers | on | 41 | questtracker |
 | **Quest Details** | Quest Names (opens out: Forever Quest Icons, Quest Levels), Best Quest Reward, Quest Reputation, Quest Item Sparkles | 2 of 4 | 14 | questtracker |
 | Quest Item Button | itself | off | 10 | frame |
 | **Talking to NPCs** (`QuestGivers`) | Auto Quest, Auto Gossip, Gray Quest Icons | 0 of 3 | 14 | gossip |
