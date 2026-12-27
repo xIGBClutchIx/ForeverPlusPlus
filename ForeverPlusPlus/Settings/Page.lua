@@ -541,13 +541,12 @@ function S.NewPage(frame, formName)
     for _, entry in ipairs(Kit.GROUPS) do
         local key, label, blurb = entry[1], entry[2], entry[3]
         local tab = newRowTab(label)
-        local text = tab.text
         -- A small dot at the label's top right while a module in the group is marked NEW (the
-        -- list's marks go with it). Probe: without the atlas, no dot.
+        -- list's marks go with it). Probe: without the atlas, no dot. fitTabs places it, on the
+        -- tab and not on the label: with a dot anchored to it, a label whose tab is laid out
+        -- again drew nothing in the Forever client, and neither did the dot (2026-12-27).
         local dot = S.newDot(tab)
-        if dot then
-            dot:SetPoint("CENTER", text, "TOPRIGHT", 3, -1)
-        end
+        tab.dot = dot
         function tab.paint()
             local open = group == key and not searching and not extra
             if dot then
@@ -651,6 +650,11 @@ function S.NewPage(frame, formName)
             tab:ClearAllPoints()
             tab:SetPoint("LEFT", tabsWidth, 0)
             tab.left = tabsWidth
+            if tab.dot then
+                -- At the label's top right: it's centered on the tab, and as tall as its font.
+                local _, size = tab.text:GetFont()
+                tab.dot:SetPoint("CENTER", tab, "CENTER", tab.label / 2 + 3, (size or 12) / 2 - 1)
+            end
             tabsWidth = tabsWidth + tab:GetWidth()
         end
         tabRow:SetWidth(max(tabsWidth, 1))
