@@ -230,7 +230,7 @@ L.MOVABLECOMBATLOGTAB_DESC = "전투 기록 탭이 일반 탭 바로 뒤에 고�
 -- ChatTabResize (Chat Tabs)
 L.CHATTABS_TITLE = "대화 탭"
 L.CHATTABS_RESIZE = "탭으로 크기 조절"
-L.CHATTABS_HIDE = "탭 숨기기"
+L.CHATTABS_HIDE = "탭 흐리게 표시"
 L.CHATTABS_COMBATLOG = "전투 기록 탭"
 L.CHATTABS_COMBATLOG_DESC = "전투 기록 탭을 대화 탭 사이 어디로든 끌어 옮길 수 있게 하거나 "
     .. "숨깁니다. 전투 기록 자체는 계속 작동합니다."

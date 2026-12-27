@@ -247,8 +247,8 @@ local function checkMap()
         "hash_SlashCmdList" })
     present("map.arrow", { "C_Map.GetUserWaypoint", "C_Map.HasUserWaypoint",
         "C_Map.GetPlayerMapPosition", "C_Map.GetMapWorldSize", "GetPlayerFacing" })
-    -- Who has the TomTom global, for API Compatibility's TomTom (docs/forever-api.md).
-    info("map.tomtom", ns.StandIns.Owns("TomTom") and "TomTom is API Compatibility's stand-in"
+    -- Who has the TomTom global, for Stand In for Missing Addons' TomTom (docs/forever-api.md).
+    info("map.tomtom", ns.StandIns.Owns("TomTom") and "TomTom is Stand In for Missing Addons' stand-in"
         or ns.StandIns.Taken("TomTom") and "TomTom is another addon's" or "no TomTom")
     present("map.questarrow", { "C_SuperTrack.GetSuperTrackedQuestID",
         "C_QuestLog.GetNextWaypoint", "C_QuestLog.GetQuestsOnMap" })
@@ -885,7 +885,7 @@ local function checkOverlaps()
         text(flb.Version()), flb.ShowsArrows() and "on" or "off",
         ns.OtherAddons.On("levelingBiS") and "on" or "off"))
     if not ns.OtherAddons.On("levelingBiS") then
-        skip("overlaps.weights", "Compatible Addons' Forever Leveling BiS is off")
+        skip("overlaps.weights", "Use Installed Addons' Forever Leveling BiS is off")
         return
     end
     local weights = flb.Weights()

@@ -1291,7 +1291,7 @@ end
 
 ---Calls `fn` after every layout of the column: a button was added, taken away, folded into the
 ---menu, or brought back, each at the alpha the column gives it. For a module that sets the
----buttons' alpha itself (Hide Chat Buttons), to set it again. A callback can't be taken away, so
+---buttons' alpha itself (Fade Chat Buttons), to set it again. A callback can't be taken away, so
 ---`fn` checks whether its module is on. Add it once, as the file loads.
 ---@param fn function
 function Chat.OnLayout(fn)

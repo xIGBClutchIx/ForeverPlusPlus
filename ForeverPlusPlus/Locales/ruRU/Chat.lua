@@ -244,7 +244,7 @@ L.MOVABLECOMBATLOGTAB_DESC = "Разрешить перетаскивать вк
 -- ChatTabResize (Chat Tabs)
 L.CHATTABS_TITLE = "Вкладки чата"
 L.CHATTABS_RESIZE = "Размер перетаскиванием вкладки"
-L.CHATTABS_HIDE = "Скрыть вкладки"
+L.CHATTABS_HIDE = "Затухание вкладок"
 L.CHATTABS_COMBATLOG = "Вкладка журнала боя"
 L.CHATTABS_COMBATLOG_DESC = "Позволяет перетаскивать вкладку журнала боя в любое место среди "
     .. "вкладок чата или скрывает ее. Сам журнал продолжает работать."

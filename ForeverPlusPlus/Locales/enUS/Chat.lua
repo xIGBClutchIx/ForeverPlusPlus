@@ -241,8 +241,8 @@ L.MOVABLECOMBATLOGTAB_DESC = "Let the Combat Log's tab be dragged anywhere among
 
 -- ChatTabResize (Chat Tabs)
 L.CHATTABS_TITLE = "Chat Tabs" -- the header over Chat Window's parts for them
-L.CHATTABS_RESIZE = "Resizable Tabs"
-L.CHATTABS_HIDE = "Hide Tabs"
+L.CHATTABS_RESIZE = "Drag Tab to Resize"
+L.CHATTABS_HIDE = "Fade Tabs"
 L.CHATTABS_COMBATLOG = "Combat Log Tab"
 L.CHATTABS_COMBATLOG_DESC = "Let the Combat Log's tab be dragged anywhere among your chat tabs, or "
     .. "hide it. The log itself keeps working."

@@ -72,7 +72,7 @@ data Windows.sets | account
 data WorldMap.learnedNodes | character
 data WorldMap.leyLineSpots | account
 data WorldMap.unlearnedNodes | character
-module APICompatibility | Provide Addon APIs | system | off
+module APICompatibility | Stand In for Missing Addons | system | off
 module ActionBars | Action Bars | interface | on
 module AuctionHouse | Auction House | items | on
 module AutoScreenshot | Auto Screenshot | system | off

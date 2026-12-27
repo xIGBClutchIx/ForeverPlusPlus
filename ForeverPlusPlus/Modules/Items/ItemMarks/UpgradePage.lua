@@ -123,7 +123,7 @@ local function profileName(profile)
 end
 
 -- Where Forever Leveling BiS's weights stand for the current tree shown: "used" in place of its
--- own, "waiting" for that addon to answer, or "off" in Compatible Addons. Nil without the addon,
+-- own, "waiting" for that addon to answer, or "off" in Use Installed Addons. Nil without the addon,
 -- and for a named profile or another class, which its weights never replace.
 local function theirState()
     local current = internal.CurrentProfile()
@@ -381,7 +381,7 @@ local function refreshRow(stat)
     end
 end
 
--- Whose weights judge gear, over the page's notes, with the button to Compatible Addons' part at
+-- Whose weights judge gear, over the page's notes, with the button to Use Installed Addons' part at
 -- its right while the Forever Leveling BiS addon is there.
 local function refreshSource(guess)
     local state = theirState()

@@ -211,7 +211,7 @@ L.MOVABLECOMBATLOGTAB_DESC = "讓戰鬥記錄的分頁可以拖曳到聊天分�
 -- ChatTabResize (Chat Tabs)
 L.CHATTABS_TITLE = "聊天分頁"
 L.CHATTABS_RESIZE = "拖曳分頁調整大小"
-L.CHATTABS_HIDE = "隱藏分頁"
+L.CHATTABS_HIDE = "淡出分頁"
 L.CHATTABS_COMBATLOG = "戰鬥記錄分頁"
 L.CHATTABS_COMBATLOG_DESC = "讓戰鬥記錄分頁可以拖曳到聊天分頁中的任何位置，或將其隱藏。"
     .. "記錄本身仍會繼續運作。"

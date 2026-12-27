@@ -563,7 +563,7 @@ local function addQuests(px, py, selected)
         end
     end
     -- The log's quests the game has no spot for, as nearly every Classic quest: QuestieDB's
-    -- estimate on this map, while Compatible Addons' QuestieDB is on (Lib/WorldMap.lua).
+    -- estimate on this map, while Use Installed Addons' QuestieDB is on (Lib/WorldMap.lua).
     local count = C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetNumQuestLogEntries() or 0
     for index = 1, count do
         local info = C_QuestLog.GetInfo(index)

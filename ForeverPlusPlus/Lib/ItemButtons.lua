@@ -687,7 +687,7 @@ local function journalContent()
     end
 end
 
----Whether the DungeonJournal addon is there, whatever the Compatible Addons module says of it: for
+---Whether the DungeonJournal addon is there, whatever the Use Installed Addons module says of it: for
 ---that module's part, which says so without the addon.
 ---@return boolean
 function ItemButtons.JournalInstalled()
@@ -697,7 +697,7 @@ function ItemButtons.JournalInstalled()
     return addons and addons.IsAddOnLoaded and addons.IsAddOnLoaded(JOURNAL) and true or false
 end
 
----Whether the DungeonJournal addon is there and we work with it (the Compatible Addons module's
+---Whether the DungeonJournal addon is there and we work with it (the Use Installed Addons module's
 ---DungeonJournal part).
 ---@return boolean
 function ItemButtons.HasJournal()
@@ -810,7 +810,7 @@ local function polestarWindow()
     end
 end
 
----Whether the Polestar addon is there, whatever the Compatible Addons module says of it: for that
+---Whether the Polestar addon is there, whatever the Use Installed Addons module says of it: for that
 ---module's part, which says so without the addon.
 ---@return boolean
 function ItemButtons.PolestarInstalled()
@@ -818,7 +818,7 @@ function ItemButtons.PolestarInstalled()
     return addons and addons.IsAddOnLoaded and addons.IsAddOnLoaded(POLESTAR) and true or false
 end
 
----Whether the Polestar addon is there and we work with it (the Compatible Addons module's Polestar
+---Whether the Polestar addon is there and we work with it (the Use Installed Addons module's Polestar
 ---part).
 ---@return boolean
 function ItemButtons.HasPolestar()
@@ -1304,7 +1304,7 @@ end
 -- Every place at once ----------------------------------------------------------------------------
 
 local PLACES = { "bags", "bank", "snapshot", "guildbank", "merchant", "auction", "loot", "journal", "polestar" }
--- Another addon's window: on by its part in the Compatible Addons module and the mark's checkbox
+-- Another addon's window: on by its part in the Use Installed Addons module and the mark's checkbox
 -- there (Lib/OtherAddons.lua), never by a Show On checkbox of the mark's own.
 local ADDON_PLACES = { journal = true, polestar = true }
 -- A place with no Show On checkbox of its own, on by another's: the Bank Snapshot window is the

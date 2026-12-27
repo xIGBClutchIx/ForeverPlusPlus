@@ -219,7 +219,7 @@ local TIP_ITEMS = {
 
 ---Items of the list that one module's lines are about, for its preview to start on
 ---(`preview.start = { item = ... }`): a locked box and a herb, for Gathering Skill Tooltips, and
----a Waylaid Crate, in the list for Auction House's Bundle Costs. And a gray item (in ItemSparse, build 1.60.1.71139), not in the list, for a
+---a Waylaid Crate, in the list for Auction House's Waylaid Crate Costs. And a gray item (in ItemSparse, build 1.60.1.71139), not in the list, for a
 ---module's example of a chat line about junk (`module.example`).
 Previews.ITEM = {
     lockbox = Item(4633, "Heavy Bronze Lockbox"),

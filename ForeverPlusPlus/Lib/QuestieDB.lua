@@ -115,7 +115,7 @@ local function unused()
 end
 
 local function api()
-    -- The Compatible Addons module's QuestieDB part is off: nothing is read from it.
+    -- The Use Installed Addons module's QuestieDB part is off: nothing is read from it.
     if unused() then
         return nil
     end
@@ -156,7 +156,7 @@ local function addon()
     return installed, loaded, loadable, onDemand
 end
 
----Whether the QuestieDB addon has loaded, whatever the Compatible Addons module says of it and
+---Whether the QuestieDB addon has loaded, whatever the Use Installed Addons module says of it and
 ---whether or not it fits: for that module's part, which says so without the addon.
 ---@return boolean
 function QuestieDB.Installed()
@@ -167,7 +167,7 @@ end
 ---(installed but turned off in the AddOns list, or it couldn't load), `"waiting"` (installed and
 ---loaded on demand, not loaded yet), `"contract"` (a version without our contract), or `"shape"`
 ---(its API lacks something we call). And `"unused"`: it's installed, and the player turned its
----part of the Compatible Addons module (or the module) off, so we read nothing from it.
+---part of the Use Installed Addons module (or the module) off, so we read nothing from it.
 ---@return string
 function QuestieDB.Status()
     if unused() and QuestieDB.Installed() then
@@ -1577,7 +1577,7 @@ function QuestieDB.PermissionNotice(option)
     }
 end
 
----Whether QuestieDB is installed and the player turned its part of the Compatible Addons module off,
+---Whether QuestieDB is installed and the player turned its part of the Use Installed Addons module off,
 ---for a module's `Problem()`: it's on and has nothing to read.
 ---@return boolean
 function QuestieDB.Unused()

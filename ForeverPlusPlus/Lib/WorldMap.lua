@@ -725,7 +725,7 @@ end
 ---Where a quest is, as a point: the next stop the game routes through to get there (a quest in
 ---another zone), or else its spot on the player's map or a map above it, up to the continent.
 ---Both are the quest's own map icon, from Mainline's C_QuestLog. Where the game has none, as for
----nearly every Classic quest, QuestieDB's estimate while Compatible Addons' QuestieDB is on: who
+---nearly every Classic quest, QuestieDB's estimate while Use Installed Addons' QuestieDB is on: who
 ---takes a ready quest back, else the nearest spawn on the player's zone map of what its unfinished
 ---objectives ask for (or, with none there, one on another map). `from` asks for one of them alone:
 ---`"game"`, or `"questie"` for the estimate. Nil when neither has one.

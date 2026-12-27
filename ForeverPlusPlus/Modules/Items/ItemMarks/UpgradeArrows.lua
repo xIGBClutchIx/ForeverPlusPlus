@@ -234,7 +234,7 @@ local function readComparisons()
 end
 
 -- Gray rows in Settings: that the arrows are an estimate, and whose weights judge gear while
--- Compatible Addons' Forever Leveling BiS is on. Another addon's arrows on the same items (the
+-- Use Installed Addons' Forever Leveling BiS is on. Another addon's arrows on the same items (the
 -- UpgradeArrow addon, Forever Leveling BiS's own) are Data/Overlaps.lua's.
 module.notice = {
     { text = L.UPGRADEARROWS_NOTICE, description = L.UPGRADEARROWS_NOTICE_DESC },
@@ -341,7 +341,7 @@ end
 
 -- Reads the profile the tree choice and the talents give. Guessed (the first tab) while
 -- there's no talent data or no points spent, so it's read again when talents change. While
--- Compatible Addons' Forever Leveling BiS is on and that addon answers, its weights for the
+-- Use Installed Addons' Forever Leveling BiS is on and that addon answers, its weights for the
 -- player's spec judge gear in place of the profile's own (`levelingBiS`), so both addons' arrows
 -- agree; the weights page says so, and shows the player's own greyed out.
 local function updateProfile()
@@ -1207,7 +1207,7 @@ function module:OnOptionChanged(key)
     refreshSoon()
 end
 
--- Compatible Addons' Forever Leveling BiS turned on or off, or that addon's weights changed (its
+-- Use Installed Addons' Forever Leveling BiS turned on or off, or that addon's weights changed (its
 -- spec, level, weapons, or the player's own weights there): judge everything again.
 ns.OtherAddons.OnChanged(function(key)
     if key == "levelingBiS" then

@@ -114,7 +114,7 @@ Rules the Lib files carry, for code anywhere:
 | File | `ns` | For |
 | --- | --- | --- |
 | `Options.lua` | `OptionWith`, `Prefixed`, `IsChoice` | What every option helper builds on, whether a dropdown takes a value, and a part's settings under its prefix. |
-| `OtherAddons.lua` | `OtherAddons` | Whether we work with each other addon (Compatible Addons' parts), and another addon doing a module's job (`Data/Overlaps.lua`). |
+| `OtherAddons.lua` | `OtherAddons` | Whether we work with each other addon (Use Installed Addons' parts), and another addon doing a module's job (`Data/Overlaps.lua`). |
 | `Store.lua` | `Store` | The saved variables' layout and version, the moves for a merge or rename, and where a module or option went. |
 | `Presets.lua` | `Presets` | Named presets on top of the defaults, and the popup's preset menu button. |
 | `Profiles.lua` | `Profiles` | Profiles: made, copied, renamed, deleted, switched live. |
@@ -243,8 +243,8 @@ Rules the Lib files carry, for code anywhere:
 
 - The module list, and what each does for players, is the table in `README.md`. What each is in the code's terms is in [docs/architecture.md](docs/architecture.md).
 - A module is in `Modules/<Category>/`: `Automation`, `Character`, `Chat`, `Interface`, `Items`, `Map`, `Quests`, `System`, `Units`, or `Tools`. A small module is one file. A bigger one gets a folder of files that share `module.internal`.
-- A module made of parts (World Map, Item Tooltips, Professions, Fishing, and Vendors, Mounts, Minimap, Talking to NPCs, Trainers, Item Popups, Gathering, Gear Warnings, Chat Tools, Invites, XP and Reputation Bars, Action Bars, Edit Mode, Windows, Small Helpers, Loot, Bags, Quest Details, Chat Text, Unit Frames, Auction House, Chat Window, Hide and Fade, Buffs and Debuffs, Item Marks, Nameplates, API Compatibility, and Target Markers, and Talents, and Character Window: Hit Cap, and Quest Tracker: Zone Headers, and Mail, and Tooltips) has a file per part in its folder.
-- A few module names differ from their titles: `BuffTimers` (Buffs and Debuffs), `Commands` (Slash Commands), `Macros` (Health and Mana Macros), `MountGear` (Mount Speed Gear), `Profiler` (CPU Profiler), `TalentPlanner` (Talents), `XPRepBars` (XP and Reputation Bars), and the merged module that kept one old module's name: `FishingKey` (Fishing).
+- A module made of parts has a file per part in its folder. They are, by tab: Action Bars, XP and Reputation Bars, Hide and Fade, Edit Mode, Windows, and Buffs and Debuffs; Unit Frames, Nameplates, Tooltips, and Target Markers; Item Marks, Item Tooltips, Item Popups, Bags, Loot, Vendors, Auction House, and Mail; World Map, Quest Pins, Minimap, and Mounts; Quest Tracker (Zone Headers), Quest Details, and Talking to NPCs; Chat Window, Chat Tools, Chat Text, and Invites; Character Window (Hit Cap), Gear Warnings, Talents, Trainers, Professions, Gathering, and Fishing; Small Helpers, Use Installed Addons, and Stand In for Missing Addons.
+- A few module names differ from their titles: `APICompatibility` (Stand In for Missing Addons), `BuffTimers` (Buffs and Debuffs), `Commands` (Command Shortcuts), `CompatibleAddons` (Use Installed Addons), `Macros` (Health and Mana Macros), `Profiler` (CPU Profiler), `QuestGivers` (Talking to NPCs), `TalentPlanner` (Talents), `XPRepBars` (XP and Reputation Bars), and the merged module that kept one old module's name: `FishingKey` (Fishing).
 - Self Test, Gear Probe, Memory Test, and Screenshots have no toggle: each is a button on the Debug page and a `/fpp` command while Debug is on. A module adds its own screenshot scene with `module.screenshot`.
 
 ### The public API
@@ -358,9 +358,9 @@ When unsure whether an API exists, check it in game (`/dump C_Foo`, `/api`) or f
 | `ForeverPlusPlusErrorCatcher`, `ForeverPlusPlusChatCopy`, `ForeverPlusPlusWhisperWindow`, `ForeverPlusPlusSettings`, `ForeverPlusPlusWelcome`, `ForeverPlusPlusBankSnapshot` | Windows Escape closes; `UISpecialFrames` holds names (`ns.Frames.CloseOnEscape`). |
 | `ForeverPlusPlusUnitPreview`, `ForeverPlusPlusItemPreview` | The preview tooltips (`Lib/Previews.lua`); a tooltip's lines are found by its name. |
 | `GetMinimapShape` | Set by Square Minimap only while it squares the minimap and no other addon defines it. |
-| `Auctionator` | Auctionator's, set by API Compatibility's Auctionator only while it's on and Auctionator isn't installed (`ns.StandIns`), so addons made for Auctionator read our prices. |
-| `PawnCommon`, `PawnVersion`, `PawnIsReady`, `PawnGetItemData`, `PawnGetItemValue`, ... (the list at the top of `Modules/System/APICompatibility/Pawn.lua`) | Pawn's, set by API Compatibility's Pawn only while it's on and Pawn isn't installed (`ns.StandIns`), so addons made for Pawn read Upgrade Arrows' weights and upgrades. |
-| `TomTom` | TomTom's, set by API Compatibility's TomTom only while it's on and TomTom (or another stand-in for it) isn't installed (`ns.StandIns`), so addons that send waypoints to TomTom put the map pin there. It registers no slash, so `/way` stays Waypoints'. |
+| `Auctionator` | Auctionator's, set by Stand In for Missing Addons' Auctionator only while it's on and Auctionator isn't installed (`ns.StandIns`), so addons made for Auctionator read our prices. |
+| `PawnCommon`, `PawnVersion`, `PawnIsReady`, `PawnGetItemData`, `PawnGetItemValue`, ... (the list at the top of `Modules/System/APICompatibility/Pawn.lua`) | Pawn's, set by Stand In for Missing Addons' Pawn only while it's on and Pawn isn't installed (`ns.StandIns`), so addons made for Pawn read Upgrade Arrows' weights and upgrades. |
+| `TomTom` | TomTom's, set by Stand In for Missing Addons' TomTom only while it's on and TomTom (or another stand-in for it) isn't installed (`ns.StandIns`), so addons that send waypoints to TomTom put the map pin there. It registers no slash, so `/way` stays Waypoints'. |
 | `MERCHANT_ITEMS_PER_PAGE` | Blizzard's; set by Wide Vendor Window only while the vendor window is closed, the one way to a bigger page. It taints Blizzard's merchant code, which has nothing protected. |
 
 Another addon's global the addon only reads is in `.luarc.json`, never in this table: `LibQuestieDB` (`Lib/QuestieDB.lua`), `ForeverLevelingBiS_API` (`Lib/LevelingBiS.lua`). Code reads one by name through `_G` (`Lib/BagAddons.lua`, `Lib/LevelingBiS.lua`, `Data/Overlaps.lua`), which wowlua-ls, knowing no other addon's globals, leaves be.

@@ -209,7 +209,7 @@ L.MOVABLECOMBATLOGTAB_DESC = "让战斗记录的标签可以拖到聊天标签�
 -- ChatTabResize (Chat Tabs)
 L.CHATTABS_TITLE = "聊天标签"
 L.CHATTABS_RESIZE = "拖动标签调整大小"
-L.CHATTABS_HIDE = "隐藏标签"
+L.CHATTABS_HIDE = "淡出标签"
 L.CHATTABS_COMBATLOG = "战斗记录标签"
 L.CHATTABS_COMBATLOG_DESC = "让战斗记录标签可以拖到聊天标签中的任意位置，或将其隐藏。"
     .. "战斗记录本身仍然正常工作。"

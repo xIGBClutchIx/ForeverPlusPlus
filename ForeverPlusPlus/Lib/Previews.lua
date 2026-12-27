@@ -1086,7 +1086,7 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
 
     ---Puts the sample in the situations a part of the page's module lists (`preview.situations`),
     ---where that part changes something, when the player picks the part: each one on, or the value
-    ---its `preview.show` gives (`{ mouseover = false }`: Hide Tabs, whose tabs go only while the
+    ---its `preview.show` gives (`{ mouseover = false }`: Fade Tabs, whose tabs go only while the
     ---mouse is away). Only a checkbox the page shows, on this shelf's stage. A dropdown goes to
     ---what the part's `preview.start` asks for (New in Forever's item). The player can change
     ---them again after.

@@ -82,7 +82,7 @@ Bags, loot, vendors, the auction house, and the mailbox. 8 modules.
 | **Bags** | Bag Slot Counter, Auto Open Containers (opens out: Pick Locks on Right Click), Auto Weapon Buff, Comprehend Scrolls, Quick Disenchant (new in 2.0.0), Auction Value (new in 2.0.0), Bank Snapshot (new in 2.0.0) | 2 of 8 | 18 | frame (Bag Slot Counter) |
 | **Loot** | Loot Log, Loot Rolls, Fast Loot, Delete Junk for Loot, Auto Roll (new in 2.0.0) | 1 of 5 | 49 | frame |
 | **Vendors** | Auto Repair, Auto Sell Junk, Auto Restock, Quick Sell, Bulk Buy, Wide Vendor Window | 2 of 5 | 14 | none |
-| **Auction House** | Auction Prices (split out of Item Tooltips), Auction Totals, Quick Post, Recipe Shopping, Waylaid Crates (opens out: Bundle Costs, Auction House Category) | 3 of 5 | 7 and Auction Prices' | itemtooltip |
+| **Auction House** | Auction Prices (split out of Item Tooltips), Auction Totals, Quick Post, Recipe Shopping, Waylaid Crates (opens out: Waylaid Crate Costs, Waylaid Crates Category) | 3 of 5 | 7 and Auction Prices' | itemtooltip |
 | **Mail** | new in 2.0.0: Express Clicks, Recipients, Select Mail, Mail Summary | off, 0 of 4 | 2 | window (Select Mail) |
 
 ## Map
@@ -118,7 +118,7 @@ Chat windows, messages, and invites. 6 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Chat Window** | Chat Tabs (opens out: Resizable Tabs, Hide Tabs, Combat Log Tab), Chat Buttons (opens out: Chat Buttons on Every Tab, Hide Chat Buttons, Social Button), Chat Edit Box (opens out: Edit Box on Top, Undimmed Edit Box), Chat Border, Chat Font, Keep Chat Visible, Chat Toggle | 4 of 7 | 14 | chat |
+| **Chat Window** | Chat Tabs (opens out: Drag Tab to Resize, Fade Tabs, Combat Log Tab), Chat Buttons (opens out: Chat Buttons on Every Tab, Hide Chat Buttons, Social Button), Chat Edit Box (opens out: Edit Box on Top, Undimmed Edit Box), Chat Border, Chat Font, Keep Chat Visible, Chat Toggle | 4 of 7 | 14 | chat |
 | **Chat Tools** | Chat Copy, Chat History, Chat Arrow Keys, Chat Link Tooltips | 4 of 4 | 4 | chat |
 | **Chat Text** | Chat Levels, Short Channel Names, Quest Links, Web Links (new in 2.0.0), Chat Filters, Mentions (new in 2.0.0) | 1 of 6 | 15 | chat |
 | Chat Sounds | itself | off | 10 | none |
@@ -153,7 +153,7 @@ Forever++ itself, the game client, and the other addons beside it. 7 modules.
 | Auto Screenshot | itself | off | 15 | none |
 | **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Follow Sound Device, Mute Creature Sounds | 2 of 6 | 15 | none |
 | **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
-| **Provide Addon APIs** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
+| **Stand In for Missing Addons** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
 
 ## Tools
 

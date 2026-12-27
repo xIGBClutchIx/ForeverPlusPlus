@@ -2,7 +2,7 @@
 -- buyout in item tooltips, under the sell price, with how long ago it was seen. Like the sell
 -- price, it counts the stack (Shift for one), or the other way round, and sits where Item
 -- Tooltips' Alignment puts a price (ns.ItemTooltip.Style). Its prices are every module's through
--- ns.Prices: the Professions module's Crafting Costs and Bundle Costs read them there. The
+-- ns.Prices: the Professions module's Crafting Costs and Waylaid Crate Costs read them there. The
 -- auction house scan that finds them is in Scan.lua, which shares this part and its saved prices
 -- through `internal.auction`.
 local _, ns = ...
@@ -50,7 +50,7 @@ ns.Store.Keep(54, "AuctionHouse", { scanAge = "right", scanAgeColor = "age" })
 module.presets = { developer = { options = { hideJunk = true } } }
 -- A stack of Linen Cloth's tooltip with this part's price line, in this part's band: the tooltip
 -- is one part of Auction House, not the whole module, so it isn't the page's preview. A crate is
--- in its item dropdown for Bundle Costs' prices beside each bundle, since a page shows the item
+-- in its item dropdown for Waylaid Crate Costs' prices beside each bundle, since a page shows the item
 -- tooltip once.
 module.preview = { stage = "itemtooltip", start = { item = ns.Previews.ITEM.cloth } }
 

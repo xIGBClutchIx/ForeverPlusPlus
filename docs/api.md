@@ -136,7 +136,7 @@ These come from Upgrade Arrows while it's on. They always use the primary talent
 
 With Upgrade Arrows' Hit Cap on (since 2.0.0, off by default), `GetItemUpgradeInfo`'s `score` and `equippedScore` count an item's hit, and the worn item's, only up to the player's hit cap on top of the rest of their worn hit; `GetItemScore`, with no worn gear to count against, keeps all of it.
 
-Scores change when gear, level, talents, weights, or Upgrade Arrows' options change. `UPGRADES_UPDATED` says when. While Compatible Addons' Forever Leveling BiS is on, the weights in use (and so every score, and `GetUpgradeProfile().weights`) are that addon's for the player's spec, in the same short keys, and change when it says its own did.
+Scores change when gear, level, talents, weights, or Upgrade Arrows' options change. `UPGRADES_UPDATED` says when. While Use Installed Addons' Forever Leveling BiS is on, the weights in use (and so every score, and `GetUpgradeProfile().weights`) are that addon's for the player's spec, in the same short keys, and change when it says its own did.
 
 ## Flight times
 
