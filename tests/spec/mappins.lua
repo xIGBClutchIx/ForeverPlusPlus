@@ -191,7 +191,7 @@ WorldMapFrame.GetPinFrameLevelsManager = function()
     return { GetValidFrameLevel = function() return 2015 end }
 end
 ns.MinimapPins = { NewRing = function() return setmetatable({}, QUIET) end, PlaceRing = function() end }
-local infos = { { ring = true }, { above = true }, { below = true } }
+local infos = { { ring = true }, { above = 1 }, { below = true }, { above = 2 } }
 local stacked = ns.MapPins.New(function(_, add)
     for _, info in ipairs(infos) do
         info.atlas, info.size = "icon", 10
@@ -207,9 +207,9 @@ local function levels()
 end
 stacked:Enable()
 open()
-eq(levels(), "0 3 -1", "levels: above over the rest, below under them")
+eq(levels(), "0 3 -1 4", "levels: above over the rest, a higher one over a lower, below under them")
 eq(stacked.pins[2].level > stacked.pins[1].ringFrame.level, true, "levels: above is over a plain icon's ring")
 infos[1], infos[2] = infos[2], infos[1]
 stacked:Refresh()
-eq(levels(), "3 0 -1", "levels: an icon used again takes its new level")
+eq(levels(), "3 0 -1 4", "levels: an icon used again takes its new level")
 stacked:Disable()
