@@ -119,7 +119,9 @@ L.LOWREAGENTS_TEST = "預覽警告"
 L.LOWREAGENTS_TEST_BUTTON = "測試"
 L.LOWREAGENTS_TEST_DESC = "立即以所有已開啟的方式發出材料不足警告。"
 
--- Talent Planner
+-- Talents: Talent Planner and Talent Gear Sets
+L.TALENTS_TITLE = "天賦"
+L.TALENTS_DESC = "在天賦視窗中預先規劃天賦，並在切換天賦時更換裝備設定。"
 L.TALENTPLANNER_TITLE = "天賦規劃"
 L.TALENTPLANNER_DESC = "在天賦視窗加入「規劃天賦」按鈕：依順序自由配置天賦，"
     .. "最多到你選擇之等級所擁有的點數，並在升級時依照規劃進行。"
@@ -187,6 +189,16 @@ L.TALENTPLANNER_IMPORT_RANK = "這個連結在某個天賦上投入的點數超�
 L.TALENTPLANNER_IMPORT_POINTS = "這個連結使用了%d點天賦點數，超過角色擁有的%d點。"
 L.TALENTPLANNER_DELETE = "刪除規劃"
 L.TALENTPLANNER_DELETE_CONFIRM = "要刪除這個天賦規劃嗎？"
+-- TalentGear
+L.TALENTGEAR_TITLE = "天賦裝備設定"
+L.TALENTGEAR_DESC = "在主要天賦和第二天賦之間切換時，穿上你的一套裝備設定。裝備設定在裝備管理員中建立，選擇依角色分別儲存。"
+L.TALENTGEAR_PRIMARY = "主要天賦"
+L.TALENTGEAR_SECONDARY = "第二天賦"
+L.TALENTGEAR_SET_DESC = "選擇切換到此天賦時要穿上的裝備設定。"
+L.TALENTGEAR_NONE = "無"
+L.TALENTGEAR_NOTICE = "戰鬥中無法更換裝備，因此會在戰鬥結束後再穿上。"
+L.TALENTGEAR_CHAT_DESC = "在聊天中顯示穿上了哪一套裝備設定。"
+L.TALENTGEAR_EQUIPPED = "已穿上%s。"
 
 -- Macros
 L.MACROS_NOTICE = "巨集會在戰鬥後更新。關閉後仍會留在快捷列上。"

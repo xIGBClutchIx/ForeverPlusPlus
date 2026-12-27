@@ -71,7 +71,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Minimap Button**: Keep On Edge, off by default, keeps the button on the minimap's border: dragging it slides it around the edge instead of putting it anywhere.
 - **Minimap Button**: Focus Marker in Menu, off by default, adds a Focus Marker submenu to the quick toggles for picking the marker Target Markers' Focus and Mark uses.
 - **Minimap Button**: Stat Weights in Menu, off by default, adds a Stat Weights submenu to the quick toggles for switching the talent tree Upgrade Arrows judges gear by, such as a Druid's Feral Bear. Thanks to xh43k for the idea.
-- **Small Helpers**: Talent Gear Sets, a new part, off by default, puts on an equipment set you pick when you switch between your primary and secondary talents, one set for each, kept per character. A switch in combat waits for the fight to end. Thanks to xh43k for the idea.
+- **Talents**: Talent Gear Sets, a new part beside Talent Planner, off by default, puts on an equipment set you pick when you switch between your primary and secondary talents, one set for each, kept per character. A switch in combat waits for the fight to end. Thanks to xh43k for the idea.
 - **Item Marks**: Upgrade Arrows, Unusable Items Tint, Already Known, Appearance Icons, Item Levels, and Bind on Equip Marks also mark the loot lists of the DungeonJournal addon, if you have it, each with a checkbox under Use Installed Addons' DungeonJournal, off by default. Thanks to xh43k for the idea.
 - **Item Marks**: The same marks also go on the items in the Polestar addon's window, if you have it: a guide's rewards, a dungeon's quest rewards and boss drops, and the item Lookup shows. Turn on Use Installed Addons' Polestar, off by default, which starts with Upgrade Arrows. Thanks to xh43k for the idea.
 - **Character Window**: Hit Cap, a new part, off by default. The Hit Chance tooltip shows how far your hit is from the raid boss cap for the way your class fights: red with what's missing, green once capped.
@@ -193,6 +193,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Settings**: An option only some classes have shows greyed out on the others, its tooltip saying your class doesn't have it, where before it was left off the page: Smart Buff's Tank Buffs, Summon Your Pet, and Recast In Combat.
 - **Quest Pins**: Available Quest Pins, Turn-In Pins, and NPC Tooltip Lines are parts beside Quest Objective Areas, each with its own checkbox, so you can have the dots without the pins. Your choices carry over.
 - **Bags**: Pick Locks on Right Click is a part of its own, so a Rogue can have it without Auto Open Containers.
+- **Talents**: Talent Planner is a part of a module named Talents, beside the new Talent Gear Sets. It stays on or off as you had it, with your plans.
 
 ### Fixed
 
@@ -213,7 +214,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - Updating to a new version keeps a copy of your settings from before the update for 90 days in the saved variables file, so a mistake in an update can be put right. A problem in one profile no longer stops the others from being updated.
 - A problem with one module's saved settings, or with a bag addon's own code, no longer stops the rest of Forever++ from starting.
 - **Item Tooltips**: Short Stat Text and Stat Colors now leave the original stat lines in Pawn's private tooltip. Thanks to sam-sly for the report.
-- **Small Helpers**: Talent Gear Sets follows renamed sets and waits for the game to identify your active talents before changing equipment.
+- **Talents**: Talent Gear Sets follows renamed sets and waits for the game to identify your active talents before changing equipment.
 - **Mounts**: Mount Speed Gear now searches your bags once for the trinket, gloves and boots together when you mount, and once for your original gear when you dismount. This reduces the work done during each switch.
 - **Mounts**: Mount Speed Gear remembers your own gear until it's back on, so a switch the server refuses, such as when a hit dazes you off your mount, is tried again. Changing Trinket Slot while mounted moves the trinket to the new slot.
 - **Small Helpers**: Follow Sound Device could miss a switch between two connected outputs. It now listens for active output changes and checks the system default every three seconds when the game reports it. A device you chose by name stays selected.

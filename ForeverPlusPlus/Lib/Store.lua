@@ -816,8 +816,8 @@ function Store.MoveKeys(root, old, new, keys)
     end
 end
 
----For a character step beside a move: takes a gone module's per-character data into another's, for
----this character. `keys` is as Store.MoveModule takes it.
+---For a character step beside a move: takes a module's per-character data into another's, for this
+---character. What's left is dropped when the module is gone. `keys` is as Store.MoveModule takes it.
 ---@param char table ForeverPlusPlusCharDB
 ---@param old string
 ---@param new string
@@ -836,11 +836,14 @@ function Store.MoveCharacterData(char, old, new, keys)
         if from[oldKey] ~= nil and to[newKey] == nil then
             to[newKey] = from[oldKey]
         end
+        from[oldKey] = nil
     end
     if next(to) ~= nil then
         data[new] = to
     end
-    data[old] = nil
+    if next(from) == nil or not (ns.modules and ns.modules[old]) then
+        data[old] = nil
+    end
 end
 
 ---For a move: modules that became checkbox parts of `new`, in one profile. `new` is on when any of

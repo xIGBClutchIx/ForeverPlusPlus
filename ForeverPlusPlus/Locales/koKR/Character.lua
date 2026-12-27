@@ -129,7 +129,9 @@ L.LOWREAGENTS_TEST = "경고 미리 보기"
 L.LOWREAGENTS_TEST_BUTTON = "시험"
 L.LOWREAGENTS_TEST_DESC = "켜 둔 모든 방식으로 지금 재료 부족 경고를 보냅니다."
 
--- Talent Planner
+-- Talents: Talent Planner and Talent Gear Sets
+L.TALENTS_TITLE = "특성"
+L.TALENTS_DESC = "특성 창에서 특성을 미리 계획하고, 특성을 전환할 때 장비 구성을 바꿉니다."
 L.TALENTPLANNER_TITLE = "특성 계획"
 L.TALENTPLANNER_DESC = "특성 창에 '특성 계획' 버튼을 더합니다. 고른 레벨에서 가진 포인트만큼 특성을 순서대로 "
     .. "자유롭게 배치하고, 레벨을 올리면서 계획을 따라갈 수 있습니다."
@@ -202,6 +204,17 @@ L.TALENTPLANNER_IMPORT_RANK = "링크의 특성 계획에 최대 등급을 초�
 L.TALENTPLANNER_IMPORT_POINTS = "그 링크는 특성 포인트 %d개를 쓰는데, 캐릭터가 가진 %d개보다 많습니다."
 L.TALENTPLANNER_DELETE = "계획 삭제"
 L.TALENTPLANNER_DELETE_CONFIRM = "이 특성 계획을 삭제하시겠습니까?"
+-- TalentGear
+L.TALENTGEAR_TITLE = "특성별 장비 구성"
+L.TALENTGEAR_DESC = "특성 1과 특성 2 사이를 전환할 때 장비 구성 하나를 착용합니다. 장비 구성은 "
+    .. "장비 관리창에서 만들며, 선택은 캐릭터별로 저장됩니다."
+L.TALENTGEAR_PRIMARY = "특성 1"
+L.TALENTGEAR_SECONDARY = "특성 2"
+L.TALENTGEAR_SET_DESC = "이 특성으로 전환할 때 착용할 장비 구성을 선택합니다."
+L.TALENTGEAR_NONE = "없음"
+L.TALENTGEAR_NOTICE = "전투 중에는 장비를 바꿀 수 없으므로 전투가 끝난 뒤 착용합니다."
+L.TALENTGEAR_CHAT_DESC = "어떤 장비 구성을 착용했는지 대화창에 알립니다."
+L.TALENTGEAR_EQUIPPED = "%s 착용."
 
 -- Macros
 L.MACROS_NOTICE = "매크로는 전투 후 갱신됩니다. 꺼도 단축바에 남습니다."

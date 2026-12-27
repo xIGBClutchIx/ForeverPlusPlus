@@ -7,7 +7,7 @@
 -- the plan's ranks with Blizzard's own art. The tree's data comes from C_Traits
 -- (docs/forever-api.md, Talents); nothing here learns a talent.
 --
--- This file has the module, its hooks, and refresh; the tree and saved plans are in Tree.lua, what
+-- This file has the part, its hooks, and refresh; the tree and saved plans are in Tree.lua, what
 -- goes on Blizzard's tree in Draw.lua, the bar along the window's bottom in Bar.lua, and the
 -- Level-Up Reminder in Reminder.lua.
 local _, ns = ...
@@ -18,8 +18,11 @@ local C_Traits, UnitGUID, EventRegistry = C_Traits, UnitGUID, EventRegistry
 local L = ns.L
 local Plan = ns.TalentPlan
 
-local module = ns.NewModule("TalentPlanner", L.TALENTPLANNER_DESC, {
-    enabled = true,
+local module = ns.modules.TalentPlanner:NewPart({
+    key = "planner", name = L.TALENTPLANNER_TITLE, description = L.TALENTPLANNER_DESC,
+    section = L.TALENTPLANNER_TITLE,
+}, {
+    planner = true,
     glow = true, -- the plan's next talent glows
     tooltip = true, -- talent tooltips say when the plan takes them
     -- A chat line naming the plan's next talent when a point comes. This checkbox stands in for
@@ -29,18 +32,16 @@ local module = ns.NewModule("TalentPlanner", L.TALENTPLANNER_DESC, {
     -- where picks are nodeIDs in order and level is the plan's level cap.
     builds = {},
 })
-module.title = L.TALENTPLANNER_TITLE
-module.group = "character"
 module.added = "0.8.0"
 module.perCharacter = { builds = true }
 
--- Shared by this module's files:
+-- Shared by this part's files:
 --   frame: PlayerSpellsFrame.TalentsFrame, once its addon loads
 --   ui: our frames on it (Bar.lua's createUI)
 --   planning: whether clicks on the tree go to the plan
 --   tree: the shown tree for ns.TalentPlan, with names and ranks; rebuilt on every refresh
 local internal = { planning = false }
-module.internal = internal
+ns.modules.TalentPlanner.internal = internal
 
 -- Up to 0.8.4 every character's plans were saved for the account, by "<player GUID>-<spec tab>".
 ns.MigrateCharacter(2, function(char, db)
@@ -62,12 +63,12 @@ ns.MigrateCharacter(2, function(char, db)
     end)
 end)
 
-module.options = {
+module:AddOptions({
     { key = "glow", name = L.TALENTPLANNER_GLOW, description = L.TALENTPLANNER_GLOW_DESC },
     { key = "tooltip", name = L.TALENTPLANNER_TOOLTIP, description = L.TALENTPLANNER_TOOLTIP_DESC },
     { key = "reminder", name = L.TALENTPLANNER_REMINDER, description = L.TALENTPLANNER_REMINDER_DESC,
         added = "0.9.0" },
-}
+})
 
 local ADDON = "Blizzard_PlayerSpells" -- the talent window's load-on-demand addon
 

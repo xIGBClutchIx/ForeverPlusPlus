@@ -163,7 +163,7 @@ L.GATHERINGTRACKING_BLOCKED = "The game blocked Keep Tracking On from changing t
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "Small Helpers"
 L.SMALLHELPERS_DESC = "Put your weapons away, release in battlegrounds, skip cinematics, keep a "
-    .. "companion pet out, change gear with your talents, follow your sound device, and mute creature sounds."
+    .. "companion pet out, follow your sound device, and mute creature sounds."
 
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "Mute Creature Sounds"
@@ -234,20 +234,6 @@ L.AUTOCOMPANION_NOTICE_DESC = "Never summons in battlegrounds or arenas, and nev
 L.AUTOCOMPANION_BLOCKED = "The game blocked Auto Summon Companion from summoning a companion."
 L.AUTOCOMPANION_BLOCKED_DESC = "It stops until /reload."
 
--- TalentGear. Primary Talents, Secondary Talents, and Equipment Manager are the game's own words,
--- taken by hand from its tables (TALENT_SPEC_PRIMARY, TALENT_SPEC_SECONDARY, EQUIPMENT_MANAGER,
--- build 71139).
-L.TALENTGEAR_TITLE = "Talent Gear Sets"
-L.TALENTGEAR_DESC = "Put on one of your equipment sets when you switch between your primary and "
-    .. "secondary talents. Sets are made in the Equipment Manager, and the picks are kept for each "
-    .. "character."
-L.TALENTGEAR_PRIMARY = "Primary Talents"
-L.TALENTGEAR_SECONDARY = "Secondary Talents"
-L.TALENTGEAR_SET_DESC = "Choose the equipment set to put on when you switch to these talents."
-L.TALENTGEAR_NONE = "None"
-L.TALENTGEAR_NOTICE = "Gear can't be changed in combat, so a set goes on once the fight ends."
-L.TALENTGEAR_CHAT_DESC = "Say in chat which equipment set was put on."
-L.TALENTGEAR_EQUIPPED = "Put on %s."
 
 -- MountGear
 L.MOUNTGEAR_TITLE = "Mount Speed Gear"

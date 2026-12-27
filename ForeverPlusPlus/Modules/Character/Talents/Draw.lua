@@ -13,8 +13,8 @@ local L = ns.L
 local Plan = ns.TalentPlan
 local showError = ns.Frames.ErrorMessage
 
-local module = ns.modules.TalentPlanner
-local internal = module.internal
+local internal = ns.modules.TalentPlanner.internal
+local module = ns.modules.TalentPlanner.partsByKey.planner
 
 local GLOW_SIZE = 62 / 40 -- Blizzard's node glow is 62 across on a 40 button
 

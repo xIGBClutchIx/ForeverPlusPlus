@@ -57,9 +57,9 @@ data Screenshots.cvars | account
 data Screenshots.pending | account
 data SmallHelpers.last | character
 data SmallHelpers.seen | account
-data SmallHelpers.talentGearSets | character
 data SmartBuff.smartBuffPetState | character
 data TalentPlanner.builds | character
+data TalentPlanner.talentGearSets | character
 data Trainers.closed | character
 data Vendors.quickSellHidden | character
 data Vendors.restockLast | character
@@ -126,7 +126,7 @@ module SelfTest | Self Test | nil | always
 module SmallHelpers | Small Helpers | system | on
 module SmartBuff | Smart Buff | character | off
 module TaintWatcher | Taint Watcher | tools | off
-module TalentPlanner | Talent Planner | character | on
+module TalentPlanner | Talents | character | on
 module TargetMarkers | Target Markers | units | off
 module TextStyle | Text Style | system | off
 module Tooltips | Tooltips | units | on
@@ -988,9 +988,6 @@ option SmallHelpers.skipCinematicsChat | dropdown "global" of global,off,addon,g
 option SmallHelpers.skipKey | dropdown "none" of shift,ctrl,alt,none | part autoRelease
 option SmallHelpers.soundDeviceLog | checkbox false | part followSoundDevice | debug
 option SmallHelpers.stowDelay | slider 5 in 3..30 step 1 | part autoStow
-option SmallHelpers.talentGearChat | dropdown "global" of global,off,addon,game | part talentGear
-option SmallHelpers.talentGearPrimary | linked | part talentGear
-option SmallHelpers.talentGearSecondary | linked | part talentGear
 option SmallHelpers.watchKey | dropdown "shift" of shift,ctrl,alt,none | part skipCinematics
 option SmartBuff.smartBuffBackground | checkbox true
 option SmartBuff.smartBuffBag | checkbox false
@@ -1029,9 +1026,12 @@ option SmartBuff.smartBuffWide | checkbox true
 option SmartBuff.smartBuffWideMin | slider 3 in 2..10 step 1
 option TaintWatcher.chat | dropdown "global" of global,off,addon,game | debug
 option TaintWatcher.others | checkbox false | debug
-option TalentPlanner.glow | checkbox true
-option TalentPlanner.reminder | checkbox false
-option TalentPlanner.tooltip | checkbox true
+option TalentPlanner.glow | checkbox true | part planner
+option TalentPlanner.reminder | checkbox false | part planner
+option TalentPlanner.talentGearChat | dropdown "global" of global,off,addon,game | part talentGear
+option TalentPlanner.talentGearPrimary | linked | part talentGear
+option TalentPlanner.talentGearSecondary | linked | part talentGear
+option TalentPlanner.tooltip | checkbox true | part planner
 option TargetMarkers.focusMarkKeyOnly | checkbox false | part focusMark
 option TargetMarkers.focusMarker | dropdown "8" of 1,2,3,4,5,6,7,8 | part focusMark
 option TargetMarkers.mouseover | checkbox true | part ring
@@ -1448,7 +1448,8 @@ part SmallHelpers.autoStow | checkbox true
 part SmallHelpers.followSoundDevice | checkbox true
 part SmallHelpers.muteCreatureSounds | checkbox false
 part SmallHelpers.skipCinematics | checkbox false
-part SmallHelpers.talentGear | checkbox false
+part TalentPlanner.planner | checkbox true
+part TalentPlanner.talentGear | checkbox false
 part TargetMarkers.focusMark | checkbox false
 part TargetMarkers.ring | checkbox true
 part Trainers.trainAll | checkbox false

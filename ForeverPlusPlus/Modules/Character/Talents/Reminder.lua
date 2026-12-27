@@ -9,8 +9,8 @@ local L = ns.L
 local Plan = ns.TalentPlan
 local readable = ns.IsReadable
 
-local module = ns.modules.TalentPlanner
-local internal = module.internal
+local internal = ns.modules.TalentPlanner.internal
+local module = ns.modules.TalentPlanner.partsByKey.planner
 
 -- internal.earned: talent points earned (spent and unspent) when last counted, to notice a new one.
 

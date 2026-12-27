@@ -1,4 +1,4 @@
--- Small Helpers' Talent Gear Sets: puts on one of the character's equipment sets (Blizzard's
+-- Talents' Talent Gear Sets: puts on one of the character's equipment sets (Blizzard's
 -- Equipment Manager) when they switch between their primary and secondary talents. A set is
 -- picked for each by ID so a rename keeps working. Each character has its own sets.
 --
@@ -18,7 +18,7 @@ local Equipment, Talents = ns.Equipment, ns.Talents
 local NONE = "none"
 local PREFIX = "set:"
 
-local module = ns.modules.SmallHelpers:NewPart({
+local module = ns.modules.TalentPlanner:NewPart({
     key = "talentGear", name = L.TALENTGEAR_TITLE, description = L.TALENTGEAR_DESC,
     section = L.TALENTGEAR_TITLE,
 }, {

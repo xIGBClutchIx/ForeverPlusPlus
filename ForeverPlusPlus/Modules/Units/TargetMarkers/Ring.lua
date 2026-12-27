@@ -1,8 +1,8 @@
--- Target Markers' Marker Ring: hold a key and a ring of the eight raid icons opens at the cursor, as the game's
--- ping wheel does; point toward one and let go to mark your target with it, or let go in the middle
--- to clear the mark. Holding Shift as you let go places that icon as a world marker instead, which
--- the game then has you put on the ground (or, in the middle, clears every world marker). The key
--- is in Blizzard's Key Bindings (Bindings.xml, under Forever++).
+-- Target Markers' Marker Ring: hold a key and a ring of the eight raid icons opens at the cursor, as
+-- the game's ping wheel does; point toward one and let go to mark your target with it, or let go in
+-- the middle to clear the mark. Holding Shift as you let go places that icon as a world marker
+-- instead, which the game then has you put on the ground (or, in the middle, clears every world
+-- marker). The key is in Blizzard's Key Bindings (Bindings.xml, under Forever++).
 --
 -- It works in combat: the ring and its key are secure. The key clicks a secure action button, and
 -- a snippet wrapped around that click (SecureHandlerWrapScript) opens the ring at the cursor on

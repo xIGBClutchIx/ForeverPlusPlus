@@ -12,8 +12,8 @@ local L = ns.L
 local Plan = ns.TalentPlan
 local showError = ns.Frames.ErrorMessage
 
-local module = ns.modules.TalentPlanner
-local internal = module.internal
+local internal = ns.modules.TalentPlanner.internal
+local module = ns.modules.TalentPlanner.partsByKey.planner
 
 local ATLAS_GLOW = "talents-node-square-greenglow" -- Blizzard's square talent node glow
 

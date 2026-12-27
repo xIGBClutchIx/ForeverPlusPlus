@@ -1697,6 +1697,39 @@ do
     same(char.data, { SmartBuff = { smartBuffPetState = { spell = 688 } } }, "macros: the character's pet")
 end
 
+-- Talent Planner is a part of its own module, titled Talents now, and Talent Gear Sets comes to it
+-- from Small Helpers.
+do
+    local function talents(db, id)
+        local r = read(db, "TalentPlanner", id)
+        return { r.enabled, r.planner, r.talentGear }
+    end
+    for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+        same(talents(make({})), { true, true, false }, "talents, " .. label .. ": as new")
+        local db = make({ TalentPlanner = { enabled = true, glow = false, reminder = true } })
+        same(talents(db), { true, true, false }, "talents, " .. label .. ": on stays on")
+        same(saved(db, "TalentPlanner"), { enabled = true, glow = false, reminder = true },
+            "talents, " .. label .. ": with its settings")
+        same(talents(make({ TalentPlanner = { enabled = false } })), { false, true, false },
+            "talents, " .. label .. ": off stays off")
+        same(talents(make({}, { preset = "off" }), "p"), { false, true, false },
+            "talents, " .. label .. ": All Modules Off stays off")
+    end
+    local db = tested({ SmallHelpers = { talentGear = true, talentGearChat = "off" } })
+    same(talents(db), { true, true, true }, "talents: Talent Gear Sets stays on")
+    eq(read(db, "TalentPlanner").talentGearChat, "off", "talents: with its setting")
+    eq(saved(db, "SmallHelpers"), nil, "talents: and nothing left in Small Helpers")
+    db = tested({ SmallHelpers = { talentGear = true }, TalentPlanner = { enabled = false } })
+    same(talents(db), { true, false, true }, "talents: it turns the module on without the planner")
+    same(talents(tested({ SmallHelpers = { enabled = false, talentGear = true } })), { true, true, false },
+        "talents: off with Small Helpers off")
+    local char = { version = 54, data = { SmallHelpers = { talentGearSets = { 0, 3 }, last = 7 },
+        TalentPlanner = { builds = { {} } } } }
+    Store.Upgrade({ version = 55 }, char)
+    same(char.data, { SmallHelpers = { last = 7 }, TalentPlanner = { builds = { {} }, talentGearSets = { 0, 3 } } },
+        "talents: a character's sets go along, and the companion stays")
+end
+
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).
 do
     local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })

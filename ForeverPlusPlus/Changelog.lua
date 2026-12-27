@@ -368,10 +368,10 @@ ns.changelog = {
                 { L.MINIMAPBUTTON_TITLE, "Stat Weights in Menu, off by default, adds a Stat Weights "
                     .. "submenu to the quick toggles for switching the talent tree Upgrade Arrows "
                     .. "judges gear by, such as a Druid's Feral Bear. Thanks to xh43k for the idea." },
-                { L.SMALLHELPERS_TITLE, "Talent Gear Sets, a new part, off by default, puts on an "
-                    .. "equipment set you pick when you switch between your primary and secondary "
-                    .. "talents, one set for each, kept per character. A switch in combat waits for "
-                    .. "the fight to end. Thanks to xh43k for the idea." },
+                { L.TALENTS_TITLE, "Talent Gear Sets, a new part beside Talent Planner, off by "
+                    .. "default, puts on an equipment set you pick when you switch between your "
+                    .. "primary and secondary talents, one set for each, kept per character. A switch "
+                    .. "in combat waits for the fight to end. Thanks to xh43k for the idea." },
                 { L.ITEMMARKS_TITLE, "Upgrade Arrows, Unusable Items Tint, Already Known, Appearance "
                     .. "Icons, Item Levels, and Bind on Equip Marks also mark the loot lists of the "
                     .. "DungeonJournal addon, if you have it, each with a checkbox under Use "
@@ -850,6 +850,8 @@ ns.changelog = {
                     .. "have the dots without the pins. Your choices carry over." },
                 { L.BAGS_TITLE, "Pick Locks on Right Click is a part of its own, so a Rogue can have "
                     .. "it without Auto Open Containers." },
+                { L.TALENTS_TITLE, "Talent Planner is a part of a module named Talents, beside the new "
+                    .. "Talent Gear Sets. It stays on or off as you had it, with your plans." },
             } },
             { L.CHANGELOG_FIXED, {
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "
@@ -885,7 +887,7 @@ ns.changelog = {
                     .. "longer stops the rest of Forever++ from starting.",
                 { L.ITEMTOOLTIPS_TITLE, "Short Stat Text and Stat Colors now leave the original stat lines "
                     .. "in Pawn's private tooltip. Thanks to sam-sly for the report." },
-                { L.SMALLHELPERS_TITLE, "Talent Gear Sets follows renamed sets and waits for the game to "
+                { L.TALENTS_TITLE, "Talent Gear Sets follows renamed sets and waits for the game to "
                     .. "identify your active talents before changing equipment." },
                 { L.MOUNTS_TITLE, "Mount Speed Gear now searches your bags once for the trinket, gloves and "
                     .. "boots together when you mount, and once for your original gear when you "

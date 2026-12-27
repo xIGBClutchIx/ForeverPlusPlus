@@ -119,7 +119,9 @@ L.LOWREAGENTS_TEST = "预览警告"
 L.LOWREAGENTS_TEST_BUTTON = "测试"
 L.LOWREAGENTS_TEST_DESC = "立即以所有已开启的方式发出材料不足警告。"
 
--- Talent Planner
+-- Talents: Talent Planner and Talent Gear Sets
+L.TALENTS_TITLE = "天赋"
+L.TALENTS_DESC = "在天赋窗口中提前规划天赋，并在切换天赋时更换装备配置方案。"
 L.TALENTPLANNER_TITLE = "天赋规划"
 L.TALENTPLANNER_DESC = "在天赋窗口中加入“规划天赋”按钮：按顺序自由放置天赋，最多到你所选等级拥有的点数，"
     .. "并在升级时按规划加点。"
@@ -187,6 +189,16 @@ L.TALENTPLANNER_IMPORT_RANK = "该链接在某个天赋上投入的等级超过�
 L.TALENTPLANNER_IMPORT_POINTS = "该链接使用了%d个天赋点数，超过了角色拥有的%d个。"
 L.TALENTPLANNER_DELETE = "删除规划"
 L.TALENTPLANNER_DELETE_CONFIRM = "删除这个天赋规划？"
+-- TalentGear
+L.TALENTGEAR_TITLE = "天赋装备方案"
+L.TALENTGEAR_DESC = "在主天赋和副天赋之间切换时，穿上你的一套装备配置方案。方案在装备管理中创建，选择按角色分别保存。"
+L.TALENTGEAR_PRIMARY = "主天赋"
+L.TALENTGEAR_SECONDARY = "副天赋"
+L.TALENTGEAR_SET_DESC = "选择切换到此天赋时要穿上的装备配置方案。"
+L.TALENTGEAR_NONE = "无"
+L.TALENTGEAR_NOTICE = "战斗中无法更换装备，因此会在战斗结束后再穿上。"
+L.TALENTGEAR_CHAT_DESC = "在聊天中说明穿上了哪套装备配置方案。"
+L.TALENTGEAR_EQUIPPED = "已穿上%s。"
 
 -- Macros
 L.MACROS_NOTICE = "宏在战斗结束后更新。关闭后仍会保留在动作条上。"

@@ -150,7 +150,10 @@ L.LOWREAGENTS_TEST = "Preview Warning"
 L.LOWREAGENTS_TEST_BUTTON = "Test"
 L.LOWREAGENTS_TEST_DESC = "Give the low reagent warning now, in every way turned on."
 
--- Talent Planner
+-- Talents: Talent Planner and Talent Gear Sets
+L.TALENTS_TITLE = "Talents"
+L.TALENTS_DESC = "Plan your talents ahead in the talent window, and change gear sets as you switch "
+    .. "between your talents."
 L.TALENTPLANNER_TITLE = "Talent Planner"
 L.TALENTPLANNER_DESC = "Add a Plan Talents button to the talent window: place talents freely, in "
     .. "order, up to the points you have at a level you choose, and follow the plan as you level."
@@ -228,6 +231,20 @@ L.TALENTPLANNER_IMPORT_RANK = "That link puts more ranks in a talent than it has
 L.TALENTPLANNER_IMPORT_POINTS = "That link spends %d talent points, more than the %d a character has."
 L.TALENTPLANNER_DELETE = "Delete Plan"
 L.TALENTPLANNER_DELETE_CONFIRM = "Delete this talent plan?"
+-- TalentGear. Primary Talents, Secondary Talents, and Equipment Manager are the game's own words,
+-- taken by hand from its tables (TALENT_SPEC_PRIMARY, TALENT_SPEC_SECONDARY, EQUIPMENT_MANAGER,
+-- build 71139).
+L.TALENTGEAR_TITLE = "Talent Gear Sets"
+L.TALENTGEAR_DESC = "Put on one of your equipment sets when you switch between your primary and "
+    .. "secondary talents. Sets are made in the Equipment Manager, and the picks are kept for each "
+    .. "character."
+L.TALENTGEAR_PRIMARY = "Primary Talents"
+L.TALENTGEAR_SECONDARY = "Secondary Talents"
+L.TALENTGEAR_SET_DESC = "Choose the equipment set to put on when you switch to these talents."
+L.TALENTGEAR_NONE = "None"
+L.TALENTGEAR_NOTICE = "Gear can't be changed in combat, so a set goes on once the fight ends."
+L.TALENTGEAR_CHAT_DESC = "Say in chat which equipment set was put on."
+L.TALENTGEAR_EQUIPPED = "Put on %s."
 
 -- Macros (Lib/Macros.lua), Smart Buff, and Health and Mana Macros
 L.MACROS_TITLE = "Macros" -- the module's title up to 1.10.0, for the changelog [game: MACROS]

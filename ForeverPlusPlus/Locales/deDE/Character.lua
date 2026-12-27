@@ -150,7 +150,10 @@ L.LOWREAGENTS_TEST_BUTTON = "Test"
 L.LOWREAGENTS_TEST_DESC = "Gibt jetzt die Warnung bei knappen Reagenzien aus, auf jede "
     .. "eingeschaltete Art."
 
--- Talent Planner
+-- Talents: Talent Planner and Talent Gear Sets
+L.TALENTS_TITLE = "Talente"
+L.TALENTS_DESC = "Plant Eure Talente im Talentfenster voraus und wechselt Ausrüstungssets, wenn "
+    .. "Ihr zwischen Euren Talenten wechselt."
 L.TALENTPLANNER_TITLE = "Talentplaner"
 L.TALENTPLANNER_DESC = "Fügt dem Talentfenster einen Knopf „Talente planen“ hinzu: Setzt Talente frei "
     .. "und in Reihenfolge, bis zu den Punkten einer gewählten Stufe, und folgt dem Plan beim Leveln."
@@ -230,6 +233,19 @@ L.TALENTPLANNER_IMPORT_RANK = "Dieser Link setzt mehr Ränge in ein Talent, als 
 L.TALENTPLANNER_IMPORT_POINTS = "Dieser Link vergibt %d Talentpunkte, mehr als die %d eines Charakters."
 L.TALENTPLANNER_DELETE = "Plan löschen"
 L.TALENTPLANNER_DELETE_CONFIRM = "Diesen Talentplan löschen?"
+-- TalentGear
+L.TALENTGEAR_TITLE = "Ausrüstungssets nach Talenten"
+L.TALENTGEAR_DESC = "Legt eines Eurer Ausrüstungssets an, wenn Ihr zwischen Euren primären und "
+    .. "sekundären Talenten wechselt. Sets werden im Ausrüstungsmanager erstellt, und die Auswahl "
+    .. "wird für jeden Charakter einzeln gespeichert."
+L.TALENTGEAR_PRIMARY = "Erste Talentspezialisierung"
+L.TALENTGEAR_SECONDARY = "Sekundäre Talente"
+L.TALENTGEAR_SET_DESC = "Wählt das Ausrüstungsset, das beim Wechsel zu diesen Talenten angelegt wird."
+L.TALENTGEAR_NONE = "Keins"
+L.TALENTGEAR_NOTICE = "Im Kampf kann keine Ausrüstung gewechselt werden, daher wird ein Set erst "
+    .. "nach dem Kampf angelegt."
+L.TALENTGEAR_CHAT_DESC = "Meldet im Chat, welches Ausrüstungsset angelegt wurde."
+L.TALENTGEAR_EQUIPPED = "%s angelegt."
 
 -- Macros
 L.MACROS_NOTICE = "Makros werden nach dem Kampf aktualisiert. Beim Ausschalten bleiben sie in den Leisten."

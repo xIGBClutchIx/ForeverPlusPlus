@@ -136,7 +136,7 @@ Your gear, spells, and professions. 9 modules.
 | **Gear Warnings** | Durability Warning, Low Ammo Warning, Low Reagents Warning | 1 of 3 | 19 | frame |
 | Smart Buff | itself, including Key Only and Buff on Mouseover | off | 36 | frame |
 | Health and Mana Macros | itself | off | 6 | none |
-| Talent Planner | itself | on | 3 | none |
+| **Talents** | Talent Planner, Talent Gear Sets | 1 of 2 | 6 | none |
 | **Trainers** | Trainer Spells, Train All | 0 of 2 | 4 | none |
 | Professions | itself, with its parts: Recipe Colors, Skill-Ups Left, Skill Bar, Crafting Costs, Unlearned Recipes | on | 25 | none |
 | **Gathering** | Keep Tracking On (including Pause in Battlegrounds), Gathering Skill Tooltips | 2 of 2 | 16 | itemtooltip |
@@ -152,7 +152,7 @@ Forever++ itself, the game client, and the other addons beside it. 7 modules.
 | Text Style (new in 2.0.0) | itself | off | 4 | frame |
 | Slash Commands | itself | on | 4 | none |
 | Auto Screenshot | itself | off | 15 | none |
-| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 18 | none |
+| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Follow Sound Device, Mute Creature Sounds | 2 of 6 | 15 | none |
 | **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
 | **Provide Addon APIs** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
 

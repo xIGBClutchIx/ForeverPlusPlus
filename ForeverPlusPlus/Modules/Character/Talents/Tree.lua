@@ -11,8 +11,8 @@ local L = ns.L
 local Plan = ns.TalentPlan
 local readable = ns.IsReadable
 
-local module = ns.modules.TalentPlanner
-local internal = module.internal
+local internal = ns.modules.TalentPlanner.internal
+local module = ns.modules.TalentPlanner.partsByKey.planner
 
 -- Enum.TraitEdgeType, with Mainline's values when the enum is missing.
 local EdgeType = Enum and Enum.TraitEdgeType or {}
