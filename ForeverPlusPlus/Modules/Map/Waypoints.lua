@@ -21,7 +21,7 @@
 -- with it, for Dismiss For's minutes, as a right click on Smart Buff's button hides its buff: never
 -- saved, and a new map pin brings them back at once, since that's where the player means to go
 -- now. Its tooltip, which says so, has a checkbox of its own. Off, the arrow takes no mouse.
--- Hide Waypoints, a click on Quest Tracker's Waypoint Style Button or its own key, hides the
+-- Hide Waypoints, a click on Quest Tracker's Show/Hide Waypoints button or its own key, hides the
 -- arrow and the marker until it's clicked again, for while another addon leads the way (a
 -- leveling guide's arrow): saved per character, as Quick Post's hidden items are, so it lasts
 -- through a reload, and nothing but that click or key ends it. It wins over the dismissal, and
@@ -109,7 +109,7 @@ local function markerStyle()
     return worldStyle() or bothStyle()
 end
 
--- Whether Hide Waypoints (the Waypoint Style Button's click) hides the arrow and the
+-- Whether Hide Waypoints (the Show/Hide Waypoints button's click) hides the arrow and the
 -- marker. False until the settings load at login, since Quest Tracker's button may ask first.
 local function isHidden()
     local hidden = module.db and module.db.hidden

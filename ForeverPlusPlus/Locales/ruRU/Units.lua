@@ -403,6 +403,12 @@ L.NPCNAMEPLATES_SHOW_TITLE_KEY = "%s (%s)"
 L.NPCNAMEPLATES_SHOW_BINDING = "Переключить «Индикаторы здоровья союзных NPC»" -- in Blizzard's Key Bindings
 L.NPCNAMEPLATES_SHOW_MESSAGE_ON = "Индикаторы здоровья союзных NPC включены."
 L.NPCNAMEPLATES_SHOW_MESSAGE_OFF = "Индикаторы здоровья союзных NPC выключены."
+L.NPCNAMEPLATES_NAMES_TO_ALL = "<Щелкните, чтобы выбрать «Все NPC»>"
+L.NPCNAMEPLATES_NAMES_TO_QUEST = "<Щелкните, чтобы выбрать «NPC, необходимые для заданий»>"
+L.NPCNAMEPLATES_NAMES_TO_ALL_RIGHT = "<Щелкните правой кнопкой мыши, чтобы выбрать «Все NPC»>"
+L.NPCNAMEPLATES_NAMES_TO_QUEST_RIGHT = "<Щелкните правой кнопкой мыши, чтобы выбрать «NPC, необходимые для заданий»>"
+L.NPCNAMEPLATES_NAMES_BINDING = "Переключить «Имена NPC»" -- in Blizzard's Key Bindings
+L.NPCNAMEPLATES_NAMES_LABEL = "%s: %s"
 
 -- NameplateColors
 L.NAMEPLATECOLORS_TITLE = "Цвета индикаторов здоровья"

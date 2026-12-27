@@ -423,6 +423,12 @@ L.NPCNAMEPLATES_SHOW_TITLE_KEY = "%s (%s)"
 L.NPCNAMEPLATES_SHOW_BINDING = "„Namensplaketten von freundlichen NPCs“ umschalten" -- in Blizzard's Key Bindings
 L.NPCNAMEPLATES_SHOW_MESSAGE_ON = "Namensplaketten von freundlichen NPCs anzeigen"
 L.NPCNAMEPLATES_SHOW_MESSAGE_OFF = "Namensplaketten von freundlichen NPCs ausblenden"
+L.NPCNAMEPLATES_NAMES_TO_ALL = "<Klicken für „Alle NSCs“>"
+L.NPCNAMEPLATES_NAMES_TO_QUEST = "<Klicken für „Quest-NSCs“>"
+L.NPCNAMEPLATES_NAMES_TO_ALL_RIGHT = "<Rechtsklick für „Alle NSCs“>"
+L.NPCNAMEPLATES_NAMES_TO_QUEST_RIGHT = "<Rechtsklick für „Quest-NSCs“>"
+L.NPCNAMEPLATES_NAMES_BINDING = "„NSC-Namen“ umschalten" -- in Blizzard's Key Bindings
+L.NPCNAMEPLATES_NAMES_LABEL = "%s: %s"
 
 -- NameplateColors
 L.NAMEPLATECOLORS_TITLE = "Namensplakettenfarben"

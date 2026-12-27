@@ -429,6 +429,26 @@ L.NPCNAMEPLATES_SHOW_BINDING = "Switch Friendly NPC Nameplates" -- in Blizzard's
 L.NPCNAMEPLATES_SHOW_MESSAGE_ON = "Friendly NPC Nameplates Turned On"
 -- [quotes: UNIT_NAMEPLATES_SHOW_FRIENDLY_NPCS]
 L.NPCNAMEPLATES_SHOW_MESSAGE_OFF = "Friendly NPC Nameplates Turned Off"
+-- The quick toggle of the game's NPC Names, in the Minimap Button's menu and on Quest Tracker's header
+L.NPCNAMEPLATES_NAMES_TITLE = "NPC Names" -- [game: SHOW_NPC_NAMES]
+L.NPCNAMEPLATES_NAMES_QUEST = "Quest NPCs" -- [game: NPC_NAMES_DROPDOWN_TRACKED]
+L.NPCNAMEPLATES_NAMES_HOSTILE = "Hostile and Quest NPCs" -- [game: NPC_NAMES_DROPDOWN_HOSTILE]
+L.NPCNAMEPLATES_NAMES_INTERACTIVE = "Hostile, Quest, and Interactive NPCs" -- [game: NPC_NAMES_DROPDOWN_INTERACTIVE]
+L.NPCNAMEPLATES_NAMES_ALL = "All NPCs" -- [game: NPC_NAMES_DROPDOWN_ALL]
+L.NPCNAMEPLATES_NAMES_NONE = "None" -- [game: NPC_NAMES_DROPDOWN_NONE]
+-- [quotes: NPC_NAMES_DROPDOWN_ALL]
+L.NPCNAMEPLATES_NAMES_TO_ALL = "<Click for All NPCs>"
+-- [quotes: NPC_NAMES_DROPDOWN_TRACKED]
+L.NPCNAMEPLATES_NAMES_TO_QUEST = "<Click for Quest NPCs>"
+-- [quotes: NPC_NAMES_DROPDOWN_ALL]
+L.NPCNAMEPLATES_NAMES_TO_ALL_RIGHT = "<Right click for All NPCs>" -- with Swap Click and Right Click
+-- [quotes: NPC_NAMES_DROPDOWN_TRACKED]
+L.NPCNAMEPLATES_NAMES_TO_QUEST_RIGHT = "<Right click for Quest NPCs>"
+-- [quotes: SHOW_NPC_NAMES]
+L.NPCNAMEPLATES_NAMES_BINDING = "Switch NPC Names" -- in Blizzard's Key Bindings
+-- A game setting and the choice its quick toggle in the Minimap Button's menu is checked for,
+-- "NPC Names: Quest NPCs"
+L.NPCNAMEPLATES_NAMES_LABEL = "%s: %s"
 
 -- NameplateColors
 L.NAMEPLATECOLORS_TITLE = "Nameplate Colors"

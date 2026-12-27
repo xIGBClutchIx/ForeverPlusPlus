@@ -123,26 +123,7 @@ L.QUESTTRACKER_NPCNAMES = "NPC Names Button"
 -- [quotes: SHOW_NPC_NAMES, NPC_NAMES_DROPDOWN_TRACKED, NPC_NAMES_DROPDOWN_ALL, KEY_BINDINGS]
 L.QUESTTRACKER_NPCNAMES_DESC = "Put a button on the tracker's Quests header that switches the "
     .. "game's NPC Names setting between Quest NPCs and All NPCs. Key Bindings has a key for it too."
-L.QUESTTRACKER_NPCNAMES_TITLE = "NPC Names" -- [game: SHOW_NPC_NAMES]
-L.QUESTTRACKER_NPCNAMES_QUEST = "Quest NPCs" -- [game: NPC_NAMES_DROPDOWN_TRACKED]
-L.QUESTTRACKER_NPCNAMES_HOSTILE = "Hostile and Quest NPCs" -- [game: NPC_NAMES_DROPDOWN_HOSTILE]
-L.QUESTTRACKER_NPCNAMES_INTERACTIVE = "Hostile, Quest, and Interactive NPCs" -- [game: NPC_NAMES_DROPDOWN_INTERACTIVE]
-L.QUESTTRACKER_NPCNAMES_ALL = "All NPCs" -- [game: NPC_NAMES_DROPDOWN_ALL]
-L.QUESTTRACKER_NPCNAMES_NONE = "None" -- [game: NPC_NAMES_DROPDOWN_NONE]
--- [quotes: NPC_NAMES_DROPDOWN_ALL]
-L.QUESTTRACKER_NPCNAMES_TO_ALL = "<Click for All NPCs>"
--- [quotes: NPC_NAMES_DROPDOWN_TRACKED]
-L.QUESTTRACKER_NPCNAMES_TO_QUEST = "<Click for Quest NPCs>"
--- [quotes: NPC_NAMES_DROPDOWN_ALL]
-L.QUESTTRACKER_NPCNAMES_TO_ALL_RIGHT = "<Right click for All NPCs>" -- with Swap Click and Right Click
--- [quotes: NPC_NAMES_DROPDOWN_TRACKED]
-L.QUESTTRACKER_NPCNAMES_TO_QUEST_RIGHT = "<Right click for Quest NPCs>"
-L.QUESTTRACKER_NPCNAMES_COMBAT = "Changes once combat ends"
--- [quotes: SHOW_NPC_NAMES]
-L.QUESTTRACKER_NPCNAMES_BINDING = "Switch NPC Names" -- in Blizzard's Key Bindings
--- A game setting and the choice its quick toggle in the Minimap Button's menu is checked for,
--- "NPC Names: Quest NPCs"
-L.QUESTTRACKER_TOGGLE_LABEL = "%s: %s"
+L.QUESTTRACKER_INTERACT_COMBAT = "Changes once combat ends"
 -- A quick toggle's tooltip title and the key the player bound to it, "NPC Names (Alt-Q)"
 L.QUESTTRACKER_TOGGLE_TITLE_KEY = "%s (%s)"
 L.QUESTTRACKER_INTERACT = "Interact Key Button"
