@@ -313,7 +313,7 @@ When unsure whether an API exists, check it in game (`/dump C_Foo`, `/api`) or f
 
 **Docs to update with a change:**
 
-- A module added, removed, or changed in what it does or its default: its row in `README.md`, and the same text in `docs/description.md`. Keep a row to a sentence or two; options are explained in Settings.
+- A module added, removed, or changed in what it does or its default: its row in `README.md`, and the same text in `docs/description.md`. Both list the modules under the Settings page's tabs, in `Model.ORDER`'s order (the `docs` spec checks). Keep a row to a sentence or two; options are explained in Settings.
 - Commands or install steps: `README.md` and `docs/description.md` (which leaves out the developer-only commands).
 - A new `Lib/` file, or one that gains something another module could use: a row in the Lib tables above, and its section in `docs/architecture.md`.
 - A new module, or one whose structure changes: its line in `docs/architecture.md`.
@@ -554,7 +554,7 @@ lua5.1 tests/run.lua store    # the specs with that in their name
 - Checks across the addon:
   - `globals`: no file writes a global the Lua rules don't allow, and every global it reads is Lua's or in `.luarc.json`.
   - `locales`: every `L.KEY` the code uses is defined in `Locales/enUS/`, and every other language is whole, translated from the English as it is now, and uses the client's own text where enUS says `[game]` or `[quotes]` (`tests/data/GameText.lua`).
-  - `docs`: every Lib file has a row in the Lib tables here and a place in `docs/architecture.md`, and every click hint is written as Blizzard's are.
+  - `docs`: every Lib file has a row in the Lib tables here and a place in `docs/architecture.md`, `README.md` and `docs/description.md` list every module under its Settings tab in `Model.ORDER`'s order, and every click hint is written as Blizzard's are.
   - `modules`: every file loads offline, makes no frame, hook, timer, or event listener as it loads, and every module's settings are well formed.
   - `lifecycle`: every module, with every part on, turns on and off twice against a quiet stand-in client (`tests/lib/client.lua`), with no error, no event, `OnUpdate`, timer, or wait for an addon left once it's off, and no new hook or frame the second time. What a Lib file keeps on purpose is in its `STAYS`, with why. It doesn't replace checking in the live client.
   - `release`: the TOC's version, `Changelog.lua`, and `CHANGELOG.md` agree.
