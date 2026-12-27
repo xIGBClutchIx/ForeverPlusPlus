@@ -338,8 +338,9 @@ resized:
 |    [x] Stat Weights Upg| ==========================================================================|
 |    [x] Gathering Map   | Favorites   0 | Nameplate Distance            60        [lock][star]      |
 |    [ ] Controller Mode | Popular    34 | ...                                                       |
-|    [x] Console Variabl.| All      1200 |                                                           |
-|    [ ] CPU Profiler    | ...           |                                                           |
+|    [x] Error Catcher   | All      1200 |                                                           |
+|    [x] Console Variabl.| ...           |                                                           |
+|    [ ] CPU Profiler    |               |                                                           |
 |    [ ] Taint Watcher   | [Save]        |                                                           |
 |    [ ] Debug           | [Restore]     |                                                           |
 +------------------------+---------------------------------------------------------------------------+
@@ -365,14 +366,14 @@ the two:
 ```
 
 In Blizzard's panel the canvas hasn't the width for the list and a page, so while a page shows,
-the list's rows are small tabs over it instead (where they don't all fit, the longest titles are
-cut short, the whole of each in its tooltip). There's no room for a checkbox in a tab. A tool's
-options are beside the list, as every module's are.
+the list's rows are small tabs over it instead (where they don't all fit, closer together, and
+then the longest titles are cut short, the whole of each in its tooltip). There's no room for a
+checkbox in a tab. A tool's options are beside the list, as every module's are.
 
 ```
 | [Interface][Units][Items][Map][Quests][Chat][Character][System][Tools]            [Search  ] |
 |---------------------------------------------------------------------------------------------|
-| Stat Weights | Gathering Map | Controller Mode | Console Variables | CPU Profiler | ...      |
+| Stat Weights | Gathering Map | Controller Mode | Error Catcher | Console Variables | ...     |
 | ============                                                                                |
 |  Stat Weights                                     [Import][Export][x] Show All [Reset]      |
 |  ===========================================================================                |

@@ -122,6 +122,7 @@ local EXTRAS_GAP = 16 -- the least room between the groups' tabs and our window'
 local SEARCH_MIN = 90 -- the panel's search box, at its narrowest, so every tab fits beside it
 local BODY_TOP = 40 -- where the list and the page start, under the tabs
 local STRIP = 22 -- the panel's row of the Tools tab's rows as small tabs, over a tool page
+local STRIP_PAD, STRIP_MIN_PAD = 14, 6 -- the room around one's label, and the least where they're short of room
 local HEAD = 66 --the module's head: its title's line, and its buttons' under it
 local HEAD_LINE = 40 -- the title's line alone, where the buttons are on it (our window)
 local HEAD_TOP = 5 -- the room over the title's line, so the large title isn't tight under the tabs
@@ -2167,8 +2168,9 @@ function S.NewPage(frame, formName)
 
     -- The panel's row of small tabs over a page: the list's rows, the one picked gold under its
     -- line, the others white while they're on and gray while not. No checkbox, which the row hasn't
-    -- the room for: what's off is turned on in the page's place. Where they don't all fit, the
-    -- longest titles are cut short, the whole of each in its tooltip.
+    -- the room for: what's off is turned on in the page's place. Where they don't all fit, there's
+    -- less room around each (down to STRIP_MIN_PAD), and then the longest titles are cut short, the
+    -- whole of each in its tooltip.
     local function newToolStrip()
         local strip = CreateFrame("Frame", nil, frame)
         strip:SetPoint("TOPLEFT", 7, -BODY_TOP)
@@ -2176,7 +2178,7 @@ function S.NewPage(frame, formName)
         local list = {}
         for _, tool in ipairs(Model.Tools()) do
             local module = ns.modules[tool.name]
-            local tab = Kit.NewTab(strip, tool.title, "GameFontHighlightSmall", 14, STRIP - 2, 1)
+            local tab = Kit.NewTab(strip, tool.title, "GameFontHighlightSmall", STRIP_PAD, STRIP - 2, 1)
             tab.text:SetWordWrap(false)
             tab.key = tool.key
             local about = tool.own and module.description or Model.Path(module, tool.part)
@@ -2209,13 +2211,18 @@ function S.NewPage(frame, formName)
                     shown[#shown + 1] = tab
                 end
             end
+            local room, most = strip:GetWidth() - 2 * #shown, math.huge
+            local labels = 0
+            for _, tab in ipairs(shown) do
+                labels = labels + tab.wide - STRIP_PAD
+            end
+            local around = min(STRIP_PAD, max(STRIP_MIN_PAD, floor((room - labels) / max(#shown, 1))))
             -- The most a tab may take: what's left once the ones shorter than that have theirs.
             local widths = {}
             for i, tab in ipairs(shown) do
-                widths[i] = tab.wide
+                widths[i] = tab.wide - STRIP_PAD + around
             end
             table.sort(widths)
-            local room, most = strip:GetWidth() - 2 * #shown, math.huge
             for i, wide in ipairs(widths) do
                 local share = math.floor(room / (#widths - i + 1))
                 if wide > share then
@@ -2226,9 +2233,9 @@ function S.NewPage(frame, formName)
             end
             local left = 0
             for _, tab in ipairs(shown) do
-                local wide = min(tab.wide, most)
+                local wide = min(tab.wide - STRIP_PAD + around, most)
                 tab:SetSize(wide, STRIP - 2)
-                tab.text:SetWidth(wide - 8)
+                tab.text:SetWidth(wide - 4)
                 tab:ClearAllPoints()
                 tab:SetPoint("LEFT", left, 0)
                 left = left + wide + 2

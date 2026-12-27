@@ -547,10 +547,11 @@ ns.changelog = {
                     .. "some of a stack. It starts at all of them, as before." },
                 { L.CHANGELOG_SETTINGS, "Every tool is on a new Tools tab, the last of the groups, "
                     .. "two clicks from opening Settings: the Stat Weights, Gathering Map, Controller "
-                    .. "Mode, Console Variables, CPU Profiler, and Debug pages, and Taint Watcher. "
-                    .. "Each has its checkbox there, on or off, so you turn a tool on where you use "
-                    .. "it. Options, beside the title of Console Variables, CPU Profiler, or Debug, "
-                    .. "goes to that module's options and checkbox. The search finds the pages by "
+                    .. "Mode, Console Variables, CPU Profiler, and Debug pages, and Error Catcher "
+                    .. "and Taint Watcher. Each has its checkbox there, on or off, so you turn a "
+                    .. "tool on where you use it. Options, beside the title of Controller Mode, "
+                    .. "Console Variables, CPU Profiler, or Debug, goes to that module's options "
+                    .. "and checkbox. The search finds the pages by "
                     .. "name, and new commands open the rest: /fpp nodes, /fpp controller, and, with "
                     .. "Debug on, /fpp debug. "
                     .. "Thanks to xh43k for the idea of a single tab." },

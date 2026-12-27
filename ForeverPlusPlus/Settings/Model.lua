@@ -29,9 +29,9 @@ local ORDER = {
     chat = { "ChatWindow", "ChatTools", "ChatText", "ChatSounds", "WhisperWindow", "Invites" },
     character = { "CharacterWindow", "GearWarnings", "Macros", "TalentPlanner", "Trainers", "Professions",
         "Gathering", "FishingKey", "Enchanting" },
-    system = { "MinimapButton", "Commands", "ErrorCatcher", "ControllerMode", "AutoScreenshot", "SmallHelpers",
-        "CompatibleAddons", "APICompatibility" },
-    tools = { "ConsoleVariables", "Profiler", "TaintWatcher", "Debug" },
+    system = { "MinimapButton", "Commands", "AutoScreenshot", "SmallHelpers", "CompatibleAddons",
+        "APICompatibility" },
+    tools = { "ControllerMode", "ErrorCatcher", "ConsoleVariables", "Profiler", "TaintWatcher", "Debug" },
 }
 Model.ORDER = ORDER
 
@@ -310,10 +310,10 @@ function Model.PageOpen(module, part)
 end
 
 -- The Tools tab ---------------------------------------------------------------------------------
--- The last group's tab lists more than its own modules (the tools for finding what's wrong: Console
--- Variables, CPU Profiler, Taint Watcher, Debug). Every page another group's module draws itself
--- (Upgrade Arrows' weights, Gathering Map, Controller Mode) is there too, before them, so a page is
--- the tab and a click away. All of them are always listed, each with a checkbox: a tool's is its
+-- The last group's tab lists more than its own modules (Controller Mode, and the tools for finding
+-- what's wrong: Error Catcher, Console Variables, CPU Profiler, Taint Watcher, Debug). Every page
+-- another group's module draws itself (Upgrade Arrows' weights, Gathering Map) is there too, before
+-- them, so a page is the tab and a click away. All of them are always listed, each with a checkbox: a tool's is its
 -- module's one switch, and a page's its module's (or its part's) own a second time. Picking a tool
 -- shows its page while that can open, else its options, where it's turned on. A page of a locked
 -- module or part, or one this client doesn't get, isn't listed.

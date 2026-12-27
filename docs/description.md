@@ -125,10 +125,8 @@ Choose an individual feature to start it on its own. If you previously enabled o
 
 ### System
 
-- **Error Catcher**: Catches Lua errors, blocked actions, and warnings quietly instead of in Blizzard's popup. `/fpp errors` lists them, with a Copy Bug Report button. Leaves Lua errors to BugGrabber when it's installed.
 - **Minimap Button**: A Forever++ button on the minimap or in the addon compartment. Click it for a menu of quick toggles you can customize, with game settings such as NPC Names and Enable Interact Key, or right-click for settings. It shows how many errors Error Catcher caught.
 - **Command Shortcuts**: Adds `/rl` to reload the UI, `/clear` to empty the chat window, `/kb` to open Quick Keybind Mode, and `/pull 10` to start the game's pull countdown, each with its own checkbox.
-- **Controller Mode**: A Settings page that keeps a setup for the controller interface and one for keyboard and mouse: a Forever++ profile, an Edit Mode layout, and a set of addons each. Enable Controller Mode in both profiles for automatic return. Logging in on the other interface switches to its profile and layout, and asks to reload only when the addons loaded aren't its set. Off by default.
 - **Use Installed Addons**: Everything Forever++ does with the other addons you have, a part for each, to turn off any you'd rather it left alone. Bag Addons puts Item Marks' marks and right-click actions such as Quick Disenchant on Baganator's, GW2 UI's, Bagnon's, Bagnonium's, BetterBags', and ArkInventory's items. DungeonJournal opens dungeon maps in it and, if you pick them, puts item marks on its loot lists. OpenMap shows our map icons from the zones around the middle of its map. Polestar (off by default) puts item marks on its items and tells Dim Items at Vendors which items your guide still needs. Polestar Quest Names removes the "kept" text Polestar leaves after quest names when you hide it. Forever Leveling BiS (off by default) has Upgrade Arrows judge gear by that addon's stat weights for your spec, so both addons' arrows agree. QuestieDB is read for Quest Pins, Townsfolk, where your quests are for Waypoints and Compass Bar, and the options that name it, and Total RP 3 for Player Nameplates' roleplay names, colors, and icons.
 - **Provide Addon APIs**: Three parts that stand in for an addon that isn't installed, so addons made for it, such as Cheap Upgrades and Questie, use Forever++ instead. Auctionator gives Auction House's Auction Prices and our scan. Pawn gives Upgrade Arrows' stat weights and upgrades, as one Pawn scale called Forever++. TomTom puts the waypoints other addons send to TomTom on the map pin, one at a time, for Waypoints' arrow to follow. Off by default.
 
@@ -143,8 +141,10 @@ Choose an individual feature to start it on its own. If you previously enabled o
 ### Tools
 
 - **Console Variables**: A Settings page to browse and change the game's console variables, with a Popular group, favorites, a padlock that keeps one at its value, and Save and Restore to roll them all back. Off by default.
+- **Controller Mode**: A Settings page that keeps a setup for the controller interface and one for keyboard and mouse: a Forever++ profile, an Edit Mode layout, and a set of addons each. Enable Controller Mode in both profiles for automatic return. Logging in on the other interface switches to its profile and layout, and asks to reload only when the addons loaded aren't its set. Off by default.
 - **CPU Profiler**: A Settings page that records how much CPU and memory each module takes, with the worst frames listed as spikes. Nothing is timed until you press Record. Off by default.
 - **Debug**: Every module's debug options and the testing tools, on a Debug page in Settings. Off by default.
+- **Error Catcher**: Catches Lua errors, blocked actions, and warnings quietly instead of in Blizzard's popup. `/fpp errors` lists them, with a Copy Bug Report button. Leaves Lua errors to BugGrabber when it's installed.
 - **Taint Watcher**: Watches the quest tracker, quest log, world map, and the game's list of windows for values an addon wrote into them, which is what later makes the game block an action. `/fpp taint` lists what it found, and Error Catcher keeps each one. Off by default.
 
 ## Commands

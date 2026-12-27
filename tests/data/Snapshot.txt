@@ -90,13 +90,13 @@ module Commands | Command Shortcuts | system | on
 module CompassBar | Compass Bar | map | off
 module CompatibleAddons | Use Installed Addons | system | on
 module ConsoleVariables | Console Variables | tools | off
-module ControllerMode | Controller Mode | system | off
+module ControllerMode | Controller Mode | tools | off
 module CurrencyBar | Currency Bar | interface | off
 module DamageEstimates | Damage Estimates | units | off
 module Debug | Debug | tools | off
 module EditMode | Edit Mode | interface | on
 module Enchanting | Enchanting | character | on
-module ErrorCatcher | Error Catcher | system | on
+module ErrorCatcher | Error Catcher | tools | on
 module FishingKey | Fishing | character | off
 module FlightTimer | Flight Timer | map | on
 module Gathering | Gathering | character | on

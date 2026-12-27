@@ -144,14 +144,12 @@ Your gear, spells, and professions. 9 modules.
 
 ## System
 
-Forever++ itself, the game client, and the other addons beside it. 8 modules.
+Forever++ itself, the game client, and the other addons beside it. 6 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
 | Minimap Button | itself | on | 10 | frame |
 | Slash Commands | itself | on | 4 | none |
-| Error Catcher | itself | on | 2 | none |
-| Controller Mode | itself, with its page | off | 0 | none |
 | Auto Screenshot | itself | off | 15 | none |
 | **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 18 | none |
 | **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
@@ -159,10 +157,12 @@ Forever++ itself, the game client, and the other addons beside it. 8 modules.
 
 ## Tools
 
-Tools for finding what's wrong. 4 modules, listed after every other group's tool page (see Pages that aren't modules). It was called Developer until 2026-12-27, with the pages on a Tools tab of their own after it.
+Controller Mode, and the tools for finding what's wrong. 6 modules, listed after every other group's tool page (see Pages that aren't modules). It was called Developer until 2026-12-27, with the pages on a Tools tab of their own after it. Controller Mode and Error Catcher came from System the same day.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
+| Controller Mode | itself, with its page | off | 0 | none |
+| Error Catcher | itself | on | 2 | none |
 | Console Variables | itself, with its page | off | 1 | none |
 | CPU Profiler | itself, with its page | off | 0 | none |
 | Taint Watcher | itself | off | 0 | none |
@@ -173,7 +173,7 @@ Tools for finding what's wrong. 4 modules, listed after every other group's tool
 - **Profiles, Changelog, About** stay pages of their own under Forever++ in Blizzard's list.
 - **A module's tool page** (Upgrade Arrows' Stat Weights, Gathering Map, Controller Mode, Console
   Variables, CPU Profiler, Debug) is on the Tools tab, and no longer needs a sidebar entry that
-  comes and goes with the module's switch. The first three are other groups' modules', so the tab
+  comes and goes with the module's switch. The first two are other groups' modules', so the tab
   lists their pages before its own modules, each with its module's (or part's) checkbox a second
   time. Everything on the tab is always listed, so a tool is turned on where it's used.
 
@@ -188,8 +188,8 @@ Tools for finding what's wrong. 4 modules, listed after every other group's tool
 | Quests | 4 | 2 | 8 |
 | Chat | 6 | 4 | 20 |
 | Character | 9 | 4 | 13 |
-| System | 8 | 1 | 10 |
-| Tools | 4 | 0 | 4 |
+| System | 6 | 1 | 8 |
+| Tools | 6 | 0 | 6 |
 | **All** | **62** | **29** | **131**, and the four Debug tools make 135 |
 
 ## What changed from the artifact's map
