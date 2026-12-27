@@ -1,4 +1,4 @@
--- Macros' Smart Buff with Summon Your Pet on: which spell brings back a Hunter's pet or a Warlock's
+-- Smart Buff with Summon Your Pet on: which spell brings back a Hunter's pet or a Warlock's
 -- demon, or why none. Only the rules, with no frames and no calls to the game, so the offline tests
 -- run them; SmartBuff.lua reads the pet, the player, and the spellbook and hands them here.
 --
@@ -13,7 +13,7 @@ local _, ns = ...
 
 local ipairs = ipairs
 
-local internal = ns.modules.Macros.internal
+local internal = ns.modules.SmartBuff.internal
 
 ---The spell that brings the pet back, or nil and why not.
 ---@param pets table Data/Buffs.lua's smartBuffPets

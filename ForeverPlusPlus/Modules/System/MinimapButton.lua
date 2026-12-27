@@ -37,7 +37,7 @@ local module = ns.NewModule("MinimapButton", L.MINIMAPBUTTON_DESC, {
     menuCustomize = true, -- Customize... at the bottom of the quick toggles
     menuProfiles = true, -- the Profile submenu, once there is more than one profile
     menuWeights = false, -- the Stat Weights submenu, while Upgrade Arrows is on
-    menuFocus = false, -- the Focus Marker submenu, while Smart Macros is on
+    menuFocus = false, -- the Focus Marker submenu, while Target Markers is on
     -- Keys held with a click, while Error Catcher is on.
     errorsKey = "shift", -- shows the errors
     clearModifier = "ctrl", -- clears this session's errors
@@ -987,7 +987,7 @@ module.options = {
         available = function()
             return ns.Providers.Get("focusMarker") ~= nil
         end,
-        needs = L.SETTINGS_NEEDS_MODULE:format(L.SMARTMACROS_TITLE),
+        needs = L.SETTINGS_NEEDS_MODULE:format(L.TARGETMARKERS_TITLE),
         added = "2.0.0",
     },
     Keys.Option("errorsKey", { name = L.MINIMAPBUTTON_ERRORS_KEY, description = L.MINIMAPBUTTON_ERRORS_KEY_DESC }),

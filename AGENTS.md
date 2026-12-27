@@ -161,6 +161,7 @@ Rules the Lib files carry, for code anywhere:
 | `SettingsKit.lua` | `SettingsKit` | What a drawn Settings page is made of: groups, Blizzard's panel art, tabs, sliders, dropdowns. |
 | `Chat.lua` | `Chat` | The chat windows: rewriting and filtering lines, words and links in them, fading, and the button column. |
 | `ActionButtons.lua` | `ActionButtons` | Blizzard's action buttons, what each slot holds, our marks and tints, and key labels. |
+| `Macros.lua` | `Macros` | The general macros we keep for the player: made, changed, marked on the bars, and picked up. |
 | `IconStyle.lua` | `IconStyle` | How a module's own icon button is drawn, with the Icon Style and Glow dropdowns. |
 | `Previews.lua` | `Previews` | A module's preview on its Settings page: stages of Blizzard look-alikes our code draws on. |
 | `PreviewBars.lua` | | The `bag`, `actionbar`, and `buffs` stages. |
@@ -242,8 +243,8 @@ Rules the Lib files carry, for code anywhere:
 
 - The module list, and what each does for players, is the table in `README.md`. What each is in the code's terms is in [docs/architecture.md](docs/architecture.md).
 - A module is in `Modules/<Category>/`: `Automation`, `Character`, `Chat`, `Interface`, `Items`, `Map`, `Quests`, `System`, `Units`, or `Tools`. A small module is one file. A bigger one gets a folder of files that share `module.internal`.
-- A module made of parts (World Map, Item Tooltips, Professions, Fishing, and Vendors, Mounts, Minimap, Talking to NPCs, Trainers, Item Popups, Gathering, Gear Warnings, Chat Tools, Invites, XP and Reputation Bars, Action Bars, Edit Mode, Windows, Small Helpers, Loot, Bags, Quest Details, Chat Text, Unit Frames, Auction House, Chat Window, Hide and Fade, Item Marks, Nameplates, API Compatibility, and Smart Macros: Smart Buff, and Health and Mana, and Character Window: Hit Cap, and Quest Tracker: Zone Headers, and Mail) has a file per part in its folder.
-- A few module names differ from their titles: `Commands` (Slash Commands), `Macros` (Smart Macros), `MountGear` (Mount Speed Gear), `Profiler` (CPU Profiler), `XPRepBars` (XP and Reputation Bars), and the merged module that kept one old module's name: `FishingKey` (Fishing).
+- A module made of parts (World Map, Item Tooltips, Professions, Fishing, and Vendors, Mounts, Minimap, Talking to NPCs, Trainers, Item Popups, Gathering, Gear Warnings, Chat Tools, Invites, XP and Reputation Bars, Action Bars, Edit Mode, Windows, Small Helpers, Loot, Bags, Quest Details, Chat Text, Unit Frames, Auction House, Chat Window, Hide and Fade, Item Marks, Nameplates, API Compatibility, and Target Markers, and Character Window: Hit Cap, and Quest Tracker: Zone Headers, and Mail) has a file per part in its folder.
+- A few module names differ from their titles: `Commands` (Slash Commands), `Macros` (Health and Mana Macros), `MountGear` (Mount Speed Gear), `Profiler` (CPU Profiler), `XPRepBars` (XP and Reputation Bars), and the merged module that kept one old module's name: `FishingKey` (Fishing).
 - Self Test, Gear Probe, Memory Test, and Screenshots have no toggle: each is a button on the Debug page and a `/fpp` command while Debug is on. A module adds its own screenshot scene with `module.screenshot`.
 
 ### The public API
@@ -474,7 +475,7 @@ An option is `{ key, name, description }` in `module.options`, with its default 
 | `requires = key` | Nests it under a checkbox option (or a dropdown, on while it isn't `"off"`). |
 | `slider = key` | Puts a checkbox's slider in its row. |
 | `shown = fn(db)` | Shows its row only while true. |
-| `prepare = true` | Lets the player choose a part's output before activation. Changing it alone leaves the part off. |
+| `prepare = true` | Lets the player choose a part's or a module's output before activation. Changing it alone leaves it off. |
 | `available = fn` | Greyed out while `fn()` is false (another addon, module, or client API it needs isn't there). Always give it `needs`. |
 | `needs = text` | What an `available` option needs, shown in red in its tooltip while it's greyed out (`L.SETTINGS_NEEDS_ADDON`, `L.SETTINGS_NEEDS_MODULE`, `L.SETTINGS_NEEDS_CLIENT`, `L.SETTINGS_NEEDS_LANGUAGE`, `L.SETTINGS_NEEDS_CLASS`). Greying out by class beats hiding: never `shown` for a class. |
 | `section` | The header it sits under (see Sections). |

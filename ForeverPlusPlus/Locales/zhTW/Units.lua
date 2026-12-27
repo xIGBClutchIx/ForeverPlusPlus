@@ -400,7 +400,8 @@ L.NAMEPLATEHIGHLIGHT_NOTICE_DESC = "遊戲在那裡不讓插件接觸它們，�
 
 -- TargetMarkers
 L.TARGETMARKERS_TITLE = "目標標記"
-L.TARGETMARKERS_DESC = "用按鍵在滑鼠位置開啟一圈團隊圖示，指向其中一個即可標記你的目標或地面。戰鬥中也能使用。"
+L.TARGETMARKERS_DESC = "用團隊圖示標記目標：從滑鼠位置的圓環中選擇，或使用同時設定專注目標的巨集或按鍵。"
+L.TARGETMARKERS_RING_DESC = "用按鍵在滑鼠位置開啟一圈團隊圖示，指向其中一個即可標記你的目標或地面。戰鬥中也能使用。"
 L.TARGETMARKERS_BINDING = "標記圓環" -- in Blizzard's Key Bindings
 L.TARGETMARKERS_MOUSEOVER = "標記滑鼠指向的目標"
 L.TARGETMARKERS_MOUSEOVER_DESC = "按下按鍵時若滑鼠指向某個單位，就選取它為目標，讓它成為被標記的對象。"
@@ -410,6 +411,13 @@ L.TARGETMARKERS_SCALE_DESC = "圓環相對於遊戲本身大小的比例。"
 L.TARGETMARKERS_CLEAR_ALL = "清除所有世界標記"
 L.TARGETMARKERS_ON_GROUND = "地面上的%s" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "按住Shift以放置世界標記" -- under the ring, in a group
+L.FOCUSMARK_TITLE = "設為專注目標並標記"
+L.FOCUSMARK_DESC = "建立一個巨集，將活著的目標設為專注目標，並在你有權限時為其加上標記；沒有目標時，移除專注目標的標記並清除專注目標。按鍵在「按鍵設定」的 Forever++ 分類下設定。"
+L.FOCUSMARK_MARKER = "標記"
+L.FOCUSMARK_MARKER_DESC = "選擇要為目標加上的標記。"
+L.FOCUSMARK_PICKUP_DESC = "將巨集放到快捷列上，然後在按鍵設定中為該欄位指定按鍵。"
+L.FOCUSMARK_KEY_ONLY = "僅用按鍵"
+L.FOCUSMARK_KEY_ONLY_DESC = "在「按鍵設定」的 Forever++ 分類下為「設為專注目標並標記」設定按鍵，不佔用快捷列欄位。保留現有巨集不變，也不建立新巨集。"
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "傷害估算"

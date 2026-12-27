@@ -491,8 +491,11 @@ L.NAMEPLATEHIGHLIGHT_NOTICE_DESC = "Das Spiel hält sie dort von Addons fern, da
 
 -- TargetMarkers
 L.TARGETMARKERS_TITLE = "Zielmarkierungen"
-L.TARGETMARKERS_DESC = "Öffnet mit einer Taste einen Ring der Schlachtzugssymbole an Eurer Maus und "
-    .. "markiert Euer Ziel oder den Boden, indem Ihr auf eines zeigt. Funktioniert im Kampf."
+L.TARGETMARKERS_DESC = "Markiert Ziele mit den Schlachtzugssymbolen: über einen Ring an Eurer Maus "
+    .. "oder mit einem Makro oder einer Taste, die zugleich Euren Fokus setzt."
+L.TARGETMARKERS_RING_DESC = "Öffnet mit einer Taste einen Ring der Schlachtzugssymbole an Eurer "
+    .. "Maus und markiert Euer Ziel oder den Boden, indem Ihr auf eines zeigt. Funktioniert im "
+    .. "Kampf."
 L.TARGETMARKERS_BINDING = "Markierungsring" -- in Blizzard's Key Bindings
 L.TARGETMARKERS_MOUSEOVER = "Markieren, was unter der Maus ist"
 L.TARGETMARKERS_MOUSEOVER_DESC = "Ist Eure Maus beim Drücken der Taste über einer Einheit, wird sie "
@@ -502,6 +505,18 @@ L.TARGETMARKERS_SCALE_DESC = "Wie groß der Ring ist, verglichen mit der eigenen
 L.TARGETMARKERS_CLEAR_ALL = "Alle Weltmarkierungen entfernen"
 L.TARGETMARKERS_ON_GROUND = "%s (am Boden)" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Umschalt halten, um eine Weltmarkierung zu setzen" -- under the ring, in a group
+L.FOCUSMARK_TITLE = "Fokus und Markierung"
+L.FOCUSMARK_DESC = "Erstellt ein Makro, das Euer lebendes Ziel als Fokus "
+    .. "setzt und es markiert, sofern Ihr dazu berechtigt seid. Ohne Ziel entfernt es die "
+    .. "Markierung des Fokus und hebt ihn auf. Die Taste belegt Ihr unter Forever++ in der "
+    .. "Tastaturbelegung."
+L.FOCUSMARK_MARKER = "Symbol"
+L.FOCUSMARK_MARKER_DESC = "Wählt das Symbol, mit dem Euer Ziel markiert wird."
+L.FOCUSMARK_PICKUP_DESC = "Zieht das Makro auf eine Aktionsleiste und weist dem Platz in der Tastaturbelegung eine Taste zu."
+L.FOCUSMARK_KEY_ONLY = "Nur Tastaturbelegung"
+L.FOCUSMARK_KEY_ONLY_DESC = "Belegt „Fokus und Markierung“ unter Forever++ in der "
+    .. "Tastaturbelegung, um ohne Aktionsleistenplatz auszukommen. Ein vorhandenes Makro "
+    .. "bleibt unverändert und es wird kein neues erstellt."
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "Schadensschätzung"

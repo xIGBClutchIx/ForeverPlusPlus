@@ -159,7 +159,7 @@ Every rule and behavior of the Settings pages, in full. `AGENTS.md` has the shor
 - A module that silently depends on a Blizzard setting sets `module.notice`: a gray row above the module's options while that setting is off, with a button that turns it on.
 - For a CVar, use `ns.CVars.OffNotice`, one notice per CVar so each gets its own button.
 - Give each thing one way in: a notice's tooltip says what doesn't work, not where else to turn it on, and a description doesn't repeat a notice.
-- A notice with no `button` only says why the module does less (Error Catcher while another addon catches errors), or, with no `shown`, is always there: put a module's warnings and limits (out of combat only, an estimate) in one, not in its description, as Smart Macros does.
+- A notice with no `button` only says why the module does less (Error Catcher while another addon catches errors), or, with no `shown`, is always there: put a module's warnings and limits (out of combat only, an estimate) in one, not in its description, as Smart Buff does.
 - A notice about one option (Buff Timers' Sort going back to Blizzard's order in combat, Quest Tracker's zone headers needing room) sets `option = "key"`: the page draws it under that option's row, after its conflicts, instead of at the top. Without a `shown` it shows while the option is on (a checkbox ticked, a dropdown not at `"off"`); with one, by that. A part's notice can name one of the part's options the same way.
 - `module.notice` can be a list of notices. Core makes a lone one a list at login (`ns.Start`), so whatever reads it reads a list.
 - A notice about another module's option being off (Professions' Crafting Costs, Quick Post, and Bundle Costs without Auction House's Auction Prices) sets `goTo = { module = "Name", key = "option" }` instead of a `button`: its button is "Go to" that option, and opens that module there, as a conflict row's does. Where the two are options side by side, a `conflicts` row on the option is the better fit.
@@ -206,7 +206,7 @@ Every rule and behavior of the Settings pages, in full. `AGENTS.md` has the shor
 - **A part with nothing under it is a switch**, not a band (`plain` in `Model.Parts`: no option, tool page, key, button, example in chat, or preview of its own): one row with its checkbox, its name, and what it does in gray under the name, in two lines at most. The switches come after the module's own options and before the bands, those that share a `section` together under it, the rest under Extras where the module has options of its own. A bar over a paragraph for each made a page of five of them (Loot, Windows) read as five empty sections. The list under the module has every part in the page's order.
 - A part that has a key, button, or page but no options is its band, with its description in gray under it, so the page says what every part does without a tooltip.
 - A part's name is the thing it adds ("Sell Price", "Auction Prices"), never "Show X": it's the band, the row under the module in the list, and what the search finds.
-- A button with the part's `section` (`section = part.section`), or made by the part (`part.actions`), sits at the end of the part's band (Smart Macros' Pick Up buttons, World Map's ley line button).
+- A button with the part's `section` (`section = part.section`), or made by the part (`part.actions`), sits at the end of the part's band (Focus and Mark's Pick Up button, World Map's ley line button).
 - The part's `section` draws no header of its own over a band: the band is the header. It says which part a button with that `section` belongs to, and which switches go together.
 
 A part declares what a module declares, on itself, in its own file, and it joins the module's at login (`ns.JoinParts`). This is what lets a module become a part of another with its file barely changed:
@@ -232,7 +232,7 @@ A part declares what a module declares, on itself, in its own file, and it joins
 
 Apart from `example`, nothing but Core reads the part's own fields: Settings, the presets, and the rest read the module's lists, where each joined entry has `part` set to the part's key.
 
-A child option with `prepare = true` can be set before enabling its part, provided the part is available and unlocked and the option has no other prerequisites. Smart Buff uses this for Key Only so first activation can skip macro creation, and Focus and Mark and Mute Creature Sounds for what they pick. Action rows may use `shown(db)` to hide Pick Up when no macro is maintained.
+An option with `prepare = true` can be set before enabling its part, or its module when it's the module's own, provided that is available and unlocked and the option has no other prerequisites. Smart Buff uses this for Key Only so first activation can skip macro creation, and Focus and Mark and Mute Creature Sounds for what they pick. Action rows may use `shown(db)` to hide Pick Up when no macro is maintained.
 
 Ticking a part's checkbox in Settings starts that part through `ns.PartControl`, with the sibling confirmation. A direct `/fpp set` on a dormant option only prepares its value.
 

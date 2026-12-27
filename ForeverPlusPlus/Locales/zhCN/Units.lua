@@ -399,7 +399,8 @@ L.NAMEPLATEHIGHLIGHT_NOTICE_DESC = "游戏在那里不让插件接触它们，�
 
 -- TargetMarkers
 L.TARGETMARKERS_TITLE = "队伍标记"
-L.TARGETMARKERS_DESC = "用一个键在鼠标处打开一圈团队标记图标，指向其中一个即可标记你的目标或地面。战斗中也可使用。"
+L.TARGETMARKERS_DESC = "用团队标记图标标记目标：从鼠标处的圆环中选择，或使用同时设定焦点的宏或按键。"
+L.TARGETMARKERS_RING_DESC = "用一个键在鼠标处打开一圈团队标记图标，指向其中一个即可标记你的目标或地面。战斗中也可使用。"
 L.TARGETMARKERS_BINDING = "标记圆环" -- in Blizzard's Key Bindings
 L.TARGETMARKERS_MOUSEOVER = "标记鼠标指向的单位"
 L.TARGETMARKERS_MOUSEOVER_DESC = "按下按键时，如果鼠标指向某个单位，就将其选为目标，标记的就是它。关闭时，圆环"
@@ -409,6 +410,13 @@ L.TARGETMARKERS_SCALE_DESC = "圆环相对于游戏自己大小的尺寸。"
 L.TARGETMARKERS_CLEAR_ALL = "清除所有世界标记"
 L.TARGETMARKERS_ON_GROUND = "地面上的%s" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "按住Shift放置世界标记" -- under the ring, in a group
+L.FOCUSMARK_TITLE = "设为焦点并标记"
+L.FOCUSMARK_DESC = "创建一个宏，将活着的目标设为焦点，并在你有权限时为其添加标记；没有目标时，移除焦点的标记并清除焦点。按键在“按键设置”的 Forever++ 分类下绑定。"
+L.FOCUSMARK_MARKER = "标记"
+L.FOCUSMARK_MARKER_DESC = "选择要为目标添加的标记。"
+L.FOCUSMARK_PICKUP_DESC = "将宏放到动作条上，然后在按键设置中为该栏位绑定按键。"
+L.FOCUSMARK_KEY_ONLY = "仅用按键"
+L.FOCUSMARK_KEY_ONLY_DESC = "在“按键设置”的 Forever++ 分类下为“设为焦点并标记”绑定按键，无需占用动作条栏位。保留现有宏不变，也不创建新宏。"
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "伤害估算"

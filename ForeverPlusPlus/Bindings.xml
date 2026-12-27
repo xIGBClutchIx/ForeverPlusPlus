@@ -5,7 +5,7 @@
          `header` under category="ADDONS": on this client a header only draws an empty gap, never
          its title (Blizzard_SettingsDefinitions_Frame/Keybindings.lua). A binding's `name` is what
          the saved bindings keep, so never rename one. -->
-    <!-- Target Markers' key (Modules/Units/TargetMarkers.lua). It clicks a secure button the module
+    <!-- Target Markers' key (Modules/Units/TargetMarkers/Ring.lua). It clicks a secure button the module
          makes while it's on. -->
     <Binding name="CLICK ForeverPlusPlusMarkerButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
     <!-- Quest Item Button's key (Modules/Quests/QuestItemButton.lua): it clicks a secure button
@@ -13,7 +13,7 @@
     <Binding name="CLICK ForeverPlusPlusQuestItemButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
     <!-- Smart Buff's Key Only option uses the same commands as its saved macro. -->
     <Binding name="CLICK ForeverPlusPlusSmartBuffKeyButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
-    <!-- Focus and Mark (Modules/Character/Macros/Focus.lua): the same commands as its macro. -->
+    <!-- Focus and Mark (Modules/Units/TargetMarkers/FocusMark.lua): the same commands as its macro. -->
     <Binding name="CLICK ForeverPlusPlusFocusMarkButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
     <!-- Fishing Key's Fishing Mode (Modules/Automation/FishingKey.lua): the right click of its
          secure button turns fishing mode on and off. The left click, the cast, is bound only

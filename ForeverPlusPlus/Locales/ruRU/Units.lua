@@ -471,8 +471,10 @@ L.NAMEPLATEHIGHLIGHT_NOTICE_DESC = "Там игра закрывает их от
 
 -- TargetMarkers
 L.TARGETMARKERS_TITLE = "Метки целей"
-L.TARGETMARKERS_DESC = "Открывать клавишей кольцо рейдовых меток у курсора и помечать цель или "
-    .. "землю, наводя на нужную. Работает в бою."
+L.TARGETMARKERS_DESC = "Помечать цели рейдовыми метками: из кольца у курсора либо макросом или "
+    .. "клавишей, которые заодно берут цель в фокус."
+L.TARGETMARKERS_RING_DESC = "Открывать клавишей кольцо рейдовых меток у курсора и помечать цель "
+    .. "или землю, наводя на нужную. Работает в бою."
 L.TARGETMARKERS_BINDING = "Кольцо меток" -- in Blizzard's Key Bindings
 L.TARGETMARKERS_MOUSEOVER = "Отмечать цель под курсором"
 L.TARGETMARKERS_MOUSEOVER_DESC = "Если при нажатии клавиши курсор наведен на юнит, выбрать его целью, "
@@ -482,6 +484,18 @@ L.TARGETMARKERS_SCALE_DESC = "Размер кольца по сравнению 
 L.TARGETMARKERS_CLEAR_ALL = "Убрать все метки на земле"
 L.TARGETMARKERS_ON_GROUND = "%s на земле" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Удерживайте Shift, чтобы поставить метку на земле" -- under the ring, in a group
+L.FOCUSMARK_TITLE = "Фокус и метка"
+L.FOCUSMARK_DESC = "Создать макрос, который берёт живую цель в "
+    .. "фокус и ставит на неё метку, если у вас есть на это право, а без цели снимает метку "
+    .. "с фокуса и сбрасывает его. Клавиша назначается в разделе Forever++ меню назначения "
+    .. "клавиш."
+L.FOCUSMARK_MARKER = "Метка"
+L.FOCUSMARK_MARKER_DESC = "Выберите метку, которая ставится на вашу цель."
+L.FOCUSMARK_PICKUP_DESC = "Перетащите макрос на панель команд и назначьте этой ячейке клавишу в настройках назначения клавиш."
+L.FOCUSMARK_KEY_ONLY = "Только клавиша"
+L.FOCUSMARK_KEY_ONLY_DESC = "Назначьте клавишу для «Фокус и метка» в разделе Forever++ "
+    .. "меню «Назначение клавиш», чтобы обойтись без ячейки на панели команд. Существующий "
+    .. "макрос не изменится, новый не будет создан."
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "Оценка урона"

@@ -442,8 +442,8 @@ L.NAMEPLATEHIGHLIGHT_NOTICE_DESC = "그곳에서는 게임이 애드온의 접�
 
 -- TargetMarkers
 L.TARGETMARKERS_TITLE = "대상 표시기"
-L.TARGETMARKERS_DESC = "키 하나로 마우스 위치에 공격대 아이콘 고리를 열고, 하나를 가리켜 대상이나 바닥에 "
-    .. "표시합니다. 전투 중에도 작동합니다."
+L.TARGETMARKERS_DESC = "공격대 아이콘으로 대상을 표시합니다: 마우스 위치의 고리에서 고르거나, 주시 대상도 함께 설정하는 매크로나 키를 사용합니다."
+L.TARGETMARKERS_RING_DESC = "키 하나로 마우스 위치에 공격대 아이콘 고리를 열고, 하나를 가리켜 대상이나 바닥에 표시합니다. 전투 중에도 작동합니다."
 L.TARGETMARKERS_BINDING = "표시기 고리" -- in Blizzard's Key Bindings
 L.TARGETMARKERS_MOUSEOVER = "마우스 아래 대상 표시"
 L.TARGETMARKERS_MOUSEOVER_DESC = "키를 누를 때 마우스가 개체 위에 있으면 그 개체를 대상으로 잡아 표시합니다. "
@@ -453,6 +453,13 @@ L.TARGETMARKERS_SCALE_DESC = "게임 자체 크기와 비교한 고리의 크기
 L.TARGETMARKERS_CLEAR_ALL = "모든 위치 표시기 지우기"
 L.TARGETMARKERS_ON_GROUND = "%s 위치 표시기" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Shift를 누르고 있으면 위치 표시기를 놓습니다" -- under the ring, in a group
+L.FOCUSMARK_TITLE = "주시 대상과 징표"
+L.FOCUSMARK_DESC = "살아 있는 대상을 주시 대상으로 설정하고 권한이 있을 때 징표를 지정하는 매크로를 만듭니다. 대상이 없으면 주시 대상의 징표를 지우고 주시 대상을 해제합니다. 키는 단축키 설정의 Forever++ 항목에서 지정합니다."
+L.FOCUSMARK_MARKER = "징표"
+L.FOCUSMARK_MARKER_DESC = "대상에게 지정할 징표를 선택합니다."
+L.FOCUSMARK_PICKUP_DESC = "매크로를 행동 단축바에 놓고 단축키 설정에서 해당 칸에 키를 지정하세요."
+L.FOCUSMARK_KEY_ONLY = "단축키만 사용"
+L.FOCUSMARK_KEY_ONLY_DESC = "단축키 설정의 Forever++ 항목에서 '주시 대상과 징표'에 키를 지정하면 행동 단축바 칸 없이 사용합니다. 기존 매크로는 그대로 두고 새 매크로를 만들지 않습니다."
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "예상 피해량"

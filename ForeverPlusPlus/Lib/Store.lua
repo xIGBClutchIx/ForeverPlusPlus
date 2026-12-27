@@ -948,11 +948,12 @@ end
 local partMoves = {}
 local chatDropdowns -- set with layout 47, at the end of this file
 
--- Whether a module is on in this profile, as saved, by its preset, or by its default. For one that's
--- gone, `entry` says the last two.
+-- Whether a module is on in this profile, as saved, by its preset, or by its default. For the module
+-- a part comes from, `entry` says the last two when it's gone or when they aren't what they were.
 local function moduleOn(root, name, entry)
     local module = ns.modules and ns.modules[name]
-    if module then
+    entry = entry or {}
+    if module and entry.fromDefault == nil and entry.fromPresets == nil then
         local settings = root.settings[name]
         if type(settings) == "table" and settings.enabled ~= nil then
             return settings.enabled and true or false
@@ -994,7 +995,7 @@ local function moveParts(root, list, db)
         switches[i] = { entry = entry, on = on and set, set = kept }
         local target = targets[entry.to]
         if not target then
-            target = { on = moduleOn(root, entry.to, entry), any = false, moved = {} }
+            target = { on = moduleOn(root, entry.to), any = false, moved = {} }
             targets[entry.to] = target
             order[#order + 1] = entry.to
         end
@@ -1028,14 +1029,21 @@ local function moveParts(root, list, db)
         else
             Store.Put(root, entry.to, "enabled", switch.on)
         end
+        local was = entry.was or entry.part
+        local renamed = entry.from ~= entry.to or (not entry.whole and was ~= entry.part)
+        if renamed then
+            if entry.lead and switch.on then
+                Store.Rekey(root, entry.from, entry.to)
+            end
+            Store.Rekey(root, entry.from .. (entry.whole and "" or ":" .. was),
+                entry.to .. (entry.part and ":" .. entry.part or ""))
+        end
         if entry.from ~= entry.to then
-            local old = entry.from .. (entry.whole and "" or ":" .. (entry.was or entry.part))
-            Store.Rekey(root, old, entry.to .. (entry.part and ":" .. entry.part or ""))
             Store.MoveKeys(root, entry.from, entry.to, entry.keys or {})
         end
         local settings = root.settings[entry.from]
-        if type(settings) == "table" and not entry.whole and entry.from ~= entry.to then
-            settings[entry.was or entry.part] = nil
+        if type(settings) == "table" and not entry.whole and renamed then
+            settings[was] = nil
             if next(settings) == nil then
                 root.settings[entry.from] = nil
             end
@@ -1054,12 +1062,14 @@ end
 ---differs), what it defaulted to before (true unless given) and what its presets said, and `keys` as
 ---Store.MoveModule takes them, for the settings and account data that go along (a character's need
 ---ns.MigrateCharacter). With no `part` the part became the module `to` itself, and with `whole` the
----module `from` became the part. A `from` that's gone says what its own switch defaulted to with
----`fromDefault` (true unless given) and `fromPresets`; what's left of it is dropped. A `whole` whose
----`from` is `to` is a module that became one of its own parts beside others that moved in. An
----option that needed another part on and is a part now says so with `under`, { part, default,
----presets } of that part: it's off where that part was, since it did nothing there. Its `from` is
----its `to` when it stayed in its module.
+---module `from` became the part. A `from` that's gone, or whose own switch defaults to something
+---else now, says what that defaulted to with `fromDefault` (true unless given) and `fromPresets`;
+---what's left of one that's gone is dropped. With `lead` it's what `from` was mostly for: a quick
+---toggle of the whole of `from` goes along where the part was on. A `whole` whose `from` is `to` is
+---a module that became one of its own parts beside others that moved in, and a `from` that's `to`
+---with no `part` a module that's now what one of its parts was. An option that needed another part
+---on and is a part now says so with `under`, { part, default, presets } of that part: it's off where
+---that part was, since it did nothing there. Its `from` is its `to` when it stayed in its module.
 ---
 ---Every part one layout moves is read before any is written, so it doesn't matter which file says so
 ---first. A target that was off turns on for a part that was on, its other parts then off; both

@@ -522,8 +522,10 @@ L.NAMEPLATEHIGHLIGHT_NOTICE_DESC = "The game keeps them from addons there, so on
 
 -- TargetMarkers
 L.TARGETMARKERS_TITLE = "Target Markers"
-L.TARGETMARKERS_DESC = "Open a ring of the raid icons at your mouse with a key, and mark your target "
-    .. "or the ground by pointing at one. Works in combat."
+L.TARGETMARKERS_DESC = "Mark targets with the raid icons: from a ring at your mouse, or with a "
+    .. "macro or key that also sets your focus."
+L.TARGETMARKERS_RING_DESC = "Open a ring of the raid icons at your mouse with a key, and mark your "
+    .. "target or the ground by pointing at one. Works in combat."
 L.TARGETMARKERS_BINDING = "Marker Ring" -- in Blizzard's Key Bindings
 L.TARGETMARKERS_MOUSEOVER = "Mark What's under the Mouse"
 L.TARGETMARKERS_MOUSEOVER_DESC = "When your mouse is over a unit as you press the key, target it, so "
@@ -533,6 +535,22 @@ L.TARGETMARKERS_SCALE_DESC = "How big the ring is, compared with the game's own 
 L.TARGETMARKERS_CLEAR_ALL = "Clear All World Markers"
 L.TARGETMARKERS_ON_GROUND = "%s on the Ground" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Hold Shift to place a world marker" -- under the ring, in a group
+-- Target Markers' Focus and Mark
+L.FOCUSMARK_TITLE = "Focus and Mark"
+L.FOCUSMARK_DESC = "Make a macro that sets your living target as "
+    .. "your focus and marks it if you have permission, or with no target unmarks and "
+    .. "clears your focus. Its key is under Forever++ in Key Bindings."
+L.FOCUSMARK_MARKER = "Marker"
+L.FOCUSMARK_MARKER_DESC = "Pick the marker to put on your target."
+L.FOCUSMARK_PICKUP_DESC = "Place the macro on an action bar, then bind a key to that slot in Key Bindings."
+L.FOCUSMARK_KEY_ONLY = "Key Only"
+L.FOCUSMARK_KEY_ONLY_DESC = "Bind Focus and Mark under Forever++ in Key Bindings to "
+    .. "use it without an action bar slot. Leave an existing macro untouched and skip "
+    .. "creating a new one."
+-- The macro's name, at most 16 letters, the same in every language, as Smart Buff's is.
+-- [english]
+L.FOCUSMARK_MACRO = "Focus - F++"
+-- [/english]
 
 -- DamageEstimates
 L.DAMAGEESTIMATES_TITLE = "Damage Estimates"

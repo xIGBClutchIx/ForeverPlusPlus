@@ -33,9 +33,6 @@ data HideAndFade.layouts | profile
 data ItemMarks.gearProfiles | character
 data ItemMarks.trees | character
 data ItemMarks.weights | account
-data Macros.left | account
-data Macros.managed | account
-data Macros.smartBuffPetState | character
 data Mail.bankAltKept | character
 data Mail.bankAltTo | account
 data Mail.recentRecipients | account
@@ -61,6 +58,7 @@ data Screenshots.pending | account
 data SmallHelpers.last | character
 data SmallHelpers.seen | account
 data SmallHelpers.talentGearSets | character
+data SmartBuff.smartBuffPetState | character
 data TalentPlanner.builds | character
 data Trainers.closed | character
 data Vendors.quickSellHidden | character
@@ -108,7 +106,7 @@ module ItemMarks | Item Marks | items | on
 module ItemPopups | Item Popups | items | on
 module ItemTooltips | Item Tooltips | items | on
 module Loot | Loot | items | on
-module Macros | Smart Macros | character | off
+module Macros | Health and Mana Macros | character | off
 module Mail | Mail | items | off
 module MemoryTest | Memory Test | nil | always
 module Minimap | Minimap | map | on
@@ -126,6 +124,7 @@ module RareAlert | Rare Alert | units | off
 module Screenshots | Screenshots | nil | always
 module SelfTest | Self Test | nil | always
 module SmallHelpers | Small Helpers | system | on
+module SmartBuff | Smart Buff | character | off
 module TaintWatcher | Taint Watcher | tools | off
 module TalentPlanner | Talent Planner | character | on
 module TargetMarkers | Target Markers | units | off
@@ -682,49 +681,12 @@ option Loot.timer | checkbox true | part lootRolls
 option Loot.total | checkbox false | part lootLog
 option Loot.value | dropdown "off" of off,vendor,auction | part lootLog
 option Loot.width | slider 300 in 150..500 step 10 | part lootLog
-option Macros.focusMarkKeyOnly | checkbox false | part focusMark
-option Macros.focusMarker | dropdown "8" of 1,2,3,4,5,6,7,8 | part focusMark
-option Macros.restoreConjure | checkbox false | part restore
-option Macros.restoreConjured | checkbox true | part restore
-option Macros.restoreHealth | checkbox true | part restore
-option Macros.restoreMana | checkbox true | part restore
-option Macros.restoreSequence | checkbox false | part restore
-option Macros.restoreStones | checkbox true | part restore
-option Macros.smartBuffBackground | checkbox true | part smartBuff
-option Macros.smartBuffBag | checkbox false | part smartBuff
-option Macros.smartBuffBagStacks | checkbox false | part smartBuff
-option Macros.smartBuffBorder | checkbox true | part smartBuff
-option Macros.smartBuffBorderSize | slider 100 in 50..200 step 10 | part smartBuff
-option Macros.smartBuffBorderStyle | dropdown "hud" of hud,tooltip | part smartBuff
-option Macros.smartBuffCampfire | checkbox false | part smartBuff
-option Macros.smartBuffCombat | checkbox false | part smartBuff
-option Macros.smartBuffDismiss | slider 5 in 1..31 step 1 | part smartBuff
-option Macros.smartBuffElixirs | checkbox false | part smartBuff
-option Macros.smartBuffFeedback | checkbox false | part smartBuff
-option Macros.smartBuffFood | checkbox false | part smartBuff
-option Macros.smartBuffFoodLeveling | checkbox true | part smartBuff
-option Macros.smartBuffGlow | dropdown "none" of none,edge,alert | part smartBuff
-option Macros.smartBuffGroup | checkbox false | part smartBuff
-option Macros.smartBuffHideMounted | checkbox false | part smartBuff
-option Macros.smartBuffHideMoving | checkbox false | part smartBuff
-option Macros.smartBuffHideResting | checkbox false | part smartBuff
-option Macros.smartBuffIconStyle | dropdown "action" of action,cropped,plain | part smartBuff
-option Macros.smartBuffKey | checkbox true | part smartBuff
-option Macros.smartBuffKeyOnly | checkbox false | part smartBuff
-option Macros.smartBuffMouseover | checkbox false | part smartBuff
-option Macros.smartBuffNPCs | checkbox false | part smartBuff
-option Macros.smartBuffOpacity | slider 80 in 0..100 step 5 | part smartBuff
-option Macros.smartBuffOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part smartBuff
-option Macros.smartBuffPet | checkbox false | part smartBuff
-option Macros.smartBuffRecast | slider 50 in 0..90 step 5 | part smartBuff
-option Macros.smartBuffReminder | checkbox false | part smartBuff
-option Macros.smartBuffReminderWhen | dropdown "always" of always,group,solo | part smartBuff
-option Macros.smartBuffScale | slider 100 in 50..200 step 10 | part smartBuff
-option Macros.smartBuffSmooth | dropdown "global" of global,on,off | part smartBuff
-option Macros.smartBuffTanks | dropdown "tanksOrYou" of tanksOrYou,tanksAndYou,you,everyone | part smartBuff
-option Macros.smartBuffTextWidth | slider 210 in 60..210 step 10 | part smartBuff
-option Macros.smartBuffWide | checkbox true | part smartBuff
-option Macros.smartBuffWideMin | slider 3 in 2..10 step 1 | part smartBuff
+option Macros.restoreConjure | checkbox false
+option Macros.restoreConjured | checkbox true
+option Macros.restoreHealth | checkbox true
+option Macros.restoreMana | checkbox true
+option Macros.restoreSequence | checkbox false
+option Macros.restoreStones | checkbox true
 option Mail.bankAltQuest | checkbox false | part bankAlt
 option Mail.expressItemList | checkbox true | part expressClicks
 option Mail.summaryChat | dropdown "global" of global,off,addon,game | part summary
@@ -1030,15 +992,52 @@ option SmallHelpers.talentGearChat | dropdown "global" of global,off,addon,game 
 option SmallHelpers.talentGearPrimary | linked | part talentGear
 option SmallHelpers.talentGearSecondary | linked | part talentGear
 option SmallHelpers.watchKey | dropdown "shift" of shift,ctrl,alt,none | part skipCinematics
+option SmartBuff.smartBuffBackground | checkbox true
+option SmartBuff.smartBuffBag | checkbox false
+option SmartBuff.smartBuffBagStacks | checkbox false
+option SmartBuff.smartBuffBorder | checkbox true
+option SmartBuff.smartBuffBorderSize | slider 100 in 50..200 step 10
+option SmartBuff.smartBuffBorderStyle | dropdown "hud" of hud,tooltip
+option SmartBuff.smartBuffCampfire | checkbox false
+option SmartBuff.smartBuffCombat | checkbox false
+option SmartBuff.smartBuffDismiss | slider 5 in 1..31 step 1
+option SmartBuff.smartBuffElixirs | checkbox false
+option SmartBuff.smartBuffFeedback | checkbox false
+option SmartBuff.smartBuffFood | checkbox false
+option SmartBuff.smartBuffFoodLeveling | checkbox true
+option SmartBuff.smartBuffGlow | dropdown "none" of none,edge,alert
+option SmartBuff.smartBuffGroup | checkbox false
+option SmartBuff.smartBuffHideMounted | checkbox false
+option SmartBuff.smartBuffHideMoving | checkbox false
+option SmartBuff.smartBuffHideResting | checkbox false
+option SmartBuff.smartBuffIconStyle | dropdown "action" of action,cropped,plain
+option SmartBuff.smartBuffKey | checkbox true
+option SmartBuff.smartBuffKeyOnly | checkbox false
+option SmartBuff.smartBuffMouseover | checkbox false
+option SmartBuff.smartBuffNPCs | checkbox false
+option SmartBuff.smartBuffOpacity | slider 80 in 0..100 step 5
+option SmartBuff.smartBuffOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option SmartBuff.smartBuffPet | checkbox false
+option SmartBuff.smartBuffRecast | slider 50 in 0..90 step 5
+option SmartBuff.smartBuffReminder | checkbox false
+option SmartBuff.smartBuffReminderWhen | dropdown "always" of always,group,solo
+option SmartBuff.smartBuffScale | slider 100 in 50..200 step 10
+option SmartBuff.smartBuffSmooth | dropdown "global" of global,on,off
+option SmartBuff.smartBuffTanks | dropdown "tanksOrYou" of tanksOrYou,tanksAndYou,you,everyone
+option SmartBuff.smartBuffTextWidth | slider 210 in 60..210 step 10
+option SmartBuff.smartBuffWide | checkbox true
+option SmartBuff.smartBuffWideMin | slider 3 in 2..10 step 1
 option TaintWatcher.chat | dropdown "global" of global,off,addon,game | debug
 option TaintWatcher.others | checkbox false | debug
 option TalentPlanner.glow | checkbox true
 option TalentPlanner.reminder | checkbox false
 option TalentPlanner.tooltip | checkbox true
-option TargetMarkers.mouseover | checkbox true
-option TargetMarkers.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
-option TargetMarkers.scale | slider 90 in 50..200 step 10
-option TargetMarkers.smooth | dropdown "global" of global,on,off
+option TargetMarkers.focusMarkKeyOnly | checkbox false | part focusMark
+option TargetMarkers.focusMarker | dropdown "8" of 1,2,3,4,5,6,7,8 | part focusMark
+option TargetMarkers.mouseover | checkbox true | part ring
+option TargetMarkers.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part ring
+option TargetMarkers.scale | slider 90 in 50..200 step 10 | part ring
+option TargetMarkers.smooth | dropdown "global" of global,on,off | part ring
 option TextStyle.chatStyle | dropdown "addon" of addon,game
 option TextStyle.font | dropdown "default" of default,Fonts\FRIZQT__.TTF,Fonts\ARIALN.TTF,Fonts\skurri.ttf,Fonts\MORPHEUS.TTF
 option TextStyle.outline | dropdown "default" of default,,OUTLINE,THICKOUTLINE
@@ -1409,9 +1408,6 @@ part Loot.fastLoot | checkbox true
 part Loot.junkDelete | checkbox false
 part Loot.lootLog | checkbox false
 part Loot.lootRolls | checkbox false
-part Macros.focusMark | checkbox false
-part Macros.restore | checkbox false
-part Macros.smartBuff | checkbox true
 part Mail.bankAlt | checkbox false
 part Mail.expressClicks | checkbox false
 part Mail.recipients | checkbox false
@@ -1453,6 +1449,8 @@ part SmallHelpers.followSoundDevice | checkbox true
 part SmallHelpers.muteCreatureSounds | checkbox false
 part SmallHelpers.skipCinematics | checkbox false
 part SmallHelpers.talentGear | checkbox false
+part TargetMarkers.focusMark | checkbox false
+part TargetMarkers.ring | checkbox true
 part Trainers.trainAll | checkbox false
 part Trainers.trainerSpells | checkbox false
 part UnitFrames.classColors | checkbox true
@@ -1503,10 +1501,10 @@ setting Loot.logX | -450
 setting Loot.logY | -60
 setting Loot.rollsX | 0
 setting Loot.rollsY | -170
-setting Macros.smartBuffX | 0
-setting Macros.smartBuffY | -180
 setting QuestItemButton.x | 0
 setting QuestItemButton.y | -150
+setting SmartBuff.smartBuffX | 0
+setting SmartBuff.smartBuffY | -180
 setting Waypoints.x | 0
 setting Waypoints.y | 296
 setting WorldMap.folded | false

@@ -1,4 +1,4 @@
--- Macros' Smart Buff: one macro that casts the buff your friendly target (or you, with no friendly
+-- Smart Buff: one macro that casts the buff your friendly target (or you, with no friendly
 -- target) should get from you, at the best rank you know that they can take. Each class has its
 -- own buffs in the order it prefers them, and some go only to those who use mana (Arcane
 -- Intellect, Blessing of Wisdom) or only to those who don't (Blessing of Might); for yourself,
@@ -23,7 +23,7 @@
 -- for your last target: no macro condition tells a player from an NPC, so it gets that buff.
 --
 -- With Buff Your Group on, the macro's fallback isn't only you: it's whoever in your party or raid
--- SmartBuffGroup.lua picks, you first, among those alive, in sight, and in range of the buff, whose
+-- Group.lua picks, you first, among those alive, in sight, and in range of the buff, whose
 -- auras can be read. Group Buffs there casts a buff's group version when enough of them would get
 -- it. Range changes with no event, so the group is looked at again every few seconds out of combat.
 -- The Reminder Button shows what a press would cast now and on whom, and casts it when clicked: a
@@ -35,7 +35,7 @@
 -- Only the left button casts (its `*type2` is the no-op "").
 --
 -- With Summon Your Pet on, a Hunter or Warlock whose pet isn't out gets the spell that brings it
--- back as the macro's fallback, before their own buffs and the group's (SmartBuffPet.lua's rules):
+-- back as the macro's fallback, before their own buffs and the group's (Pet.lua's rules):
 -- the game lets only the player's press cast it. What's learned of the pet is kept for each
 -- character: the demon summoned last, whether a Hunter has a pet (seen out, or the stables say so,
 -- until it's abandoned or the game says there's none to call), and a dismiss on purpose (Dismiss
@@ -44,11 +44,11 @@
 --
 -- With Recast In Combat on, a macro with nothing to cast still holds, behind [combat], your buff
 -- that runs out or is used up mid-fight (Battle Shout, Lightning Shield, Inner Fire), so a press in
--- combat casts it again (SmartBuffCombat.lua's rule). Out of combat that clause does nothing.
+-- combat casts it again (Combat.lua's rule). Out of combat that clause does nothing.
 --
 -- A buff paid for with rage (Battle Shout: Data/Buffs.lua's `power`) is never offered out of
 -- combat, where you have no rage to pay with. In combat the macro always holds it, behind
--- [combat,@player] (SmartBuffCombat.lua's rule), Recast In Combat or not: each class has about one
+-- [combat,@player] (Combat.lua's rule), Recast In Combat or not: each class has about one
 -- such buff, and the macro can't change once the fight has begun. The Reminder Button holds it
 -- there too: its frame's visibility is a state driver set out of combat ("[combat] show"), and in
 -- combat, where a secure button can't be shown or hidden, only its face's alpha changes. It's
@@ -69,11 +69,11 @@
 -- in your bags that raises something none of yours does now, then puts the best sharpening stone
 -- or weightstone on a weapon without a temporary buff (a second line, `/use [nocombat] 16`, puts
 -- it on). With Food Buff on, after those it eats the best food in your bags that makes you Well
--- Fed while you aren't (SmartBuffItems.lua says when). Each is one `[nocombat] item:ID` clause after
+-- Fed while you aren't (Items.lua says when). Each is one `[nocombat] item:ID` clause after
 -- the buffs, and none is offered while you eat or rest in the bag, which it would end. The Reminder
--- Button shows it too, never in combat. SmartBuffFace.lua has what the button's own options add.
+-- Button shows it too, never in combat. Face.lua has what the button's own options add.
 -- With Campfire Buffs on, the button, not the macro, shows a camp's buff last of all while you don't
--- have it: a reminder to sit at a campfire, which a click does nothing for (SmartBuffItems.lua).
+-- have it: a reminder to sit at a campfire, which a click does nothing for (Items.lua).
 --
 -- The game withholds auras for longer than the lockdown: out of combat through a boss fight around
 -- you or a battleground, and, going by a player's report, from just before any fight to just after
@@ -104,13 +104,8 @@ local L = ns.L
 local Frames, Spellbook, Talents = ns.Frames, ns.Spellbook, ns.Talents
 local readable, isTrue = ns.IsReadable, ns.IsTrue
 
-local macros = ns.modules.Macros
-local internal = macros.internal
-local module = macros:NewPart({
-    key = "smartBuff", name = L.MACROS_SMARTBUFF, description = L.MACROS_SMARTBUFF_DESC,
-    section = L.MACROS_SMARTBUFF,
-}, {
-    smartBuff = true,
+local module = ns.NewModule("SmartBuff", L.SMARTBUFF_DESC, {
+    enabled = false,
     smartBuffKeyOnly = false,
     smartBuffRecast = 50, -- percent of a buff's full length left below which it counts as missing
     smartBuffMouseover = false, -- follow the game's mouseover setting on a macro key press
@@ -153,10 +148,37 @@ local module = macros:NewPart({
     smartBuffScale = 100, -- percent
 })
 
+module.title = L.SMARTBUFF_TITLE
+module.group = "character"
+module.presets = { developer = { enabled = true } }
+module.added = "1.0.0-beta.1"
+module.perCharacter = { smartBuffPetState = true } -- another character's pet isn't yours
+module.internal = { TEXT_FULL = 210 } -- Text Width's last step (Face.lua)
+local internal = module.internal
+local macros = ns.Macros.New(module)
+
+-- Layout 55: a part of Macros up to 1.10.0 and in 2.0.0's test builds, with its settings under the
+-- names they had there.
+do
+    local KEYS = {}
+    for key in pairs(module.defaults) do
+        if key ~= "enabled" then
+            KEYS[#KEYS + 1] = key
+            ns.Store.OptionMoved("Macros", key, "SmartBuff", key)
+        end
+    end
+    ns.Store.MovePart(55, { from = "Macros", to = "SmartBuff", was = "smartBuff", keys = KEYS, lead = true,
+        fromDefault = false, fromPresets = { developer = true } })
+    ns.Store.OptionMoved("Macros", "smartBuff", "SmartBuff", "enabled")
+    ns.MigrateCharacter(55, function(char)
+        ns.Store.MoveCharacterData(char, "Macros", "SmartBuff", { "smartBuffPetState" })
+    end)
+end
+
 local DISMISS_RELOAD = 31 -- Dismiss For's last step: hidden until the reload, not for 31 minutes
 
 local function playersText(value)
-    return format(ns.Text.Plural(L.MACROS_SMARTBUFF_WIDE_MIN_FORMAT, value), value)
+    return format(ns.Text.Plural(L.SMARTBUFF_WIDE_MIN_FORMAT, value), value)
 end
 
 local givesOthers -- also used by the macro, below
@@ -203,162 +225,159 @@ end
 module.notice = {
     -- Such a buff waits for combat, and the button can only dim there: said where a Warrior sees it.
     {
-        text = L.MACROS_SMARTBUFF_RAGE_NOTICE,
-        description = L.MACROS_SMARTBUFF_RAGE_NOTICE_DESC,
+        text = L.SMARTBUFF_RAGE_NOTICE,
+        description = L.SMARTBUFF_RAGE_NOTICE_DESC,
         shown = hasPowerBuffs,
     },
+    ns.Macros.Notice(),
 }
 
 -- Buff on Mouseover follows the game's own Mouseover Cast: while that's off, a press goes on to
 -- you, or to the sleeping bag, whoever is under the mouse. Said under the option, with a button.
 do
-    local notice = ns.CVars.OffNotice(module, "enableMouseoverCast", L.MACROS_SMARTBUFF_MOUSEOVER_OFF,
-        L.MACROS_SMARTBUFF_MOUSEOVER_OFF_DESC)
+    local notice = ns.CVars.OffNotice(module, "enableMouseoverCast", L.SMARTBUFF_MOUSEOVER_OFF,
+        L.SMARTBUFF_MOUSEOVER_OFF_DESC)
     local isOff = notice.shown
     notice.option = "smartBuffMouseover"
     notice.shown = function()
         return module.db.smartBuffMouseover and givesOthers() and isOff()
     end
-    module.notice[2] = notice
+    module.notice[3] = notice
 end
 
--- Kept for each character: another's pet isn't yours.
-macros.perCharacter = macros.perCharacter or {}
-macros.perCharacter.smartBuffPetState = true
-
-module:AddOptions({
+module.options = ns.Options({
     {
-        key = "smartBuffKeyOnly", name = L.MACROS_SMARTBUFF_KEY_ONLY,
-        description = L.MACROS_SMARTBUFF_KEY_ONLY_DESC, prepare = true, added = "2.0.0",
+        key = "smartBuffKeyOnly", name = L.SMARTBUFF_KEY_ONLY,
+        description = L.SMARTBUFF_KEY_ONLY_DESC, prepare = true, added = "2.0.0",
     },
     {
-        key = "smartBuffRecast", name = L.MACROS_SMARTBUFF_RECAST,
-        description = L.MACROS_SMARTBUFF_RECAST_DESC,
+        key = "smartBuffRecast", name = L.SMARTBUFF_RECAST,
+        description = L.SMARTBUFF_RECAST_DESC,
         min = 0, max = 90, step = 5,
-        format = function(value) return L.MACROS_SMARTBUFF_RECAST_FORMAT:format(value) end,
+        format = function(value) return L.SMARTBUFF_RECAST_FORMAT:format(value) end,
     },
     {
-        key = "smartBuffMouseover", name = L.MACROS_SMARTBUFF_MOUSEOVER,
-        description = L.MACROS_SMARTBUFF_MOUSEOVER_DESC, added = "2.0.0",
+        key = "smartBuffMouseover", name = L.SMARTBUFF_MOUSEOVER,
+        description = L.SMARTBUFF_MOUSEOVER_DESC, added = "2.0.0",
         available = function() return givesOthers() end, needs = L.SETTINGS_NEEDS_CLASS,
     },
     {
-        key = "smartBuffNPCs", name = L.MACROS_SMARTBUFF_NPCS,
-        description = L.MACROS_SMARTBUFF_NPCS_DESC, added = "1.10.0",
+        key = "smartBuffNPCs", name = L.SMARTBUFF_NPCS,
+        description = L.SMARTBUFF_NPCS_DESC, added = "1.10.0",
     },
     {
-        key = "smartBuffTanks", name = L.MACROS_SMARTBUFF_TANKS,
-        description = L.MACROS_SMARTBUFF_TANKS_DESC, available = hasTankBuffs, needs = L.SETTINGS_NEEDS_CLASS,
+        key = "smartBuffTanks", name = L.SMARTBUFF_TANKS,
+        description = L.SMARTBUFF_TANKS_DESC, available = hasTankBuffs, needs = L.SETTINGS_NEEDS_CLASS,
         added = "1.10.0",
         choices = {
-            { "tanksOrYou", L.MACROS_SMARTBUFF_TANKS_OR_YOU },
-            { "tanksAndYou", L.MACROS_SMARTBUFF_TANKS_AND_YOU },
-            { "you", L.MACROS_SMARTBUFF_TANKS_YOU },
-            { "everyone", L.MACROS_SMARTBUFF_TANKS_EVERYONE },
+            { "tanksOrYou", L.SMARTBUFF_TANKS_OR_YOU },
+            { "tanksAndYou", L.SMARTBUFF_TANKS_AND_YOU },
+            { "you", L.SMARTBUFF_TANKS_YOU },
+            { "everyone", L.SMARTBUFF_TANKS_EVERYONE },
         },
     },
     {
-        key = "smartBuffPet", name = L.MACROS_SMARTBUFF_PET,
-        description = L.MACROS_SMARTBUFF_PET_DESC, available = hasPetClass, needs = L.SETTINGS_NEEDS_CLASS,
+        key = "smartBuffPet", name = L.SMARTBUFF_PET,
+        description = L.SMARTBUFF_PET_DESC, available = hasPetClass, needs = L.SETTINGS_NEEDS_CLASS,
         added = "2.0.0",
     },
     {
-        key = "smartBuffCombat", name = L.MACROS_SMARTBUFF_COMBAT,
-        description = L.MACROS_SMARTBUFF_COMBAT_DESC, available = hasCombatBuffs, needs = L.SETTINGS_NEEDS_CLASS,
+        key = "smartBuffCombat", name = L.SMARTBUFF_COMBAT,
+        description = L.SMARTBUFF_COMBAT_DESC, available = hasCombatBuffs, needs = L.SETTINGS_NEEDS_CLASS,
         added = "2.0.0",
     },
     -- After the buffs: the macro uses the sleeping bag first, then elixirs and stones, then food.
     {
-        key = "smartBuffElixirs", name = L.MACROS_SMARTBUFF_ELIXIRS,
-        description = L.MACROS_SMARTBUFF_ELIXIRS_DESC, added = "2.0.0",
+        key = "smartBuffElixirs", name = L.SMARTBUFF_ELIXIRS,
+        description = L.SMARTBUFF_ELIXIRS_DESC, added = "2.0.0",
     },
     {
-        key = "smartBuffFood", name = L.MACROS_FOODBUFF, description = L.MACROS_FOODBUFF_DESC,
+        key = "smartBuffFood", name = L.SMARTBUFF_FOOD, description = L.SMARTBUFF_FOOD_DESC,
         added = "2.0.0",
     },
     {
-        key = "smartBuffFoodLeveling", name = L.MACROS_FOODBUFF_LEVELING,
-        description = L.MACROS_FOODBUFF_LEVELING_DESC, requires = "smartBuffFood", added = "2.0.0",
+        key = "smartBuffFoodLeveling", name = L.SMARTBUFF_FOOD_LEVELING,
+        description = L.SMARTBUFF_FOOD_LEVELING_DESC, requires = "smartBuffFood", added = "2.0.0",
     },
     {
-        key = "smartBuffBag", name = L.MACROS_SLEEPINGBAG, description = L.MACROS_SLEEPINGBAG_DESC,
+        key = "smartBuffBag", name = L.SMARTBUFF_BAG, description = L.SMARTBUFF_BAG_DESC,
         added = "2.0.0",
     },
     {
-        key = "smartBuffBagStacks", name = L.MACROS_SLEEPINGBAG_STACKS,
-        description = L.MACROS_SLEEPINGBAG_STACKS_DESC, requires = "smartBuffBag", added = "2.0.0",
+        key = "smartBuffBagStacks", name = L.SMARTBUFF_BAG_STACKS,
+        description = L.SMARTBUFF_BAG_STACKS_DESC, requires = "smartBuffBag", added = "2.0.0",
     },
     -- Who the macro buffs besides a target, under a Group subsection (a part's section is a
     -- subsection).
     {
-        key = "smartBuffGroup", name = L.MACROS_SMARTBUFF_GROUP,
-        description = L.MACROS_SMARTBUFF_GROUP_DESC, section = L.MACROS_SMARTBUFF_SECTION_GROUP,
+        key = "smartBuffGroup", name = L.SMARTBUFF_GROUP,
+        description = L.SMARTBUFF_GROUP_DESC, section = L.SMARTBUFF_SECTION_GROUP,
         added = "1.10.0",
     },
     {
-        key = "smartBuffWide", name = L.MACROS_SMARTBUFF_WIDE,
-        description = L.MACROS_SMARTBUFF_WIDE_DESC, requires = "smartBuffGroup",
-        slider = "smartBuffWideMin", section = L.MACROS_SMARTBUFF_SECTION_GROUP, added = "1.10.0",
+        key = "smartBuffWide", name = L.SMARTBUFF_WIDE,
+        description = L.SMARTBUFF_WIDE_DESC, requires = "smartBuffGroup",
+        slider = "smartBuffWideMin", section = L.SMARTBUFF_SECTION_GROUP, added = "1.10.0",
     },
     {
-        key = "smartBuffWideMin", name = L.MACROS_SMARTBUFF_WIDE_MIN,
-        description = L.MACROS_SMARTBUFF_WIDE_MIN_DESC, requires = "smartBuffWide",
-        min = 2, max = 10, step = 1, format = playersText, section = L.MACROS_SMARTBUFF_SECTION_GROUP,
+        key = "smartBuffWideMin", name = L.SMARTBUFF_WIDE_MIN,
+        description = L.SMARTBUFF_WIDE_MIN_DESC, requires = "smartBuffWide",
+        min = 2, max = 10, step = 1, format = playersText, section = L.SMARTBUFF_SECTION_GROUP,
         added = "1.10.0",
     },
     -- The Reminder Button: its checkbox heads its own subsection, named as the checkbox is.
     {
-        key = "smartBuffReminder", name = L.MACROS_SMARTBUFF_REMINDER,
-        description = L.MACROS_SMARTBUFF_REMINDER_DESC, section = L.MACROS_SMARTBUFF_REMINDER,
+        key = "smartBuffReminder", name = L.SMARTBUFF_REMINDER,
+        description = L.SMARTBUFF_REMINDER_DESC, section = L.SMARTBUFF_REMINDER,
         added = "1.10.0",
     },
     {
-        key = "smartBuffReminderWhen", name = L.MACROS_SMARTBUFF_REMINDER_WHEN,
-        description = L.MACROS_SMARTBUFF_REMINDER_WHEN_DESC, requires = "smartBuffReminder",
-        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+        key = "smartBuffReminderWhen", name = L.SMARTBUFF_REMINDER_WHEN,
+        description = L.SMARTBUFF_REMINDER_WHEN_DESC, requires = "smartBuffReminder",
+        section = L.SMARTBUFF_REMINDER, added = "2.0.0",
         choices = {
-            { "always", L.MACROS_SMARTBUFF_REMINDER_ALWAYS },
-            { "group", L.MACROS_SMARTBUFF_REMINDER_GROUP },
-            { "solo", L.MACROS_SMARTBUFF_REMINDER_SOLO },
+            { "always", L.SMARTBUFF_REMINDER_ALWAYS },
+            { "group", L.SMARTBUFF_REMINDER_GROUP },
+            { "solo", L.SMARTBUFF_REMINDER_SOLO },
         },
     },
     {
-        key = "smartBuffCampfire", name = L.MACROS_SMARTBUFF_CAMPFIRE,
-        description = L.MACROS_SMARTBUFF_CAMPFIRE_DESC, requires = "smartBuffReminder",
-        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+        key = "smartBuffCampfire", name = L.SMARTBUFF_CAMPFIRE,
+        description = L.SMARTBUFF_CAMPFIRE_DESC, requires = "smartBuffReminder",
+        section = L.SMARTBUFF_REMINDER, added = "2.0.0",
     },
     {
-        key = "smartBuffHideMoving", name = L.MACROS_SMARTBUFF_HIDE_MOVING,
-        description = L.MACROS_SMARTBUFF_HIDE_MOVING_DESC, requires = "smartBuffReminder",
-        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+        key = "smartBuffHideMoving", name = L.SMARTBUFF_HIDE_MOVING,
+        description = L.SMARTBUFF_HIDE_MOVING_DESC, requires = "smartBuffReminder",
+        section = L.SMARTBUFF_REMINDER, added = "2.0.0",
     },
     {
-        key = "smartBuffHideResting", name = L.MACROS_SMARTBUFF_HIDE_RESTING,
-        description = L.MACROS_SMARTBUFF_HIDE_RESTING_DESC, requires = "smartBuffReminder",
-        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+        key = "smartBuffHideResting", name = L.SMARTBUFF_HIDE_RESTING,
+        description = L.SMARTBUFF_HIDE_RESTING_DESC, requires = "smartBuffReminder",
+        section = L.SMARTBUFF_REMINDER, added = "2.0.0",
     },
     {
-        key = "smartBuffHideMounted", name = L.MACROS_SMARTBUFF_HIDE_MOUNTED,
-        description = L.MACROS_SMARTBUFF_HIDE_MOUNTED_DESC, requires = "smartBuffReminder",
-        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+        key = "smartBuffHideMounted", name = L.SMARTBUFF_HIDE_MOUNTED,
+        description = L.SMARTBUFF_HIDE_MOUNTED_DESC, requires = "smartBuffReminder",
+        section = L.SMARTBUFF_REMINDER, added = "2.0.0",
     },
     {
-        key = "smartBuffFeedback", name = L.MACROS_SMARTBUFF_FEEDBACK,
-        description = L.MACROS_SMARTBUFF_FEEDBACK_DESC, requires = "smartBuffReminder",
-        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+        key = "smartBuffFeedback", name = L.SMARTBUFF_FEEDBACK,
+        description = L.SMARTBUFF_FEEDBACK_DESC, requires = "smartBuffReminder",
+        section = L.SMARTBUFF_REMINDER, added = "2.0.0",
     },
     {
-        key = "smartBuffKey", name = L.MACROS_SMARTBUFF_KEY,
-        description = L.MACROS_SMARTBUFF_KEY_DESC, requires = "smartBuffReminder",
-        section = L.MACROS_SMARTBUFF_REMINDER, added = "1.10.0",
+        key = "smartBuffKey", name = L.SMARTBUFF_KEY,
+        description = L.SMARTBUFF_KEY_DESC, requires = "smartBuffReminder",
+        section = L.SMARTBUFF_REMINDER, added = "1.10.0",
     },
     {
-        key = "smartBuffDismiss", name = L.MACROS_SMARTBUFF_DISMISS,
-        description = L.MACROS_SMARTBUFF_DISMISS_DESC, requires = "smartBuffReminder",
+        key = "smartBuffDismiss", name = L.SMARTBUFF_DISMISS,
+        description = L.SMARTBUFF_DISMISS_DESC, requires = "smartBuffReminder",
         -- One step past 30 minutes: until the reload, as long as the session lasts.
-        min = 1, max = DISMISS_RELOAD, step = 1, section = L.MACROS_SMARTBUFF_REMINDER,
+        min = 1, max = DISMISS_RELOAD, step = 1, section = L.SMARTBUFF_REMINDER,
         format = function(minutes)
-            return minutes >= DISMISS_RELOAD and L.MACROS_SMARTBUFF_DISMISS_RELOAD or ns.Text.Minutes(minutes)
+            return minutes >= DISMISS_RELOAD and L.SMARTBUFF_DISMISS_RELOAD or ns.Text.Minutes(minutes)
         end,
         added = "1.10.0", changed = "2.0.0",
     },
@@ -366,11 +385,11 @@ module:AddOptions({
     -- slider too), its icon's look, and its box.
     ns.EditMode.ScaleOption("smartBuffScale", { requires = "smartBuffReminder", section = L.EDITMODE_SECTION }),
     {
-        key = "smartBuffTextWidth", name = L.MACROS_SMARTBUFF_TEXT_WIDTH,
-        description = L.MACROS_SMARTBUFF_TEXT_WIDTH_DESC, requires = "smartBuffReminder",
-        min = 60, max = internal.Face.FULL, step = 10, section = L.EDITMODE_SECTION, added = "2.0.0",
+        key = "smartBuffTextWidth", name = L.SMARTBUFF_TEXT_WIDTH,
+        description = L.SMARTBUFF_TEXT_WIDTH_DESC, requires = "smartBuffReminder",
+        min = 60, max = internal.TEXT_FULL, step = 10, section = L.EDITMODE_SECTION, added = "2.0.0",
         format = function(width)
-            return width >= internal.Face.FULL and L.MACROS_SMARTBUFF_TEXT_WIDTH_FULL
+            return width >= internal.TEXT_FULL and L.SMARTBUFF_TEXT_WIDTH_FULL
                 or format(L.ICONMARK_PIXELS, width)
         end,
     },
@@ -384,8 +403,8 @@ module:AddOptions({
         requires = "smartBuffReminder", section = L.EDITMODE_SECTION, added = "2.0.0",
     }),
     {
-        key = "smartBuffBackground", name = L.MACROS_SMARTBUFF_BACKGROUND,
-        description = L.MACROS_SMARTBUFF_BACKGROUND_DESC, requires = "smartBuffReminder",
+        key = "smartBuffBackground", name = L.SMARTBUFF_BACKGROUND,
+        description = L.SMARTBUFF_BACKGROUND_DESC, requires = "smartBuffReminder",
         section = L.EDITMODE_SECTION, added = "1.10.0",
     },
     Frames.BoxOptions("smartBuff", {
@@ -395,7 +414,7 @@ module:AddOptions({
     }),
 })
 
-local NAME = L.MACROS_SMARTBUFF_MACRO -- the macro's name, at most 16 letters
+local NAME = L.SMARTBUFF_MACRO -- the macro's name, at most 16 letters
 local BUTTON_NAME = "ForeverPlusPlusSmartBuffButton" -- a global name, since /click needs one
 
 -- What 1.0.0 to 1.10.0 wrote: a click on our button, then at most one /cast on the target, you, or
@@ -403,7 +422,7 @@ local BUTTON_NAME = "ForeverPlusPlusSmartBuffButton" -- a global name, since /cl
 do
     local CLICK = "\n/click " .. BUTTON_NAME
     local CAST = "[^%[%];\n]+"
-    internal.Shipped(NAME, function(text)
+    ns.Macros.Shipped(NAME, function(text)
         if text:match("^#showtooltip" .. CLICK .. "$") or text:match("^#showtooltip " .. CAST .. CLICK .. "$") then
             return true
         end
@@ -444,13 +463,13 @@ do
     for id, name in pairs(ns.Data.smartBuffPetNames) do
         spells[id] = name
     end
-    ns.GameData.New("smartBuffSpells", spells, { kind = "spell", label = L.MACROS_SMARTBUFF })
+    ns.GameData.New("smartBuffSpells", spells, { kind = "spell", label = L.SMARTBUFF_TITLE })
 end
 
 -- The level of buffs the game doesn't give a learned level for (Data/Buffs.lua). A buff can go on
 -- someone up to 10 levels below it.
 local LEVELS = ns.GameData.New("smartBuffLevels", ns.Data.smartBuffLevels,
-    { kind = "spell", label = L.MACROS_SMARTBUFF })
+    { kind = "spell", label = L.SMARTBUFF_TITLE })
 
 -- Classes that don't use mana; anyone else gets the mana buffs.
 local PHYSICAL = { WARRIOR = true, ROGUE = true }
@@ -471,11 +490,11 @@ local lastBody -- the text refresh last wrote, so our own edit's UPDATE_MACROS i
 do
     local KEY_BUTTON = "ForeverPlusPlusSmartBuffKeyButton"
     local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
-    _G["BINDING_NAME_" .. BINDING] = L.MACROS_SMARTBUFF
+    _G["BINDING_NAME_" .. BINDING] = L.SMARTBUFF_TITLE
     module.keys = { {
-        binding = BINDING, name = L.MACROS_SMARTBUFF,
+        binding = BINDING, name = L.SMARTBUFF_TITLE,
         available = function() return module.db.smartBuffKeyOnly and true or false end, -- its button is made then
-        needs = format(L.SETTINGS_KEY_NEEDS, L.MACROS_SMARTBUFF_KEY_ONLY),
+        needs = format(L.SETTINGS_KEY_NEEDS, L.SMARTBUFF_KEY_ONLY),
     } }
     internal.buffBinding = BINDING
     local keyButton
@@ -487,7 +506,7 @@ do
     ---@return boolean
     function internal.WriteBuff(text)
         if not module.db.smartBuffKeyOnly then
-            return internal.Write(NAME, text)
+            return macros.Write(NAME, text)
         end
         if not keyButton then
             keyButton = CreateFrame("Button", KEY_BUTTON, UIParent, "SecureActionButtonTemplate")
@@ -670,7 +689,7 @@ local function anyTank()
 end
 
 -- Whether the entry goes on the unit at all: a buff only worth casting on a tank goes on whom Tank
--- Buffs says (SmartBuffGroup.lua's rule); any other, on anyone. Tank Buffs is for you and for the
+-- Buffs says (Group.lua's rule); any other, on anyone. Tank Buffs is for you and for the
 -- group the macro buffs by itself: a friendly target is the player's own choice, and gets it as it
 -- always has.
 local function forUnit(entry, unit, isSelf)
@@ -949,7 +968,7 @@ function groupReads.look(unit, class, visible, skip)
     return look
 end
 
--- With Buff Your Group: you and the group, each as SmartBuffGroup.lua wants them, with `cast` the
+-- With Buff Your Group: you and the group, each as Group.lua wants them, with `cast` the
 -- single buff the macro would give them. A member whose auras can't be read gets nothing: better
 -- to skip them than to buff them again. Also when the soonest of their buffs runs low. `skip` as
 -- pick's.
@@ -1065,7 +1084,7 @@ local function hunterHasPet(state)
     return false
 end
 
--- What brings your pet back, as { cast, unit, id, buff }, or nil and why not (SmartBuffPet.lua's
+-- What brings your pet back, as { cast, unit, id, buff }, or nil and why not (Pet.lua's
 -- reasons, or "off"). Out of combat only, where the pet and you can be read. `skip` as pick's.
 local function petChoice(skip)
     if not (module.db.smartBuffPet and PETS[playerClass]) then
@@ -1115,7 +1134,7 @@ local function iconSpell()
 end
 
 -- What a press in combat casts when nothing else is in the macro for it, as { cast, name, id,
--- power, ends, length, instance, spells }, or nil (SmartBuffCombat.lua): your buff paid for with
+-- power, ends, length, instance, spells }, or nil (Combat.lua): your buff paid for with
 -- rage, always, or with Recast In Combat your buff that runs out mid-fight, the one with the least
 -- time left. `power` is the entry's (a Reminder Button shows such a buff in combat), `ends` the
 -- GetTime() it's gone at, 0 when it's missing, `length` how long a cast lasts (as read, else
@@ -1262,27 +1281,27 @@ local function explain()
             return -- it buffs them, or your target
         end
         local name = UnitName(unit)
-        name = ns.IsText(name, true) and name or L.MACROS_SMARTBUFF_TARGET
+        name = ns.IsText(name, true) and name or L.SMARTBUFF_TARGET
         if blocked then -- the buff that suits them most, already on them
-            local text = group and L.MACROS_SMARTBUFF_HAS_GROUP
-                or own and L.MACROS_SMARTBUFF_HAS_SELF or L.MACROS_SMARTBUFF_HAS
+            local text = group and L.SMARTBUFF_HAS_GROUP
+                or own and L.SMARTBUFF_HAS_SELF or L.SMARTBUFF_HAS
             Frames.ErrorMessage(format(text, name, blocked))
             return
         end
         local text
         if pick(unit, false, nil) then -- what they'd get if they had none of your buffs
-            text = group and L.MACROS_SMARTBUFF_HAS_ALL_GROUP
-                or own and L.MACROS_SMARTBUFF_HAS_ALL_SELF or L.MACROS_SMARTBUFF_HAS_ALL
+            text = group and L.SMARTBUFF_HAS_ALL_GROUP
+                or own and L.SMARTBUFF_HAS_ALL_SELF or L.SMARTBUFF_HAS_ALL
         else
-            text = group and L.MACROS_SMARTBUFF_CANT_GROUP
-                or own and L.MACROS_SMARTBUFF_CANT_SELF or L.MACROS_SMARTBUFF_CANT
+            text = group and L.SMARTBUFF_CANT_GROUP
+                or own and L.SMARTBUFF_CANT_SELF or L.SMARTBUFF_CANT
         end
         Frames.ErrorMessage(format(text, name))
     elseif not own and not (written and (InCombatLockdown() and written.combat
         or not InCombatLockdown() and written.item)) then
         -- The combat clause casts in combat, and food or the bag out of it; otherwise nothing is.
-        Frames.ErrorMessage(buffsGroup() and L.MACROS_SMARTBUFF_NOTHING_GROUP
-            or L.MACROS_SMARTBUFF_NOTHING)
+        Frames.ErrorMessage(buffsGroup() and L.SMARTBUFF_NOTHING_GROUP
+            or L.SMARTBUFF_NOTHING)
     end
 end
 
@@ -1331,11 +1350,11 @@ end
 -- Who `unit` is, for the button: "You", or their name in their class's color.
 local function unitText(unit)
     if unit == "player" then
-        return L.MACROS_SMARTBUFF_YOU
+        return L.SMARTBUFF_YOU
     end
     local name = UnitName(unit)
     if not ns.IsText(name, true) then
-        return L.MACROS_SMARTBUFF_TARGET
+        return L.SMARTBUFF_TARGET
     end
     local color = ns.Colors.Class(unit)
     return color and ns.Colors.Text(color, name) or name
@@ -1350,7 +1369,7 @@ local function keyText()
     if module.db.smartBuffKeyOnly then
         key = GetBindingKey(internal.buffBinding)
     else
-        key = internal.Managed(NAME) and ns.ActionButtons.MacroKey(NAME)
+        key = ns.Macros.Managed(NAME) and ns.ActionButtons.MacroKey(NAME)
     end
     if not key then
         return ""
@@ -1386,16 +1405,16 @@ local function drawContent(frame, choice)
     local what
     if choice and choice.item then
         -- While the game hasn't loaded the item: the option that chose it.
-        what = itemName(choice.item) or (choice.buff == "food" and L.MACROS_FOODBUFF
-            or choice.buff == "bag" and L.MACROS_SLEEPINGBAG or L.MACROS_SMARTBUFF_ELIXIRS)
+        what = itemName(choice.item) or (choice.buff == "food" and L.SMARTBUFF_FOOD
+            or choice.buff == "bag" and L.SMARTBUFF_BAG or L.SMARTBUFF_ELIXIRS)
     else
-        what = choice and nameOf(choice.id) or L.MACROS_SMARTBUFF
+        what = choice and nameOf(choice.id) or L.SMARTBUFF_TITLE
     end
     -- No key on a campfire's buff: a press does nothing for it.
     face.key:SetText(choice and choice.buff == "campfire" and "" or keyText())
     internal.Face.DrawCooldown(frame, module.db.smartBuffFeedback, choice)
     local most = module.db.smartBuffTextWidth
-    return max(internal.Face.SetText(face.who, choice and unitText(choice.unit) or L.MACROS_SMARTBUFF_YOU, most),
+    return max(internal.Face.SetText(face.who, choice and unitText(choice.unit) or L.SMARTBUFF_YOU, most),
         internal.Face.SetText(face.spell, what, most))
 end
 
@@ -1457,18 +1476,18 @@ local function onReminderEnter(self)
     elseif choice then
         GameTooltip:SetSpellByID(choice.id)
     else
-        GameTooltip:SetText(L.MACROS_SMARTBUFF)
+        GameTooltip:SetText(L.SMARTBUFF_TITLE)
     end
     if inCombat then
         GameTooltip:Show() -- a right click hides nothing in combat
         return
     end
     if choice and choice.buff == "campfire" then
-        GameTooltip:AddLine(L.MACROS_SMARTBUFF_CAMPFIRE_HOW, nil, nil, nil, true)
+        GameTooltip:AddLine(L.SMARTBUFF_CAMPFIRE_HOW, nil, nil, nil, true)
     end
     local minutes = module.db.smartBuffDismiss
-    GameTooltip:AddLine(minutes >= DISMISS_RELOAD and L.MACROS_SMARTBUFF_DISMISS_HINT_RELOAD
-        or format(ns.Text.Plural(L.MACROS_SMARTBUFF_DISMISS_HINT, minutes), minutes),
+    GameTooltip:AddLine(minutes >= DISMISS_RELOAD and L.SMARTBUFF_DISMISS_HINT_RELOAD
+        or format(ns.Text.Plural(L.SMARTBUFF_DISMISS_HINT, minutes), minutes),
         GREEN_FONT_COLOR:GetRGB())
     GameTooltip:Show()
 end
@@ -1675,7 +1694,7 @@ local function wantReminder()
                 buildReminder()
             end
             placeReminder()
-            ns.EditMode.Register(reminder, L.MACROS_SMARTBUFF_REMINDER, function(x, y)
+            ns.EditMode.Register(reminder, L.SMARTBUFF_REMINDER, function(x, y)
                 module.db.smartBuffX, module.db.smartBuffY = x, y
             end, {
                 onChange = onEditMode,
@@ -1724,19 +1743,19 @@ local function checkInCombat()
         local should = pick("target", false, nil)
         if should and should ~= (written.target or nil) then
             state = "stale"
-            Frames.ErrorMessage(L.MACROS_SMARTBUFF_STALE)
+            Frames.ErrorMessage(L.SMARTBUFF_STALE)
         end
     elseif written.target and assistTarget() then
         -- An NPC or a pet left out: the macro's [@target,help,nodead] still casts the last
         -- target's buff on it, since no macro condition tells a player apart.
         state = "stale"
-        Frames.ErrorMessage(L.MACROS_SMARTBUFF_STALE)
+        Frames.ErrorMessage(L.SMARTBUFF_STALE)
     end
     if not state and not written.target and not written.self and not written.combat then
         state = "none"
     end
     if not module.db.smartBuffKeyOnly then
-        internal.Mark(NAME, state)
+        macros.Mark(NAME, state)
     end
 end
 
@@ -1822,7 +1841,7 @@ local function onFightPower()
     end
 end
 
--- Its aura read now, by spell ID (SmartBuffCombat.lua's rules): finding nothing counts as gone only
+-- Its aura read now, by spell ID (Combat.lua's rules): finding nothing counts as gone only
 -- where the client says it isn't withheld. On fightState, as this file is at Lua's 200 locals.
 function fightState.read(fight, now)
     internal.FightRead(fight, internal.ReadFightAura(fight, C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID,
@@ -1867,7 +1886,7 @@ local function onCombatStart()
     fightState.on = true
     if not module.db.smartBuffKeyOnly and written and not written.target and not written.self
         and (written.combat or written.mouseover) then
-        internal.Mark(NAME, not written.combat and "none" or nil)
+        macros.Mark(NAME, not written.combat and "none" or nil)
     end
     if fightShown then
         fightState.read(fightShown, GetTime())
@@ -1941,7 +1960,7 @@ local function choose(hidden, forReminder)
     -- Items come after every buff: the macro reaches them only with no fallback.
     local item, soonItem
     if not fallback then
-        item, soonItem = internal.ItemChoice(module.db, hidden) -- SmartBuffItems.lua's
+        item, soonItem = internal.ItemChoice(module.db, hidden) -- Items.lua's
     end
     local mouseover, soonMouse
     if not forReminder then
@@ -1970,7 +1989,7 @@ function refresh(targetChanged, sameGroup)
     if fightState.near() then
         return -- what was read before stands; ADDON_RESTRICTION_STATE_CHANGED looks again
     end
-    if not internal.Ready() then
+    if not ns.Macros.Ready() then
         return
     end
     if not ranks then
@@ -1999,7 +2018,7 @@ function refresh(targetChanged, sameGroup)
             mouse.leave:Start(DELAY, mouse.checkLeave)
         end
         if not module.db.smartBuffKeyOnly then
-            internal.Mark(NAME, not (target or fallback or item or first) and "none" or nil)
+            macros.Mark(NAME, not (target or fallback or item or first) and "none" or nil)
         end
     end
     -- The Reminder Button ignores mouseover and can advance past a spell the macro still casts.
@@ -2098,7 +2117,7 @@ end, 0.2, module)
 
 -- Recheck ownership after external edits. Our own EditMacro needs no refresh.
 local function onMacros()
-    if not module.db.smartBuffKeyOnly and not (lastBody and internal.Holds(NAME, lastBody)) then
+    if not module.db.smartBuffKeyOnly and not (lastBody and ns.Macros.Holds(NAME, lastBody)) then
         queue()
     end
 end
@@ -2343,7 +2362,7 @@ function module:OnEnable()
         return
     end
     if not module.db.smartBuffKeyOnly then
-        internal.Want(NAME)
+        macros.Want(NAME)
     end
     playerClass = classOf("player")
     ranks, written, lastBody = nil, nil, nil
@@ -2397,7 +2416,7 @@ function module:OnDisable()
     fightState.on = false
     groupReads.forget()
     forgetHidden()
-    internal.Release(NAME)
+    macros.Release(NAME)
     ns.AfterCombat(internal.ClearBuffKey)
     wantReminder()
 end
@@ -2407,9 +2426,9 @@ function module:OnOptionChanged(key)
         lastBody, written = nil, nil
         if module.db.smartBuffKeyOnly then
             -- Cancel pending pickup and adoption as well as action bar feedback.
-            internal.Release(NAME)
+            macros.Release(NAME)
         else
-            internal.Want(NAME)
+            macros.Want(NAME)
         end
         ns.AfterCombat(internal.ClearBuffKey)
         queue()
@@ -2446,18 +2465,18 @@ function module:OnOptionChanged(key)
 end
 
 -- /fpp buffs: how Smart Buff judges your friendly target (or you), to find why it picks what it does.
-ns.AddCommand("buffs", "", L.MACROS_SMARTBUFF_COMMAND, function()
+ns.AddCommand("buffs", "", L.SMARTBUFF_COMMAND, function()
     -- Why Summon Your Pet casts nothing.
     local PET_WHY = {
-        off = L.MACROS_SMARTBUFF_DIAG_PET_OFF,
-        out = L.MACROS_SMARTBUFF_DIAG_PET_OUT,
-        busy = L.MACROS_SMARTBUFF_DIAG_PET_BUSY,
-        dismissed = L.MACROS_SMARTBUFF_DIAG_PET_DISMISSED,
-        none = L.MACROS_SMARTBUFF_DIAG_PET_NONE,
-        unknown = L.MACROS_SMARTBUFF_DIAG_PET_UNKNOWN,
+        off = L.SMARTBUFF_DIAG_PET_OFF,
+        out = L.SMARTBUFF_DIAG_PET_OUT,
+        busy = L.SMARTBUFF_DIAG_PET_BUSY,
+        dismissed = L.SMARTBUFF_DIAG_PET_DISMISSED,
+        none = L.SMARTBUFF_DIAG_PET_NONE,
+        unknown = L.SMARTBUFF_DIAG_PET_UNKNOWN,
     }
     if not (module.enabled and playerClass) then
-        ns.Print(L.MACROS_SMARTBUFF_DIAG_OFF)
+        ns.Print(L.SMARTBUFF_DIAG_OFF)
         return
     end
     if not ranks then
@@ -2470,35 +2489,35 @@ ns.AddCommand("buffs", "", L.MACROS_SMARTBUFF_COMMAND, function()
     pick(unit, isSelf, auras, trace)
     local name = UnitName(unit)
     name = ns.IsText(name, true) and name or unit
-    ns.Print(format(L.MACROS_SMARTBUFF_DIAG_UNIT, name, classOf(unit) or "?", trace.kind or "?",
-        trace.mana and L.MACROS_SMARTBUFF_DIAG_MANA or L.MACROS_SMARTBUFF_DIAG_NO_MANA))
+    ns.Print(format(L.SMARTBUFF_DIAG_UNIT, name, classOf(unit) or "?", trace.kind or "?",
+        trace.mana and L.SMARTBUFF_DIAG_MANA or L.SMARTBUFF_DIAG_NO_MANA))
     for _, line in ipairs(trace) do
         local state = line.matched
-            and format(line.mine and L.MACROS_SMARTBUFF_DIAG_HAS_MINE or L.MACROS_SMARTBUFF_DIAG_HAS,
+            and format(line.mine and L.SMARTBUFF_DIAG_HAS_MINE or L.SMARTBUFF_DIAG_HAS,
                 line.matched)
-            or line.notFor and L.MACROS_SMARTBUFF_DIAG_NOT_FOR
-            or line.inCombat and L.MACROS_SMARTBUFF_DIAG_IN_COMBAT
-            or L.MACROS_SMARTBUFF_DIAG_MISSING
-        ns.Print(format(L.MACROS_SMARTBUFF_DIAG_BUFF, line.name,
-            line.low and L.MACROS_SMARTBUFF_DIAG_TOO_LOW
-                or line.rank == 0 and L.MACROS_SMARTBUFF_DIAG_NO_RANKS
-                or line.rank and format(L.MACROS_SMARTBUFF_DIAG_RANK, line.rank)
-                or L.MACROS_SMARTBUFF_DIAG_UNKNOWN,
-            line.suits and L.MACROS_SMARTBUFF_DIAG_SUITS or L.MACROS_SMARTBUFF_DIAG_FALLBACK, state))
+            or line.notFor and L.SMARTBUFF_DIAG_NOT_FOR
+            or line.inCombat and L.SMARTBUFF_DIAG_IN_COMBAT
+            or L.SMARTBUFF_DIAG_MISSING
+        ns.Print(format(L.SMARTBUFF_DIAG_BUFF, line.name,
+            line.low and L.SMARTBUFF_DIAG_TOO_LOW
+                or line.rank == 0 and L.SMARTBUFF_DIAG_NO_RANKS
+                or line.rank and format(L.SMARTBUFF_DIAG_RANK, line.rank)
+                or L.SMARTBUFF_DIAG_UNKNOWN,
+            line.suits and L.SMARTBUFF_DIAG_SUITS or L.SMARTBUFF_DIAG_FALLBACK, state))
     end
     for group, held in pairs(trace.full or {}) do
         -- Yours that doesn't suit them is replaced only when the macro casts something now.
-        local text = held.suits and L.MACROS_SMARTBUFF_DIAG_FULL
-            or trace.cast and L.MACROS_SMARTBUFF_DIAG_REPLACE or L.MACROS_SMARTBUFF_DIAG_KEEP
+        local text = held.suits and L.SMARTBUFF_DIAG_FULL
+            or trace.cast and L.SMARTBUFF_DIAG_REPLACE or L.SMARTBUFF_DIAG_KEEP
         ns.Print(format(text, group, held.name))
     end
-    ns.Print(format(L.MACROS_SMARTBUFF_DIAG_CASTS, trace.cast or L.MACROS_SMARTBUFF_DIAG_NOTHING))
+    ns.Print(format(L.SMARTBUFF_DIAG_CASTS, trace.cast or L.SMARTBUFF_DIAG_NOTHING))
     if PETS[playerClass] then
         local pet, why = petChoice(nil)
-        ns.Print(format(L.MACROS_SMARTBUFF_DIAG_PET, pet and pet.cast or PET_WHY[why] or tostring(why)))
+        ns.Print(format(L.SMARTBUFF_DIAG_PET, pet and pet.cast or PET_WHY[why] or tostring(why)))
     end
     if not auras then
-        ns.Print(L.MACROS_SMARTBUFF_DIAG_NO_AURAS)
+        ns.Print(L.SMARTBUFF_DIAG_NO_AURAS)
         return
     end
     local names = {}
@@ -2506,21 +2525,21 @@ ns.AddCommand("buffs", "", L.MACROS_SMARTBUFF_COMMAND, function()
         names[#names + 1] = aura
     end
     sort(names)
-    ns.Print(format(L.MACROS_SMARTBUFF_DIAG_AURAS, #names > 0 and concat(names, ", ")
-        or L.MACROS_SMARTBUFF_DIAG_NOTHING))
-end, "Macros")
+    ns.Print(format(L.SMARTBUFF_DIAG_AURAS, #names > 0 and concat(names, ", ")
+        or L.SMARTBUFF_DIAG_NOTHING))
+end, "SmartBuff")
 
-macros.actions[#macros.actions + 1] = {
-    name = L.MACROS_SMARTBUFF_PICKUP, button = L.MACROS_PICKUP_BUTTON,
-    description = L.MACROS_SMARTBUFF_PICKUP_DESC, section = module.section, -- atop the part's rows
+module.actions = { {
+    name = L.SMARTBUFF_PICKUP, button = L.MACROS_PICKUP_BUTTON,
+    description = L.SMARTBUFF_PICKUP_DESC,
     shown = function(db) return not db.smartBuffKeyOnly end,
     fn = function()
         if module.db.smartBuffKeyOnly then
             return
         end
-        internal.Pickup(NAME, function()
+        macros.Pickup(NAME, function()
             ranks = nil
             refresh()
         end)
     end,
-}
+} }

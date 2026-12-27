@@ -63,8 +63,8 @@ local ns = T.Whole(function(env, stub)
         return timer
     end }
 end)
-local macros = ns.modules.Macros
-local part, internal = macros.partsByKey.smartBuff, macros.internal
+local part = ns.modules.SmartBuff
+local internal, macros = part.internal, part.macros
 ns.Frames.StyledBox, ns.Frames.StyleBox, ns.IconStyle.New = noop, noop, noop
 ns.EditMode, ns.Keys.Label, ns.Fonts.Apply = noop, noop, noop
 ns.Spellbook.Available = function() return true end
@@ -75,9 +75,9 @@ end
 ns.Spellbook.LevelLearned = function() return 1 end
 ns.Spellbook.Rank = function() return 1 end
 local text
-internal.Ready = function() return true end
-internal.Mark = function() end
-internal.Write = function(_, body)
+ns.Macros.Ready = function() return true end
+macros.Mark = function() end
+macros.Write = function(_, body)
     assert(not combat, "no macro is written in combat")
     text = body
     return true
@@ -86,7 +86,6 @@ internal.ItemChoice = function() return nil, math.huge end
 part.On = function(_, event, fn) events[event] = fn end
 part.OnUnit = function(_, event, _, fn) units[event] = fn end
 part.enabled = true
-macros.db = { left = {} }
 part.db = { smartBuffReminder = true, smartBuffReminderWhen = "always", smartBuffScale = 100,
     smartBuffRecast = 50 }
 

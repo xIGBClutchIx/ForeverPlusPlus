@@ -14,13 +14,13 @@ local _, ns = ...
 local IsMounted, UnitOnTaxi, UnitInVehicle, IsResting = IsMounted, UnitOnTaxi, UnitInVehicle, IsResting
 local GetUnitSpeed, C_Spell, C_Container = GetUnitSpeed, C_Spell, C_Container
 
-local internal = ns.modules.Macros.internal
+local internal = ns.modules.SmartBuff.internal
 
 local Face = {}
 internal.Face = Face
 
 local PRESS_TIME = 0.15 -- seconds the pressed look stays after the macro or key
-Face.FULL = 210 -- Text Width's last step: as wide as the text
+Face.FULL = internal.TEXT_FULL -- as wide as the text
 
 local moving = false
 

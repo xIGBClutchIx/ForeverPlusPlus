@@ -46,12 +46,12 @@ ns.changelog = {
                 { L.PROFESSIONS_TITLE, "Cost to Craft Key in Crafting Costs lets you hold Shift, Ctrl, or Alt to see "
                     .. "costs on recipe and Craftsman's Writ tooltips. By default, no key is required. "
                     .. "Thanks to xh43k for the suggestion." },
-                { L.SMARTMACROS_TITLE, "Select Key Only before enabling Smart Buff to skip creating a macro. Bind "
-                    .. "Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with "
-                    .. "either the macro or the key and follows your mouseover casting settings "
-                    .. "outside combat. While the game's Mouseover Cast is off, a row under the option "
-                    .. "says so and turns it on. When the player under the mouse already has your "
-                    .. "buffs, the message names them. Both options start off." },
+                { L.SMARTBUFF_TITLE, "Select Key Only before turning the module on to skip creating a "
+                    .. "macro. Bind Smart Buff in Key Bindings under Forever++. Buff on Mouseover "
+                    .. "works with either the macro or the key and follows your mouseover casting "
+                    .. "settings outside combat. While the game's Mouseover Cast is off, a row under "
+                    .. "the option says so and turns it on. When the player under the mouse already "
+                    .. "has your buffs, the message names them. Both options start off." },
                 { L.BAGS_TITLE, "Auction Value, off by default, shows a recent auction estimate beside your "
                     .. "money in the combined bag, or in a tooltip on your money in separate bags. A "
                     .. "fraction or star marks a partial estimate. Your currency controls stay "
@@ -63,11 +63,12 @@ ns.changelog = {
                     .. "creatures that use those sounds lose them too." },
                 { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, makes your health bar more than twice as "
                     .. "tall, up to the frame's top edge, and moves your name above it." },
-                { L.SMARTMACROS_TITLE, "Focus and Mark, off by default, makes a macro that sets your living target as "
-                    .. "your focus and marks it when permitted. With no target, it takes the mark off "
-                    .. "your focus and clears it. Pick a marker, then put the macro on an action bar, "
-                    .. "or bind Focus and Mark under Forever++ in Key Bindings. Key Only skips the "
-                    .. "macro." },
+                { L.TARGETMARKERS_TITLE, "Focus and Mark, off by default, makes a macro that sets your "
+                    .. "living target as your focus and marks it when permitted. With no target, it "
+                    .. "takes the mark off your focus and clears it. Pick a marker, then put the macro "
+                    .. "on an action bar, or bind Focus and Mark under Forever++ in Key Bindings. Key "
+                    .. "Only skips the macro. The ring of raid icons is a part beside it, Marker Ring, "
+                    .. "so either works without the other." },
                 { L.DAMAGEESTIMATES_TITLE, "A new module, off by default, that adds a line for "
                     .. "estimated damage before mitigation to supported ability tooltips across "
                     .. "all nine classes. The original wording stays in place. Learn observed "
@@ -97,12 +98,12 @@ ns.changelog = {
                     .. "leaves plain rares alone, and Map Pin puts your map pin on the rare. It stays "
                     .. "quiet in dungeons, raids, and battlegrounds, and skips rares that are dead or "
                     .. "tapped by someone else." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Summon Your Pet, off by default, for Hunters and "
-                    .. "Warlocks, makes a missing pet one more thing the macro and its Reminder "
-                    .. "Button cast: Call Pet, Revive Pet once the pet is dead, or the demon you "
-                    .. "summoned last (the Imp when you have no Soul Shard). It never asks while "
-                    .. "you're mounted or flying, or after you dismissed the pet yourself." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Food Buff and Sleeping Bag, off by default, put your food and "
+                { L.SMARTBUFF_TITLE, "Summon Your Pet, off by default, for Hunters and Warlocks, makes "
+                    .. "a missing pet one more thing the macro and its Reminder Button cast: Call Pet, "
+                    .. "Revive Pet once the pet is dead, or the demon you summoned last (the Imp when "
+                    .. "you have no Soul Shard). It never asks while you're mounted or flying, or "
+                    .. "after you dismissed the pet yourself." },
+                { L.SMARTBUFF_TITLE, "Food Buff and Sleeping Bag, off by default, put your food and "
                     .. "sleeping bag in the Smart Buff macro and its Reminder Button, after the buffs, "
                     .. "so one key does it all out of combat. Once nobody needs a buff from you, "
                     .. "Sleeping Bag unrolls your sleeping bag while you're leveling and don't have "
@@ -112,7 +113,7 @@ ns.changelog = {
                     .. "leveling (Only While Leveling, on, leaves it out at the highest level). "
                     .. "Nothing else is offered while you eat, drink, or rest in the bag, so nothing "
                     .. "cuts it short. Thanks to xh43k for the idea." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Elixirs and Stones, off by default, puts your elixirs and "
+                { L.SMARTBUFF_TITLE, "Elixirs and Stones, off by default, puts your elixirs and "
                     .. "sharpening stones or weightstones in the Smart Buff macro and its Reminder "
                     .. "Button, out of combat, after the sleeping bag and before the food. Once nobody "
                     .. "needs a buff from you, it drinks the best elixir in your bags for your level "
@@ -142,18 +143,18 @@ ns.changelog = {
                     .. "are what that trainer asked, reputation discount and all. A book tab after "
                     .. "the spellbook's own tabs shows and hides the panel, and it stays closed on that "
                     .. "character until you press it. A Hunter's pet trainer skills aren't listed." },
-                { L.SMARTMACROS_TITLE, "Health and Mana's Potion After the Stone, off by default, uses "
-                    .. "the Healthstone or mana gem on one press in combat and the potion on the next, "
-                    .. "and shows the potion on the button once the stone is used. The sequence starts "
+                { L.MACROS_RESTORE_TITLE, "Potion After the Stone, off by default, uses the "
+                    .. "Healthstone or mana gem on one press in combat and the potion on the next, and "
+                    .. "shows the potion on the button once the stone is used. The sequence starts "
                     .. "over when combat ends, and a stone still cooling down is left out until it's "
                     .. "ready, so the potion comes first meanwhile. Thanks to Bisonsky65995 for the "
                     .. "idea." },
-                { L.SMARTMACROS_TITLE, "Health and Mana's Conjure When Out, off by default, for Mages: "
-                    .. "out of combat with nothing to eat in your bags, the Health macro casts Conjure "
-                    .. "Food at the best rank you know, and with nothing to drink the Mana macro casts "
-                    .. "Conjure Water, so the same button makes some and eats or drinks it on the next "
-                    .. "press. Food or drink you bought or cooked is still used first, and nothing "
-                    .. "changes in combat. Thanks to Bisonsky65995 for the idea." },
+                { L.MACROS_RESTORE_TITLE, "Conjure When Out, off by default, for Mages: out of combat "
+                    .. "with nothing to eat in your bags, the Health macro casts Conjure Food at the "
+                    .. "best rank you know, and with nothing to drink the Mana macro casts Conjure "
+                    .. "Water, so the same button makes some and eats or drinks it on the next press. "
+                    .. "Food or drink you bought or cooked is still used first, and nothing changes in "
+                    .. "combat. Thanks to Bisonsky65995 for the idea." },
                 { L.FASTLOOT_TITLE, "Hide Loot Window, off by default, keeps the loot window from "
                     .. "flashing on screen while everything is taken at once. It shows as soon as "
                     .. "anything is left to loot by hand: a roll, master loot, a bind on pickup item "
@@ -252,43 +253,38 @@ ns.changelog = {
                     .. "room for." },
                 { L.CHANGELOG_SETTINGS, "A Preview at the top of a module's page shows a sample of "
                     .. "what it changes, drawn as your settings are now: a sample bag for Item Levels, "
-                    .. "Upgrade Arrows, Already Known, Appearance Icons, Disenchant Icons, and Unusable "
-                    .. "Items Tint, and a sample action bar for Keybind Text, Cooldown Numbers, Action "
-                    .. "Bar Colors, and Spell Ranks. The action bar can be shown out of range, out of "
-                    .. "mana, and on cooldown, and Hold to Compare shows the sample without Forever++. "
-                    .. "Tooltips shows a real tooltip, your own or your target's, and Item Tooltips a "
-                    .. "real item's, one you pick from a list, as do Gathering Skill Tooltips and "
-                    .. "Waylaid Crates, starting on a locked box and a crate. Nameplate Colors, Quest "
-                    .. "Nameplates, Nameplate Highlight, and Nameplate Combo Points show sample enemy "
-                    .. "nameplates, and Player Nameplates and NPC Nameplates sample friendly ones. Chat "
-                    .. "Levels, Short Channel Names, Quest Links, Chat Filters, Chat Font, Chat "
-                    .. "Border, Chat Tabs, Chat Buttons, Chat Edit Box, Chat Copy, and Chat Toggle "
-                    .. "show a sample chat window with its tabs, buttons, and the box "
-                    .. "you type in, Quest Tracker and Quest Details a sample "
-                    .. "quest tracker, XP Bar Text and Reputation Bar Text sample experience "
-                    .. "and reputation bars, Buff Timers a row of sample buffs counting "
-                    .. "down, Bag Slot Counter a sample bag bar, and Class Colors, Portrait Dragons, "
-                    .. "Party Frame Text, and Druid Mana Bar sample player, target, and party frames, "
-                    .. "with a player, an enemy, or a friendly NPC as the target. "
-                    .. "Combat Alert, Compass Bar (which turns from side to "
-                    .. "side), Currency Bar, Low Ammo Warning, Durability "
-                    .. "Warning, Flight Timer, Quest Item Button, Fishing, Smart Macros, Loot Log, "
-                    .. "Loot Rolls, Minimap Button, Movable Framerate, Text Style, and Waypoints "
-                    .. "show their own "
-                    .. "text, box, bar, arrow, or button, and Target Markers its ring, which follows your mouse. "
+                    .. "Upgrade Arrows, Already Known, Appearance Icons, Disenchant Icons, and "
+                    .. "Unusable Items Tint, and a sample action bar for Keybind Text, Cooldown "
+                    .. "Numbers, Action Bar Colors, and Spell Ranks. The action bar can be shown out "
+                    .. "of range, out of mana, and on cooldown, and Hold to Compare shows the sample "
+                    .. "without Forever++. Tooltips shows a real tooltip, your own or your target's, "
+                    .. "and Item Tooltips a real item's, one you pick from a list, as do Gathering "
+                    .. "Skill Tooltips and Waylaid Crates, starting on a locked box and a crate. "
+                    .. "Nameplate Colors, Quest Nameplates, Nameplate Highlight, and Nameplate Combo "
+                    .. "Points show sample enemy nameplates, and Player Nameplates and NPC Nameplates "
+                    .. "sample friendly ones. Chat Levels, Short Channel Names, Quest Links, Chat "
+                    .. "Filters, Chat Font, Chat Border, Chat Tabs, Chat Buttons, Chat Edit Box, Chat "
+                    .. "Copy, and Chat Toggle show a sample chat window with its tabs, buttons, and "
+                    .. "the box you type in, Quest Tracker and Quest Details a sample quest tracker, "
+                    .. "XP Bar Text and Reputation Bar Text sample experience and reputation bars, "
+                    .. "Buff Timers a row of sample buffs counting down, Bag Slot Counter a sample bag "
+                    .. "bar, and Class Colors, Portrait Dragons, Party Frame Text, and Druid Mana Bar "
+                    .. "sample player, target, and party frames, with a player, an enemy, or a "
+                    .. "friendly NPC as the target. Combat Alert, Compass Bar (which turns from side "
+                    .. "to side), Currency Bar, Low Ammo Warning, Durability Warning, Flight Timer, "
+                    .. "Quest Item Button, Fishing, Smart Buff, Loot Log, Loot Rolls, Minimap Button, "
+                    .. "Movable Framerate, Text Style, and Waypoints show their own text, box, bar, "
+                    .. "arrow, or button, and Target Markers its ring, which follows your mouse. "
                     .. "Whisper Window shows a sample of its window, with made-up conversations to "
-                    .. "click through. "
-                    .. "The preview stays at the top of the page while you scroll its options, "
-                    .. "and a tall one (the quest tracker, a tooltip, the chat window, unit "
-                    .. "frames, nameplates, the loot frames) sits beside the options in the "
-                    .. "Forever++ window when it's wide enough. The Examples checkbox at the top of "
-                    .. "a module's page shows or hides every preview and chat example at once, for "
-                    .. "your whole account. "
-                    .. "A sample answers the mouse as the real thing does: icons and buttons "
-                    .. "light up and show their tooltip, a sample nameplate is highlighted and "
-                    .. "a click targets it, the sample chat counts your mouse as Mouse Over "
-                    .. "and a click on a tab brings it to the front, and a quest in the sample "
-                    .. "tracker brightens." },
+                    .. "click through. The preview stays at the top of the page while you scroll its "
+                    .. "options, and a tall one (the quest tracker, a tooltip, the chat window, unit "
+                    .. "frames, nameplates, the loot frames) sits beside the options in the Forever++ "
+                    .. "window when it's wide enough. The Examples checkbox at the top of a module's "
+                    .. "page shows or hides every preview and chat example at once, for your whole "
+                    .. "account. A sample answers the mouse as the real thing does: icons and buttons "
+                    .. "light up and show their tooltip, a sample nameplate is highlighted and a click "
+                    .. "targets it, the sample chat counts your mouse as Mouse Over and a click on a "
+                    .. "tab brings it to the front, and a quest in the sample tracker brightens." },
                 { L.SHAREDEDITMODE_TITLE, "A Layout for Each Profile, off by default, remembers the "
                     .. "Edit Mode layout for each Forever++ profile and switches to a profile's layout "
                     .. "when you switch to that profile, so one switch changes the whole setup. "
@@ -366,9 +362,9 @@ ns.changelog = {
                 { L.MINIMAPBUTTON_TITLE, "Keep On Edge, off by default, keeps the button on the "
                     .. "minimap's border: dragging it slides it around the edge instead of putting "
                     .. "it anywhere." },
-                { L.MINIMAPBUTTON_TITLE, "Focus Marker in Menu, off by default, adds a Focus "
-                    .. "Marker submenu to the quick toggles for picking the marker Focus and Mark "
-                    .. "uses." },
+                { L.MINIMAPBUTTON_TITLE, "Focus Marker in Menu, off by default, adds a Focus Marker "
+                    .. "submenu to the quick toggles for picking the marker Target Markers' Focus and "
+                    .. "Mark uses." },
                 { L.MINIMAPBUTTON_TITLE, "Stat Weights in Menu, off by default, adds a Stat Weights "
                     .. "submenu to the quick toggles for switching the talent tree Upgrade Arrows "
                     .. "judges gear by, such as a Druid's Feral Bear. Thanks to xh43k for the idea." },
@@ -537,9 +533,9 @@ ns.changelog = {
                     .. "starts or stops.",
                 { L.BAGS_TITLE, "Quick Disenchant, a new part, off by default, disenchants the item in "
                     .. "your bags under the mouse with one key, set in Key Bindings under Forever++." },
-                { L.MACROS_TITLE, "Smart Buff's Recast In Combat, off by default, lets a press in "
-                    .. "combat recast a buff that ran out mid-fight: Battle Shout, Lightning Shield, "
-                    .. "or Inner Fire. A press in combat recasts it even while it's still up." },
+                { L.SMARTBUFF_TITLE, "Recast In Combat, off by default, lets a press in combat recast "
+                    .. "a buff that ran out mid-fight: Battle Shout, Lightning Shield, or Inner Fire. "
+                    .. "A press in combat recasts it even while it's still up." },
                 { L.ITEMMARKS_TITLE, "Upgrade Arrows' Hit Cap, off by default, counts an item's hit "
                     .. "only up to your hit cap against raid bosses, on top of the rest of what you "
                     .. "wear." },
@@ -607,19 +603,19 @@ ns.changelog = {
                     .. "yourself, which it keeps. Off stays each module's own. Global is Forever++ Style "
                     .. "until you turn Text Style on and pick Game Style, so nothing changes until you "
                     .. "do. Thanks to the CurseForge tester who asked for it." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button has Action Button Feedback, off by default: its "
-                    .. "icon shows the cooldown, the global cooldown too, and presses in when you "
+                { L.SMARTBUFF_TITLE, "The Reminder Button has Action Button Feedback, off by default: "
+                    .. "its icon shows the cooldown, the global cooldown too, and presses in when you "
                     .. "click it or use the macro or key. Text Width cuts off long names, so the "
                     .. "button stays narrow." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button has Campfire Buffs, off by default: once there's "
-                    .. "nothing left to cast or use, it reminds you when you don't have Camp Benefits, "
-                    .. "the buff from sitting at a campfire. It never shows in dungeons, raids, or "
-                    .. "battlegrounds, or while you're already sitting at a fire for it. Thanks to the "
-                    .. "player who asked." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button can hide, class buffs too, while you're "
-                    .. "resting in a city or an inn and while you're mounted, and, for elixirs, stones, "
-                    .. "food, and the sleeping bag, while you move. "
-                    .. "All three are off by default." },
+                { L.SMARTBUFF_TITLE, "The Reminder Button has Campfire Buffs, off by default: once "
+                    .. "there's nothing left to cast or use, it reminds you when you don't have Camp "
+                    .. "Benefits, the buff from sitting at a campfire. It never shows in dungeons, "
+                    .. "raids, or battlegrounds, or while you're already sitting at a fire for it. "
+                    .. "Thanks to the player who asked." },
+                { L.SMARTBUFF_TITLE, "The Reminder Button can hide, class buffs too, while you're "
+                    .. "resting in a city or an inn and while you're mounted, and, for elixirs, "
+                    .. "stones, food, and the sleeping bag, while you move. All three are off by "
+                    .. "default." },
                 { L.NAMEPLATES_TITLE, "Nameplate Colors has two new options, both off by default. Keep Neutral Mobs' "
                     .. "Color leaves a neutral mob's health bar in the game's own color, and Reaction "
                     .. "Color on Names colors enemy NPCs' names red for hostile and yellow for "
@@ -639,6 +635,9 @@ ns.changelog = {
                     .. "Classic, instead of the ellipsis." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.SMARTBUFF_TITLE, "Macros is now two modules, Smart Buff and Health and Mana "
+                    .. "Macros, each with its own checkbox. Both stay on or off as you had them, with "
+                    .. "your settings and the macros on your bars." },
                 { L.AUCTIONHOUSE_TITLE, "Quick Post's Group Items lists what's ready to post "
                     .. "apart from what has a price to check, lists items whose last price is over a "
                     .. "day old too, and puts the total in a bar at the bottom. It's on for a new "
@@ -686,25 +685,25 @@ ns.changelog = {
                     .. "same one Forever++'s own boxes have, and Border Size goes up to 200%." },
                 { L.ITEMTOOLTIPS_TITLE, "The auction price is always right under the sell price. Disenchant and "
                     .. "Repair Cost come after both, not between them." },
-                { L.SMARTMACROS_TITLE, "Turning off a macro stops updates and leaves it on your bars. Macros "
-                    .. "Forever++ made before this version go on updating. Pick Up asks before "
-                    .. "replacing one you edited. Duplicate names must be resolved first." },
+                { L.SMARTBUFF_TITLE, "Turning the module off stops its macro's updates and leaves it "
+                    .. "on your bars, as Health and Mana Macros does. Macros Forever++ made before "
+                    .. "this version go on updating. Pick Up asks before replacing one you edited. "
+                    .. "Duplicate names must be resolved first." },
                 "Forever's new raids, Hyjal Summit and The Barrow Deeps, are in Forever++'s list of "
                     .. "dungeons and raids, as level 60 raids.",
                 "A box that shows text for you to copy, such as a chat line, a profile to share, or "
                     .. "debug info, closes by itself once you press Ctrl+C. Thanks to xh43k for the idea.",
-                { L.SMARTMACROS_TITLE, "Smart Buff leaves out a buff that costs rage, such as Battle "
-                    .. "Shout, out of combat, where you have no rage to cast it. When it's missing as a "
-                    .. "fight begins, the macro casts it in combat, and the Reminder Button shows it "
-                    .. "there, dimmed until you have the rage for it. Thanks to "
-                    .. "the tester who asked." },
-                { L.SMARTMACROS_TITLE, "In combat, Smart Buff's macro now always casts a buff that "
-                    .. "costs rage, such as Battle Shout, even when it was up as the fight began. The "
-                    .. "Reminder Button hides completely while the buff is on you, right after you cast "
-                    .. "it in combat too, and comes back only once it's gone: when it runs out in a long "
+                { L.SMARTBUFF_TITLE, "It leaves out a buff that costs rage, such as Battle Shout, out "
+                    .. "of combat, where you have no rage to cast it. When it's missing as a fight "
+                    .. "begins, the macro casts it in combat, and the Reminder Button shows it there, "
+                    .. "dimmed until you have the rage for it. Thanks to the tester who asked." },
+                { L.SMARTBUFF_TITLE, "In combat, the macro now always casts a buff that costs rage, "
+                    .. "such as Battle Shout, even when it was up as the fight began. The Reminder "
+                    .. "Button hides completely while the buff is on you, right after you cast it in "
+                    .. "combat too, and comes back only once it's gone: when it runs out in a long "
                     .. "fight, or as soon as you cancel it. While it shows, it's dimmed until you have "
-                    .. "the rage for it. Food, the sleeping bag, and elixirs never show on the button in "
-                    .. "combat. Thanks to the tester who reported it." },
+                    .. "the rage for it. Food, the sleeping bag, and elixirs never show on the button "
+                    .. "in combat. Thanks to the tester who reported it." },
                 { L.CHANGELOG_SETTINGS, "Item Tooltips' Compare Crafted Gear is a checkbox, with a "
                     .. "Recipes dropdown under it for gear you can wear or only your professions' "
                     .. "recipes, in place of one dropdown with Off among its choices. Your choice "
@@ -722,9 +721,9 @@ ns.changelog = {
                     .. "messages: in their yellow, or the color you gave them in the chat settings, with "
                     .. "no name in front. Chat Messages you turned off stay off. Thanks to xh43k for the "
                     .. "idea." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Dismiss For has one more step past 30 minutes, "
-                    .. "Until Reload, which hides a buff you right click on the Reminder Button for the "
-                    .. "rest of the session. Thanks to xh43k for the idea." },
+                { L.SMARTBUFF_TITLE, "Dismiss For has one more step past 30 minutes, Until Reload, "
+                    .. "which hides a buff you right click on the Reminder Button for the rest of the "
+                    .. "session. Thanks to xh43k for the idea." },
                 { L.TOOLTIPS_TITLE, "Item Level and Specialization come sooner when you point at one "
                     .. "player after another: the player under the mouse is asked for right away, "
                     .. "instead of after the last player's answer." },
@@ -870,8 +869,8 @@ ns.changelog = {
                     .. "page, and a learned recipe opened from the quest tracker or a link shows." },
                 { L.WHISPERWINDOW_TITLE, "New Whisper to a full name no longer opens the conversation with someone else who "
                     .. "has the same first name." },
-                { L.SMARTMACROS_TITLE, "Smart Buff no longer replaces your own Mage Armor, or a Paladin's other Blessings "
-                    .. "(Protection, Freedom, Sacrifice, and more), with a buff of its own." },
+                { L.SMARTBUFF_TITLE, "It no longer replaces your own Mage Armor, or a Paladin's other "
+                    .. "Blessings (Protection, Freedom, Sacrifice, and more), with a buff of its own." },
                 { L.WAYPOINTS_TITLE, "/way finds a zone by its name in Russian and Chinese too." },
                 { L.VENDORS_TITLE, "Keep Everything Buyable Back no longer lets junk push an item you sold just before "
                     .. "off the buyback list." },
@@ -902,9 +901,9 @@ ns.changelog = {
                     .. "stays saved, and hiding the arrow leaves the game's marker alone." },
                 { L.QUESTITEMBUTTON_TITLE, "In 1.60.2 dungeons and raids, the button now uses available map locations to "
                     .. "choose an item when the game restricts quest distance." },
-                { L.SMARTMACROS_TITLE, "Dismissing a sharpening stone or weightstone on Smart Buff's Reminder Button now "
-                    .. "removes it from the macro and key until the dismissal ends. This also works for "
-                    .. "elixirs, food and the sleeping bag." },
+                { L.SMARTBUFF_TITLE, "Dismissing a sharpening stone or weightstone on the Reminder "
+                    .. "Button now removes it from the macro and key until the dismissal ends. This "
+                    .. "also works for elixirs, food and the sleeping bag." },
                 { L.PROFESSIONS_TITLE, "Crafting Costs now picks up vendor prices when only the item link is available or the "
                     .. "vendor window is already open when you turn it on. New prices update the open recipe, "
                     .. "the list and its sort order." },
@@ -1064,7 +1063,7 @@ ns.changelog = {
                     .. "frames still don't snap to ours.",
                 { L.ITEMMARKS_TITLE, "Reopening the bank takes less than half the work, so it opens more "
                     .. "smoothly with several marks on." },
-                { L.SMARTMACROS_TITLE, "Smart Buff does far less work in a group or raid as you move the mouse "
+                { L.SMARTBUFF_TITLE, "It does far less work in a group or raid as you move the mouse "
                     .. "over people or their buffs change." },
                 { L.NAMEPLATES_TITLE, "Friendly nameplates are no longer all redrawn each time your target or "
                     .. "the unit under your mouse changes, so crowded places run smoother." },
@@ -1129,9 +1128,9 @@ ns.changelog = {
                 { L.QUESTITEMBUTTON_TITLE, "In a dungeon or raid, the button uses that dungeon's "
                     .. "quest items first, and Only Near Its Quest leaves out the item for a quest "
                     .. "in another one. A Blackrock Depths quest's item showed in Stratholme." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button no longer shows a buff you already "
-                    .. "have, such as Mark of the Wild, as a fight starts, right after one, or while "
-                    .. "others fight a boss." },
+                { L.SMARTBUFF_TITLE, "The Reminder Button no longer shows a buff you already have, "
+                    .. "such as Mark of the Wild, as a fight starts, right after one, or while others "
+                    .. "fight a boss." },
                 { L.NAMEPLATES_TITLE, "Quest Nameplates marks quest creatures in dungeons and raids, such as "
                     .. "Dire Maul's ogres for Falrin's Vendetta. The icon shows there without your "
                     .. "progress, which the game keeps from addons. Thanks to xh43k for the report." },

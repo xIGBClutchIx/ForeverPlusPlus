@@ -1,4 +1,4 @@
--- Macros' Smart Buff with Buff Your Group on: whom in the group the macro buffs next, and whether
+-- Smart Buff with Buff Your Group on: whom in the group the macro buffs next, and whether
 -- with a buff's group version (Prayer of Fortitude, Gift of the Wild, a Greater Blessing). And,
 -- with or without the group, who a buff only worth casting on a tank (Thorns) goes on, and whether
 -- a targeted NPC or pet is buffed at all. Only the
@@ -8,7 +8,7 @@ local _, ns = ...
 
 local ipairs, pairs = ipairs, pairs
 
-local internal = ns.modules.Macros.internal
+local internal = ns.modules.SmartBuff.internal
 
 ---Marks a group full where the unit has a buff of yours from it that Smart Buff never casts
 ---(Data/Buffs.lua's smartBuffGroupOnly), so what it does cast doesn't replace it, however little

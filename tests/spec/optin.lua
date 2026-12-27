@@ -33,9 +33,10 @@ local function login(db, level, intact, char)
         for _, m in pairs(ns.modules) do
             for _, p in ipairs(m.parts or {}) do
                 p.OnLoad, p.IsAvailable, p.OnEnable = nil, nil, nil
-                if m.name ~= "Macros" then p.OnDisable = nil end
+                p.OnDisable = nil
             end
-            m.OnEnable, m.OnDisable, m.IsAvailable = nil, nil, nil
+            m.OnEnable, m.IsAvailable = nil, nil
+            if m.name ~= "SmartBuff" then m.OnDisable = nil end
             if m.name ~= "Debug" and m.name ~= "ErrorCatcher" then m.OnLoad = nil end
         end
     end
@@ -51,9 +52,11 @@ for _, level in ipairs({ "0", "1", "2" }) do
     local ns = login({ version = 50, preset = "off", settings = {
         Macros = { enabled = true, smartBuff = false, restore = true, restoreMana = false },
     } }, level)
+    eq(ns.modules.Macros.db.enabled, true, "a health macro stays on")
+    eq(ns.modules.SmartBuff.db.enabled, false, "without Smart Buff")
     eq(ns.modules.ErrorCatcher.db.saved.session, 0, "off: no diagnostic session")
     local starts = 0
-    ns.modules.Macros.partsByKey.smartBuff.OnEnable = function() starts = starts + 1 end
+    ns.modules.SmartBuff.OnEnable = function() starts = starts + 1 end
     ns.SettingsModel.ResetModule("Macros")
     eq(starts, 0, "module reset never starts the dormant writer")
     eq(ns.modules.Macros.enabled, false, "reset uses the preset")
@@ -147,7 +150,7 @@ eq(old.db.profiles.p2.settings.CompatibleAddons.enabled, true, "named profile ke
 old.UsePreset("off")
 quiet(login(old.db, "1"), "upgrade never replays after an off reset")
 local dev = login({ version = 50, preset = "developer", settings = { Macros = { enabled = false } } }, "1")
-eq(dev.modules.Macros.db.enabled, false, "explicit off wins over Developer")
+eq(dev.modules.SmartBuff.db.enabled, false, "explicit off wins over Developer")
 
 local single, env = login({}, "1")
 single.Print = function() end
@@ -175,17 +178,17 @@ start("Loot", "lootLog")
 
 -- Focus and Mark takes part in sibling consent as any part does.
 local setup = login({}, "0")
-local macros = setup.modules.Macros
-local focus = setup.PartControl(macros, "focusMark")
+local markers = setup.modules.TargetMarkers
+local focus = setup.PartControl(markers, "focusMark")
 focus.Set(true)
-eq(macros.db.enabled and macros.db.focusMark, true, "its checkbox starts the part")
-eq(macros.db.smartBuff or macros.db.restore, false, "a marker never starts inherited macros")
-setup.SetEnabled("Macros", false)
+eq(markers.db.enabled and markers.db.focusMark, true, "its checkbox starts the part")
+eq(markers.db.ring, false, "a marker never starts the inherited ring")
+setup.SetEnabled("TargetMarkers", false)
 local only
 setup.ConfirmChoice = function(_, _, _, first) only = first end
-setup.Switch("Macros:smartBuff").Set(true)
-eq(macros.db.enabled, false, "pending marker waits for consent")
-eq(macros.db.focusMark, true, "cancel preserves the part")
+setup.Switch("TargetMarkers:ring").Set(true)
+eq(markers.db.enabled, false, "pending marker waits for consent")
+eq(markers.db.focusMark, true, "cancel preserves the part")
 only()
-eq(macros.db.focusMark, false, "only Smart Buff leaves Focus and Mark off")
-eq(macros.db.smartBuff, true, "only Smart Buff starts")
+eq(markers.db.focusMark, false, "only the ring leaves Focus and Mark off")
+eq(markers.db.ring, true, "only the ring starts")

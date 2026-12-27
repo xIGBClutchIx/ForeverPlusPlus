@@ -242,7 +242,7 @@ Previews.ITEM = {
     green = Item(2018, "Skeletal Longsword"),
     -- An item Classic never had, for Item Tooltips' New in Forever, whose part picks it: the
     -- Cozy Sleeping Bag, in Forever's item table and not Classic's (Data/Items.lua's, where it's
-    -- kept for Smart Macros' Sleeping Bag). In the list too.
+    -- kept for Smart Buff's Sleeping Bag). In the list too.
     newItem = next(ns.Data.sleepingBags),
 }
 

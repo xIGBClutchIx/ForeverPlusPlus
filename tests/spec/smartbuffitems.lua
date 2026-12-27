@@ -1,5 +1,5 @@
--- What Smart Buff uses once nobody needs a buff (SmartBuffItems.lua), and when the Reminder Button's
--- options hide it or cut its text (SmartBuffFace.lua).
+-- What Smart Buff uses once nobody needs a buff (Items.lua), and when the Reminder Button's
+-- options hide it or cut its text (Face.lua).
 local T = ...
 local eq = T.eq
 local level, inn, mounted, cooldown = 20, false, false, 0
@@ -23,7 +23,7 @@ local ns = T.Whole(function(env)
     env.C_UnitAuras = { GetPlayerAuraBySpellID = function(id) return mine[id] end }
     env.C_Container = { GetItemCooldown = function() return cooldown > 0 and 90 or 0, cooldown, 1 end }
 end)
-local internal, Consumables = ns.modules.Macros.internal, ns.Consumables
+local internal, Consumables = ns.modules.SmartBuff.internal, ns.Consumables
 local canRead = true
 ns.AurasReadable = function() return canRead end
 ns.EachAura = function(_, _, fn)

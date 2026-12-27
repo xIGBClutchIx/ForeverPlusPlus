@@ -304,9 +304,9 @@ function S.optionSwitch(module, option)
 end
 
 function S.optionLive(module, option)
-    -- Choose the output before enabling a part that would create a general macro.
-    if option.prepare and option.part and not option.requires then
-        local control = ns.PartControl(module, option.part)
+    -- Choose the output before enabling a module or part that would create a general macro.
+    if option.prepare and not option.requires then
+        local control = ns.Switch(option.part and module.name .. ":" .. option.part or module.name)
         return control and control.Offered() and (not option.available or option.available())
     end
     local switch = S.optionSwitch(module, option)

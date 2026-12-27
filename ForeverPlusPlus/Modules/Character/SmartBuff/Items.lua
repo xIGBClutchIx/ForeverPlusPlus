@@ -1,4 +1,4 @@
--- Macros' Smart Buff after the buffs: Elixirs and Stones' elixirs and weapon stones, Food Buff's
+-- Smart Buff after the buffs: Elixirs and Stones' elixirs and weapon stones, Food Buff's
 -- food, and Sleeping Bag's bag, which the macro uses out of combat once nobody needs a buff from
 -- you (SmartBuff.lua writes them as its `[nocombat] item:ID` clause). The bag first, for its
 -- experience (a tester asked, 2026-12), then elixirs and stones, then food: an elixir is a moment's
@@ -42,7 +42,7 @@ local UnitIsDeadOrGhost = UnitIsDeadOrGhost
 local IsXPUserDisabled, GetMaxPlayerLevel = IsXPUserDisabled, GetMaxPlayerLevel
 
 local Consumables = ns.Consumables
-local internal = ns.modules.Macros.internal
+local internal = ns.modules.SmartBuff.internal
 
 -- The Well Fed aura Forever's foods give, for its name in the player's language on the button.
 local WELL_FED = ns.GameData.Spell(1248406, "Well Fed")

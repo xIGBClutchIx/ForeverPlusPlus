@@ -1,4 +1,4 @@
--- Macros' Health and Mana: two macros, Health and Mana, that use the best item in your bags for
+-- Health and Mana Macros: two macros, Health and Mana, that use the best item in your bags for
 -- each, as Lib/Consumables.lua picks it. In combat: a healthstone (or mana gem), then a potion;
 -- out of combat: a Mage's conjured food (or water), then plain food or drink, never one that makes
 -- you Well Fed. Each is the strongest your level can use.
@@ -57,13 +57,8 @@ local CONJURE = {
     mana = ns.GameData.Spell(5504, "Conjure Water"),
 }
 
-local macros = ns.modules.Macros
-local internal = macros.internal
-local module = macros:NewPart({
-    key = "restore", name = L.MACROS_RESTORE, description = L.MACROS_RESTORE_DESC,
-    section = L.MACROS_RESTORE, added = "1.10.0",
-}, {
-    restore = false,
+local module = ns.NewModule("Macros", L.MACROS_RESTORE_DESC, {
+    enabled = false,
     restoreHealth = true, -- keep the Health macro
     restoreMana = true, -- keep the Mana macro
     restoreStones = true, -- a healthstone or mana gem before a potion in combat
@@ -71,13 +66,25 @@ local module = macros:NewPart({
     restoreConjured = true, -- a Mage's food or water before any other out of combat
     restoreConjure = false, -- a Mage with nothing to eat or drink conjures some out of combat
 })
+module.title = L.MACROS_RESTORE_TITLE
+module.group = "character"
+module.added = "1.10.0"
+module.notice = ns.Macros.Notice()
+local macros = ns.Macros.New(module)
+
+-- Layout 55: the module was Macros, with Smart Buff (a module of its own now) and these two macros
+-- as parts, and in 2.0.0's test builds Focus and Mark (Target Markers' now). It's on where its part
+-- was. Developer's Defaults turned the module on, for Smart Buff.
+ns.Store.MovePart(55, { from = "Macros", to = "Macros", was = "restore", default = false,
+    fromDefault = false, fromPresets = { developer = true } })
+ns.Store.OptionMoved("Macros", "restore", "Macros", "enabled")
 
 local function isMage()
     local _, class = UnitClass("player")
     return ns.IsText(class) and class == "MAGE"
 end
 
-module:AddOptions({
+module.options = {
     { key = "restoreHealth", name = L.MACROS_RESTORE_HEALTH, description = L.MACROS_RESTORE_HEALTH_DESC },
     { key = "restoreMana", name = L.MACROS_RESTORE_MANA, description = L.MACROS_RESTORE_MANA_DESC },
     { key = "restoreStones", name = L.MACROS_RESTORE_STONES, description = L.MACROS_RESTORE_STONES_DESC },
@@ -94,7 +101,7 @@ module:AddOptions({
         description = L.MACROS_RESTORE_CONJURE_DESC, available = isMage, needs = L.SETTINGS_NEEDS_CLASS,
         added = "2.0.0",
     },
-})
+}
 
 local DELAY = 0.2 -- seconds for a burst of bag changes to settle
 -- Each macro: what it gives back, its name (at most 16 letters), and the option that keeps it.
@@ -219,11 +226,11 @@ local function shipped(text)
     return lines == ""
 end
 for _, macro in ipairs(MACROS) do
-    internal.Shipped(macro.name, shipped, true)
+    ns.Macros.Shipped(macro.name, shipped, true)
 end
 
 local function refresh()
-    if not module.enabled or not internal.Ready() then
+    if not module.enabled or not ns.Macros.Ready() then
         return
     end
     local db = module.db
@@ -236,7 +243,7 @@ local function refresh()
     local soonest
     for _, macro in ipairs(MACROS) do
         if db[macro.key] then
-            internal.Want(macro.name)
+            macros.Want(macro.name)
             local first, second, rest
             if macro.stat == "health" or hasMana() then
                 first, second, rest = Consumables.Plan(items, macro.stat, level(), options)
@@ -256,9 +263,9 @@ local function refresh()
                 soonest = soonest and soonest < wait and soonest or wait
             end
             local text = body(first, second, rest, sequence)
-            if internal.Write(macro.name, text) then
+            if macros.Write(macro.name, text) then
                 written[macro.name] = text
-                internal.Mark(macro.name, not (first or second or rest) and "none" or nil)
+                macros.Mark(macro.name, not (first or second or rest) and "none" or nil)
             end
         end
     end
@@ -291,7 +298,7 @@ module:OnWhile("restoreConjure", {
 local function onMacros()
     for _, macro in ipairs(MACROS) do
         local text = written[macro.name]
-        if module.db[macro.key] and not (text and internal.Holds(macro.name, text)) then
+        if module.db[macro.key] and not (text and ns.Macros.Holds(macro.name, text)) then
             queue()
             return
         end
@@ -313,7 +320,7 @@ function module:OnEnable()
     written, levelSeen = {}, 0
     for _, macro in ipairs(MACROS) do
         if self.db[macro.key] then
-            internal.Want(macro.name)
+            macros.Want(macro.name)
         end
     end
     self:On("BAG_UPDATE_DELAYED", queue)
@@ -326,7 +333,7 @@ end
 function module:OnDisable()
     written = {}
     for _, macro in ipairs(MACROS) do
-        internal.Release(macro.name)
+        macros.Release(macro.name)
     end
 end
 
@@ -334,25 +341,25 @@ function module:OnOptionChanged(key)
     for _, macro in ipairs(MACROS) do
         if key == macro.key then
             if self.db[key] then
-                internal.Want(macro.name)
+                macros.Want(macro.name)
             else
                 written[macro.name] = nil
-                internal.Release(macro.name)
+                macros.Release(macro.name)
             end
         end
     end
     queue()
 end
 
+module.actions = {}
 for _, macro in ipairs(MACROS) do
-    macros.actions[#macros.actions + 1] = {
+    module.actions[#module.actions + 1] = {
         name = macro.stat == "health" and L.MACROS_RESTORE_HEALTH or L.MACROS_RESTORE_MANA,
         button = L.MACROS_PICKUP_BUTTON,
         description = macro.stat == "health" and L.MACROS_RESTORE_HEALTH_PICKUP_DESC
             or L.MACROS_RESTORE_MANA_PICKUP_DESC,
-        section = module.section, -- atop the part's rows
         fn = function()
-            internal.Pickup(macro.name, refresh)
+            macros.Pickup(macro.name, refresh)
         end,
     }
 end

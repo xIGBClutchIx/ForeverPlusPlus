@@ -1,4 +1,4 @@
--- Target Markers: hold a key and a ring of the eight raid icons opens at the cursor, as the game's
+-- Target Markers' Marker Ring: hold a key and a ring of the eight raid icons opens at the cursor, as the game's
 -- ping wheel does; point toward one and let go to mark your target with it, or let go in the middle
 -- to clear the mark. Holding Shift as you let go places that icon as a world marker instead, which
 -- the game then has you put on the ground (or, in the middle, clears every world marker). The key
@@ -20,30 +20,28 @@ local IsShiftKeyDown, IsInGroup = IsShiftKeyDown, IsInGroup
 
 local L = ns.L
 
-local module = ns.NewModule("TargetMarkers", L.TARGETMARKERS_DESC, {
-    enabled = false,
+local module = ns.modules.TargetMarkers:NewPart({
+    key = "ring", name = L.TARGETMARKERS_BINDING, description = L.TARGETMARKERS_RING_DESC,
+    section = L.TARGETMARKERS_BINDING,
+}, {
+    ring = true,
     mouseover = true, -- the unit under the mouse becomes the target first, so it's the one marked
     scale = 90, -- the ring's size, in percent
     outline = "global", -- the ring's text: ns.Fonts.GLOBAL, Text Style's, else its own
     smooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
-module.title = L.TARGETMARKERS_TITLE
-module.presets = { developer = { enabled = true } }
-module.group = "units"
 module.added = "1.3.0"
 
 -- The button the key clicks, named for its binding in Bindings.xml.
 local BUTTON = "ForeverPlusPlusMarkerButton"
 local BINDING = "CLICK " .. BUTTON .. ":LeftButton"
 
--- Blizzard's Key Bindings read these names when it lists Bindings.xml's keys.
-BINDING_HEADER_FOREVERPLUSPLUS = ns.title
 _G["BINDING_NAME_" .. BINDING] = L.TARGETMARKERS_BINDING
 
 module.notice = { ns.Gamepad.LimitedNotice() } -- the ring opens at the mouse and reads which way it moves
 module.keys = { { binding = BINDING, name = L.TARGETMARKERS_BINDING } }
 
-module.options = ns.Options({
+module:AddOptions({
     { key = "mouseover", name = L.TARGETMARKERS_MOUSEOVER, description = L.TARGETMARKERS_MOUSEOVER_DESC },
     ns.Frames.ScaleOption("scale", { name = L.TARGETMARKERS_SCALE, description = L.TARGETMARKERS_SCALE_DESC }),
     ns.Fonts.TextOptions(nil, { added = "2.0.0" }),

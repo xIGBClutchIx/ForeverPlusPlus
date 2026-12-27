@@ -1208,9 +1208,9 @@ do
     }) do
         local name, key, choiceKey = case[1], case[2], case[3]
         for choice, want in pairs(case[4]) do
-            local db = { version = 52, settings = { [name] = { [key] = choice } } }
+            local db = { version = 52, settings = { [name] = { enabled = true, [key] = choice } } }
             Store.Upgrade(db, { version = 52 })
-            local r = read(db, name)
+            local r = read(db, name == "Macros" and "TargetMarkers" or name) -- layout 55
             same({ r[key], r[choiceKey] }, want, "part dropdowns: " .. key .. " " .. choice)
         end
     end
@@ -1639,6 +1639,62 @@ do
         { false, true, false, false, true, true }, "chat links: with both off they keep their choices")
     same(chat(tested({}, { preset = "off" }), "p"), { false, true, false, false, true, true },
         "chat links: All Modules Off stays off")
+end
+
+-- Macros, one module with parts, comes apart: Smart Buff (on by default in it) is a module, Health
+-- and Mana (off) is what's left of it, and Focus and Mark (off) is Target Markers'. Developer's
+-- Defaults had Macros on, for Smart Buff.
+do
+    local function apart(db, id)
+        local buff, macros, markers = read(db, "SmartBuff", id), read(db, "Macros", id), read(db, "TargetMarkers", id)
+        return { buff.enabled, macros.enabled, markers.enabled, markers.ring, markers.focusMark }
+    end
+    for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+        local function named(what)
+            return "macros, " .. label .. ": " .. what
+        end
+        local db = make({ Macros = { enabled = true, restore = true, restoreMana = false, smartBuffGroup = true } })
+        same(apart(db), { true, true, false, true, false }, named("both on stay on"))
+        same(saved(db, "Macros"), { enabled = true, restoreMana = false }, named("Health and Mana keeps its settings"))
+        same(saved(db, "SmartBuff"), { enabled = true, smartBuffGroup = true }, named("Smart Buff takes its own"))
+        db = make({ Macros = { enabled = true } })
+        same(apart(db), { true, false, false, true, false }, named("Smart Buff alone stays alone"))
+        db = make({ Macros = { enabled = true, smartBuff = false, restore = true } })
+        same(apart(db), { false, true, false, true, false }, named("and Health and Mana alone"))
+        db = make({ Macros = { restore = true, smartBuffKey = false } })
+        same(apart(db), { false, false, false, true, false }, named("off stays off"))
+        eq(read(db, "SmartBuff").smartBuffKey, false, named("with its settings"))
+        same({ saved(db, "Macros") }, { {} }, named("and nothing left behind"))
+        db = make({}, { preset = "developer" })
+        same(apart(db, "p"), { true, false, true, true, false }, named("Developer's Defaults has Smart Buff on"))
+        same({ saved(db, "Macros", "p"), saved(db, "SmartBuff", "p"), saved(db, "TargetMarkers", "p") }, { {}, {}, {} },
+            named("with nothing written"))
+        db = make({}, { preset = "developer", settings = { Macros = { enabled = false } } })
+        eq(apart(db, "p")[1], false, named("but not where the player turned it off"))
+        db = make({}, { preset = "off", settings = { Macros = { enabled = true } } })
+        same(apart(db, "p"), { true, false, false, true, false }, named("on All Modules Off, Smart Buff alone"))
+    end
+    local db = tested({ Macros = { enabled = true, smartBuff = false, focusMark = true, focusMarker = "3" } })
+    same(apart(db), { false, false, true, false, true }, "macros: Focus and Mark turns Target Markers on for itself alone")
+    eq(read(db, "TargetMarkers").focusMarker, "3", "macros: with its marker")
+    db = tested({ Macros = { enabled = true, focusMark = true }, TargetMarkers = { enabled = true, scale = 120 } })
+    same(apart(db), { true, false, true, true, true }, "macros: beside a ring that was on")
+    db = tested({ Macros = { focusMark = true }, TargetMarkers = { enabled = true } })
+    same(apart(db), { false, false, true, true, false }, "macros: off with Macros off")
+
+    -- What's kept: the account's record of the macros we wrote, the Reminder Button's place, a
+    -- character's pet, and quick toggles.
+    db = tested({ Macros = { enabled = true } }, nil, {
+        Macros = { managed = { ["Buff - F++"] = "text" }, left = {}, smartBuffX = 5, smartBuffScale = 120 },
+        MinimapButton = { quickToggles = { Macros = "other", ["Macros:restore"] = "loot" } },
+    })
+    same(db.macros, { managed = { ["Buff - F++"] = "text" } }, "macros: the record of what we wrote")
+    same(db.data.SmartBuff, { smartBuffX = 5, smartBuffScale = 120 }, "macros: the button's place and size")
+    eq(db.data.Macros, nil, "macros: nothing left under the old name")
+    same(db.data.MinimapButton.quickToggles, { SmartBuff = "other", Macros = "loot" }, "macros: the quick toggles")
+    local char = { version = 54, data = { Macros = { smartBuffPetState = { spell = 688 } } } }
+    Store.Upgrade({ version = 55 }, char)
+    same(char.data, { SmartBuff = { smartBuffPetState = { spell = 688 } } }, "macros: the character's pet")
 end
 
 -- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).

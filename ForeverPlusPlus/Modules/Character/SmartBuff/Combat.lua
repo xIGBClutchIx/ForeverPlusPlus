@@ -1,4 +1,4 @@
--- Macros' Smart Buff in combat: which of your buffs a press in combat casts. Only the rule, with
+-- Smart Buff in combat: which of your buffs a press in combat casts. Only the rule, with
 -- no frames and no calls to the game, so the offline tests run it; SmartBuff.lua reads your buffs
 -- and the spellbook and hands them here.
 --
@@ -17,7 +17,7 @@ local _, ns = ...
 
 local ipairs, pairs, type, pcall, huge = ipairs, pairs, type, pcall, math.huge
 
-local internal = ns.modules.Macros.internal
+local internal = ns.modules.SmartBuff.internal
 
 ---The buff a press in combat casts, of those you know.
 ---@param candidates table a list of { entry = Data/Buffs.lua's entry, left = seconds left or nil

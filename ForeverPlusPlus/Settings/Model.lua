@@ -27,7 +27,7 @@ local ORDER = {
         "FlightTimer", "Mounts" },
     quests = { "QuestTracker", "QuestDetails", "QuestItemButton", "QuestGivers" },
     chat = { "ChatWindow", "ChatTools", "ChatText", "ChatSounds", "WhisperWindow", "Invites" },
-    character = { "CharacterWindow", "GearWarnings", "Macros", "TalentPlanner", "Trainers", "Professions",
+    character = { "CharacterWindow", "GearWarnings", "SmartBuff", "Macros", "TalentPlanner", "Trainers", "Professions",
         "Gathering", "FishingKey" },
     system = { "MinimapButton", "TextStyle", "Commands", "AutoScreenshot", "SmallHelpers",
         "CompatibleAddons", "APICompatibility" },

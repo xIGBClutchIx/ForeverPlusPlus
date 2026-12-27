@@ -17,7 +17,7 @@ A new account and a blank profile use All Modules Off. The default columns below
 | Level | In the layout | Count |
 | --- | --- | --- |
 | Group | A tab across the top | 9 |
-| Module | A row in the left list, with a checkbox and "on / total" for its parts | 62 |
+| Module | A row in the left list, with a checkbox and "on / total" for its parts | 63 |
 | Part | A checkbox under its module and in the band heading | 131 of today's modules, plus the parts some already have |
 | Option | A row under its part, under the part's section headers | as today |
 
@@ -68,7 +68,7 @@ Unit frames, nameplates, tooltips, and rares. 6 modules.
 | **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | 4 of 7 | 69 | nameplate |
 | Tooltips | itself, including Targeted By | on | 47 | unittooltip |
 | Damage Estimates (new in 2.0.0) | itself, with its part Learn observed damage | off | 1 | |
-| Target Markers | itself | off | 4 | frame |
+| **Target Markers** | Marker Ring, Focus and Mark | 1 of 2, and the module off | 6 | frame |
 | Rare Alert (new in 2.0.0) | itself | off | 9 | frame |
 
 ## Items
@@ -128,13 +128,14 @@ Chat windows, messages, and invites. 6 modules.
 
 ## Character
 
-Your gear, spells, and professions. 8 modules.
+Your gear, spells, and professions. 9 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
 | Character Window | itself, with its part: Hit Cap | on | 11 | none |
 | **Gear Warnings** | Durability Warning, Low Ammo Warning, Low Reagents Warning | 1 of 3 | 19 | frame |
-| Smart Macros | Smart Buff (including Key Only and Buff on Mouseover), Health and Mana, Focus and Mark | off | 35 | frame |
+| Smart Buff | itself, including Key Only and Buff on Mouseover | off | 36 | frame |
+| Health and Mana Macros | itself | off | 6 | none |
 | Talent Planner | itself | on | 3 | none |
 | **Trainers** | Trainer Spells, Train All | 0 of 2 | 4 | none |
 | Professions | itself, with its parts: Recipe Colors, Skill-Ups Left, Skill Bar, Crafting Costs, Unlearned Recipes | on | 25 | none |
