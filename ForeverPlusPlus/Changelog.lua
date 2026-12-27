@@ -1121,6 +1121,9 @@ ns.changelog = {
                 { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button no longer shows a buff you already "
                     .. "have, such as Mark of the Wild, as a fight starts, right after one, or while "
                     .. "others fight a boss." },
+                { L.NAMEPLATES_TITLE, "Quest Nameplates marks quest creatures in dungeons and raids, such as "
+                    .. "Dire Maul's ogres for Falrin's Vendetta. The icon shows there without your "
+                    .. "progress, which the game keeps from addons. Thanks to xh43k for the report." },
             } },
         },
     },

@@ -298,6 +298,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Item Tooltips**: Item Count's Other Characters leaves out your characters on another ruleset, once you've logged in on each.
 - **Quest Item Button**: In a dungeon or raid, the button uses that dungeon's quest items first, and Only Near Its Quest leaves out the item for a quest in another one. A Blackrock Depths quest's item showed in Stratholme.
 - **Smart Macros**: Smart Buff's Reminder Button no longer shows a buff you already have, such as Mark of the Wild, as a fight starts, right after one, or while others fight a boss.
+- **Nameplates**: Quest Nameplates marks quest creatures in dungeons and raids, such as Dire Maul's ogres for Falrin's Vendetta. The icon shows there without your progress, which the game keeps from addons. Thanks to xh43k for the report.
 
 ## 1.10.0 (2026-11-29)
 
