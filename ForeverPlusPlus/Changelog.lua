@@ -643,6 +643,9 @@ ns.changelog = {
                 { L.ITEMPOPUPS_TITLE, "Auto Confirm Rolls, off by default, says Okay to the same warning "
                     .. "after you roll on an item that binds when picked up. Pick whether it covers "
                     .. "Need, Greed, or both." },
+                { L.QUESTITEMBUTTON_TITLE, "Right Click to Dismiss, off by default, makes a right click hide "
+                    .. "the item for a while instead of using it. Dismiss For sets how long, from 1 "
+                    .. "minute to until you reload." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.SMARTBUFF_TITLE, "Macros is now two modules, Smart Buff and Health and Mana "
