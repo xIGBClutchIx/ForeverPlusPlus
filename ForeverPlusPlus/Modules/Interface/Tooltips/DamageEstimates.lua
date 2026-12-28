@@ -78,6 +78,7 @@ local function object(value)
     return value
 end
 
+-- How many stacks of the buff `id` the player has, or false.
 local function buff(id)
     assert(not ns.AuraMaybeSecret(id))
     local aura = C_UnitAuras.GetPlayerAuraBySpellID(id)
@@ -86,6 +87,41 @@ local function buff(id)
         return false
     end
     assert(number(object(aura).spellId) == id)
+    return max(1, number(aura.applications or 1))
+end
+
+-- How many of the items from `m[from]` on the player wears.
+local function worn(m, from)
+    local count = 0
+    for slot = 1, 18 do
+        local link = ns.Equipment.Worn(slot)
+        local id = link and number((C_Item.GetItemInfoInstant(link)))
+        for i = from, id and #m or 0 do
+            if m[i] == id then
+                count = count + 1
+                break
+            end
+        end
+    end
+    return count
+end
+
+-- Whether what a talent needs is so: a two-handed melee weapon ("h"), no pet ("l"), or a living one ("c").
+local function meets(kind)
+    if kind == "h" then
+        local link = ns.Equipment.Worn(16)
+        if not link then
+            return false
+        end
+        local _, _, _, equip = C_Item.GetItemInfoInstant(link)
+        assert(ns.IsText(equip))
+        return equip == "INVTYPE_2HWEAPON"
+    elseif kind == "l" or kind == "c" then
+        local exists, dead = UnitExists("pet"), UnitIsDead("pet")
+        assert(readable(exists) and readable(dead))
+        local active = exists and not dead or false
+        return active == (kind == "c")
+    end
     return true
 end
 
@@ -121,15 +157,17 @@ local function talent(definition)
     return rank
 end
 
--- What `component` leaves out of its next result, for `fits`: `power` (spell damage, attack power,
+-- What `component` leaves out of its next result, for `fits` and `reference`: `power` (spell damage, attack power,
 -- block, rage), `mana` (Arcane Wrath's share of it), or `mods` (talents, buffs, and the physical
 -- multiplier).
 local without = {}
 
 -- Modifier arrays hold a kind, a trait definition (or aura spell ID, or shapeshift form), then one
--- value per rank. Duration curves have already been converted to whole ticks.
+-- value per rank. Duration curves have already been converted to whole ticks. "s" is an aura whose
+-- value counts for each stack, "h", "l", and "c" talents that need something (`meets`), and "i" and "g"
+-- a percent and a flat amount from gear: the amount, how many pieces it takes, then the items.
 local function modifiers(p, points)
-    local factor, count, off, wind, ramp = 1, p.count or 1, 0.5, 1, 1
+    local factor, count, off, wind, ramp, flat = 1, p.count or 1, 0.5, 1, 1, 0
     if p.model == "rupture" then
         count = count + points
     end
@@ -147,6 +185,17 @@ local function modifiers(p, points)
                     assert(m[3] ~= 0)
                     value = m[3]
                 end
+            elseif kind == "s" then
+                local stacks = buff(m[2])
+                if stacks then
+                    local rank = talent(m[3])
+                    assert(rank > 0)
+                    value = assert(m[rank + 3]) * stacks
+                end
+            elseif kind == "i" or kind == "g" then
+                if worn(m, 4) >= m[3] then
+                    value = m[2]
+                end
             elseif kind == "f" then
                 local form = GetShapeshiftFormID() -- nil in none
                 assert(readable(form))
@@ -155,7 +204,7 @@ local function modifiers(p, points)
                 end
             else
                 local rank = talent(m[2])
-                if rank > 0 then
+                if rank > 0 and meets(kind) then
                     value = assert(m[rank + 2])
                 end
             end
@@ -170,15 +219,22 @@ local function modifiers(p, points)
                 off = off * (1 + value / 100)
             elseif kind == "w" then
                 wind = 1 + value / 100
+            elseif kind == "g" then
+                flat = flat + value
             else
                 factor = factor * (1 + value / 100)
             end
         end
     end
+    if p.school ~= 1 and not without.mods then
+        for id, percent in pairs(ns.TableData.damageBuffs) do
+            factor = factor * (1 + percent * (buff(id) or 0) / 100)
+        end
+    end
     if ramp ~= 1 then
         count = (ramp ^ count - 1) / (ramp - 1)
     end
-    return factor * count, off, wind, count
+    return factor * count, off, wind, count, flat
 end
 
 local function attackPower(ranged)
@@ -328,8 +384,10 @@ local function weapon(p, low, high, off, wind)
     elseif model == "wind" then
         delta = speed(slot) * p.extra * wind / 14
     end
-    -- A physical-only multiplier cannot be applied to Holy damage.
-    assert(p.school ~= 2 or mult == 1)
+    if p.school == 2 then
+        -- The sheet's multiplier is for Physical damage. Holy damage has its own bonuses (`modifiers`).
+        a, b, mult = a / mult, b / mult, 1
+    end
     return (a + (low + delta) * mult) * percent, (b + (high + delta) * mult) * percent
 end
 
@@ -358,7 +416,7 @@ local function component(id, p)
         cp = number(GetComboPoints("player", "target"))
         assert(cp >= 1 and cp <= 5 and cp == floor(cp))
     end
-    local factor, off, wind, count = modifiers(p, cp)
+    local factor, off, wind, count, flat = modifiers(p, cp)
     if model == "wound" then
         return wound(p, factor)
     end
@@ -406,7 +464,7 @@ local function component(id, p)
     if without.power then
         bonus = cp and cp * p.combo or 0
     end
-    local mean = base + gain + bonus
+    local mean = base + gain + bonus + flat
     local rolled = mean
     if hands[model] or p.school == 1 or model == "ice" or model == "icezero" then
         rolled = base
@@ -822,34 +880,28 @@ local function dress(id, text, plain, starts, ends, found)
     return text
 end
 
--- What the game's number `low` to `high` is of an estimated part: 1 for all of it, or how many ticks
--- it's one of ("11 Arcane damage each second"). Nil unless it's one of the two and not the other, so
--- a number is only ever replaced by the same thing. The game works spell damage into its numbers
--- (docs/damage-estimates.md), but not always talents, so what it could have left out counts too.
-local function fits(id, item, low, high, ticks)
-    local p, mean = item.part, (low + high) / 2
-    if p.model == "fire" or p.model == "seal" then
-        -- The game's range is for the fastest to the slowest weapon, ours for the one worn.
-        return low - 1 <= item.low and item.high <= high + 1 and 1 or nil
-    end
+-- Whether the game's number `low` to `high` is about what we work out for a part, or for one tick of it
+-- (`each`). The game works spell damage and bonuses into its numbers (docs/damage-estimates.md), but
+-- maybe not all of them, so what it could have left out counts too.
+local function fits(id, p, low, high)
+    local mean = (low + high) / 2
     for i = 0, p.model == "mana" and 5 or 3 do
         without.power, without.mana, without.mods = i == 2 or i == 3, i > 3, i % 2 == 1
         local ok, a, b, count = pcall(component, id, p)
         without.power, without.mana, without.mods = nil, nil, nil
         if not ok or not a or not b then
-            return nil
+            return false
         end
-        local all = (a + b) / 2
-        count = count or 1
+        local ours, ticks = (a + b) / 2, count or 1
+        if p.each then
+            ours, ticks = ours / ticks, 1
+        end
         -- Each tick is rounded, and each end of a range.
-        local whole = math.abs(mean - all) <= 1 + count / 2 + all / 50
-        local tick = ticks and count > 1 and math.abs(mean - all / count) <= 1.5 + all / count / 50
-        if whole ~= (tick or false) then
-            return whole and 1 or count
-        elseif whole then
-            return nil
+        if math.abs(mean - ours) <= 1 + ticks / 2 + ours / 50 then
+            return true
         end
     end
+    return false
 end
 
 -- Tells `n`, a total, how many ticks it's of and how long each takes, when Damage per Tick is on. Not
@@ -860,6 +912,70 @@ local function split(n, plain, item, ticks)
         and low and low / ticks >= 0.5 and (not n.low or n.low / ticks >= 0.5) then
         n.ticks, n.period = ticks, item.part.period
     end
+end
+
+-- The numbers in the game's text for `rule`'s parts, when it has as many as it should. Which of them is a
+-- part's is known (`at`, `of`), from the client's own descriptions. A possible proc has none.
+local function ownNumbers(rule, plain)
+    for _, p in ipairs(rule.parts) do
+        if not p.at and p.model ~= "overload" and p.model ~= "bleed" then
+            return nil
+        end
+    end
+    local found = spellNumbers(plain, rule.parts[1].school)
+    return #found == rule.parts[1].of and found or nil
+end
+
+-- What the game's own number is about, worked out as it does: all of a part's damage or one tick of it.
+local function reference(id, p, power)
+    without.power, without.mana = not power or p.value == "flat" or nil, true
+    local ok, low, high, count = pcall(component, id, p)
+    without.power, without.mana = nil, nil
+    if ok and low and high then
+        return (low + high) / 2 / (p.each and count or 1)
+    end
+end
+
+-- How far off the game's number may be and still be the same thing.
+local LEAST, MOST = 0.4, 2.5
+
+-- Makes each estimate agree with the game's own number, where that is all the client works out for it:
+-- its bonuses are in there, so what ours lacks is one we don't know, and counts for ours too, and for
+-- the same spell's `proc`.
+local function calibrate(id, rule, items, proc, lines)
+    for i = 2, #lines do
+        local text = object(lines[i]).leftText
+        local plain = ns.IsText(text, true) and visible(text)
+        local found = plain and ownNumbers(rule, plain)
+        if found then
+            for _, item in ipairs(items) do
+                local p = item.part
+                local low, high = bounds(plain, found[p.at])
+                if p.value and low and high and not fits(id, p, low, high) then
+                    local mean = reference(id, p, true)
+                    local off = mean and mean > 0 and (low + high) / 2 / mean
+                    if off and off >= LEAST and off <= MOST then
+                        item.low, item.high = item.low * off, item.high * off
+                        if proc then
+                            proc.low, proc.high = proc.low * off, proc.high * off
+                        end
+                    end
+                end
+            end
+            return
+        end
+    end
+end
+
+-- Whether a number of the game's could be the one for `item`: about its size, with or without power.
+local function likely(id, item, low, high)
+    local p, mean = item.part, (low + high) / 2
+    local most = (item.low + item.high) / 2 / (p.each and item.count or 1)
+    if p.model == "fire" or p.model == "seal" then
+        return true -- the game's range is for the fastest to the slowest weapon, ours for the one worn
+    end
+    local least = reference(id, p, false)
+    return least and mean >= min(least, most) * LEAST and mean <= max(least, most) * MOST or false
 end
 
 -- Gives each estimate to the game's number it goes with, as its `low` and `high`. False unless every
@@ -887,35 +1003,19 @@ local function places(id, items, plain, found)
         end
         return true
     end
-    if #items > 1 and #found ~= #items then
-        return false
-    end
-    for i, item in ipairs(items) do
-        local at, count, size
-        local from, to = #items > 1 and i or 1, #items > 1 and i or #found
-        for k = from, to do
-            local low, high = bounds(plain, found[k])
-            local of = low and high and fits(id, item, low, high, #items == 1)
-            if of then
-                if at then
-                    return false
-                end
-                at, count, size = k, of, low + high
-            end
-        end
-        if not at then
+    for _, item in ipairs(items) do
+        local n = item.part.at and #found == item.part.of and found[item.part.at]
+        if not n then
             return false
         end
-        -- Another number about as big may be the one meant: Hellfire's to the warlock and to the rest.
-        for k = from, to do
-            local low, high = bounds(plain, found[k])
-            if k ~= at and (not low or not high or math.abs(low + high - size) <= size / 4) then
-                return false
-            end
+        local low, high = bounds(plain, n)
+        if not low or not high or not likely(id, item, low, high) then
+            return false
         end
-        found[at].low, found[at].high = item.low / count, item.high / count
+        local count = item.part.each and item.count or 1
+        n.low, n.high = item.low / count, item.high / count
         if count == 1 then
-            split(found[at], plain, item, item.count)
+            split(n, plain, item, item.count)
         end
     end
     return true
@@ -954,7 +1054,7 @@ local function estimate(id, lines)
         if p.model == "overload" or p.model == "bleed" then
             if talent(p.extra) > 0 then
                 local a, b = component(id, p)
-                proc = colored(a, b, p.school)
+                proc = { low = a, high = b, school = p.school }
             end
         elseif not judge or buff(p.extra) then
             assert(not judge or not selected)
@@ -962,7 +1062,6 @@ local function estimate(id, lines)
             if p.model == "command" then
                 a, b, bonus = a / 2, b / 2, 100
             end
-            low, high = low + a, high + (b or a)
             selected = true
             items[#items + 1] = { part = p, low = a, high = b or a, count = count }
             numbered = numbered and NUMBERED[p.model] or false
@@ -970,6 +1069,12 @@ local function estimate(id, lines)
     end
     if not selected then
         return nil
+    end
+    if numbered and school ~= 1 then
+        calibrate(id, rule, items, proc, lines)
+    end
+    for _, item in ipairs(items) do
+        low, high = low + item.low, high + item.high
     end
     local value = colored(low, high, school)
     local place
@@ -981,7 +1086,7 @@ local function estimate(id, lines)
         end
     end
     if proc then
-        proc = proc .. " " .. L.DAMAGEESTIMATES_PROC
+        proc = colored(proc.low, proc.high, proc.school) .. " " .. L.DAMAGEESTIMATES_PROC
         if place then
             place.rest = proc
         end

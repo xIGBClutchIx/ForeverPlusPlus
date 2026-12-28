@@ -64,11 +64,33 @@ PASSIVES = {"Blood Splatter", "Serrated Blades", "Genesis", "Improved Entangling
             "Call of Flame", "Concussion", "Agonizing Flames", "Aftermath", "Shadow Mastery",
             "Improved Bane of Agony", "Improved Drains", "Improved Corruption", "Improved Rend",
             "Improved Revenge", "Dual Wield Specialization", "Trial by Fire", "Improved Lightning Shield", "Elemental Weapons",
-            "Improved Shadow Word: Pain", "Nature's Splendor", "Improved Mind Flay", "Darkness", "Searing Light", "Naturalist"}
+            "Improved Shadow Word: Pain", "Nature's Splendor", "Improved Mind Flay", "Darkness", "Searing Light", "Naturalist",
+            "Clever Traps"}
+# Percent damage done talents that need something: a two-handed weapon in hand (h), no pet (l), or a
+# living one (c). Forever's text says all damage of those schools, and WoWSims gives it to all spells.
+WHILE = {"Two-Handed Weapon Specialization": "h", "Lone Wolf": "l", "Focused Fire": "c"}
+# Buffs that stack, by class: the aura, and the talent and effect of it with the percent for each stack.
+STACKS = {"paladin": (20050, "Vengeance", 0), "shaman": (408505, "Maelstrom Weapon", 4)}
+# Bonuses from gear to one attack (auras 107 and 108): the spell, how many pieces it takes, and the
+# items of build 71619 that count (ItemXItemEffect, ItemSet, and ItemSetSpell). Sets with none are left out.
+GEAR = {
+    24486: (3, (19605, 19848, 19849, 19957, 20033)),  # Demoniac's Threads
+    26110: (5, (21329, 21330, 21331, 21332, 21333)),  # Conqueror's Battlegear
+    26113: (5, (21359, 21360, 21361, 21362, 21364)),  # Deathdealer's Embrace
+    26116: (3, (21334, 21335, 21336, 21337, 21338)),  # Doomcaller's Attire
+    26172: (3, (21410, 21411, 21412)),  # Finery of Infinite Wisdom
+    28829: (4, (22504, 22505, 22506, 22507, 22508, 22509, 22510, 22511, 23063)),  # Plagueheart Raiment
+    28844: (2, (22416, 22417, 22418, 22419, 22420, 22421, 22422, 22423, 23059)),  # Dreadnaught's Battlegear
+    # The PvP chain gloves
+    28539: (1, (16463, 16571, 22862, 23279, 272495, 272536, 272715, 272772)),
+    1291086: (1, (272435,)),  # Libram of Law
+    1309422: (1, (280604,)),  # Rage of the Storm
+}
+# Buffs from items and the world that raise a whole school's damage. The physical sheet has them.
+BUFFS = (430352, 23574, 23576, 1327737, 23734)
 # Buffs that raise a whole school's damage (aura 79), by class: the talent whose rank sets the amount
 # and the effect of it that does, or none for an amount of the buff's own. The physical sheet has
-# them already. Left out: Vengeance and Maelstrom Weapon (they stack), Lone Wolf (needs no pet), and
-# the weapon specializations, which the tables don't say reach spells.
+# them already.
 SCHOOL_BUFFS = {
     "warlock": [(18789, None, 0), (18791, None, 0), (25228, None, 0),  # Demonic Sacrifice, Soul Link
                 (1293816, "Shadow and Flame", 2), (426311, "Shadow and Flame", 3),
@@ -150,9 +172,22 @@ def mods(c, i, target, periodic, school, period, model):
         curve = get("TraitPoints", definition)["0"]
         assert curve == {"1": 20, "2": 40, "3": 60}
         return "p" + "/".join(map(str, [definition, curve["1"], curve["2"], curve["3"]]))
+    # 0 is a hit's damage, 22 a periodic effect's, and 8 every number of the spell.
+    percent = (8, 22 if periodic else 0)
     for t in traits.get(c, ()):
         a, definition = t["SpellID"], t["DefinitionID"]
         name = get("Names", a)
+        if school != 1 and (name in WHILE or name == "Ranged Weapon Specialization"):
+            # Focused Fire's percent is a dummy effect, for the client's code to use.
+            e = effects(a)[0]
+            assert e["Aura"] == 79 or name == "Focused Fire"
+            if (name != "Focused Fire" and not e["Misc"] & school) or (
+                    name not in WHILE and get("Equipped", i) != get("Equipped", a)):
+                continue
+            points = get("TraitPoints", definition, {}).get("0", {})
+            curve = [points[str(k)] if points else e["BasePoints"] for k in range(1, t["MaxRanks"] + 1)]
+            out.append(WHILE.get(name, "t") + "/".join(map(str, [definition] + curve)))
+            continue
         if name not in PASSIVES:
             continue
         for e in effects(a):
@@ -165,7 +200,7 @@ def mods(c, i, target, periodic, school, period, model):
                 kind = "o"
             elif periodic and e["Aura"] == 107 and e["Misc"] == 1 and matches(target, a, e):
                 kind = "d"
-            elif e["Aura"] == 108 and e["Misc"] == (22 if periodic else 0):
+            elif e["Aura"] == 108 and e["Misc"] in percent:
                 if not matches(target, a, e) and not (name == "Improved Seals" and
                         get("Names", i) in ("Seal of Righteousness", "Seal of Command")):
                     continue
@@ -210,14 +245,24 @@ def mods(c, i, target, periodic, school, period, model):
                            [curve[str(k)] for k in range(1, t["MaxRanks"] + 1)])))
             elif e["Misc"] & school:
                 out.append(f"a{a}/{e['BasePoints']}")
+        if c == "paladin" and school == 2:
+            out.append(stacks(c))
         if c == "druid":
             form, = [e["Misc"] for e in effects(MOONKIN[0]) if e["Aura"] == 36]
             bonus, = [e for e in effects(MOONKIN[1]) if e["Aura"] == 79]
             if bonus["Misc"] & school:
                 out.append(f"f{form}/{bonus['BasePoints']}")
+    if c == "shaman" and any(e["Aura"] == 108 and e["Misc"] in percent and matches(target, STACKS[c][0], e)
+                             for e in effects(STACKS[c][0])):
+        out.append(stacks(c))
+    for a, (pieces, items) in GEAR.items():
+        for e in effects(a):
+            flat = e["Aura"] == 107 and e["Misc"] == 0 and not periodic
+            if (flat or e["Aura"] == 108 and e["Misc"] in percent) and matches(target, a, e):
+                out.append(("g" if flat else "i") + "/".join(map(str, (e["BasePoints"], pieces) + items)))
     for a in auras[c]:
         for e in effects(a):
-            if e["Aura"] == 108 and e["Misc"] == (22 if periodic else 0) and matches(target, a, e):
+            if e["Aura"] == 108 and e["Misc"] in percent and matches(target, a, e):
                 if a == 415407:
                     t = trait_by_name["Rapid Killing"]
                     curve = get("TraitPoints", t["DefinitionID"])["1"]
@@ -225,6 +270,15 @@ def mods(c, i, target, periodic, school, period, model):
                 else:
                     out.append(f"a{a}/{e['BasePoints']}")
     return "|".join(out)
+
+
+# A buff with a percent for each of its stacks, by its talent's rank.
+def stacks(c):
+    a, name, index = STACKS[c]
+    assert get("AuraOptions", a)["MaxStack"] == 5
+    t = trait_by_name[name]
+    curve = get("TraitPoints", t["DefinitionID"])[str(index)]
+    return "/".join(map(str, [f"s{a}", t["DefinitionID"]] + [curve[str(k)] for k in range(1, t["MaxRanks"] + 1)]))
 
 
 def ticks(i, e):
@@ -641,6 +695,12 @@ if __name__ == "__main__":
         "standard": 641, "base-only": 7, "zero-SP": 3, "fresh-proc": 1, "cap-only": 1,
         "measure": 34, "future": 8, "unconfirmed": 7,
     }
+    buffs = []
+    for a in sorted(BUFFS):
+        e, = [e for e in effects(a) if e["Aura"] == 79]
+        buffs.append([BUILD, PUSH, a, get("Names", a), e["Misc"], e["BasePoints"]])
+    write_csv(args.output.with_name(args.output.stem + "-buffs.csv"),
+              "Build Push ID Name Schools Percent".split(), buffs)
     singles = single_cast_candidates(audit)
     write_csv(args.output.with_name(args.output.stem + "-singles.csv"),
               "Build Push ID Name Rank Kind Eligible".split(), singles)

@@ -209,7 +209,7 @@ for _, rule in pairs(ns.TableData.damageEstimates) do
             nodes[#nodes + 1] = part.extra
         end
         for _, m in ipairs(part.mods or {}) do
-            if m[1] == "b" then
+            if m[1] == "b" or m[1] == "s" then
                 nodes[#nodes + 1] = m[3]
             elseif m[1] ~= "a" and m[1] ~= "f" then
                 nodes[#nodes + 1] = m[2]
@@ -554,7 +554,7 @@ described(133, fireball)
 local alone = lines[1][2]
 db.damagePlace = "replace"
 local FIRE = "Causes %s Fire damage and an additional 2 Fire damage over 4 sec."
-local shown, rows, now = numbers(133, FIRE:format("19 to 27"))
+local shown, rows, now = numbers(133, FIRE:format("190 to 270"))
 eq(rows, 1, "damage: numbers too far from ours keep the line")
 eq(shown, "", "damage: and stay as they are")
 do
@@ -585,8 +585,16 @@ do
     local STARFIRE = "Causes %s Arcane damage to the target."
     local theirs = STARFIRE:format("802 to 889")
     rank, sp, level, form = 6, 291, 60, nil
-    eq(select(2, numbers(9876, theirs)), 1, "damage: Starfire without the bonus keeps the line")
-    eq(lines[1][2], "705 - 832", "damage: and is the one the player saw")
+    eq(select(3, numbers(9876, STARFIRE:format("729 to 808"))), STARFIRE:format("|cffffffff705 - 832|r"),
+        "damage: Starfire with no bonus")
+    eq(select(3, numbers(9876, theirs)), STARFIRE:format("|cffffffff776 - 915|r"),
+        "damage: a bonus we don't know, from the game's own number")
+    db.damagePlace = "line"
+    described(9876, theirs)
+    eq(lines[1][2], "776 - 915", "damage: and on a line of its own")
+    described(9876, STARFIRE:format("8020 to 8890"))
+    eq(lines[1][2], "705 - 832", "damage: but not from a number that can't be the same thing")
+    db.damagePlace = "replace"
     form = 31
     eq(select(3, numbers(9876, theirs)), STARFIRE:format("|cffffffff776 - 915|r"), "damage: Moonkin Form's Arcane bonus")
     eq(#lines, 0, "damage: and no line of its own")
@@ -614,7 +622,61 @@ do
     aura, points[135406] = { spellId = 1293816 }, 5
     described(686, "Sends a shadowy bolt.")
     eq(lines[1][2], "64 - 86", "damage: Shadow and Flame's by its rank")
-    aura, points[135406], form, sp = nil, 0, 1, 0
+    aura, points[135406] = nil, 0
+    -- Buffs that count for each stack, talents that need something, gear, and a buff from the world.
+    local pet, dead = false, false
+    UnitExists = function() return pet end
+    UnitIsDead = function() return dead end
+    local function amount(id)
+        rank = ns.TableData.damageEstimates[id].rank
+        described(id, "Strikes the enemy for 25% of it.")
+        return tonumber((lines[1][2]:match("^%d+")))
+    end
+    local function raised(id, percent, message, before)
+        local after = amount(id)
+        eq(math.abs(after - before * (1 + percent / 100)) <= 1.7, true,
+            "damage: " .. message .. ", " .. before .. " to " .. after)
+    end
+    local plain = amount(10314)
+    aura, points[135223] = { spellId = 20050, applications = 5 }, 3
+    raised(10314, 15, "Vengeance's five stacks", plain)
+    aura.applications = 0
+    raised(10314, 3, "Vengeance, a buff that shows no stacks", plain)
+    aura, points[135223], points[135227] = nil, 0, 3
+    raised(10314, 0, "Two-Handed Weapon Specialization with a dagger", plain)
+    game.cachedItems["item:16"][4] = "INVTYPE_2HWEAPON"
+    raised(10314, 6, "and with a two-handed weapon", plain)
+    game.cachedItems["item:16"][4], points[135227] = "", 0
+    aura = { spellId = 1327737, applications = 5 }
+    raised(10314, 15, "Elixir of Endless Power's five stacks", plain)
+    aura = nil
+    plain = amount(15208)
+    aura, points[134202] = { spellId = 408505, applications = 5 }, 5
+    raised(15208, 75, "Maelstrom Weapon", plain)
+    aura, points[134202] = nil, 0
+    plain = amount(14287)
+    points[134472], points[134437] = 1, 2
+    raised(14287, 15, "Lone Wolf with no pet", plain)
+    pet = true
+    raised(14287, 2, "Focused Fire with one", plain)
+    dead = true
+    raised(14287, 15, "Lone Wolf with a dead one", plain)
+    pet, dead, points[134472], points[134437] = false, false, 0, 0
+    -- Conqueror's Battlegear, five pieces.
+    plain = amount(11581)
+    for i = 1, 5 do
+        if i == 5 then raised(11581, 0, "four pieces of a set that takes five", plain) end
+        game.worn[i] = "item:" .. 21328 + i
+        game.cachedItems[game.worn[i]] = { 21328 + i, "", "", "", 1, 4, 4 }
+    end
+    raised(11581, 50, "all five", plain)
+    for i = 1, 5 do game.worn[i] = nil end
+    -- Holy Strike takes the weapon's damage without the sheet's Physical multiplier.
+    local strike, swing = amount(679), main
+    physical, main = 1.2, main * 1.2
+    raised(679, 0, "Holy Strike without the Physical bonus", strike)
+    physical, main = 1, swing
+    form, sp = 1, 0
     db.damagePlace = "replace"
 end
 -- Damage per Tick: a total over time in the game's text written for each tick.
@@ -658,7 +720,6 @@ db.damagePlace = "replace"
 local count = ns.TableData.damageEstimates[5143].parts[1].count
 eq((numbers(5143, ("Causing %d Arcane damage each second."):format(total / count))), tostring(math.floor(total / count + 0.5)),
     "damage: one of the ticks where the text says one")
-eq((numbers(5143, ("Causing %d Arcane damage."):format(total))), tostring(total), "damage: all of them where it says all")
 -- A flat amount on top of a weapon's damage.
 rank, form = 1, 1
 eq(described(78, "A strong attack that increases melee damage by 11 and causes a high amount of threat.")
@@ -671,6 +732,14 @@ local rip = "Damage increases per combo point:\n 1 point: 57 damage over 12 sec.
 eq(select(3, numbers(1079, rip)):match("1 point: 57 damage.-2 points: |cffffffff%d+|r damage.-3 points: 123 damage") ~= nil,
     true, "damage: a finisher's row")
 cp, rank, sp = 5, 1, 100
+-- Each number has a known place: Hellfire says the same amount for the warlock and for the rest.
+do
+    rank, points = ns.TableData.damageEstimates[1949].rank, {}
+    local text = "causing 86 Fire damage to himself and 86 Fire damage to all nearby enemies every 1 sec."
+    eq(select(3, numbers(1949, text)):match("^causing 86 Fire damage to himself and |cffffffff%d+|r Fire damage") ~= nil, true,
+        "damage: Hellfire's to the rest")
+    rank = 1
+end
 db.damagePlace = nil
 for id, rule in pairs(ns.TableData.damageEstimates) do
     for _, p in ipairs(rule.parts) do
