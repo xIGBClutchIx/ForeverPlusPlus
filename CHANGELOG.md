@@ -126,7 +126,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Item Marks**: Unusable Items Tint, Already Known, Appearance Icons, Item Levels, Disenchant Icons, Bind on Equip Marks, and Upgrade Arrows mark the items in the guild bank too. Each follows its Bank checkbox, Already Known its Bags.
 - **Settings**: Set Forever++'s keys right on its Settings page. A module with a key shows it on its page, and the new Key Bindings tab lists them all, with both keys of each and a Turn On button for what's off. Click a key and press a new one, or right-click to clear it. If something else uses that key, you're asked first. The keys are still in the game's Key Bindings too.
 - **Talking to NPCs**: Gray Quest Icons, a new part, off by default, shows a quest you've taken but not finished with a gray ? in a quest giver's list, as in Classic, instead of the ellipsis.
-- **Item Popups**: Auto Confirm Looting, off by default, says Okay to the warning that looting an item will bind it to you, so it goes to your bags at once.
+- **Item Popups**: Auto Confirm Looting, off by default, says Okay to the warning that looting an item will bind it to you, so it goes to your bags at once. Thanks to xh43k for the report.
 
 ### Changed
 
