@@ -646,6 +646,12 @@ ns.changelog = {
                 { L.QUESTITEMBUTTON_TITLE, "Right Click to Dismiss, off by default, makes a right click hide "
                     .. "the item for a while instead of using it. Dismiss For sets how long, from 1 "
                     .. "minute to until you reload." },
+                { L.LOOT_TITLE, "Loot Log's Group Rolls, off by default, gives each roll on group loot "
+                    .. "one line: the item, who won it, and their choice and roll. With Tooltip on, "
+                    .. "pointing at it lists everyone's. With Hide Loot in Chat on too, none of the "
+                    .. "roll's lines show in chat. Thanks to xh43k for the suggestion." },
+                { L.CHATTEXT_TITLE, "Chat Filters has Loot Rolls, off by default, which hides each "
+                    .. "player's choice and roll on group loot from chat and leaves who won." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.SMARTBUFF_TITLE, "Macros is now two modules, Smart Buff and Health and Mana "

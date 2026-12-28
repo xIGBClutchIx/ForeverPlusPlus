@@ -13,6 +13,10 @@
 -- (CHAT_MSG_COMBAT_FACTION_CHANGE, ns.Loot too), and experience from how much the player's own
 -- changed (PLAYER_XP_UPDATE), so no chat text is read for it.
 --
+-- Group Rolls gives a roll on group loot one line, once it's won: the item with the winner's choice
+-- and roll at the far side, and in its tooltip everyone's. It's read from the game's own chat lines
+-- of the roll (ns.Loot.NewRolls), so the chat windows can hide them all and nothing is lost.
+--
 -- Attach to Chat Window anchors the log to the main chat window (ChatFrame1), on top of its tabs
 -- or at its right, so it follows the window as it moves and resizes. Meanwhile it's out of Edit
 -- Mode's frames, and its own place (logX, logY) is kept for when it's Off again.
@@ -23,7 +27,7 @@ local max, abs = math.max, math.abs
 local CreateFrame, UIParent, C_Item, C_CurrencyInfo = CreateFrame, UIParent, C_Item, C_CurrencyInfo
 local CreateColor = CreateColor
 local GameTooltip, IsModifiedClick, GRAY_FONT_COLOR = GameTooltip, IsModifiedClick, GRAY_FONT_COLOR
-local UnitXP, UnitXPMax = UnitXP, UnitXPMax
+local UnitName, UnitXP, UnitXPMax = UnitName, UnitXP, UnitXPMax
 
 local L = ns.L
 
@@ -37,6 +41,7 @@ local module = ns.modules.Loot:NewPart({
     currency = true,
     money = true,
     group = false, -- party and raid members' items too
+    groupRolls = false, -- a line for each group roll that ends, whoever won it
     reputation = false,
     experience = false,
     fade = true,
@@ -91,6 +96,8 @@ module:AddOptions(ns.Options({
     },
     { key = "group", name = L.LOOTLOG_GROUP, description = L.LOOTLOG_GROUP_DESC,
         requires = "items", section = L.LOOTLOG_SECTION_SHOW },
+    { key = "groupRolls", name = L.LOOTLOG_ROLLS, description = L.LOOTLOG_ROLLS_DESC,
+        requires = "items", section = L.LOOTLOG_SECTION_SHOW, added = "2.0.0" },
     { key = "currency", name = L.LOOTLOG_CURRENCY, description = L.LOOTLOG_CURRENCY_DESC,
         section = L.LOOTLOG_SECTION_SHOW },
     { key = "money", name = L.LOOTLOG_MONEY, description = L.LOOTLOG_MONEY_DESC,
@@ -200,7 +207,9 @@ local function wanted(entry)
     elseif entry.kind == "experience" then
         return db.experience
     end
-    if not db.items or (entry.who and not db.group) then
+    -- A line of chat about a group roll, or the log's own line for one that ended.
+    local roll = entry.kind == "roll" or entry.rolled
+    if not db.items or (roll and not db.groupRolls) or (entry.who and not roll and not db.group) then
         return false
     end
     local quality = itemInfo(entry.link)
@@ -233,6 +242,46 @@ local function worth(entry)
         each = id and ns.Prices.Auction(id)
     end
     return ns.IsNumber(each) and each > 0 and each * entry.count or nil
+end
+
+-- Group rolls: each choice's icon, as the game's own loot history has it (LootHistory.lua,
+-- wow-ui-source's `forever` branch, build 1.60.1.71619), which has none for Disenchant.
+local ROLL_ICONS = {
+    need = "|A:lootroll-icon-need:14:14|a",
+    greed = "|A:lootroll-icon-greed:14:14|a",
+    transmog = "|A:lootroll-icon-transmog:14:14|a",
+    pass = "|A:lootroll-icon-pass:14:14|a",
+}
+local WINNER = " |A:lootroll-icon-checkmark:13:15|a"
+local MAX_ROLLERS = 10 -- players in a line's tooltip before "and N more"
+
+local rolls = ns.Loot.NewRolls()
+
+-- A choice and its roll: the choice's icon, then the number, with either left out when unknown.
+local function rollText(choice, roll)
+    local icon = ROLL_ICONS[choice] or ""
+    return roll and format("%s %d", icon, roll) or icon
+end
+
+-- Everyone's choice and roll under a roll's item in its tooltip, the winner first and checked.
+local function addRollers(tooltip, rolled)
+    local players = rolled.players
+    if #players == 0 then
+        return
+    end
+    tooltip:AddLine(" ")
+    for i, player in ipairs(players) do
+        if i > MAX_ROLLERS then
+            local more = #players - MAX_ROLLERS
+            tooltip:AddLine(ns.Colors.Gray(format(ns.Text.Plural(L.LOOTROLLS_NAMES_MORE, more), more)))
+            break
+        end
+        local known = ns.Players.Get(nil, player.who)
+        local color = known and ns.Colors.ClassToken(known.class)
+        local name = color and ns.Colors.Text(color, player.who) or player.who
+        tooltip:AddDoubleLine(name .. (player.won and WINNER or ""),
+            rollText(player.choice, player.roll), 1, 1, 1, 1, 1, 1)
+    end
 end
 
 -- The lines ---------------------------------------------------------------------------------------
@@ -343,16 +392,30 @@ local function lineLink(line)
     return ns.IsText(link, true) and link:match("|H(.-)|h") or nil
 end
 
--- Pointing at a line holds it up, its fade stopped, and shows its tooltip to the right of the
--- line, as the loot window's items show theirs.
-local function onEnter(line)
-    hovered = line
-    restart(line)
+-- A line's tooltip, to its right, as the loot window's items show theirs.
+local tipLine -- the line GameTooltip was last put on
+
+local function showTooltip(line)
     local link = lineLink(line)
     if link and ns.Chat.HasTooltip(link) then
+        tipLine = line
         GameTooltip:SetOwner(line, "ANCHOR_RIGHT")
         GameTooltip:SetHyperlink(link)
     end
+end
+
+-- After the game fills an item's tooltip, each time it does: a group roll's players on its line's.
+local function onItemTooltip(tooltip)
+    if tooltip == GameTooltip and tipLine and tooltip:GetOwner() == tipLine and tipLine.entry.rolled then
+        addRollers(tooltip, tipLine.entry.rolled)
+    end
+end
+
+-- Pointing at a line holds it up, its fade stopped, and shows its tooltip.
+local function onEnter(line)
+    hovered = line
+    restart(line)
+    showTooltip(line)
 end
 
 local function onLeave(line)
@@ -492,7 +555,13 @@ local function paint(line)
     styleLine(line)
     line.text:SetText(text)
     local copper = worth(entry)
-    line.value:SetText(copper and ns.Colors.Text(GRAY_FONT_COLOR, ns.Money(copper)) or "")
+    local value = copper and ns.Colors.Text(GRAY_FONT_COLOR, ns.Money(copper)) or ""
+    if entry.rolled then
+        local rolled = entry.rolled
+        value = rollText(rolled.allPassed and "pass" or rolled.choice, rolled.roll)
+            .. (copper and "  " .. value or "")
+    end
+    line.value:SetText(value)
     line.icon:SetTexture(entry.icon or 134400) -- the question mark icon, INV_Misc_QuestionMark
 end
 
@@ -514,16 +583,25 @@ end
 -- Loot reaches the bags after the chat line that tells of it.
 module:OnWhile("total", { BAG_UPDATE_DELAYED = repaint })
 
--- The line already up for the same loot, added to within MERGE seconds.
+-- The line already up for the same loot, added to within MERGE seconds. A group roll and the loot
+-- it gives are told apart in chat, in either order, and share a line: a roll goes on the winner's
+-- line that has none, and loot on the roll still waiting for it (`pending`) before any other. A
+-- roll's line takes nothing more.
 local function sameLine(entry)
+    local found
     for i = #shown, 1, -1 do
         local line = shown[i]
         local other = line.entry
         if other.kind == entry.kind and other.link == entry.link and other.who == entry.who
             and other.name == entry.name and GetTime() - line.at <= MERGE and not line.sample then
-            return line
+            if other.pending and not entry.rolled then
+                return line
+            elseif not other.rolled then
+                found = found or line
+            end
         end
     end
+    return found
 end
 
 -- A line's own copy of a loot entry, with the icon it shows.
@@ -531,6 +609,7 @@ local function lineEntry(entry)
     local own = {
         kind = entry.kind, link = entry.link, count = entry.count, who = entry.who,
         copper = entry.copper, money = entry.money, total = entry.total, name = entry.name,
+        rolled = entry.rolled, pending = entry.pending,
     }
     if entry.kind == "item" then
         own.quality, own.icon = itemInfo(entry.link)
@@ -553,7 +632,11 @@ local function add(entry, sample)
     if line then
         -- The same again: one line with the counts summed, moved to the newest place.
         local other = line.entry
-        if entry.kind == "money" then
+        if entry.rolled then
+            other.rolled = entry.rolled
+        elseif other.pending then
+            other.count, other.pending = entry.count, nil
+        elseif entry.kind == "money" then
             if other.copper and entry.copper then
                 other.copper = other.copper + entry.copper
             else
@@ -572,8 +655,9 @@ local function add(entry, sample)
         line = tremove(pool) or newLine()
         line.entry = lineEntry(entry)
     end
-    -- The sound, for your own item of Sound From's quality or better.
-    if not sample and entry.kind == "item" and not entry.who and module.db.sound ~= "off" then
+    -- The sound, for your own item of Sound From's quality or better: as it's looted, not won.
+    if not sample and entry.kind == "item" and not entry.who and not entry.rolled
+        and module.db.sound ~= "off" then
         local quality = itemInfo(entry.link)
         if ns.IsNumber(quality) and quality >= module.db.soundQuality then
             ns.Sounds.Play(module.db.sound)
@@ -592,10 +676,37 @@ local function add(entry, sample)
     layout()
 end
 
+-- The player's name as the game's roll lines write it, surname and all.
+local function ownName()
+    local name, surname = UnitName("player")
+    if ns.IsText(name, true) then
+        return ns.Characters.FullName(name, ns.IsText(surname) and surname or nil)
+    end
+end
+
+-- A chat line of a group roll: the log's own line once the roll is over.
+local function onRoll(entry)
+    local rolled = rolls:Add(entry, GetTime(), ownName())
+    if not rolled then
+        return
+    end
+    -- With no winner, the game's own words stand where the name would.
+    local who = rolled.who
+    if rolled.allPassed then
+        who = LOOT_HISTORY_ALL_PASSED
+    end
+    add({ kind = "item", link = rolled.link, count = 1, who = who, rolled = rolled,
+        pending = not rolled.allPassed })
+end
+
 local function onLoot(event, text)
     local entry = ns.Loot.ParseCached(event, text)
     if entry and wanted(entry) then
-        add(entry)
+        if entry.kind == "roll" then
+            onRoll(entry)
+        else
+            add(entry)
+        end
     end
 end
 
@@ -763,6 +874,7 @@ local FEED = {
     { experience = 340 },
     { id = ns.GameData.Item(12784, "Arcanite Reaper") },
     { id = SAMPLES[3].id, count = 2, who = true },
+    { id = ns.Previews.ITEM.green, rolled = true },
     -- Argent Dawn, faction 529 (Faction table, build 1.60.1.71139). Left out if the client
     -- hasn't it.
     { faction = 529, count = 25 },
@@ -788,6 +900,16 @@ local function feedEntry(sample)
     if not link then
         return nil
     end
+    if sample.rolled then
+        local speakers = ns.Previews.SPEAKERS
+        local players = {
+            { who = speakers[2].name, choice = "greed", roll = 72, won = true },
+            { who = speakers[3].name, choice = "greed", roll = 26 },
+            { who = speakers[4].name, choice = "pass" },
+        }
+        return { kind = "item", link = link, count = 1, who = players[1].who,
+            rolled = { link = link, choice = "greed", roll = 72, players = players } }
+    end
     local count = sample.count or 1
     local held = C_Item.GetItemCount(sample.id)
     return { kind = "item", link = link, count = count,
@@ -797,10 +919,8 @@ local function feedEntry(sample)
 end
 
 local function sampleEnter(line)
-    local link = module.db.mouse and lineLink(line)
-    if link and ns.Chat.HasTooltip(link) then
-        GameTooltip:SetOwner(line, "ANCHOR_RIGHT")
-        GameTooltip:SetHyperlink(link)
+    if module.db.mouse then
+        showTooltip(line)
     end
 end
 
@@ -956,6 +1076,7 @@ function module:OnEnable()
         end
     end
     setChatFilter(self.db.hideInChat)
+    self:TooltipPostCall(Enum.TooltipDataType and Enum.TooltipDataType.Item, onItemTooltip)
     self:HookScript(_G.ChatFrame1, "OnSizeChanged", onChatSized)
     self:HookScript(_G.EditModeManagerFrame, "OnShow", onEditModeShown)
     self:HookScript(_G.EditModeManagerFrame, "OnHide", onEditModeHidden)
@@ -964,6 +1085,7 @@ end
 
 function module:OnDisable()
     setChatFilter(false)
+    rolls:Clear()
     if frame then
         ns.EditMode.Unregister(frame)
         clear()
@@ -986,6 +1108,8 @@ function module:OnOptionChanged(option)
             unhover(held)
             restart(held)
         end
+    elseif option == "groupRolls" then
+        rolls:Clear() -- a roll half heard is left out
     elseif option == "experience" then
         lastXP, lastTop = readXP() -- counted from now
     elseif option == "fade" or option == "duration" or option == "keep" or option == "keepDuration"

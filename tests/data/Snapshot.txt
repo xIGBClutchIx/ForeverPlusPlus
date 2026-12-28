@@ -240,6 +240,7 @@ option ChatText.duels | checkbox true | part chatFilters
 option ChatText.learned | checkbox true | part chatFilters
 option ChatText.levels | checkbox false | part questLinks
 option ChatText.lookup | checkbox true | part chatLevels
+option ChatText.lootRolls | checkbox false | part chatFilters
 option ChatText.mentionColor | dropdown "orange" of orange,gold,red,green,white,#rrggbb | part mentions
 option ChatText.mentionFlash | checkbox false | part mentions
 option ChatText.mentionName | checkbox true | part mentions
@@ -646,6 +647,7 @@ option Loot.experience | checkbox false | part lootLog
 option Loot.fade | checkbox true | part lootLog
 option Loot.fastLootLog | checkbox false | part fastLoot | debug
 option Loot.group | checkbox false | part lootLog
+option Loot.groupRolls | checkbox false | part lootLog
 option Loot.hideInChat | checkbox false | part lootLog
 option Loot.hideWindow | checkbox false | part fastLoot
 option Loot.items | checkbox true | part lootLog
