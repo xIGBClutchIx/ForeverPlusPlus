@@ -49,7 +49,7 @@ local module = ns.modules.Loot:NewPart({
     money = true,
     group = false, -- party and raid members' items too
     groupRolls = false, -- a line for each group roll that ends, whoever won it
-    nameColors = false, -- the names on both of those lines in their class color
+    nameColors = true, -- the names on both of those lines in their class color
     reputation = false,
     experience = false,
     fade = true,
@@ -88,7 +88,7 @@ local module = ns.modules.Loot:NewPart({
 })
 module.quickToggle = "loot"
 module.added = "1.10.0"
-ns.Store.Keep(54, "Loot", { logShade = false }) -- how it was up to 1.10.0
+ns.Store.Keep(54, "Loot", { logShade = false, nameColors = false }) -- how it was up to 1.10.0
 
 local QUALITIES = {
     { 0, L.LOOTLOG_QUALITY_POOR },

@@ -664,7 +664,7 @@ option Loot.logShade | checkbox true | part lootLog
 option Loot.logSmooth | dropdown "global" of global,on,off | part lootLog
 option Loot.money | checkbox true | part lootLog
 option Loot.mouse | checkbox false | part lootLog
-option Loot.nameColors | checkbox false | part lootLog
+option Loot.nameColors | checkbox true | part lootLog
 option Loot.names | checkbox true | part lootRolls
 option Loot.onButton | checkbox false | part junkDelete
 option Loot.place | dropdown "corner" of corner,below | part junkDelete

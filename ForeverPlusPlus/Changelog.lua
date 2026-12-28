@@ -650,9 +650,9 @@ ns.changelog = {
                     .. "one line: the item, who won it, and their choice and roll. With Tooltip on, "
                     .. "pointing at it lists everyone's. With Hide Loot in Chat on too, none of the "
                     .. "roll's lines show in chat. Thanks to xh43k for the suggestion." },
-                { L.LOOT_TITLE, "Loot Log's Class Colors, off by default, shows your party and raid "
-                    .. "members' names in their class color on Group Loot and Group Rolls lines. Turn "
-                    .. "on either one to see the option." },
+                { L.LOOT_TITLE, "Loot Log's Class Colors shows your party and raid members' names in "
+                    .. "their class color on Group Loot and Group Rolls lines, on for a new install "
+                    .. "and off for yours. Turn on either one to see the option." },
                 { L.LOOT_TITLE, "Loot Rolls' Roll List, off by default, shows with each roll who "
                     .. "picks what as they pick, then who won and everyone's numbers for 10 seconds "
                     .. "after. List Position puts it above or below the roll, or follows Grow. "
