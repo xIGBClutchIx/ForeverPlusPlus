@@ -157,6 +157,7 @@
     "DeleteCursorItem",
     "EquipPendingItem",
     "ConfirmLootSlot",
+    "ConfirmLootRoll",
     "LootSlot",
     "LootFrame",
     "GetNetStats",

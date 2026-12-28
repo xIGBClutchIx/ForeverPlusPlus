@@ -317,6 +317,13 @@ L.AUTOCONFIRM_LOOTBIND_DESC = "Bestätigt die Warnung, dass das Plündern eines 
     .. "Euch bindet, damit er sofort in Eure Taschen kommt. Der Gegenstand bindet sich ohne "
     .. "Nachfrage an Euch, auch in einer Gruppe: Danach kann er weder gehandelt noch im "
     .. "Auktionshaus verkauft werden."
+L.AUTOCONFIRM_ROLLBIND = "Würfe automatisch bestätigen"
+L.AUTOCONFIRM_ROLLBIND_DESC = "Bestätigt die Warnung, nachdem Ihr auf einen Gegenstand gewürfelt "
+    .. "habt, der beim Aufheben gebunden wird. Ihr wählt jeden Wurf weiterhin selbst."
+L.AUTOCONFIRM_ROLLNEED = "Bedarf"
+L.AUTOCONFIRM_ROLLNEED_DESC = "Bestätigt Eure Bedarfswürfe."
+L.AUTOCONFIRM_ROLLGREED = "Gier"
+L.AUTOCONFIRM_ROLLGREED_DESC = "Bestätigt Eure Gierwürfe, und Transmogrifikationswürfe, wenn deren Knopf an ihrer Stelle steht."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "Plunder für Beute löschen"

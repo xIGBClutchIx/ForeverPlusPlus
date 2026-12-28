@@ -259,6 +259,12 @@ L.AUTOCONFIRM_EQUIPBIND_DESC = "確認「裝備這件物品會將它綁定在你
 L.AUTOCONFIRM_LOOTBIND = "自動確認拾取"
 L.AUTOCONFIRM_LOOTBIND_DESC = "確認「拾取這件物品會將它綁定在你身上」的警告，讓物品直接進入背包。物品會"
     .. "不經詢問就綁定在你身上，在隊伍中也是如此：之後該物品將無法交易或拍賣。"
+L.AUTOCONFIRM_ROLLBIND = "自動確認擲骰"
+L.AUTOCONFIRM_ROLLBIND_DESC = "你對拾取後綁定的物品擲骰後，自動確認彈出的警告。每次擲骰仍由你自己選擇。"
+L.AUTOCONFIRM_ROLLNEED = "需求"
+L.AUTOCONFIRM_ROLLNEED_DESC = "確認你的需求擲骰。"
+L.AUTOCONFIRM_ROLLGREED = "貪婪"
+L.AUTOCONFIRM_ROLLGREED_DESC = "確認你的貪婪擲骰；如果該位置是塑形按鈕，也確認塑形擲骰。"
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "刪除垃圾以拾取"

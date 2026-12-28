@@ -605,6 +605,8 @@ option ItemMarks.upgradeTools | checkbox true | part upgradeArrows
 option ItemMarks.upgradeTooltip | dropdown "name" of name,line,off | part upgradeArrows
 option ItemPopups.bind | checkbox false | part autoConfirm
 option ItemPopups.replace | checkbox true | part autoConfirm
+option ItemPopups.rollGreed | checkbox true | part rollBind
+option ItemPopups.rollNeed | checkbox true | part rollBind
 option ItemPopups.tradeBind | checkbox false | part autoConfirm
 option ItemTooltips.align | dropdown "right" of right,inline
 option ItemTooltips.bank | checkbox true | part itemCount
@@ -1394,6 +1396,7 @@ part ItemPopups.autoConfirm | checkbox false
 part ItemPopups.easyDelete | checkbox false
 part ItemPopups.equipBind | checkbox false
 part ItemPopups.lootBind | checkbox false
+part ItemPopups.rollBind | checkbox false
 part ItemTooltips.craftedCompare | checkbox true
 part ItemTooltips.disenchant | checkbox false
 part ItemTooltips.itemCount | checkbox false

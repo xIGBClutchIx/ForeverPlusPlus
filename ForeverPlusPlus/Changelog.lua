@@ -640,6 +640,9 @@ ns.changelog = {
                 { L.ITEMPOPUPS_TITLE, "Auto Confirm Looting, off by default, says Okay to the warning "
                     .. "that looting an item will bind it to you, so it goes to your bags at once. "
                     .. "Thanks to xh43k for the report." },
+                { L.ITEMPOPUPS_TITLE, "Auto Confirm Rolls, off by default, says Okay to the same warning "
+                    .. "after you roll on an item that binds when picked up. Pick whether it covers "
+                    .. "Need, Greed, or both." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.SMARTBUFF_TITLE, "Macros is now two modules, Smart Buff and Health and Mana "

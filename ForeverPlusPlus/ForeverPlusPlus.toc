@@ -263,6 +263,7 @@ Modules\Items\ItemPopups\EasyDelete.lua
 Modules\Items\ItemPopups\AutoConfirm.lua
 Modules\Items\ItemPopups\EquipBind.lua
 Modules\Items\ItemPopups\LootBind.lua
+Modules\Items\ItemPopups\RollBind.lua
 Modules\Items\ItemMarks\ItemMarks.lua
 Modules\Items\ItemMarks\AlreadyKnown.lua
 Modules\Items\ItemMarks\UnusableItemsTint.lua

@@ -286,6 +286,13 @@ L.AUTOCONFIRM_EQUIPBIND_DESC = "아이템을 착용하면 캐릭터에 귀속된
 L.AUTOCONFIRM_LOOTBIND = "획득 자동 확인"
 L.AUTOCONFIRM_LOOTBIND_DESC = "아이템을 집으면 캐릭터에 귀속된다는 경고를 자동으로 확인해 바로 가방에 넣습니다. "
     .. "파티 중에도 아이템은 묻지 않고 귀속됩니다. 귀속된 아이템은 거래하거나 경매장에 올릴 수 없습니다."
+L.AUTOCONFIRM_ROLLBIND = "주사위 자동 확인"
+L.AUTOCONFIRM_ROLLBIND_DESC = "획득 시 귀속되는 아이템에 주사위를 굴린 뒤 나오는 경고를 자동으로 확인합니다. "
+    .. "무엇을 고를지는 여전히 직접 정합니다."
+L.AUTOCONFIRM_ROLLNEED = "입찰"
+L.AUTOCONFIRM_ROLLNEED_DESC = "입찰을 고른 뒤 나오는 경고를 확인합니다."
+L.AUTOCONFIRM_ROLLGREED = "차비"
+L.AUTOCONFIRM_ROLLGREED_DESC = "차비를 고른 뒤 나오는 경고를 확인합니다. 그 자리에 형상변환 버튼이 있으면 형상변환도 확인합니다."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "전리품을 위한 잡동사니 삭제"

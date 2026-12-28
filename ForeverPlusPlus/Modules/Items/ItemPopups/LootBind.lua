@@ -5,7 +5,7 @@
 -- EventRouting.lua calls RegisterMainlineEvents), and the popup's Okay calls the global
 -- ConfirmLootSlot(slot). The game asks once for each such item, whether it was clicked, taken by the
 -- game's auto loot, or taken by Fast Loot. A group loot roll asks with CONFIRM_LOOT_ROLL instead,
--- which is left to the player.
+-- which is Auto Confirm Rolls' (RollBind.lua).
 local _, ns = ...
 
 local ConfirmLootSlot, pcall = ConfirmLootSlot, pcall
