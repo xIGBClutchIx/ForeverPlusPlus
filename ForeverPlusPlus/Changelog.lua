@@ -657,7 +657,8 @@ ns.changelog = {
                 { L.LOOT_TITLE, "Loot Log's Scroll Back, off by default, looks back through the last "
                     .. "100 lines with the mouse wheel over the log, faded ones too. It goes back to "
                     .. "the newest lines by itself, 10 seconds after you last scroll unless you pick "
-                    .. "another time." },
+                    .. "another time. Clear the Log, off by default, empties it when you enter or "
+                    .. "leave an instance or leave your group, and a Clear button does it any time." },
                 { L.CHATTEXT_TITLE, "Chat Filters has Loot Rolls, off by default, which hides each "
                     .. "player's choice and roll on group loot from chat and leaves who won." },
             } },

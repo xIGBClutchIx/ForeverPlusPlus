@@ -55,3 +55,24 @@ eq(#history, 100, "limit: the oldest are forgotten")
 eq(history[1].id, 31, "limit: from the old end")
 history:Clear()
 eq(#history, 0, "clear")
+
+-- Clear the Log: what counts as leaving.
+local function moved(when, ...)
+    history.inside, history.grouped = nil, nil
+    local out = {}
+    for _, at in ipairs({ ... }) do
+        out[#out + 1] = history:Moved(at[1], at[2], when) and "clear" or "-"
+    end
+    return table.concat(out, " ")
+end
+local OUT, IN, HIDDEN = { false, true }, { true, true }, { nil, true }
+eq(moved("leave", OUT, IN, OUT), "- - clear", "clear: leaving an instance")
+eq(moved("enter", OUT, IN, OUT, IN), "- clear - clear", "clear: entering one")
+eq(moved("enter", IN), "-", "clear: not for being in one as it starts")
+eq(moved("leave", IN, HIDDEN, IN), "- - -", "clear: a ghost running back hasn't left")
+eq(moved("enter", IN, HIDDEN, IN), "- - -", "clear: nor come in again")
+eq(moved("leave", IN, HIDDEN, OUT), "- - clear", "clear: alive again outside, it has")
+eq(moved("group", IN, OUT, { false, false }), "- - clear", "clear: leaving the group alone")
+eq(moved("either", IN, OUT, { false, false }), "- clear clear", "clear: either")
+eq(moved("off", IN, OUT, { false, false }), "- - -", "clear: never")
+eq(moved("group", { false, false }, OUT, { false, nil }, OUT), "- - - -", "clear: a group the game won't tell of hasn't ended")

@@ -20,7 +20,8 @@
 -- Scroll Back lets the mouse wheel over the log look back through what it showed (LogHistory.lua),
 -- as the wheel does in a chat window. The box takes the wheel only while there's a line to look
 -- back at that isn't up, and never a click. While it's scrolled its lines hold still, unfaded, and
--- it goes back to the newest by itself.
+-- it goes back to the newest by itself. Clear the Log empties it as the player enters or leaves an
+-- instance or leaves their group, and its button whenever they like.
 --
 -- Attach to Chat Window anchors the log to the main chat window (ChatFrame1), on top of its tabs
 -- or at its right, so it follows the window as it moves and resizes. Meanwhile it's out of Edit
@@ -33,6 +34,7 @@ local CreateFrame, UIParent, C_Item, C_CurrencyInfo = CreateFrame, UIParent, C_I
 local CreateColor = CreateColor
 local GameTooltip, IsModifiedClick, GRAY_FONT_COLOR = GameTooltip, IsModifiedClick, GRAY_FONT_COLOR
 local UnitName, UnitXP, UnitXPMax = UnitName, UnitXP, UnitXPMax
+local IsInGroup, UnitIsGhost = IsInGroup, UnitIsGhost
 
 local L = ns.L
 
@@ -58,6 +60,7 @@ local module = ns.modules.Loot:NewPart({
     mouse = false, -- the lines take the mouse, for tooltips and Shift click
     scroll = false, -- the mouse wheel over the log looks back through older lines
     scrollReturn = 10, -- seconds after the last turn of the wheel until the newest lines are back
+    logClear = "off", -- when the log empties itself: "enter", "leave", "group", or "either"
     total = false, -- how many of the item the bags hold now, after its line
     value = "off", -- what your own item is worth, at the line's far side: "vendor" or "auction"
     sound = "off", -- a key of ns.Sounds.CHOICES, for an item of soundQuality or better
@@ -140,6 +143,11 @@ module:AddOptions(ns.Options({
         requires = "scroll", min = 5, max = 60, step = 5, format = ns.Text.Seconds,
         section = L.LOOTLOG_SECTION_LINES, added = "2.0.0",
     },
+    { key = "logClear", name = L.LOOTLOG_CLEAR, description = L.LOOTLOG_CLEAR_DESC,
+        section = L.LOOTLOG_SECTION_LINES, added = "2.0.0",
+        choices = { { "off", L.LOOTLOG_CLEAR_NEVER }, { "enter", L.LOOTLOG_CLEAR_ENTER },
+            { "leave", L.LOOTLOG_CLEAR_LEAVE }, { "group", L.LOOTLOG_CLEAR_GROUP },
+            { "either", L.LOOTLOG_CLEAR_EITHER } } },
     { key = "total", name = L.LOOTLOG_TOTAL, description = L.LOOTLOG_TOTAL_DESC,
         section = L.LOOTLOG_SECTION_LINES, added = "2.0.0" },
     { key = "value", name = L.LOOTLOG_VALUE, description = L.LOOTLOG_VALUE_DESC,
@@ -717,6 +725,67 @@ local function onWheel(_, delta)
     end
 end
 
+-- Clear the Log ----------------------------------------------------------------------------------
+
+-- Empties the log and what Scroll Back remembers. Made-up loot in Edit Mode stays up.
+local function empty()
+    goBack:Cancel()
+    offset = nil
+    history:Clear()
+    if frame and not sampling then
+        clear()
+        layout()
+    end
+end
+
+-- Whether the player is in an instance and in a group, nil where the game won't say. A ghost out of
+-- an instance is on the way back to their body, so it hasn't left.
+local function whereabouts()
+    local inside
+    if ns.Instances.Here() then
+        inside = true
+    elseif ns.Instances.InWorld() and not ns.IsTrueOrSecret(UnitIsGhost("player")) then
+        inside = false
+    end
+    local grouped = IsInGroup()
+    if not ns.IsReadable(grouped) then
+        return inside, nil
+    end
+    return inside, grouped and true or false
+end
+
+local moved = ns.Frames.Timer(module)
+
+local function onMoved()
+    local inside, grouped = whereabouts()
+    if history:Moved(inside, grouped, module.db.logClear) then
+        empty()
+    end
+end
+
+-- A moment later, once the game has settled where the player is and whether they're a ghost.
+local function onMove()
+    if not moved:IsPending() then
+        moved:Start(1, onMoved)
+    end
+end
+module:OnWhile("logClear", {
+    PLAYER_ENTERING_WORLD = onMove, PLAYER_UNGHOST = onMove, GROUP_ROSTER_UPDATE = onMove,
+})
+
+-- Where the player is as this starts, so only a change from here on empties the log.
+local function startClear()
+    local inside, grouped = whereabouts()
+    history:Moved(inside, grouped, "off")
+end
+
+module.actions = {
+    {
+        name = L.LOOTLOG_CLEAR_NOW, button = L.LOOTLOG_CLEAR_BUTTON,
+        description = L.LOOTLOG_CLEAR_NOW_DESC, fn = empty,
+    },
+}
+
 local function add(entry, sample)
     local own = not sample and sameLoot(entry)
     if own then
@@ -1179,6 +1248,7 @@ function module:OnEnable()
     frame:Show()
     loadSamples()
     lastXP, lastTop = readXP()
+    startClear()
     for _, event in ipairs(EVENTS) do
         if ns.HasEvent(event) then
             self:On(event, onLoot)
@@ -1221,6 +1291,8 @@ function module:OnOptionChanged(option)
     elseif option == "scroll" then
         stopScroll()
         setWheel()
+    elseif option == "logClear" then
+        startClear()
     elseif option == "scrollReturn" then
         return -- read at the next turn of the wheel
     elseif option == "groupRolls" then

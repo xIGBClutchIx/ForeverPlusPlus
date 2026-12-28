@@ -65,7 +65,28 @@ function History:Step(offset, older, lines, up)
     return most > 0 and 1 or nil
 end
 
----Forgets everything.
+---Takes in where the player is now, and says whether Clear the Log wants the log emptied for it:
+---by "enter" and "leave" an instance, by "group" on leaving one, and by "either" on both leavings.
+---Nil for what the game won't say, or that shouldn't count, leaves it as it last was.
+---@param inside? boolean in an instance
+---@param grouped? boolean
+---@param when string the option's value
+---@return boolean
+function History:Moved(inside, grouped, when)
+    local entered = inside == true and self.inside == false
+    local left = inside == false and self.inside == true
+    local alone = grouped == false and self.grouped == true
+    if inside ~= nil then
+        self.inside = inside
+    end
+    if grouped ~= nil then
+        self.grouped = grouped
+    end
+    return entered and when == "enter" or left and (when == "leave" or when == "either")
+        or alone and (when == "group" or when == "either")
+end
+
+---Forgets every entry.
 function History:Clear()
     for i = #self, 1, -1 do
         self[i] = nil
