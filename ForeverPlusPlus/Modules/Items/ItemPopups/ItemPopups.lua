@@ -1,6 +1,7 @@
 -- Item Popups: answers the popups the game asks about an item, in parts: Easy Delete (DELETE typed
--- for you), Auto Confirm Enchants (an enchant that replaces one or binds the item), and Auto Confirm
--- Equipping (an item that binds when it's worn). Each part is a file in this folder; they share
+-- for you), Auto Confirm Enchants (an enchant that replaces one or binds the item), Auto Confirm
+-- Equipping (an item that binds when it's worn), and Auto Confirm Looting (one that binds when it's
+-- picked up). Each part is a file in this folder; they share
 -- nothing but this page. All are off by default, so the module does nothing until one is ticked.
 --
 -- Up to 1.10.0 Easy Delete and Auto Confirm were modules of their own (EasyDelete, AutoConfirm).

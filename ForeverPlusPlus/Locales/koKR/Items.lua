@@ -283,6 +283,9 @@ L.AUTOCONFIRM_TRADEBIND_DESC = "거래창에서 시전한 마법부여가 아이
 L.AUTOCONFIRM_EQUIPBIND = "착용 자동 확인"
 L.AUTOCONFIRM_EQUIPBIND_DESC = "아이템을 착용하면 캐릭터에 귀속된다는 경고를 자동으로 확인해 바로 착용합니다. "
     .. "아이템은 묻지 않고 귀속됩니다. 귀속된 아이템은 거래하거나 경매장에 올릴 수 없습니다."
+L.AUTOCONFIRM_LOOTBIND = "획득 자동 확인"
+L.AUTOCONFIRM_LOOTBIND_DESC = "아이템을 집으면 캐릭터에 귀속된다는 경고를 자동으로 확인해 바로 가방에 넣습니다. "
+    .. "파티 중에도 아이템은 묻지 않고 귀속됩니다. 귀속된 아이템은 거래하거나 경매장에 올릴 수 없습니다."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "전리품을 위한 잡동사니 삭제"

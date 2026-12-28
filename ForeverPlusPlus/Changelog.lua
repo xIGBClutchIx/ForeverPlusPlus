@@ -637,6 +637,8 @@ ns.changelog = {
                 { L.QUESTGIVERS_TITLE, "Gray Quest Icons, a new part, off by default, shows a quest "
                     .. "you've taken but not finished with a gray ? in a quest giver's list, as in "
                     .. "Classic, instead of the ellipsis." },
+                { L.ITEMPOPUPS_TITLE, "Auto Confirm Looting, off by default, says Okay to the warning "
+                    .. "that looting an item will bind it to you, so it goes to your bags at once." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.SMARTBUFF_TITLE, "Macros is now two modules, Smart Buff and Health and Mana "

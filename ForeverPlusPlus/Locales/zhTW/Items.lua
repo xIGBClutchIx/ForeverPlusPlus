@@ -256,6 +256,9 @@ L.AUTOCONFIRM_TRADEBIND_DESC = "關閉「在交易視窗中施放的附魔可能
 L.AUTOCONFIRM_EQUIPBIND = "自動確認裝備"
 L.AUTOCONFIRM_EQUIPBIND_DESC = "確認「裝備這件物品會將它綁定在你身上」的警告，讓物品直接裝備上。物品會"
     .. "不經詢問就綁定在你身上：之後該物品將無法交易或拍賣。"
+L.AUTOCONFIRM_LOOTBIND = "自動確認拾取"
+L.AUTOCONFIRM_LOOTBIND_DESC = "確認「拾取這件物品會將它綁定在你身上」的警告，讓物品直接進入背包。物品會"
+    .. "不經詢問就綁定在你身上，在隊伍中也是如此：之後該物品將無法交易或拍賣。"
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "刪除垃圾以拾取"

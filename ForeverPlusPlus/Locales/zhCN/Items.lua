@@ -254,6 +254,9 @@ L.AUTOCONFIRM_TRADEBIND_DESC = "关闭“在交易窗口中施放的附魔可能
 L.AUTOCONFIRM_EQUIPBIND = "自动确认装备"
 L.AUTOCONFIRM_EQUIPBIND_DESC = "确认“装备该物品会使其与你绑定”的警告，让物品直接装备上。物品会不经询问"
     .. "就与你绑定：之后该物品无法交易或在拍卖行出售。"
+L.AUTOCONFIRM_LOOTBIND = "自动确认拾取"
+L.AUTOCONFIRM_LOOTBIND_DESC = "确认“拾取该物品会使其与你绑定”的警告，让物品直接进入背包。物品会不经询问"
+    .. "就与你绑定，在队伍中也是如此：之后该物品无法交易或在拍卖行出售。"
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "删除垃圾以拾取"

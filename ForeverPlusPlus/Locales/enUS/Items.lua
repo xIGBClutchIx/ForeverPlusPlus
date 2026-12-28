@@ -285,7 +285,7 @@ L.ITEMCOUNT_OTHERS_DESC = "Add a line for each of your other characters on this 
     .. "the item, with its name in its class color. A character shows once it has logged in with "
     .. "Item Count on."
 
--- ItemPopups (its parts: EasyDelete, AutoConfirm, EquipBind)
+-- ItemPopups (its parts: EasyDelete, AutoConfirm, EquipBind, LootBind)
 L.EASYDELETE_TITLE = "Easy Delete"
 -- [quotes: DELETE_ITEM_CONFIRM_STRING]
 L.EASYDELETE_DESC = "Type DELETE for you when you destroy a good item."
@@ -309,6 +309,10 @@ L.AUTOCONFIRM_EQUIPBIND = "Auto Confirm Equipping"
 L.AUTOCONFIRM_EQUIPBIND_DESC = "Confirm the warning that equipping an item will bind it to you, so "
     .. "it goes on at once. The item binds to you without asking: it can't be traded or sold at "
     .. "auction afterwards."
+L.AUTOCONFIRM_LOOTBIND = "Auto Confirm Looting"
+L.AUTOCONFIRM_LOOTBIND_DESC = "Confirm the warning that looting an item will bind it to you, so "
+    .. "it goes to your bags at once. The item binds to you without asking, in a group too: it "
+    .. "can't be traded or sold at auction afterwards."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "Delete Junk for Loot"

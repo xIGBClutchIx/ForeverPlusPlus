@@ -312,6 +312,11 @@ L.AUTOCONFIRM_EQUIPBIND = "Anlegen automatisch bestätigen"
 L.AUTOCONFIRM_EQUIPBIND_DESC = "Bestätigt die Warnung, dass das Anlegen eines Gegenstands ihn an "
     .. "Euch bindet, damit er sofort angelegt wird. Der Gegenstand bindet sich ohne Nachfrage an "
     .. "Euch: Danach kann er weder gehandelt noch im Auktionshaus verkauft werden."
+L.AUTOCONFIRM_LOOTBIND = "Plündern automatisch bestätigen"
+L.AUTOCONFIRM_LOOTBIND_DESC = "Bestätigt die Warnung, dass das Plündern eines Gegenstands ihn an "
+    .. "Euch bindet, damit er sofort in Eure Taschen kommt. Der Gegenstand bindet sich ohne "
+    .. "Nachfrage an Euch, auch in einer Gruppe: Danach kann er weder gehandelt noch im "
+    .. "Auktionshaus verkauft werden."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "Plunder für Beute löschen"

@@ -1393,6 +1393,7 @@ part ItemMarks.upgradeArrows | checkbox false
 part ItemPopups.autoConfirm | checkbox false
 part ItemPopups.easyDelete | checkbox false
 part ItemPopups.equipBind | checkbox false
+part ItemPopups.lootBind | checkbox false
 part ItemTooltips.craftedCompare | checkbox true
 part ItemTooltips.disenchant | checkbox false
 part ItemTooltips.itemCount | checkbox false
