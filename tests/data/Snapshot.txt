@@ -669,6 +669,7 @@ option Loot.place | dropdown "corner" of corner,below | part junkDelete
 option Loot.preview | slider 1 in 1..4 step 1 | part lootRolls
 option Loot.quality | dropdown 0 of 0,1,2,3,4 | part lootLog
 option Loot.reputation | checkbox false | part lootLog
+option Loot.rollList | checkbox false | part lootRolls
 option Loot.rollsGrow | dropdown "up" of up,down,left,right | part lootRolls
 option Loot.rollsOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lootRolls
 option Loot.rollsScale | slider 100 in 50..200 step 10 | part lootRolls

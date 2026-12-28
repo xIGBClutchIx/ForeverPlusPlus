@@ -759,6 +759,12 @@ L.LOOTROLLS_NAMES_DESC = "Point at a roll's Need, Greed, or Pass button to see w
     .. "picked it, from the game's loot history."
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "and %d more", "and %d more" }
+L.LOOTROLLS_LIST = "Roll List"
+L.LOOTROLLS_LIST_DESC = "Show under each roll who picks what, then who won and everyone's numbers, for "
+    .. "10 seconds after it ends. With more than one roll up, each is a single line: point at it to "
+    .. "see everyone."
+-- On a roll's list: how many in the group haven't picked yet.
+L.LOOTROLLS_LIST_CHOOSING = { "%d choosing", "%d choosing" }
 
 -- TextStyle
 L.TEXTSTYLE_TITLE = "Text Style"

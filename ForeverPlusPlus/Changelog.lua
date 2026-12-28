@@ -650,6 +650,10 @@ ns.changelog = {
                     .. "one line: the item, who won it, and their choice and roll. With Tooltip on, "
                     .. "pointing at it lists everyone's. With Hide Loot in Chat on too, none of the "
                     .. "roll's lines show in chat. Thanks to xh43k for the suggestion." },
+                { L.LOOT_TITLE, "Loot Rolls' Roll List, off by default, shows under each roll who "
+                    .. "picks what as they pick, then who won and everyone's numbers for 10 seconds "
+                    .. "after. With more than one roll up, each is a single line, and pointing at it "
+                    .. "lists everyone. Thanks to xh43k for the suggestion." },
                 { L.CHATTEXT_TITLE, "Chat Filters has Loot Rolls, off by default, which hides each "
                     .. "player's choice and roll on group loot from chat and leaves who won." },
             } },

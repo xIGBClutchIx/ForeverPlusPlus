@@ -665,6 +665,12 @@ L.LOOTROLLS_NAMES_DESC = "게임의 전리품 기록을 바탕으로, 입찰, �
     .. "사람을 표시합니다."
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "외 %d명" }
+L.LOOTROLLS_LIST = "주사위 목록"
+L.LOOTROLLS_LIST_DESC = "각 주사위 굴림 창 아래에 누가 무엇을 고르는지 표시하고, 끝나면 10초 동안 획득한 사람과 "
+    .. "모두의 주사위 결과를 표시합니다. 창이 여러 개면 각각 한 줄로 표시되며, 가리키면 모두 볼 수 "
+    .. "있습니다."
+-- On a roll's list: how many in the group haven't picked yet.
+L.LOOTROLLS_LIST_CHOOSING = { "%d명 선택 중" }
 
 -- TextStyle
 L.TEXTSTYLE_TITLE = "글자 모양"

@@ -617,6 +617,11 @@ L.LOOTROLLS_NAMES = "擲骰者名字"
 L.LOOTROLLS_NAMES_DESC = "依據遊戲的拾取記錄，指向擲骰框的需求、貪婪或放棄按鈕時，顯示隊伍中有誰選擇了它。"
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "以及另外%d人" }
+L.LOOTROLLS_LIST = "擲骰列表"
+L.LOOTROLLS_LIST_DESC = "在每個擲骰框下方顯示誰選擇了什麼，結束後的10秒內顯示獲勝者和所有人的點數。"
+    .. "同時有多個擲骰時，每個只顯示一行，指向它即可查看所有人。"
+-- On a roll's list: how many in the group haven't picked yet.
+L.LOOTROLLS_LIST_CHOOSING = { "%d人選擇中" }
 
 -- TextStyle
 L.TEXTSTYLE_TITLE = "文字樣式"

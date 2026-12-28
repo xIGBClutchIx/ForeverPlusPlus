@@ -130,6 +130,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 - **Item Popups**: Auto Confirm Rolls, off by default, says Okay to the same warning after you roll on an item that binds when picked up. Pick whether it covers Need, Greed, or both.
 - **Quest Item Button**: Right Click to Dismiss, off by default, makes a right click hide the item for a while instead of using it. Dismiss For sets how long, from 1 minute to until you reload.
 - **Loot**: Loot Log's Group Rolls, off by default, gives each roll on group loot one line: the item, who won it, and their choice and roll. With Tooltip on, pointing at it lists everyone's. With Hide Loot in Chat on too, none of the roll's lines show in chat. Thanks to xh43k for the suggestion.
+- **Loot**: Loot Rolls' Roll List, off by default, shows under each roll who picks what as they pick, then who won and everyone's numbers for 10 seconds after. With more than one roll up, each is a single line, and pointing at it lists everyone. Thanks to xh43k for the suggestion.
 - **Chat Text**: Chat Filters has Loot Rolls, off by default, which hides each player's choice and roll on group loot from chat and leaves who won.
 
 ### Changed

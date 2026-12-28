@@ -713,6 +713,12 @@ L.LOOTROLLS_NAMES_DESC = "При наведении на кнопку «Мне �
     .. "показывать, кто из группы её выбрал, по истории добычи игры."
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "и ещё %d", "и ещё %d", "и ещё %d" }
+L.LOOTROLLS_LIST = "Список бросков"
+L.LOOTROLLS_LIST_DESC = "Показывать под каждым розыгрышем, кто что выбирает, а затем победителя и броски всех "
+    .. "игроков ещё 10 секунд после его окончания. Если розыгрышей несколько, каждый занимает одну "
+    .. "строку: наведите на неё курсор, чтобы увидеть всех."
+-- On a roll's list: how many in the group haven't picked yet.
+L.LOOTROLLS_LIST_CHOOSING = { "выбирает: %d", "выбирают: %d", "выбирают: %d" }
 
 -- TextStyle
 L.TEXTSTYLE_TITLE = "Стиль текста"

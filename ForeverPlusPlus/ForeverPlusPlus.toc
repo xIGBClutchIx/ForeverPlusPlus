@@ -279,6 +279,7 @@ Modules\Items\ItemMarks\EquipmentSetIcons.lua
 Modules\Items\Loot\Loot.lua
 Modules\Items\Loot\FastLoot.lua
 Modules\Items\Loot\LootLog.lua
+Modules\Items\Loot\RollList.lua
 Modules\Items\Loot\LootRolls.lua
 Modules\Items\Loot\JunkDelete.lua
 Modules\Items\Mail\Mail.lua

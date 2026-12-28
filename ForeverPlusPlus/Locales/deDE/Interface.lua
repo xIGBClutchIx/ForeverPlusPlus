@@ -754,6 +754,12 @@ L.LOOTROLLS_NAMES_DESC = "Zeigt beim Zeigen auf Bedarf, Gier oder Passen eines W
     .. "Gruppe es gewählt hat, aus dem Beuteverlauf des Spiels."
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "und %d weiterer", "und %d weitere" }
+L.LOOTROLLS_LIST = "Wurfliste"
+L.LOOTROLLS_LIST_DESC = "Zeigt unter jedem Wurf, wer was wählt, und danach den Gewinner und die Würfe aller, "
+    .. "bis 10 Sekunden nach dem Ende. Bei mehreren Würfen ist jeder nur eine Zeile: Zeigt darauf, um "
+    .. "alle zu sehen."
+-- On a roll's list: how many in the group haven't picked yet.
+L.LOOTROLLS_LIST_CHOOSING = { "%d wählt noch", "%d wählen noch" }
 
 -- TextStyle
 L.TEXTSTYLE_TITLE = "Textstil"
