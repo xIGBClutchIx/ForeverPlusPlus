@@ -17,6 +17,11 @@
 -- and roll at the far side, and in its tooltip everyone's. It's read from the game's own chat lines
 -- of the roll (ns.Loot.NewRolls), so the chat windows can hide them all and nothing is lost.
 --
+-- Scroll Back lets the mouse wheel over the log look back through what it showed (LogHistory.lua),
+-- as the wheel does in a chat window. The box takes the wheel only while there's a line to look
+-- back at that isn't up, and never a click. While it's scrolled its lines hold still, unfaded, and
+-- it goes back to the newest by itself.
+--
 -- Attach to Chat Window anchors the log to the main chat window (ChatFrame1), on top of its tabs
 -- or at its right, so it follows the window as it moves and resizes. Meanwhile it's out of Edit
 -- Mode's frames, and its own place (logX, logY) is kept for when it's Off again.
@@ -51,6 +56,8 @@ local module = ns.modules.Loot:NewPart({
     keepQuality = 3, -- Enum.ItemQuality: Rare
     lines = 8,
     mouse = false, -- the lines take the mouse, for tooltips and Shift click
+    scroll = false, -- the mouse wheel over the log looks back through older lines
+    scrollReturn = 10, -- seconds after the last turn of the wheel until the newest lines are back
     total = false, -- how many of the item the bags hold now, after its line
     value = "off", -- what your own item is worth, at the line's far side: "vendor" or "auction"
     sound = "off", -- a key of ns.Sounds.CHOICES, for an item of soundQuality or better
@@ -126,6 +133,13 @@ module:AddOptions(ns.Options({
         min = 3, max = 20, step = 1, format = "%d", section = L.LOOTLOG_SECTION_LINES },
     { key = "mouse", name = L.LOOTLOG_MOUSE, description = L.LOOTLOG_MOUSE_DESC,
         section = L.LOOTLOG_SECTION_LINES },
+    { key = "scroll", name = L.LOOTLOG_SCROLL, description = L.LOOTLOG_SCROLL_DESC,
+        slider = "scrollReturn", section = L.LOOTLOG_SECTION_LINES, added = "2.0.0" },
+    {
+        key = "scrollReturn", name = L.LOOTLOG_SCROLL_RETURN, description = L.LOOTLOG_SCROLL_RETURN_DESC,
+        requires = "scroll", min = 5, max = 60, step = 5, format = ns.Text.Seconds,
+        section = L.LOOTLOG_SECTION_LINES, added = "2.0.0",
+    },
     { key = "total", name = L.LOOTLOG_TOTAL, description = L.LOOTLOG_TOTAL_DESC,
         section = L.LOOTLOG_SECTION_LINES, added = "2.0.0" },
     { key = "value", name = L.LOOTLOG_VALUE, description = L.LOOTLOG_VALUE_DESC,
@@ -291,6 +305,12 @@ local shown = {} -- the lines up, oldest first
 local pool = {}
 local hovered -- the line under the mouse, with Tooltips on: held up, unfaded, until it leaves
 
+-- Scroll Back: all the log showed, and how far back it's scrolled, nil while it isn't.
+local history = ns.modules.Loot.internal.logHistory
+local offset
+local sampling = false -- made-up loot is up (Edit Mode, the Screenshots tool)
+local goBack = ns.Frames.Timer(module)
+
 -- The real log's width: Width, or the chat window's while it's attached along its top.
 local logWidth
 
@@ -307,10 +327,20 @@ local function anchor(line, box, back)
     end
 end
 
+-- The box takes the wheel only with Scroll Back on and something to look back at, or to come back
+-- from, so the camera's zoom keeps it the rest of the time.
+local function setWheel()
+    if frame then
+        frame:EnableMouseWheel(module.db.scroll and not sampling
+            and (offset ~= nil or #history > #shown))
+    end
+end
+
 local function layout()
     for i, line in ipairs(shown) do
         anchor(line, frame, #shown - i)
     end
+    setWheel()
 end
 
 -- A box's size for the settings: the real log's, and the sample's.
@@ -368,12 +398,12 @@ local function clear()
     end
 end
 
--- Starts a line's fade again from the top, or holds it up when Fade Out is off or the mouse is on
--- it.
+-- Starts a line's fade again from the top, or holds it up when Fade Out is off, the mouse is on
+-- it, or the log is scrolled back.
 local function restart(line)
     line.fade:Stop()
     line:SetAlpha(1)
-    if module.db.fade and not line.sample and hovered ~= line then
+    if module.db.fade and not line.entry.sample and hovered ~= line and not offset then
         line.alpha:SetStartDelay(showFor(line.entry))
         line.fade:Play()
     end
@@ -383,7 +413,7 @@ end
 -- world behind gets every click it can. A sample line in Edit Mode takes none, leaving the box's
 -- own selection the drag.
 local function setMouse(line)
-    line:EnableMouse(module.db.mouse and not line.sample or false)
+    line:EnableMouse(module.db.mouse and not line.entry.sample or false)
 end
 
 -- The link a line's tooltip and Shift click use, between |H and |h; nil for money.
@@ -401,6 +431,8 @@ local function showTooltip(line)
         tipLine = line
         GameTooltip:SetOwner(line, "ANCHOR_RIGHT")
         GameTooltip:SetHyperlink(link)
+    elseif GameTooltip:GetOwner() == line then
+        GameTooltip:Hide() -- scrolled from a line with a tooltip to one without
     end
 end
 
@@ -583,21 +615,20 @@ end
 -- Loot reaches the bags after the chat line that tells of it.
 module:OnWhile("total", { BAG_UPDATE_DELAYED = repaint })
 
--- The line already up for the same loot, added to within MERGE seconds. A group roll and the loot
--- it gives are told apart in chat, in either order, and share a line: a roll goes on the winner's
--- line that has none, and loot on the roll still waiting for it (`pending`) before any other. A
--- roll's line takes nothing more.
-local function sameLine(entry)
+-- The loot on a line already up for the same loot, added to within MERGE seconds; while the log is
+-- scrolled back, any it remembers. A group roll and the loot it gives are told apart in chat, in
+-- either order, and share a line: a roll goes on the winner's line that has none, and loot on the
+-- roll still waiting for it (`pending`) before any other. A roll's line takes nothing more.
+local function sameLoot(entry)
     local found
-    for i = #shown, 1, -1 do
-        local line = shown[i]
-        local other = line.entry
+    for i = offset and #history or #shown, 1, -1 do
+        local other = offset and history[i] or shown[i].entry
         if other.kind == entry.kind and other.link == entry.link and other.who == entry.who
-            and other.name == entry.name and GetTime() - line.at <= MERGE and not line.sample then
+            and other.name == entry.name and not other.sample and GetTime() - other.at <= MERGE then
             if other.pending and not entry.rolled then
-                return line
+                return other
             elseif not other.rolled then
-                found = found or line
+                found = found or other
             end
         end
     end
@@ -627,34 +658,87 @@ local function lineEntry(entry)
     return own
 end
 
+-- Puts a line up with this loot on it, its fade started.
+local function fill(line, entry)
+    line.entry = entry
+    paint(line)
+    line:Show()
+    setMouse(line)
+    restart(line)
+end
+
+-- The remembered lines in view, on the lines up already where there are any, so the one under the
+-- mouse stays there with its tooltip changed to what it now holds.
+local function drawHistory()
+    local first, last = history:View(offset or 0, module.db.lines)
+    while #shown > last - first + 1 do
+        release(shown[#shown])
+    end
+    for i = first, last do
+        local place = i - first + 1
+        local line = shown[place] or tremove(pool) or newLine()
+        shown[place] = line
+        fill(line, history[i])
+    end
+    layout()
+    if hovered then
+        showTooltip(hovered)
+    end
+end
+
+-- Back to the newest lines, each fading from now as if just looted.
+local function stopScroll()
+    goBack:Cancel()
+    if offset then
+        offset = nil
+        drawHistory()
+    end
+end
+
+-- Some time after the last turn of the wheel, but never while the mouse is still on the log.
+local function onGoBack()
+    if ns.IsTrue(frame:IsMouseOver()) then
+        goBack:Start(1, onGoBack)
+    else
+        stopScroll()
+    end
+end
+
+-- The wheel turns toward the older lines: up, or down with New Lines At on Top.
+local function onWheel(_, delta)
+    local older = (delta > 0) == (module.db.logGrow ~= "down")
+    local to = history:Step(offset, older, module.db.lines, #shown)
+    if to then
+        offset = to
+        drawHistory()
+        goBack:Start(module.db.scrollReturn, onGoBack)
+    else
+        stopScroll()
+    end
+end
+
 local function add(entry, sample)
-    local line = not sample and sameLine(entry)
-    if line then
+    local own = not sample and sameLoot(entry)
+    if own then
         -- The same again: one line with the counts summed, moved to the newest place.
-        local other = line.entry
         if entry.rolled then
-            other.rolled = entry.rolled
-        elseif other.pending then
-            other.count, other.pending = entry.count, nil
+            own.rolled = entry.rolled
+        elseif own.pending then
+            own.count, own.pending = entry.count, nil
         elseif entry.kind == "money" then
-            if other.copper and entry.copper then
-                other.copper = other.copper + entry.copper
+            if own.copper and entry.copper then
+                own.copper = own.copper + entry.copper
             else
-                other.copper, other.money = entry.copper, entry.money
+                own.copper, own.money = entry.copper, entry.money
             end
         else
-            other.count = other.count + entry.count
-        end
-        for i, up in ipairs(shown) do
-            if up == line then
-                tremove(shown, i)
-                break
-            end
+            own.count = own.count + entry.count
         end
     else
-        line = tremove(pool) or newLine()
-        line.entry = lineEntry(entry)
+        own = lineEntry(entry)
+        own.sample = sample
     end
+    own.at = GetTime()
     -- The sound, for your own item of Sound From's quality or better: as it's looted, not won.
     if not sample and entry.kind == "item" and not entry.who and not entry.rolled
         and module.db.sound ~= "off" then
@@ -663,16 +747,26 @@ local function add(entry, sample)
             ns.Sounds.Play(module.db.sound)
         end
     end
-    line.sample = sample
-    line.at = GetTime()
+    if not sample then
+        offset = history:Add(own, offset)
+        if offset then
+            drawHistory()
+            return
+        end
+    end
+    local line
+    for i, up in ipairs(shown) do
+        if up.entry == own then
+            line = tremove(shown, i)
+            break
+        end
+    end
+    line = line or tremove(pool) or newLine()
     shown[#shown + 1] = line
     while #shown > module.db.lines do
         release(shown[1])
     end
-    paint(line)
-    line:Show()
-    setMouse(line)
-    restart(line)
+    fill(line, own)
     layout()
 end
 
@@ -767,9 +861,11 @@ module:OnWhile("experience", { PLAYER_XP_UPDATE = onXP })
 
 local function newFrame()
     -- The box Flight Timer's bar is drawn in. It takes no mouse, even with Tooltips on, when only
-    -- the lines do: the world behind it gets the click.
+    -- the lines do: the world behind it gets the click. Scroll Back gives it the wheel alone.
     local f = ns.Frames.StyledBox(UIParent)
     f:EnableMouse(false)
+    f:SetScript("OnMouseWheel", onWheel)
+    f:EnableMouseWheel(false) -- until setWheel, with Scroll Back on
     f:Hide()
     return f
 end
@@ -818,6 +914,10 @@ function place()
     else
         ns.EditMode.Place(frame, module.db.logX, module.db.logY)
     end
+    if offset then
+        drawHistory() -- as many as Lines Shown says now
+        return
+    end
     while #shown > module.db.lines do
         release(shown[1])
     end
@@ -847,10 +947,19 @@ local function sampleEntries()
 end
 
 local function showSamples()
+    goBack:Cancel()
+    offset, sampling = nil, true
     clear()
     for _, entry in ipairs(sampleEntries()) do
         add(entry, true)
     end
+end
+
+local function hideSamples()
+    goBack:Cancel()
+    offset, sampling = nil, false
+    clear()
+    setWheel()
 end
 
 -- Asks the client for the samples' items, so they're there by the time Edit Mode opens.
@@ -1029,7 +1138,7 @@ function editMode(active)
     if active then
         showSamples()
     else
-        clear()
+        hideSamples()
     end
 end
 
@@ -1061,7 +1170,7 @@ module.screenshot = {
     name = L.LOOTLOG_TITLE,
     open = showSamples,
     isShown = function() return frame and frame:IsVisible() and #shown > 0 or false end,
-    close = clear,
+    close = hideSamples,
 }
 
 function module:OnEnable()
@@ -1088,7 +1197,8 @@ function module:OnDisable()
     rolls:Clear()
     if frame then
         ns.EditMode.Unregister(frame)
-        clear()
+        hideSamples()
+        history:Clear()
         frame:Hide()
     end
 end
@@ -1108,6 +1218,11 @@ function module:OnOptionChanged(option)
             unhover(held)
             restart(held)
         end
+    elseif option == "scroll" then
+        stopScroll()
+        setWheel()
+    elseif option == "scrollReturn" then
+        return -- read at the next turn of the wheel
     elseif option == "groupRolls" then
         rolls:Clear() -- a roll half heard is left out
     elseif option == "experience" then

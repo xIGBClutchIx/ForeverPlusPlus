@@ -674,6 +674,8 @@ option Loot.rollsGrow | dropdown "up" of up,down,left,right | part lootRolls
 option Loot.rollsOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lootRolls
 option Loot.rollsScale | slider 100 in 50..200 step 10 | part lootRolls
 option Loot.rollsSmooth | dropdown "global" of global,on,off | part lootRolls
+option Loot.scroll | checkbox false | part lootLog
+option Loot.scrollReturn | slider 10 in 5..60 step 5 | part lootLog
 option Loot.sound | dropdown "off" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck | part lootLog
 option Loot.soundQuality | dropdown 3 of 0,1,2,3,4 | part lootLog
 option Loot.spacing | slider 4 in 0..30 step 2 | part lootRolls

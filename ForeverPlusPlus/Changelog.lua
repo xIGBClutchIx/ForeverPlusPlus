@@ -654,6 +654,10 @@ ns.changelog = {
                     .. "picks what as they pick, then who won and everyone's numbers for 10 seconds "
                     .. "after. With more than one roll up, each is a single line, and pointing at it "
                     .. "lists everyone. Thanks to xh43k for the suggestion." },
+                { L.LOOT_TITLE, "Loot Log's Scroll Back, off by default, looks back through the last "
+                    .. "100 lines with the mouse wheel over the log, faded ones too. It goes back to "
+                    .. "the newest lines by itself, 10 seconds after you last scroll unless you pick "
+                    .. "another time." },
                 { L.CHATTEXT_TITLE, "Chat Filters has Loot Rolls, off by default, which hides each "
                     .. "player's choice and roll on group loot from chat and leaves who won." },
             } },

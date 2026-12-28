@@ -278,6 +278,7 @@ Modules\Items\ItemMarks\BindMarks.lua
 Modules\Items\ItemMarks\EquipmentSetIcons.lua
 Modules\Items\Loot\Loot.lua
 Modules\Items\Loot\FastLoot.lua
+Modules\Items\Loot\LogHistory.lua
 Modules\Items\Loot\LootLog.lua
 Modules\Items\Loot\RollList.lua
 Modules\Items\Loot\LootRolls.lua

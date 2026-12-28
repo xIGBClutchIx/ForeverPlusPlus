@@ -4,7 +4,8 @@
 -- window that makes room in full bags), and Auto Roll (Greed or Pass by itself on the rolls the
 -- player set a rule for). Each part is a file in this folder, all but Auto Roll written as the
 -- module each was; they share nothing but this page. Auto Roll's rules file shares
--- `module.internal.autoRoll` with it, and Loot Rolls' Roll List `module.internal.rollList`.
+-- `module.internal.autoRoll` with it, Loot Log's history `module.internal.logHistory`, and Loot Rolls'
+-- Roll List `module.internal.rollList`.
 --
 -- Up to 1.10.0 these were modules, FastLoot, LootLog, LootRolls, and JunkDelete. The move below
 -- (layout 35) gives each of the first three's on/off to its part and its settings to this module.
