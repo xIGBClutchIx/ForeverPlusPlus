@@ -1235,6 +1235,7 @@ L.LOOTLOG_GROUP_DESC = "Show the items your party or raid members loot too, afte
 L.LOOTLOG_ROLLS = "Group Rolls"
 L.LOOTLOG_ROLLS_DESC = "Show who won each roll on group loot, with their choice and roll, and everyone's "
     .. "in its tooltip while Tooltip is on. Hide Loot in Chat then hides the whole roll there."
+L.LOOTLOG_NAMECOLORS_DESC = "Show the names of your party and raid members in their class color."
 L.LOOTLOG_CURRENCY = "Currencies"
 L.LOOTLOG_CURRENCY_DESC = "Show the currencies you receive."
 L.LOOTLOG_MONEY = "Money"

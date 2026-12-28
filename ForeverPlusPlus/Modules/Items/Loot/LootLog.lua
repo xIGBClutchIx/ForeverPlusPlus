@@ -49,6 +49,7 @@ local module = ns.modules.Loot:NewPart({
     money = true,
     group = false, -- party and raid members' items too
     groupRolls = false, -- a line for each group roll that ends, whoever won it
+    nameColors = false, -- the names on both of those lines in their class color
     reputation = false,
     experience = false,
     fade = true,
@@ -108,6 +109,9 @@ module:AddOptions(ns.Options({
         requires = "items", section = L.LOOTLOG_SECTION_SHOW },
     { key = "groupRolls", name = L.LOOTLOG_ROLLS, description = L.LOOTLOG_ROLLS_DESC,
         requires = "items", section = L.LOOTLOG_SECTION_SHOW, added = "2.0.0" },
+    { key = "nameColors", name = L.CLASSCOLORS_TITLE, description = L.LOOTLOG_NAMECOLORS_DESC,
+        requires = "items", section = L.LOOTLOG_SECTION_SHOW, added = "2.0.0",
+        shown = function(db) return db.group or db.groupRolls end },
     { key = "currency", name = L.LOOTLOG_CURRENCY, description = L.LOOTLOG_CURRENCY_DESC,
         section = L.LOOTLOG_SECTION_SHOW },
     { key = "money", name = L.LOOTLOG_MONEY, description = L.LOOTLOG_MONEY_DESC,
@@ -285,6 +289,28 @@ local function rollText(choice, roll)
     return roll and format("%s %d", icon, roll) or icon
 end
 
+-- A player's name in their class color, as the game's own loot history has it, or as it is when
+-- their class isn't known. `class` is a made-up player's, whom ns.Players has never seen.
+local function classColored(who, class)
+    if not class then
+        local known = ns.Players.Get(nil, who)
+        class = known and known.class
+    end
+    local color = ns.Colors.ClassToken(class)
+    return color and ns.Colors.Text(color, who) or who
+end
+
+-- ns.Players learns only while a module uses it, so it's ours only while names are colored: on
+-- the lines, and in a roll's tooltip.
+local function syncPlayers()
+    local db = module.db
+    if module.enabled and (db.groupRolls or (db.group and db.nameColors)) then
+        ns.Players.Use(module)
+    else
+        ns.Players.Release(module)
+    end
+end
+
 -- Everyone's choice and roll under a roll's item in its tooltip, the winner first and checked.
 local function addRollers(tooltip, rolled)
     local players = rolled.players
@@ -298,10 +324,7 @@ local function addRollers(tooltip, rolled)
             tooltip:AddLine(ns.Colors.Gray(format(ns.Text.Plural(L.LOOTROLLS_NAMES_MORE, more), more)))
             break
         end
-        local known = ns.Players.Get(nil, player.who)
-        local color = known and ns.Colors.ClassToken(known.class)
-        local name = color and ns.Colors.Text(color, player.who) or player.who
-        tooltip:AddDoubleLine(name .. (player.won and WINNER or ""),
+        tooltip:AddDoubleLine(classColored(player.who, player.class) .. (player.won and WINNER or ""),
             rollText(player.choice, player.roll), 1, 1, 1, 1, 1, 1)
     end
 end
@@ -581,7 +604,9 @@ local function paint(line)
             text = format(L.LOOTLOG_COUNT, text, entry.count)
         end
         if entry.who then
-            text = format(L.LOOTLOG_WHO, entry.who, text)
+            -- With everyone passing, the game's words for it stand there, not a name.
+            local named = module.db.nameColors and not (entry.rolled and entry.rolled.allPassed)
+            text = format(L.LOOTLOG_WHO, named and classColored(entry.who, entry.class) or entry.who, text)
         elseif module.db.total and entry.kind == "item" then
             -- Bag Total: what the bags hold now (a made-up line brings its own). A line
             -- written before the loot reached the bags is written again as it does.
@@ -648,7 +673,7 @@ local function lineEntry(entry)
     local own = {
         kind = entry.kind, link = entry.link, count = entry.count, who = entry.who,
         copper = entry.copper, money = entry.money, total = entry.total, name = entry.name,
-        rolled = entry.rolled, pending = entry.pending,
+        rolled = entry.rolled, pending = entry.pending, class = entry.class,
     }
     if entry.kind == "item" then
         own.quality, own.icon = itemInfo(entry.link)
@@ -1081,17 +1106,18 @@ local function feedEntry(sample)
     if sample.rolled then
         local speakers = ns.Previews.SPEAKERS
         local players = {
-            { who = speakers[2].name, choice = "greed", roll = 72, won = true },
-            { who = speakers[3].name, choice = "greed", roll = 26 },
-            { who = speakers[4].name, choice = "pass" },
+            { who = speakers[2].name, class = speakers[2].class, choice = "greed", roll = 72, won = true },
+            { who = speakers[3].name, class = speakers[3].class, choice = "greed", roll = 26 },
+            { who = speakers[4].name, class = speakers[4].class, choice = "pass" },
         }
-        return { kind = "item", link = link, count = 1, who = players[1].who,
+        return { kind = "item", link = link, count = 1, who = players[1].who, class = players[1].class,
             rolled = { link = link, choice = "greed", roll = 72, players = players } }
     end
     local count = sample.count or 1
     local held = C_Item.GetItemCount(sample.id)
     return { kind = "item", link = link, count = count,
         who = sample.who and ns.Previews.SPEAKERS[2].name or nil,
+        class = sample.who and ns.Previews.SPEAKERS[2].class or nil,
         -- Bag Total as it would read had this just been looted.
         total = (ns.IsNumber(held) and held or 0) + count }
 end
@@ -1249,6 +1275,7 @@ function module:OnEnable()
     loadSamples()
     lastXP, lastTop = readXP()
     startClear()
+    syncPlayers()
     for _, event in ipairs(EVENTS) do
         if ns.HasEvent(event) then
             self:On(event, onLoot)
@@ -1264,6 +1291,7 @@ end
 
 function module:OnDisable()
     setChatFilter(false)
+    ns.Players.Release(self)
     rolls:Clear()
     if frame then
         ns.EditMode.Unregister(frame)
@@ -1274,6 +1302,9 @@ function module:OnDisable()
 end
 
 function module:OnOptionChanged(option)
+    if option == "group" or option == "groupRolls" or option == "nameColors" then
+        syncPlayers()
+    end
     if option == "hideInChat" then
         setChatFilter(self.db.hideInChat)
     elseif option == "sound" then

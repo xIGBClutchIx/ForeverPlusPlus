@@ -1013,6 +1013,7 @@ L.LOOTLOG_GROUP_DESC = "也显示小队或团队成员拾取的物品，前面�
 L.LOOTLOG_ROLLS = "队伍掷骰"
 L.LOOTLOG_ROLLS_DESC = "显示每次队伍拾取掷骰的获胜者及其选择和点数；开启“鼠标提示”时，提示中会列出所有人的结果。"
     .. "开启“在聊天中隐藏拾取”后，整个掷骰过程都不会出现在聊天中。"
+L.LOOTLOG_NAMECOLORS_DESC = "以职业颜色显示小队和团队成员的名字。"
 L.LOOTLOG_CURRENCY = "货币"
 L.LOOTLOG_CURRENCY_DESC = "显示你获得的货币。"
 L.LOOTLOG_MONEY = "金钱"
