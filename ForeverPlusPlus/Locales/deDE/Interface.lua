@@ -755,9 +755,16 @@ L.LOOTROLLS_NAMES_DESC = "Zeigt beim Zeigen auf Bedarf, Gier oder Passen eines W
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "und %d weiterer", "und %d weitere" }
 L.LOOTROLLS_LIST = "Wurfliste"
-L.LOOTROLLS_LIST_DESC = "Zeigt unter jedem Wurf, wer was wählt, und danach den Gewinner und die Würfe aller, "
-    .. "bis 10 Sekunden nach dem Ende. Bei mehreren Würfen ist jeder nur eine Zeile: Zeigt darauf, um "
-    .. "alle zu sehen."
+L.LOOTROLLS_LIST_DESC = "Zeigt bei jedem Wurf, wer was wählt, und danach den Gewinner und die Würfe aller, "
+    .. "bis 10 Sekunden nach dem Ende. Aufgeführt sind die ersten fünf Spieler, ein Knopf zeigt "
+    .. "den Rest. Bei mehreren Würfen ist jeder nur eine Zeile: Zeigt darauf, um alle zu sehen."
+L.LOOTROLLS_LIST_SIDE = "Listenposition"
+L.LOOTROLLS_LIST_SIDE_DESC = "Auf welcher Seite des Wurfs die Liste steht. „Wie Wachsen“ setzt sie nach oben, "
+    .. "wenn Wachsen auf „Nach oben“ steht, sonst nach unten."
+L.LOOTROLLS_LIST_SIDE_GROW = "Wie Wachsen"
+-- The button under a long list, and once it shows everyone.
+L.LOOTROLLS_LIST_MORE = { "%d weiteren zeigen", "%d weitere zeigen" }
+L.LOOTROLLS_LIST_LESS = "Weniger zeigen"
 -- On a roll's list: how many in the group haven't picked yet.
 L.LOOTROLLS_LIST_CHOOSING = { "%d wählt noch", "%d wählen noch" }
 

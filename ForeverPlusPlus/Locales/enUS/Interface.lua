@@ -760,9 +760,16 @@ L.LOOTROLLS_NAMES_DESC = "Point at a roll's Need, Greed, or Pass button to see w
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "and %d more", "and %d more" }
 L.LOOTROLLS_LIST = "Roll List"
-L.LOOTROLLS_LIST_DESC = "Show under each roll who picks what, then who won and everyone's numbers, for "
-    .. "10 seconds after it ends. With more than one roll up, each is a single line: point at it to "
-    .. "see everyone."
+L.LOOTROLLS_LIST_DESC = "Show with each roll who picks what, then who won and everyone's numbers, for "
+    .. "10 seconds after it ends. It lists the first five players, with a button for the rest. With "
+    .. "more than one roll up, each is a single line: point at it to see everyone."
+L.LOOTROLLS_LIST_SIDE = "List Position"
+L.LOOTROLLS_LIST_SIDE_DESC = "Which side of its roll the list is on. Follow Grow puts it on top while "
+    .. "Grow is Up, and at the bottom otherwise."
+L.LOOTROLLS_LIST_SIDE_GROW = "Follow Grow"
+-- The button under a long list, and once it shows everyone.
+L.LOOTROLLS_LIST_MORE = { "Show %d More", "Show %d More" }
+L.LOOTROLLS_LIST_LESS = "Show Less"
 -- On a roll's list: how many in the group haven't picked yet.
 L.LOOTROLLS_LIST_CHOOSING = { "%d choosing", "%d choosing" }
 

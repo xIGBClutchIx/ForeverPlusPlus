@@ -650,9 +650,12 @@ ns.changelog = {
                     .. "one line: the item, who won it, and their choice and roll. With Tooltip on, "
                     .. "pointing at it lists everyone's. With Hide Loot in Chat on too, none of the "
                     .. "roll's lines show in chat. Thanks to xh43k for the suggestion." },
-                { L.LOOT_TITLE, "Loot Rolls' Roll List, off by default, shows under each roll who "
+                { L.LOOT_TITLE, "Loot Rolls' Roll List, off by default, shows with each roll who "
                     .. "picks what as they pick, then who won and everyone's numbers for 10 seconds "
-                    .. "after. With more than one roll up, each is a single line, and pointing at it "
+                    .. "after. List Position puts it above or below the roll, or follows Grow. "
+                    .. "It lists the five leading players, you always among them, with a button for the "
+                    .. "rest, so it stays small in a raid. Edit Mode's example rolls now hide while a "
+                    .. "real roll is up, instead of drawing over it. With more than one roll up, each is a single line, and pointing at it "
                     .. "lists everyone. Thanks to xh43k for the suggestion." },
                 { L.LOOT_TITLE, "Loot Log's Scroll Back, off by default, looks back through the last "
                     .. "100 lines with the mouse wheel over the log, faded ones too. It goes back to "

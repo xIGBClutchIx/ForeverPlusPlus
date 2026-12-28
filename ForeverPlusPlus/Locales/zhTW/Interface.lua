@@ -618,8 +618,16 @@ L.LOOTROLLS_NAMES_DESC = "依據遊戲的拾取記錄，指向擲骰框的需求
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "以及另外%d人" }
 L.LOOTROLLS_LIST = "擲骰列表"
-L.LOOTROLLS_LIST_DESC = "在每個擲骰框下方顯示誰選擇了什麼，結束後的10秒內顯示獲勝者和所有人的點數。"
+L.LOOTROLLS_LIST_DESC = "在每個擲骰框旁顯示誰選擇了什麼，結束後的10秒內顯示獲勝者和所有人的點數。"
+    .. "列出前五名玩家，點擊按鈕可顯示其餘的人。"
     .. "同時有多個擲骰時，每個只顯示一行，指向它即可查看所有人。"
+L.LOOTROLLS_LIST_SIDE = "列表位置"
+L.LOOTROLLS_LIST_SIDE_DESC = "列表位於擲骰框的哪一側。「跟隨延伸方向」在延伸方向為「上」時放在上方，"
+    .. "否則放在下方。"
+L.LOOTROLLS_LIST_SIDE_GROW = "跟隨延伸方向"
+-- The button under a long list, and once it shows everyone.
+L.LOOTROLLS_LIST_MORE = { "再顯示%d人" }
+L.LOOTROLLS_LIST_LESS = "顯示較少"
 -- On a roll's list: how many in the group haven't picked yet.
 L.LOOTROLLS_LIST_CHOOSING = { "%d人選擇中" }
 
