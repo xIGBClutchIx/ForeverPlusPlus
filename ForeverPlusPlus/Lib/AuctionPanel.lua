@@ -181,6 +181,7 @@ function AuctionPanel.NewShell(parent)
         f.Inset:Hide() -- each view has its own
     end
     f:EnableMouse(true)
+    ns.Frames.CloseOnClick(f)
     -- Our own frame: PanelTabButtonTemplate's OnShow sizes its tabs from these.
     f.tabPadding, f.minTabWidth = TAB_PADDING, TAB_MIN_WIDTH
     f:SetWidth(AuctionPanel.WIDTH)

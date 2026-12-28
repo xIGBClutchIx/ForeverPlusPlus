@@ -209,6 +209,7 @@ What changed in each release of Forever++. The same notes show in game under Set
 
 ### Fixed
 
+- The X on Forever++'s own windows, such as Settings, Whisper Window, and Error Catcher, closes them in combat too. Only Escape did.
 - Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you disenchant, such as the quest item Enchanted Moonstalker Cloak.
 - **Trainers**: Train All keeps going until it has learned everything you can afford. It could stop after a few spells and need another click.
 - **Townsfolk**: Quest marks are drawn over townsfolk icons on the map.

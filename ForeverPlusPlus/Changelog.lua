@@ -899,6 +899,8 @@ ns.changelog = {
                     .. "All six are on, with your settings as they were." },
             } },
             { L.CHANGELOG_FIXED, {
+                "The X on Forever++'s own windows, such as Settings, Whisper Window, and Error Catcher, "
+                    .. "closes them in combat too. Only Escape did.",
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "
                     .. "disenchant, such as the quest item Enchanted Moonstalker Cloak.",
                 { L.TRAINERS_TITLE, "Train All keeps going until it has learned everything you can afford. It could "
