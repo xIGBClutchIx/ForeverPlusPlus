@@ -336,6 +336,8 @@ L.SMARTBUFF_CAMPFIRE_DESC = "Show Camp Benefits, the buff from sitting at a camp
     .. "don't have it and there's nothing left to cast or use. It never shows in dungeons, raids, or "
     .. "battlegrounds, and a click on it casts nothing."
 L.SMARTBUFF_CAMPFIRE_HOW = "Sit near a campfire for a minute to get this buff." -- on the button's tooltip
+L.SMARTBUFF_CAMPFIRE_LEVELING = "Only While Leveling"
+L.SMARTBUFF_CAMPFIRE_LEVELING_DESC = "Leave the campfire reminder out at the highest level."
 L.SMARTBUFF_HIDE_MOVING = "Hide While Moving"
 L.SMARTBUFF_HIDE_MOVING_DESC = "Hide the button while you move if it shows an "
     .. "elixir, a stone, food, the sleeping bag, or campfire buffs. Your buffs still show."

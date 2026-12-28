@@ -127,6 +127,7 @@ local module = ns.NewModule("SmartBuff", L.SMARTBUFF_DESC, {
     smartBuffReminder = false, -- a button showing what the macro casts next
     smartBuffReminderWhen = "always", -- or "group" / "solo": when the button may show
     smartBuffCampfire = false, -- last, a campfire's buff you don't have, out in the world
+    smartBuffCampfireLeveling = false, -- only below the level cap
     smartBuffHideMoving = false, -- hidden while you move with an item or a campfire's buff on it
     smartBuffHideResting = false, -- in cities and inns
     smartBuffHideMounted = false, -- mounted, on a flight, or in a vehicle
@@ -344,6 +345,11 @@ module.options = ns.Options({
     {
         key = "smartBuffCampfire", name = L.SMARTBUFF_CAMPFIRE,
         description = L.SMARTBUFF_CAMPFIRE_DESC, requires = "smartBuffReminder",
+        section = L.SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
+        key = "smartBuffCampfireLeveling", name = L.SMARTBUFF_CAMPFIRE_LEVELING,
+        description = L.SMARTBUFF_CAMPFIRE_LEVELING_DESC, requires = "smartBuffCampfire",
         section = L.SMARTBUFF_REMINDER, added = "2.0.0",
     },
     {
@@ -2459,7 +2465,7 @@ function module:OnOptionChanged(key)
         or key == "smartBuffWideMin" or key == "smartBuffTanks" or key == "smartBuffNPCs"
         or key == "smartBuffPet" or key == "smartBuffCombat" or key == "smartBuffElixirs" or key == "smartBuffFood"
         or key == "smartBuffFoodLeveling" or key == "smartBuffBag" or key == "smartBuffBagStacks"
-        or key == "smartBuffCampfire" then
+        or key == "smartBuffCampfire" or key == "smartBuffCampfireLeveling" then
         queue()
     end
 end

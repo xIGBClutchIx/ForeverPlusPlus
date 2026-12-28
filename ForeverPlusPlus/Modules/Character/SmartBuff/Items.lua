@@ -31,6 +31,7 @@
 -- Every bonus a camp gives comes with the one aura Camp Benefits, for an hour (docs/forever-api.md).
 -- It shows while you don't have that, aren't sitting at a fire for it already, and are out in the
 -- world: never in an instance of any kind, or where the client won't say.
+-- With its Only While Leveling, only below the level cap.
 --
 -- Auras that can't be read (secret, in combat mostly) count as there, so nothing is used for them.
 local _, ns = ...
@@ -66,21 +67,20 @@ function internal.SeeLevel(level)
     levelSeen = ns.IsNumber(level) and level or 0
 end
 
+local function playerLevel()
+    local now = UnitLevel("player")
+    now = ns.IsNumber(now) and now or 0
+    return now > levelSeen and now or levelSeen
+end
+
 -- Whether you're still leveling: below the level cap, with experience gains on. A level that can't
 -- be read counts as leveling.
 local function leveling()
     if IsXPUserDisabled and IsXPUserDisabled() then
         return false
     end
-    local level = UnitLevel("player")
     local cap = GetMaxPlayerLevel and GetMaxPlayerLevel()
-    return not (ns.IsNumber(level) and ns.IsNumber(cap) and level >= cap)
-end
-
-local function playerLevel()
-    local now = UnitLevel("player")
-    now = ns.IsNumber(now) and now or 0
-    return now > levelSeen and now or levelSeen
+    return not (ns.IsNumber(cap) and playerLevel() >= cap)
 end
 
 -- An aura of yours by spell ID: the aura, false for none, or nil when it can't be read.
@@ -239,12 +239,13 @@ end
 
 ---What the Reminder Button shows for Campfire Buffs once there's nothing to cast or use, as { unit, id,
 ---buff }: with no `cast` and no `item`, so a click on it does nothing. Nil while you have the buff or
----are getting it, can't sit at a fire, or are in an instance.
+---are getting it, can't sit at a fire, are in an instance, or, with Only While Leveling, are at the cap.
 ---@param db table Smart Buff's settings
 ---@param skip? table the Reminder Button's hidden ones, "campfire" among them
 ---@return table? choice
 function internal.CampChoice(db, skip)
     if not db.smartBuffCampfire or (skip and skip.campfire) or not ns.Instances.InWorld()
+        or (db.smartBuffCampfireLeveling and not leveling())
         or ns.IsTrueOrSecret(UnitIsDeadOrGhost("player")) or aura(CAMP) ~= false then
         return nil
     end

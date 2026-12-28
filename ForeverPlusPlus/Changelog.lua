@@ -612,7 +612,8 @@ ns.changelog = {
                     .. "there's nothing left to cast or use, it reminds you when you don't have Camp "
                     .. "Benefits, the buff from sitting at a campfire. It never shows in dungeons, "
                     .. "raids, or battlegrounds, or while you're already sitting at a fire for it. "
-                    .. "Thanks to the player who asked." },
+                    .. "Only While Leveling, off by default, leaves it out at the highest level. "
+                    .. "Thanks to the player who asked, and to xh43k for Only While Leveling." },
                 { L.SMARTBUFF_TITLE, "The Reminder Button can hide, class buffs too, while you're "
                     .. "resting in a city or an inn and while you're mounted, and, for elixirs, "
                     .. "stones, food, and the sleeping bag, while you move. All three are off by "

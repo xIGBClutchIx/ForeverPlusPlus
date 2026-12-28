@@ -991,6 +991,7 @@ option SmartBuff.smartBuffBorder | checkbox true
 option SmartBuff.smartBuffBorderSize | slider 100 in 50..200 step 10
 option SmartBuff.smartBuffBorderStyle | dropdown "hud" of hud,tooltip
 option SmartBuff.smartBuffCampfire | checkbox false
+option SmartBuff.smartBuffCampfireLeveling | checkbox false
 option SmartBuff.smartBuffCombat | checkbox false
 option SmartBuff.smartBuffDismiss | slider 5 in 1..31 step 1
 option SmartBuff.smartBuffElixirs | checkbox false

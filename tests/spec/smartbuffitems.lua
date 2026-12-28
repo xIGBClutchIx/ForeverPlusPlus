@@ -110,6 +110,16 @@ eq(camp(), nil, "you have it")
 mine, canRead = {}, false
 eq(camp(), nil, "auras withheld say nothing")
 canRead = true
+eq(level, 60, "at the highest level")
+eq(camp(), "campfire", "still shown there by default")
+db.smartBuffCampfireLeveling = true
+eq(camp(), nil, "not with Only While Leveling")
+level = 59
+eq(camp(), "campfire", "but below it")
+internal.SeeLevel(60)
+eq(camp(), nil, "gone as you reach it, before UnitLevel says so")
+internal.SeeLevel(nil)
+level, db.smartBuffCampfireLeveling = 60, nil
 
 -- The options that hide the button.
 local Face = internal.Face

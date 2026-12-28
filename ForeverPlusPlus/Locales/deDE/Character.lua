@@ -330,6 +330,8 @@ L.SMARTBUFF_CAMPFIRE_DESC = "Erinnert Euch, wenn nichts mehr zu wirken oder zu b
     .. "\"Lagervorteile\", den Buff vom Sitzen am Lagerfeuer, solange Ihr ihn nicht habt. Erscheint nie "
     .. "in Dungeons, Schlachtzügen oder auf Schlachtfeldern, und ein Klick darauf wirkt nichts."
 L.SMARTBUFF_CAMPFIRE_HOW = "Sitzt eine Minute an einem Lagerfeuer, um diesen Buff zu bekommen."
+L.SMARTBUFF_CAMPFIRE_LEVELING = "Nur beim Leveln"
+L.SMARTBUFF_CAMPFIRE_LEVELING_DESC = "Erinnert Euch auf der höchsten Stufe nicht mehr an Lagerfeuer-Buffs."
 L.SMARTBUFF_HIDE_MOVING = "Bei Bewegung ausblenden"
 L.SMARTBUFF_HIDE_MOVING_DESC = "Blendet den Knopf aus, während Ihr Euch bewegt, "
     .. "wenn er ein Elixier, einen Stein, Essen, den Schlafsack oder Lagerfeuer-Buffs zeigt. Eure Buffs "
