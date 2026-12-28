@@ -211,7 +211,7 @@ for _, rule in pairs(ns.TableData.damageEstimates) do
         for _, m in ipairs(part.mods or {}) do
             if m[1] == "b" then
                 nodes[#nodes + 1] = m[3]
-            elseif m[1] ~= "a" then
+            elseif m[1] ~= "a" and m[1] ~= "f" then
                 nodes[#nodes + 1] = m[2]
             end
         end
@@ -578,6 +578,44 @@ do
     db.damagePlace = "replace"
     eq(select(2, numbers(133, text .. " Then " .. math.floor(mean) .. " Fire damage.")), 1,
         "damage: a number more than we have parts")
+end
+-- A bonus to a whole damage type is in the game's own numbers, so without it ours doesn't fit there. A
+-- player's Starfire (2026-12-28): 802 to 889, which 291 spell damage gives with 10% more, and ours 705 - 832.
+do
+    local STARFIRE = "Causes %s Arcane damage to the target."
+    local theirs = STARFIRE:format("802 to 889")
+    rank, sp, level, form = 6, 291, 60, nil
+    eq(select(2, numbers(9876, theirs)), 1, "damage: Starfire without the bonus keeps the line")
+    eq(lines[1][2], "705 - 832", "damage: and is the one the player saw")
+    form = 31
+    eq(select(3, numbers(9876, theirs)), STARFIRE:format("|cffffffff776 - 915|r"), "damage: Moonkin Form's Arcane bonus")
+    eq(#lines, 0, "damage: and no line of its own")
+    form, points[134383] = nil, 5
+    eq(select(3, numbers(9876, theirs)), STARFIRE:format("|cffffffff776 - 915|r"), "damage: Naturalist's, to all damage")
+    form = 31
+    eq(select(3, numbers(9876, STARFIRE:format("882 to 977"))), STARFIRE:format("|cffffffff853 - 1006|r"), "damage: both")
+    form = secret
+    eq(select(3, numbers(9876, theirs)), theirs, "damage: a form we can't read")
+    eq(#lines, 0, "damage: makes no estimate")
+    form, points[134383], rank, sp = 5, 0, 1, 0
+    db.damagePlace = "line"
+    described(8921, "Burns the enemy.")
+    local bear = lines[1][2]
+    form = 31
+    described(8921, "Burns the enemy.")
+    eq(lines[1][2] ~= bear, true, "damage: only in Moonkin Form, not every form")
+    -- A warlock's come from buffs, some as strong as a talent's rank.
+    sp = 100
+    described(686, "Sends a shadowy bolt.")
+    eq(lines[1][2], "53 - 71", "damage: Shadow Bolt with no bonus")
+    aura = { spellId = 18789 }
+    described(686, "Sends a shadowy bolt.")
+    eq(lines[1][2], "62 - 82", "damage: a sacrificed Imp's Shadow damage")
+    aura, points[135406] = { spellId = 1293816 }, 5
+    described(686, "Sends a shadowy bolt.")
+    eq(lines[1][2], "64 - 86", "damage: Shadow and Flame's by its rank")
+    aura, points[135406], form, sp = nil, 0, 1, 0
+    db.damagePlace = "replace"
 end
 -- Damage per Tick: a total over time in the game's text written for each tick.
 do

@@ -86,6 +86,26 @@ game's range without it. The client adds it as a fixed amount and spreads only t
 hits spread both (WoWSims Forever's evidence), so our range is wider. That's one spell and one
 player, so `fits` allows for either.
 
+**It includes percent bonuses to a whole damage type too.** From one player's druid (2026-12-28):
+Starfire Rank 6 read 802 to 889, ours 705 to 832 on a line of its own though Replace was picked. At
+level 60 with 291 spell damage, which our range gives, the client's own arithmetic makes exactly 802
+to 889 with 10% more, and 729 to 808 without. Two things give a druid that 10%, and ours had neither:
+Moonkin Form (24905, Arcane and Nature damage) and Naturalist at 5 points (17069, all damage). Which
+one the player had isn't known. With either ours is 776 to 915, and it goes in the text.
+The bonuses now counted, all aura 79 (percent damage done by type) but Frigid Power (108):
+
+| Class | Bonus |
+| --- | --- |
+| Druid | Naturalist by its rank, and Moonkin Form while in it (form 31, `DRUID_MOONKIN_FORM_1` in Blizzard's Constants.lua) |
+| Mage | Frigid Power (1326891), 15% Frost damage from Ice Barrier |
+| Warlock | Demonic Sacrifice's Burning Shadow (18789) and Touch of Fire (18791), Soul Link (25228), and by their talent's rank Shadow and Flame (1293816, 426311) and Master Demonologist (23759, 23761) |
+
+Not counted yet, so with one of them the estimate is low and may keep its own line: a paladin's
+Vengeance and a shaman's Maelstrom Weapon (they stack), a hunter's Lone Wolf (only with no pet), Two-Handed
+and Ranged Weapon Specialization on spells (the tables don't say whether they reach them), and bonuses
+from items, sets, and the world. Physical damage has all of these from the character sheet already.
+The mage and warlock ones are from the tables alone, not seen in game.
+
 **Damage per Tick** (off by default) writes a total over time in the game's text for each tick:
 "3 Fire damage every 2 sec over 8 sec" for "12 Fire damage over 8 sec". It works with every Estimate
 Placement and with Damage Type Colors: the game's number is divided, and so is an estimate beside it or
@@ -245,6 +265,9 @@ other row, the counts and the eligibility list stayed the same.
   measures the percent scaling the flat amount too, 240 at rank 4, as effect 31 already does here.
 - Eureka! now covers Arcane Wrath 1 to 4.
 - Power Infusion repeats its effects for the priest and the target. The extractor counts it once.
+
+On 2026-12-28 the damage bonuses above were added, which changed only the modifiers of 182 parts. The
+trainer list's pin moved to 71619's `ClassSpells.lua`, which differs from 71346's only in the build it names.
 
 The evidence and code links below stay at the revision they were reviewed at, `09ff1b3`. Of the
 reports cited, only EV-0012 and EV-0101 changed since, neither in a number used here. EV-0267 now

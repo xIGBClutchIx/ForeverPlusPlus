@@ -79,9 +79,10 @@ ns.changelog = {
                     .. "spells. Estimate Placement can put the estimate in the game's own text, for "
                     .. "spells and attacks of every class, after its numbers, as in 150% (62 - 89) "
                     .. "weapon damage, or in place of them, as in 62 - 89 damage. Where its place "
-                    .. "isn't certain it keeps its own line. Damage per Tick, off by default, writes "
-                    .. "over-time damage in the game's own text for each tick, as in 3 Fire damage "
-                    .. "every 2 sec over 8 sec. Thanks to xh43k for the idea." },
+                    .. "isn't certain it keeps its own line. The estimate counts talents, forms, and "
+                    .. "buffs that raise your damage, such as Moonkin Form. Damage per Tick, off by "
+                    .. "default, writes over-time damage in the game's own text for each tick, as in "
+                    .. "3 Fire damage every 2 sec over 8 sec. Thanks to xh43k for the idea." },
                 { L.AUTOCOMPANION_TITLE, "A new part of Small Helpers, off by default, that brings out a "
                     .. "companion pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "

@@ -44,7 +44,7 @@ local function component(row, period)
     end
     local mods = {}
     for field in row.Mods:gmatch("[^|]+") do
-        local kind, id, curve = field:match("^([abtrdwop])(%d+)/(.*)$")
+        local kind, id, curve = field:match("^([abtrdwopf])(%d+)/(.*)$")
         assert(kind and curve:match("^%-?%d[%d/%-]*$"))
         local values = {}
         for n in curve:gmatch("[^/]+") do

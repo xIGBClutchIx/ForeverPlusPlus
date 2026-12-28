@@ -126,7 +126,7 @@ end
 -- multiplier).
 local without = {}
 
--- Modifier arrays hold a kind, a trait definition (or aura spell ID), then one
+-- Modifier arrays hold a kind, a trait definition (or aura spell ID, or shapeshift form), then one
 -- value per rank. Duration curves have already been converted to whole ticks.
 local function modifiers(p, points)
     local factor, count, off, wind, ramp = 1, p.count or 1, 0.5, 1, 1
@@ -145,6 +145,12 @@ local function modifiers(p, points)
             elseif kind == "a" then
                 if buff(m[2]) then
                     assert(m[3] ~= 0)
+                    value = m[3]
+                end
+            elseif kind == "f" then
+                local form = GetShapeshiftFormID() -- nil in none
+                assert(readable(form))
+                if form == m[2] then
                     value = m[3]
                 end
             else

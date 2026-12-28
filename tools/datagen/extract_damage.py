@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # 71619 changed no field used here that the dump did not already have from the hotfix.
 BUILD, SOURCE, PUSH = "1.60.1.71619", "1.60.1.71542", 115255
 CLASSES = "druid hunter mage paladin priest rogue shaman warlock warrior".split()
-TRAINERS = "d8abd7c264d4fb1bcadd2b006813935f690135db0e85f76ef8c64ca1aa5a0817"
+TRAINERS = "f0af6d4f447594a19751519983d65cabe6508aec518a51d471c1f43ca6f62580"
 WEAPON = (17, 31, 58, 121)
 DIRECT = (2, 9)
 DOT = (3, 53)
@@ -64,7 +64,18 @@ PASSIVES = {"Blood Splatter", "Serrated Blades", "Genesis", "Improved Entangling
             "Call of Flame", "Concussion", "Agonizing Flames", "Aftermath", "Shadow Mastery",
             "Improved Bane of Agony", "Improved Drains", "Improved Corruption", "Improved Rend",
             "Improved Revenge", "Dual Wield Specialization", "Trial by Fire", "Improved Lightning Shield", "Elemental Weapons",
-            "Improved Shadow Word: Pain", "Nature's Splendor", "Improved Mind Flay", "Darkness", "Searing Light"}
+            "Improved Shadow Word: Pain", "Nature's Splendor", "Improved Mind Flay", "Darkness", "Searing Light", "Naturalist"}
+# Buffs that raise a whole school's damage (aura 79), by class: the talent whose rank sets the amount
+# and the effect of it that does, or none for an amount of the buff's own. The physical sheet has
+# them already. Left out: Vengeance and Maelstrom Weapon (they stack), Lone Wolf (needs no pet), and
+# the weapon specializations, which the tables don't say reach spells.
+SCHOOL_BUFFS = {
+    "warlock": [(18789, None, 0), (18791, None, 0), (25228, None, 0),  # Demonic Sacrifice, Soul Link
+                (1293816, "Shadow and Flame", 2), (426311, "Shadow and Flame", 3),
+                (23759, "Master Demonologist", 0), (23761, "Master Demonologist", 2)],
+}
+# Moonkin Form, and the passive with its Arcane and Nature damage.
+MOONKIN = (24858, 24905)
 COLUMNS = ("Build Push Class ID Name Rank Part Source Effect Model School Base Spread Gain Start Cap "
            "SP AP RAP Count Percent Dagger Weapons Form Combo Extra Check Bonus Tag Mods").split()
 Component = namedtuple("Component", COLUMNS)
@@ -158,7 +169,8 @@ def mods(c, i, target, periodic, school, period, model):
                 if not matches(target, a, e) and not (name == "Improved Seals" and
                         get("Names", i) in ("Seal of Righteousness", "Seal of Command")):
                     continue
-            elif e["Aura"] == 79 and name in ("Searing Light", "Darkness") and e["Misc"] & school:
+            elif e["Aura"] == 79 and school != 1 and name in ("Searing Light", "Darkness", "Naturalist") and (
+                    e["Misc"] & school):
                 pass
             else:
                 continue
@@ -189,6 +201,20 @@ def mods(c, i, target, periodic, school, period, model):
                 if e["Aura"] == 79 and e["Misc"] & school and (a != 15473 or c == "priest") and (
                         a not in (642, 1020) or c == "paladin"):
                     out.append(f"a{a}/{e['BasePoints']}")
+        for a, name, index in SCHOOL_BUFFS.get(c, ()):
+            e, = [e for e in effects(a) if e["Aura"] == 79]
+            if e["Misc"] & school and name:
+                t = trait_by_name[name]
+                curve = get("TraitPoints", t["DefinitionID"])[str(index)]
+                out.append("/".join(map(str, [f"b{a}", t["DefinitionID"]] +
+                           [curve[str(k)] for k in range(1, t["MaxRanks"] + 1)])))
+            elif e["Misc"] & school:
+                out.append(f"a{a}/{e['BasePoints']}")
+        if c == "druid":
+            form, = [e["Misc"] for e in effects(MOONKIN[0]) if e["Aura"] == 36]
+            bonus, = [e for e in effects(MOONKIN[1]) if e["Aura"] == 79]
+            if bonus["Misc"] & school:
+                out.append(f"f{form}/{bonus['BasePoints']}")
     for a in auras[c]:
         for e in effects(a):
             if e["Aura"] == 108 and e["Misc"] == (22 if periodic else 0) and matches(target, a, e):
@@ -569,7 +595,7 @@ if __name__ == "__main__":
     trait_by_name = {get("Names", t["SpellID"]): t for t in db["TraitNodes"]}
     auras = defaultdict(list, rogue=[1259812], warrior=[1259813], hunter=[415407],
                          priest=[1259823], warlock=[1259821, 18288],
-                         mage=[12042, 1259817] + [i for i in sorted(db["SpellDataGroupRoots"]["mage"]) if get("Names", i) == "Ice Barrier"])
+                         mage=[12042, 1259817, 1326891] + [i for i in sorted(db["SpellDataGroupRoots"]["mage"]) if get("Names", i) == "Ice Barrier"])
     for c, i, n, rank, where, _ in source:
         by_rank[c, n, rank].append((i, where))
     audit, data, counts = [], [], defaultdict(Counter)
