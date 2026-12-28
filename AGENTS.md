@@ -540,6 +540,7 @@ A part is a band on its module's page, after the module's own options: Blizzard'
 - Never commit SavedVariables, zips, or anything from the client folder.
 - "Commit" means verify, stage, commit, and confirm a clean tree. Don't push unless asked.
 - Every commit passes `tools/check.sh` first. The pre-commit hook runs it (`git config core.hooksPath .githooks`, once per clone); never commit with `--no-verify`. In a checkout where the hook isn't on, run the script by hand before committing.
+- In a Claude cloud session, author every commit as the person it works for, not as Claude, and leave the committer alone: for Cameron, `git commit --author="Cameron Weaver (Clutch)"` (git takes the email from an earlier commit). GitHub gives every other author of a squashed pull request a `Co-authored-by` line, and changing the committer too would lose the commit's Verified mark.
 
 ## Verification
 
