@@ -6,7 +6,7 @@
 local _, ns = ...
 
 local ipairs, format, date, time, pcall, type = ipairs, string.format, date, time, pcall, type
-local setmetatable, min, max, floor = setmetatable, math.min, math.max, math.floor
+local setmetatable, min, max = setmetatable, math.min, math.max
 local CreateFrame, UIParent, GameTooltip, GetTime = CreateFrame, UIParent, GameTooltip, GetTime
 local strtrim, GetCursorPosition = strtrim, GetCursorPosition
 
@@ -176,13 +176,59 @@ local function dayName(seconds)
     return day
 end
 
--- A divider's lines, as long as leaves the day in the middle of the messages' width.
-local DAY_LINE_MIN, DAY_LINE_GAP = 20, 24
-local function dayLine(f, seconds)
-    local words = dayName(seconds)
-    f.measure:SetText(words)
-    local room = f.messages:GetWidth() - f.measure:GetStringWidth() - DAY_LINE_GAP
-    return ns.Chat.Divider(words, floor(max(DAY_LINE_MIN, room / 2)))
+-- A day's divider is a message of the day alone, marked with DAY. Its lines are textures of ours on
+-- each side of the words, placed every time the message frame has drawn its lines: after new
+-- messages, a scroll, a resize, or another font. Lines drawn in the text itself wrapped to a second
+-- row when they came out wider than the frame.
+local DAY = "day"
+local DAY_LINE_HEIGHT, DAY_LINE_GAP, DAY_LINE_MIN = 10, 6, 8 -- px; no lines where they'd be shorter
+
+local function newDayLine(messages)
+    local line = messages.FontStringContainer:CreateTexture(nil, "ARTWORK")
+    line:SetTexture(ns.Chat.DIVIDER_ART)
+    line:SetHeight(DAY_LINE_HEIGHT)
+    return line
+end
+
+-- Whether a line of the message frame shows a day.
+local function isDay(text)
+    local extra = text.messageInfo and text.messageInfo.extraData
+    return extra ~= nil and extra[1] == DAY
+end
+
+-- Has the message frame center its days and draw their lines. The frame uses its lines again for
+-- other messages, so each is set every time.
+local function drawDayLines(messages)
+    local pairsMade = {} -- { left, right } textures, used again from the first at each drawing
+    messages:AddOnDisplayRefreshedCallback(function()
+        local used = 0
+        for _, text in ipairs(messages.visibleLines) do
+            local day = isDay(text)
+            text:SetJustifyH(day and "CENTER" or "LEFT")
+            local half = day and text:GetStringWidth() / 2 + DAY_LINE_GAP
+            if half and text:GetWidth() / 2 - half >= DAY_LINE_MIN then
+                used = used + 1
+                local lines = pairsMade[used]
+                if not lines then
+                    lines = { newDayLine(messages), newDayLine(messages) }
+                    pairsMade[used] = lines
+                end
+                local left, right = lines[1], lines[2]
+                left:ClearAllPoints()
+                left:SetPoint("LEFT", text, "LEFT")
+                left:SetPoint("RIGHT", text, "CENTER", -half, 0)
+                left:Show()
+                right:ClearAllPoints()
+                right:SetPoint("LEFT", text, "CENTER", half, 0)
+                right:SetPoint("RIGHT", text, "RIGHT")
+                right:Show()
+            end
+        end
+        for i = used + 1, #pairsMade do
+            pairsMade[i][1]:Hide()
+            pairsMade[i][2]:Hide()
+        end
+    end)
 end
 
 local function showMessages(f)
@@ -214,7 +260,7 @@ local function showMessages(f)
         if message then
             f.messages:AddMessage(messageLine(conversation, message), lineColor(conversation, message.kind))
         elseif part.day then
-            f.messages:AddMessage(dayLine(f, part.day), 0.6, 0.6, 0.6)
+            f.messages:AddMessage(dayName(part.day), 0.6, 0.6, 0.6, DAY)
         else
             local who = part.name.kind == "in" and coloredName(conversation) or playerName()
             f.messages:AddMessage(format(L.WHISPERWINDOW_NAME_LINE, who,
@@ -223,14 +269,6 @@ local function showMessages(f)
     end
     f.messages:ScrollToBottom()
 end
-
--- The dividers are as wide as the messages, so they're drawn again once a resize settles, unless
--- the player has scrolled up to read.
-local refit = Frames.Coalesce(function()
-    if internal.IsShown() and window.selected and module.db.dayLines and window.messages:AtBottom() then
-        showMessages(window)
-    end
-end, 0.2, module)
 
 -- Friends, Battle.net friends, the guild roster, or the group changed: the line under the name
 -- again, after a burst.
@@ -746,6 +784,7 @@ local function newMessages(f, parent)
         end
     end)
     messages:SetScript("OnHyperlinkLeave", GameTooltip_Hide)
+    drawDayLines(messages)
     return messages
 end
 
@@ -816,11 +855,6 @@ local function buildWindow(f)
     f.messages = newMessages(f, details)
     f.messages:SetPoint("TOPLEFT", line, "BOTTOMLEFT", 4, -4)
     f.messages:SetPoint("BOTTOMRIGHT", -10, 6)
-    f.measure = details:CreateFontString(nil, "BACKGROUND", "ChatFontNormal") -- never shown (dayLine)
-    f.measure:Hide()
-    if not f.sample then
-        f.messages:HookScript("OnSizeChanged", refit)
-    end
 
     -- The strip at the bottom: New Whisper under the list, the reply box under the conversation.
     f.new = ns.Frames.Button(f, L.WHISPERWINDOW_NEW, 130, function()

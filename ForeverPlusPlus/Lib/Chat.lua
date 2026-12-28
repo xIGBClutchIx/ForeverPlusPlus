@@ -974,17 +974,17 @@ function Chat.Selected()
 end
 
 -- Blizzard's own divider (its menus' and tooltips'): a thin line through the middle of clear art.
--- Its height is written out, since a height of 0 makes the width a multiple of the text's.
-local DIVIDER = "|TInterface\\Common\\UI-TooltipDivider-Transparent:10:%d|t"
+Chat.DIVIDER_ART = "Interface\\Common\\UI-TooltipDivider-Transparent"
+-- In text, its height is written out, since a height of 0 makes the width a multiple of the text's.
+local DIVIDER = "|T" .. Chat.DIVIDER_ART .. ":10:60|t"
 
----A line of text that parts what's above it from what's below, for a chat window or one of ours:
----small words with a thin line on each side.
+---A line of text that parts what's above it from what's below, for a chat window: small words with
+---a short thin line on each side. The lines can't follow the window's width, and wrap when they
+---don't fit it; a frame of ours draws DIVIDER_ART as textures instead (Whisper Window's days).
 ---@param words string
----@param width? number each line's, in px, 60 without it
 ---@return string
-function Chat.Divider(words, width)
-    local line = format(DIVIDER, width or 60)
-    return line .. " " .. words .. " " .. line
+function Chat.Divider(words)
+    return DIVIDER .. " " .. words .. " " .. DIVIDER
 end
 
 ---A small button in the art of Blizzard's chat menu and channel buttons, with an icon on it, for
