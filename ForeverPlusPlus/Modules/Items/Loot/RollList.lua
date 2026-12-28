@@ -116,6 +116,7 @@ function list.Shown(rollers, count)
     return shown
 end
 
+list.RAID = 40 -- the most players a roll can have
 list.TITLE = 16 -- the item's name over a box whose roll has gone
 
 ---How much of a roll and its box is above the line between them, and how much below, for `Stack`:
@@ -168,9 +169,6 @@ end
 
 local WIDTH, PAD = 265, 7
 local ROW, ICON = 15, 14
-local TOP_ROWS = 5 -- players in a box until its button shows the rest
-local COLUMN = 20 -- and then in each column, so a raid of 40 is two and fits the screen
-local MAX_NAMES = 40 -- players in its tooltip: a full raid
 
 local function markup(atlas)
     return format("|A:%s:%d:%d|a", atlas, ICON, ICON)
@@ -243,7 +241,7 @@ local function showTooltip(box)
     local shown = 0
     for _, roller in ipairs(view.rollers) do
         local info = roller.info
-        if shown < MAX_NAMES and ns.IsText(info.playerName, true) then
+        if shown < list.RAID and ns.IsText(info.playerName, true) then
             local icon = ICONS[roller.choice]
             local right = icon and markup(icon) or ns.Colors.Gray("...") -- still choosing
             if icon and ns.IsNumber(info.roll) then
@@ -348,8 +346,8 @@ local function fillTop(box, view)
     end
 end
 
----Shows a view in a box, and returns the box's height. It lists the first few players, or everyone
----once its button was clicked (`box.all`). `compact` leaves only its top line, for when
+---Shows a view in a box, and returns the box's height. It lists the first `players` players, or
+---everyone once its button was clicked (`box.all`), `column` in each column. `compact` leaves only its top line, for when
 ---several rolls are up. `title` is the item's name or link, shown over the box while `alone`, once
 ---its roll has gone.
 ---@param box table from NewBox
@@ -357,15 +355,17 @@ end
 ---@param title string?
 ---@param compact boolean
 ---@param alone boolean
+---@param players number
+---@param column number
 ---@return number height
-function list.FillBox(box, view, title, compact, alone)
+function list.FillBox(box, view, title, compact, alone, players, column)
     box.view, box.title = view, title
     box.item:SetText(alone and title or "")
     fillTop(box, view)
     local total = #view.rollers
-    local count = compact and 0 or box.all and total or min(total, TOP_ROWS)
+    local count = compact and 0 or box.all and total or min(total, players)
     local shown = list.Shown(view.rollers, count)
-    local columns = max(ceil(count / COLUMN), 1)
+    local columns = max(ceil(count / column), 1)
     local first = -PAD - ROW - 5 -- the first row's
     local y = first
     box:SetWidth(WIDTH * columns)
@@ -382,7 +382,7 @@ function list.FillBox(box, view, title, compact, alone)
         end
         local roller = shown[i]
         local icon = ICONS[roller.choice]
-        placeRow(box, row, first - (i - 1) % COLUMN * ROW, floor((i - 1) / COLUMN))
+        placeRow(box, row, first - (i - 1) % column * ROW, floor((i - 1) / column))
         if icon then
             row.icon:SetAtlas(icon)
         end
@@ -392,11 +392,11 @@ function list.FillBox(box, view, title, compact, alone)
         row.number:SetText(roller.info.roll)
         row.check:SetShown(ns.IsTrue(roller.info.isWinner))
     end
-    y = y - min(count, COLUMN) * ROW
+    y = y - min(count, column) * ROW
     for i = count + 1, #box.rows do
         hideRow(box.rows[i])
     end
-    local more = not compact and total > TOP_ROWS
+    local more = not compact and total > players
     if more and box.button then
         box.more:SetText(ns.Colors.Gold(box.all and L.LOOTROLLS_LIST_LESS
             or format(ns.Text.Plural(L.LOOTROLLS_LIST_MORE, total - count), total - count)))

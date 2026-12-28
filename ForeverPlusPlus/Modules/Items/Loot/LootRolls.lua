@@ -44,6 +44,8 @@ local module = ns.modules.Loot:NewPart({
     names = true,
     rollList = false, -- a box at each roll: who picked what, then who won
     rollListSide = "grow", -- the box over the roll ("top"), under it ("bottom"), or as Grow goes
+    rollListPlayers = 5, -- players in the box until its button shows the rest; a whole raid is all
+    rollListColumn = 20, -- and in each column, so a raid of 40 is two and fits the screen
     rollsOutline = "global", -- the seconds and counts: ns.Fonts.GLOBAL, Text Style's, else their own
     rollsSmooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
@@ -62,6 +64,17 @@ module:AddOptions(ns.Options({
         requires = "rollList", added = "2.0.0",
         choices = { { "grow", L.LOOTROLLS_LIST_SIDE_GROW }, { "top", L.POSITION_TOP },
             { "bottom", L.POSITION_BOTTOM } },
+    },
+    {
+        key = "rollListPlayers", name = L.LOOTROLLS_LIST_PLAYERS, description = L.LOOTROLLS_LIST_PLAYERS_DESC,
+        requires = "rollList", added = "2.0.0", min = 3, max = list.RAID, step = 1,
+        format = function(value)
+            return value >= list.RAID and L.LOOTROLLS_LIST_PLAYERS_ALL or format("%d", value)
+        end,
+    },
+    {
+        key = "rollListColumn", name = L.LOOTROLLS_LIST_COLUMN, description = L.LOOTROLLS_LIST_COLUMN_DESC,
+        requires = "rollList", added = "2.0.0", min = 10, max = list.RAID, step = 5, format = "%d",
     },
     ns.EditMode.ScaleOption("rollsScale", { section = L.EDITMODE_SECTION }),
     ns.Fonts.TextOptions("rolls", { section = L.EDITMODE_SECTION, added = "2.0.0" }),
@@ -120,6 +133,12 @@ local function listOnTop()
     return side == "top" or (side ~= "bottom" and module.db.rollsGrow == "up")
 end
 
+-- Draws a card's box as the options say, and returns its height.
+local function fillBox(card, compact, alone)
+    return list.FillBox(card.box, card.view, card.title, compact, alone, module.db.rollListPlayers,
+        module.db.rollListColumn)
+end
+
 -- Places rolls in order, each { frame, card }: a roll with its box over or under it, or either
 -- alone. With more than one up, each box is only its top line. The first roll sits on our frame,
 -- and a box whose roll has gone stays on its side of where the roll was.
@@ -128,7 +147,7 @@ local function arrange(rolls)
     for i, roll in ipairs(rolls) do
         local card, box = roll.card, 0
         if card then
-            box = list.FillBox(card.box, card.view, card.title, #rolls > 1, not roll.frame) + LIST_GAP
+            box = fillBox(card, #rolls > 1, not roll.frame) + LIST_GAP
         end
         heights[i] = list.Heights(roll.frame and ROLL_HEIGHT or nil, box, top)
     end
@@ -868,7 +887,7 @@ module.preview = {
                 height = height + (alone and PAGE_GAP or LIST_GAP) + (top and 0 or title)
                 card.box:ClearAllPoints()
                 card.box:SetPoint(side, sample, side, 0, way * height)
-                height = height + list.FillBox(card.box, card.view, card.title, false, alone)
+                height = height + fillBox(card, false, alone)
                     + (top and title or 0)
                 for _, text in ipairs(card.box.texts) do
                     style(text)

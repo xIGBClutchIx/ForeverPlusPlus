@@ -756,12 +756,17 @@ L.LOOTROLLS_NAMES_DESC = "Zeigt beim Zeigen auf Bedarf, Gier oder Passen eines W
 L.LOOTROLLS_NAMES_MORE = { "und %d weiterer", "und %d weitere" }
 L.LOOTROLLS_LIST = "Wurfliste"
 L.LOOTROLLS_LIST_DESC = "Zeigt bei jedem Wurf, wer was wählt, und danach den Gewinner und die Würfe aller, "
-    .. "bis 10 Sekunden nach dem Ende. Aufgeführt sind die ersten fünf Spieler, ein Knopf zeigt "
+    .. "bis 10 Sekunden nach dem Ende. Aufgeführt sind die führenden Spieler, ein Knopf zeigt "
     .. "den Rest. Bei mehreren Würfen ist jeder nur eine Zeile: Zeigt darauf, um alle zu sehen."
 L.LOOTROLLS_LIST_SIDE = "Listenposition"
 L.LOOTROLLS_LIST_SIDE_DESC = "Auf welcher Seite des Wurfs die Liste steht. „Wie Wachsen“ setzt sie nach oben, "
     .. "wenn Wachsen auf „Nach oben“ steht, sonst nach unten."
 L.LOOTROLLS_LIST_SIDE_GROW = "Wie Wachsen"
+L.LOOTROLLS_LIST_PLAYERS = "Angezeigte Spieler"
+L.LOOTROLLS_LIST_PLAYERS_DESC = "Wie viele Spieler die Liste zeigt, bevor ein Knopf den Rest zeigt. Ihr seid immer dabei."
+L.LOOTROLLS_LIST_PLAYERS_ALL = "Alle" -- the slider's last step
+L.LOOTROLLS_LIST_COLUMN = "Spieler pro Spalte"
+L.LOOTROLLS_LIST_COLUMN_DESC = "Wie viele Spieler in eine Spalte passen, bevor die Liste daneben eine neue beginnt."
 -- The button under a long list, and once it shows everyone.
 L.LOOTROLLS_LIST_MORE = { "%d weiteren zeigen", "%d weitere zeigen" }
 L.LOOTROLLS_LIST_LESS = "Weniger zeigen"
