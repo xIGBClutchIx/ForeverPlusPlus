@@ -727,6 +727,9 @@ L.LOOTROLLS_LIST_PLAYERS_DESC = "Сколько игроков видно в с�
 L.LOOTROLLS_LIST_PLAYERS_ALL = "Все" -- the slider's last step
 L.LOOTROLLS_LIST_COLUMN = "Игроков в столбце"
 L.LOOTROLLS_LIST_COLUMN_DESC = "Сколько игроков помещается в один столбец, прежде чем список начнёт следующий рядом."
+L.LOOTROLLS_LIST_TOOLTIP = "Подсказка предмета"
+L.LOOTROLLS_LIST_TOOLTIP_DESC = "Наведите курсор на название предмета над списком, чтобы увидеть его "
+    .. "подсказку. Название появляется там, когда само окно розыгрыша закрылось."
 -- The button under a long list, and once it shows everyone.
 L.LOOTROLLS_LIST_MORE = { "Показать ещё %d", "Показать ещё %d", "Показать ещё %d" }
 L.LOOTROLLS_LIST_LESS = "Свернуть"

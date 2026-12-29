@@ -1,7 +1,7 @@
 -- Loot Rolls' Roll List: the box over or under a group loot roll that says who picked what. What it
 -- shows is worked out here from a drop in the game's loot history (`View`, `Shown`), where each roll
 -- and its box go too (`Heights`, `Stack`), all from plain values so the offline tests run them, and
--- the box is drawn here (`NewBox`, `FillBox`). LootRolls.lua says when each one shows.
+-- the box is drawn here (`NewBox`, `FillBox`, `HoverItem`). LootRolls.lua says when each one shows.
 local _, ns = ...
 
 local ipairs, format, sort, type = ipairs, string.format, table.sort, type
@@ -344,6 +344,53 @@ local function fillTop(box, view)
             top.number:SetText(format(ns.Text.Plural(L.LOOTROLLS_LIST_CHOOSING, view.waiting), view.waiting))
         end
     end
+end
+
+local function showItem(hover)
+    GameTooltip:SetOwner(hover, "ANCHOR_RIGHT")
+    GameTooltip:SetHyperlink(hover.link)
+end
+
+---With `on`, pointing at the item's name over a box shows the item's tooltip, as pointing at the item
+---in the game's own Loot Rolls window does (LootHistoryElementMixin:Init, LootHistory.lua, build
+---1.60.1.71619). Only the name's own width takes the mouse, and never a click. Called after `FillBox`,
+---which writes the name.
+---@param box table from NewBox
+---@param on boolean the name is over the box, and the option is on
+---@param link any the item's link
+function list.HoverItem(box, on, link)
+    local hover = box.hover
+    if not (on and ns.IsText(link, true)) then
+        if hover then
+            hover:Hide()
+        end
+        return
+    end
+    if not hover then
+        hover = CreateFrame("Frame", nil, box)
+        hover:Hide()
+        hover:EnableMouse(false)
+        if hover.SetMouseMotionEnabled then
+            hover:SetMouseMotionEnabled(true)
+        end
+        hover:SetPoint("BOTTOMLEFT", box, "TOPLEFT", PAD, 0)
+        hover:SetHeight(list.TITLE)
+        hover:SetScript("OnEnter", showItem)
+        hover:SetScript("OnLeave", hideTooltip)
+        hover:SetScript("OnHide", hideTooltip)
+        box.hover = hover
+    end
+    hover.link = link
+    hover:SetWidth(max(min(ns.Text.Width(box.item), box:GetWidth() - PAD * 2), 1))
+    hover:Show()
+end
+
+---Whether the mouse is on a box, or on the item's name over it while that has a tooltip.
+---@param box table
+---@return boolean
+function list.IsMouseOver(box)
+    local hover = box.hover
+    return box:IsMouseOver() or hover ~= nil and hover:IsVisible() and hover:IsMouseOver()
 end
 
 ---Shows a view in a box, and returns the box's height. It lists the first `players` players, or

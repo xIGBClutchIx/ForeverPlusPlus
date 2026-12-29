@@ -621,6 +621,9 @@ L.LOOTROLLS_LIST_PLAYERS_DESC = "列表在显示其余玩家的按钮之前显�
 L.LOOTROLLS_LIST_PLAYERS_ALL = "所有人" -- the slider's last step
 L.LOOTROLLS_LIST_COLUMN = "每列人数"
 L.LOOTROLLS_LIST_COLUMN_DESC = "一列显示多少名玩家后，列表会在旁边另起一列。"
+L.LOOTROLLS_LIST_TOOLTIP = "物品提示信息"
+L.LOOTROLLS_LIST_TOOLTIP_DESC = "指向列表上方的物品名称即可查看该物品的提示信息。"
+    .. "掷骰框关闭后，名称才会显示在那里。"
 -- The button under a long list, and once it shows everyone.
 L.LOOTROLLS_LIST_MORE = { "再显示%d人" }
 L.LOOTROLLS_LIST_LESS = "显示更少"

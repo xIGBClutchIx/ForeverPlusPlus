@@ -46,6 +46,7 @@ local module = ns.modules.Loot:NewPart({
     rollListSide = "grow", -- the box over the roll ("top"), under it ("bottom"), or as Grow goes
     rollListPlayers = 5, -- players in the box until its button shows the rest; a whole raid is all
     rollListColumn = 20, -- and in each column, so a raid of 40 is two and fits the screen
+    rollListTooltip = false, -- pointing at the item's name over a box shows the item's tooltip
     rollsOutline = "global", -- the seconds and counts: ns.Fonts.GLOBAL, Text Style's, else their own
     rollsSmooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
@@ -75,6 +76,10 @@ module:AddOptions(ns.Options({
     {
         key = "rollListColumn", name = L.LOOTROLLS_LIST_COLUMN, description = L.LOOTROLLS_LIST_COLUMN_DESC,
         requires = "rollList", added = "2.0.0", min = 10, max = list.RAID, step = 5, format = "%d",
+    },
+    {
+        key = "rollListTooltip", name = L.LOOTROLLS_LIST_TOOLTIP, description = L.LOOTROLLS_LIST_TOOLTIP_DESC,
+        requires = "rollList", added = "2.0.0",
     },
     ns.EditMode.ScaleOption("rollsScale", { section = L.EDITMODE_SECTION }),
     ns.Fonts.TextOptions("rolls", { section = L.EDITMODE_SECTION, added = "2.0.0" }),
@@ -135,8 +140,10 @@ end
 
 -- Draws a card's box as the options say, and returns its height.
 local function fillBox(card, compact, alone)
-    return list.FillBox(card.box, card.view, card.title, compact, alone, module.db.rollListPlayers,
+    local height = list.FillBox(card.box, card.view, card.title, compact, alone, module.db.rollListPlayers,
         module.db.rollListColumn)
+    list.HoverItem(card.box, alone and module.db.rollListTooltip, card.link)
+    return height
 end
 
 -- Places rolls in order, each { frame, card }: a roll with its box over or under it, or either
@@ -176,7 +183,7 @@ end
 
 -- The rolls up now, in the order they're placed: Blizzard's roll frames first, each { frame,
 -- rollID, key (which item it is), card }, then boxes whose roll frame has gone. A card is a Roll
--- List box and what it shows: { id, box, view, title, at }, `at` when it last changed.
+-- List box and what it shows: { id, box, view, title, link, at }, `at` when it last changed.
 local slots = {}
 
 local editing = false -- Edit Mode is open
@@ -588,7 +595,7 @@ local function watchExpiry()
         dropCards(function(card)
             if endOf(card) > now then
                 return false
-            elseif card.box:IsMouseOver() then
+            elseif list.IsMouseOver(card.box) then
                 card.at = card.at + 2 -- being read
                 return false
             end
@@ -652,7 +659,7 @@ local function listDrop(encounterID, drop)
     if not (card.view and card.view.over) then
         card.at = GetTime()
     end
-    card.view, card.title = view, drop.itemHyperlink
+    card.view, card.title, card.link = view, drop.itemHyperlink, drop.itemHyperlink
     placeRolls()
     watchExpiry()
 end
@@ -847,6 +854,7 @@ local function exampleCard(card, parent, example, over)
     card.view = list.View(exampleDrop(over))
     local name = C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(example.id)
     card.title = ns.IsText(name, true) and ns.Colors.Text(ns.Colors.Quality(example.quality), name) or ""
+    card.link = format("item:%d", example.id)
     return card
 end
 

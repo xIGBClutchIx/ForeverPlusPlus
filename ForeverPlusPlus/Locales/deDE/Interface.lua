@@ -767,6 +767,9 @@ L.LOOTROLLS_LIST_PLAYERS_DESC = "Wie viele Spieler die Liste zeigt, bevor ein Kn
 L.LOOTROLLS_LIST_PLAYERS_ALL = "Alle" -- the slider's last step
 L.LOOTROLLS_LIST_COLUMN = "Spieler pro Spalte"
 L.LOOTROLLS_LIST_COLUMN_DESC = "Wie viele Spieler in eine Spalte passen, bevor die Liste daneben eine neue beginnt."
+L.LOOTROLLS_LIST_TOOLTIP = "Gegenstands-Tooltip"
+L.LOOTROLLS_LIST_TOOLTIP_DESC = "Zeigt auf den Namen eines Gegenstands über der Liste, um seinen Tooltip zu "
+    .. "sehen. Der Name steht dort, sobald der Wurf selbst geschlossen ist."
 -- The button under a long list, and once it shows everyone.
 L.LOOTROLLS_LIST_MORE = { "%d weiteren zeigen", "%d weitere zeigen" }
 L.LOOTROLLS_LIST_LESS = "Weniger zeigen"

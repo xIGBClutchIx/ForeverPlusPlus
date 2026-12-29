@@ -772,6 +772,9 @@ L.LOOTROLLS_LIST_PLAYERS_DESC = "How many players the list shows before its butt
 L.LOOTROLLS_LIST_PLAYERS_ALL = "Everyone" -- the slider's last step
 L.LOOTROLLS_LIST_COLUMN = "Players in a Column"
 L.LOOTROLLS_LIST_COLUMN_DESC = "How many players go in one column before the list starts another beside it."
+L.LOOTROLLS_LIST_TOOLTIP = "Item Tooltip"
+L.LOOTROLLS_LIST_TOOLTIP_DESC = "Point at an item's name above its list to see the item's tooltip. The "
+    .. "name shows there once the roll itself has closed."
 -- The button under a long list, and once it shows everyone.
 L.LOOTROLLS_LIST_MORE = { "Show %d More", "Show %d More" }
 L.LOOTROLLS_LIST_LESS = "Show Less"

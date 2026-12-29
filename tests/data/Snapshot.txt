@@ -679,6 +679,7 @@ option Loot.rollList | checkbox false | part lootRolls
 option Loot.rollListColumn | slider 20 in 10..40 step 5 | part lootRolls
 option Loot.rollListPlayers | slider 5 in 3..40 step 1 | part lootRolls
 option Loot.rollListSide | dropdown "grow" of grow,top,bottom | part lootRolls
+option Loot.rollListTooltip | checkbox false | part lootRolls
 option Loot.rollsGrow | dropdown "up" of up,down,left,right | part lootRolls
 option Loot.rollsOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lootRolls
 option Loot.rollsScale | slider 100 in 50..200 step 10 | part lootRolls

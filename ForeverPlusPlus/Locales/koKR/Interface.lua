@@ -678,6 +678,9 @@ L.LOOTROLLS_LIST_PLAYERS_DESC = "나머지를 보는 버튼 앞에 목록에 표
 L.LOOTROLLS_LIST_PLAYERS_ALL = "모두" -- the slider's last step
 L.LOOTROLLS_LIST_COLUMN = "열당 인원"
 L.LOOTROLLS_LIST_COLUMN_DESC = "목록이 옆에 새 열을 시작하기 전까지 한 열에 표시할 인원입니다."
+L.LOOTROLLS_LIST_TOOLTIP = "아이템 툴팁"
+L.LOOTROLLS_LIST_TOOLTIP_DESC = "목록 위의 아이템 이름을 가리키면 아이템 툴팁을 표시합니다. 이름은 주사위 굴림 "
+    .. "창이 닫힌 뒤에 그곳에 표시됩니다."
 -- The button under a long list, and once it shows everyone.
 L.LOOTROLLS_LIST_MORE = { "%d명 더 보기" }
 L.LOOTROLLS_LIST_LESS = "간단히"
