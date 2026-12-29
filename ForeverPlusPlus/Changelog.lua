@@ -526,8 +526,9 @@ ns.changelog = {
                     .. "a dot to set a map pin there." },
                 { L.AUTOROLL_TITLE, "A new part of the Loot module, off by default, that rolls for "
                     .. "you on group loot: Greed or Pass on gear your character can't use (Greed to "
-                    .. "start with), and Greed on green items that bind when equipped if you like. It "
-                    .. "never rolls Need, never on an item that binds when picked up, and by default "
+                    .. "start with), up to the quality you pick under Highest Quality (Rare to start "
+                    .. "with, so an epic is left to you), and Greed on green items that bind when "
+                    .. "equipped if you like. It never rolls Need, never on an item that binds when picked up, and by default "
                     .. "never in a raid group; hold the Skip Key as a roll appears to roll yourself. "
                     .. "Chat says what it rolled on each item, and why." },
                 "For addon authors: the public API knows a module's parts. IsPartEnabled says "

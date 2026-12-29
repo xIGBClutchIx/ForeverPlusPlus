@@ -22,7 +22,7 @@ local function item(fields)
     return out
 end
 local function rules(fields)
-    local out = { unusable = "greed", greens = "off", notInRaids = true }
+    local out = { unusable = "greed", unusableQuality = 3, greens = "off", notInRaids = true }
     for key, value in pairs(fields or {}) do
         out[key] = value
     end
@@ -51,6 +51,24 @@ eq(roll(unreadable, rules(), NOW), "nil nil", "unusable: Greed while canGreed ca
 eq(roll(item(), rules({ unusable = "pass" }), NOW), "nil nil", "usable gear is left alone")
 eq(roll(item({ usable = false, gear = false }), rules({ unusable = "pass" }), NOW), "nil nil",
     "something not gear (a recipe) is never judged as unusable")
+
+-- Up to a quality: an epic is the player's call unless they say otherwise.
+local function unusableOf(quality, fields)
+    return roll(item({ usable = false, bindsOnEquip = true, quality = quality }), rules(fields), NOW)
+end
+eq(unusableOf(3), "2 unusable", "quality: a blue up to Rare")
+eq(unusableOf(4), "nil nil", "quality: an epic is left alone up to Rare")
+eq(unusableOf(4, { unusable = "pass" }), "nil nil", "quality: an epic isn't passed on up to Rare")
+eq(unusableOf(4, { unusableQuality = 4 }), "2 unusable", "quality: an epic up to Epic")
+eq(unusableOf(5, { unusableQuality = 4 }), "nil nil", "quality: a legendary is always left alone")
+eq(unusableOf(3, { unusableQuality = 2 }), "nil nil", "quality: a blue is left alone up to Uncommon")
+eq(unusableOf(2, { unusableQuality = 2 }), "2 unusable", "quality: a green up to Uncommon")
+local noQuality = item({ usable = false })
+noQuality.quality = nil
+eq(roll(noQuality, rules({ unusableQuality = 4 }), NOW), "nil nil",
+    "quality: one that can't be read is left alone")
+eq(roll(item({ bindsOnEquip = true, quality = 4 }), rules({ unusableQuality = 4, greens = "greed" }), NOW),
+    "nil nil", "quality: an epic the character can use is never rolled on")
 
 -- Green items that bind when equipped -------------------------------------------------------------
 

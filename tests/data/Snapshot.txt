@@ -630,6 +630,7 @@ option ItemTooltips.shortSpell | checkbox true | part shortStats
 option Loot.align | dropdown "left" of left,right | part lootLog
 option Loot.autoRollChat | dropdown "global" of global,off,addon,game | part autoRoll
 option Loot.autoRollGreens | dropdown "off" of greed,off | part autoRoll
+option Loot.autoRollQuality | dropdown 3 of 2,3,4 | part autoRoll
 option Loot.autoRollRaids | checkbox true | part autoRoll
 option Loot.autoRollSkipKey | dropdown "shift" of shift,ctrl,alt,none | part autoRoll
 option Loot.autoRollUnusable | dropdown "greed" of greed,pass,off | part autoRoll

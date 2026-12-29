@@ -1,6 +1,6 @@
 -- Loot's Auto Roll: rolls on group loot by itself where the player set a rule: Greed or Pass on
--- gear the character can't use, and Greed on green items that bind when equipped, and says in chat
--- what it rolled. It never rolls Need, and never on an item that binds when picked up: the game
+-- gear the character can't use up to a quality, and Greed on green items that bind when equipped,
+-- and says in chat what it rolled. It never rolls Need, and never on an item that binds when picked up: the game
 -- asks the player to confirm that roll (CONFIRM_LOOT_ROLL, answered by Blizzard's popup or Item
 -- Popups' Auto Confirm Rolls). AutoRollRules.lua has the rules; this file reads the roll and the item,
 -- and rolls.
@@ -25,12 +25,15 @@ local L = ns.L
 local Equipment = ns.Equipment
 local internal = ns.modules.Loot.internal.autoRoll
 
+local EPIC = 4 -- Enum.ItemQuality.Epic
+
 local module = ns.modules.Loot:NewPart({
     key = "autoRoll", name = L.AUTOROLL_TITLE, description = L.AUTOROLL_DESC,
     section = L.AUTOROLL_TITLE,
 }, {
     autoRoll = false, -- it rolls in the player's name
     autoRollUnusable = "greed", -- "greed", "pass", or "off": gear the character can't use
+    autoRollQuality = 3, -- the best quality of it rolled on (Enum.ItemQuality); better is the player's
     autoRollGreens = "off", -- "greed" or "off": green items that bind when equipped
     autoRollRaids = true, -- Not in Raids: leave every roll alone in a raid group
     autoRollSkipKey = "shift",
@@ -75,6 +78,17 @@ module:AddOptions({
         },
     },
     {
+        key = "autoRollQuality",
+        name = L.AUTOROLL_QUALITY,
+        description = L.AUTOROLL_QUALITY_DESC,
+        requires = "autoRollUnusable",
+        choices = {
+            { 2, L.LOOTLOG_QUALITY_UNCOMMON },
+            { 3, L.LOOTLOG_QUALITY_RARE },
+            { EPIC, L.LOOTLOG_QUALITY_EPIC },
+        },
+    },
+    {
         key = "autoRollGreens",
         name = L.AUTOROLL_GREENS,
         description = L.AUTOROLL_GREENS_DESC,
@@ -99,11 +113,12 @@ local function rolledText(rollType, why, link)
 end
 
 -- The Settings page's example: the roll the options would make first, on a made-up item, once the
--- client has the item.
+-- client has the item: an epic only where the options roll on one.
 function module:example()
     local db, Previews = self.db, ns.Previews
     if db.autoRollUnusable ~= "off" then
-        local link = Previews.ItemLink(Previews.ITEM.helm)
+        local link = Previews.ItemLink(db.autoRollQuality >= EPIC and Previews.ITEM.helm
+            or Previews.ITEM.green)
         local rollType = db.autoRollUnusable == "pass" and internal.PASS or internal.GREED
         return link and rolledText(rollType, "unusable", link) or nil
     elseif db.autoRollGreens == "greed" then
@@ -170,6 +185,7 @@ local function try(rollID, state)
     local db = module.db
     local rollType, why = internal.Decide(item, {
         unusable = db.autoRollUnusable,
+        unusableQuality = db.autoRollQuality,
         greens = db.autoRollGreens,
         notInRaids = db.autoRollRaids,
     }, state)
