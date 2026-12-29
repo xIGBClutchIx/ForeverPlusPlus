@@ -112,3 +112,20 @@ ok(group(7257) ~= group(7258), "data: Fire Protection isn't Frost Protection")
 ok(not outclassedBy(24367, 6624) and not outclassedBy(6624, 24367),
     "data: Free Action and Living Action Potion differ in more than time")
 ok(outclassedBy(1250783, 1250784), "data: Greater Fortitude outclasses Fortitude")
+
+-- A recipe nobody but others can use (Auto Roll's Materials, Recipes, and Bags): one for a profession
+-- the character doesn't have, never one anyone can learn.
+GetProfessions = function() end -- kept as the file loads
+T.load("Lib/GameData") -- a set is made once, so the sets start over too
+T.load("Lib/Professions")
+Professions = ns.Professions
+Professions.Rank = function(line)
+    return line == 197 and 75 or nil -- a Tailor
+end
+eq(Professions.IsForeignRecipe(1), true, "foreign: a leatherworking pattern for a Tailor")
+eq(Professions.IsForeignRecipe(2), false, "foreign: not a tailoring one")
+eq(Professions.IsForeignRecipe(5), false, "foreign: nor cooking, which anyone can learn")
+eq(Professions.IsForeignRecipe(7), false, "foreign: nor First Aid")
+eq(Professions.IsForeignRecipe(9), false, "foreign: nor fishing")
+eq(Professions.IsForeignRecipe(0), false, "foreign: a book is a class's, not a profession's")
+eq(Professions.IsForeignRecipe(nil), false, "foreign: a kind that can't be read")

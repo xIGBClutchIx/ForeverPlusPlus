@@ -240,6 +240,8 @@ Previews.ITEM = {
     -- too, and Item Tooltips' page starts on it: an Uncommon weapon's disenchant is known, where
     -- every epic in the list is over item level 60, whose disenchants are only learned in play.
     green = Item(2018, "Skeletal Longsword"),
+    -- Cloth, for the example of Auto Roll's Lighter Armor (in ItemSparse, build 1.60.1.71619).
+    boots = Item(2583, "Woolen Boots"),
     -- An item Classic never had, for Item Tooltips' New in Forever, whose part picks it: the
     -- Cozy Sleeping Bag, in Forever's item table and not Classic's (Data/Items.lua's, where it's
     -- kept for Smart Buff's Sleeping Bag). In the list too.

@@ -1194,36 +1194,74 @@ L.LOOT_DESC = "Take everything at once, see what you loot in a few lines on scre
 
 -- AutoRoll
 L.AUTOROLL_TITLE = "Auto Roll"
-L.AUTOROLL_DESC = "Roll Greed or Pass for you on group loot, by the rules you pick: on gear you can't "
-    .. "use, and on green items that bind when equipped."
-L.AUTOROLL_NOTICE = "Never rolls Need, or on an item that binds when picked up unless you say so."
-L.AUTOROLL_NOTICE_DESC = "Most rare and epic gear binds when picked up. Bind on Pickup Gear Too rolls "
-    .. "on the gear you can't use."
+L.AUTOROLL_DESC = "Roll Greed or Pass for you on group loot, by the rules you pick. They're "
+    .. "asked from the top, and the first that covers an item decides."
+L.AUTOROLL_NOTICE = "Never rolls Need, and leaves what no rule covers to you."
+L.AUTOROLL_NOTICE_DESC = "Where the game offers a Transmogrification roll in place of Greed, "
+    .. "Greed makes that roll." -- [quotes: TRANSMOGRIFICATION]
 L.AUTOROLL_REFUSED = "The game blocked Auto Roll from rolling."
 L.AUTOROLL_REFUSED_DESC = "It stops until /reload, and every roll is yours meanwhile."
 L.AUTOROLL_UNUSABLE = "Gear You Can't Use"
-L.AUTOROLL_UNUSABLE_DESC = "What to roll on armor and weapons your character can't use, such as plate "
-    .. "for a Mage. Gear you can use, now or at a higher level, is left to you, unless Bind on "
-    .. "Equip Green Items covers it."
-L.AUTOROLL_QUALITY = "Highest Quality"
-L.AUTOROLL_QUALITY_DESC = "The best gear you can't use that it rolls on. Anything better is left to "
-    .. "you, so a valuable item is your call."
-L.AUTOROLL_BOUND = "Bind on Pickup Gear Too"
-L.AUTOROLL_BOUND_DESC = "Roll on gear you can't use that binds when picked up, as most rare gear does. "
-    .. "For Greed, it also confirms the game's warning about that roll."
+L.AUTOROLL_UNUSABLE_DESC = "What to roll on armor and weapons your character can never use, such "
+    .. "as plate for a Mage. Gear you could use at a higher level or with training doesn't "
+    .. "count."
+L.AUTOROLL_LIGHTER = "Lighter Armor"
+L.AUTOROLL_LIGHTER_DESC = "What to roll on armor of a lighter type than the heaviest you can "
+    .. "wear, such as cloth for a Druid. Cloaks don't count."
+L.AUTOROLL_WORSE = "Gear Worse Than Yours"
+L.AUTOROLL_WORSE_DESC = "What to roll on gear Upgrade Arrows scores below what you wear, which "
+    .. "can include gear for another role. Trinkets and relics don't count, since their effects "
+    .. "can't be scored."
 L.AUTOROLL_GREENS = "Bind on Equip Green Items"
-L.AUTOROLL_GREENS_DESC = "What to roll on green items that bind when equipped, even ones you could "
-    .. "use. Gear You Can't Use comes first."
+L.AUTOROLL_GREENS_DESC = "What to roll on green items that bind when equipped, even ones you "
+    .. "could use."
+L.AUTOROLL_GOODS = "Materials, Recipes, and Bags"
+L.AUTOROLL_GOODS_DESC = "What to roll on crafting materials, consumables, bags, lockboxes, and "
+    .. "recipes for professions you don't have. Recipes you could learn don't count."
+L.AUTOROLL_REST = "Everything Else"
+L.AUTOROLL_REST_DESC = "What to roll on anything the rules above don't cover, gear you could use "
+    .. "included. Quest items are always left to you."
 L.AUTOROLL_GREED = "Greed" -- a roll
 L.AUTOROLL_PASS = "Pass" -- a roll
 L.AUTOROLL_OFF = "Off"
+L.AUTOROLL_SECTION_LIMITS = "Limits" -- the header over what holds for every rule
+L.AUTOROLL_QUALITY = "Bind on Equip Up To"
+L.AUTOROLL_QUALITY_DESC = "The best quality any rule rolls on when an item binds when equipped "
+    .. "or doesn't bind, so you could sell it. Anything better is left to you."
+L.AUTOROLL_BOUND = "Bind on Pickup Up To"
+L.AUTOROLL_BOUND_DESC = "The best quality any rule rolls on when an item binds when picked up, "
+    .. "as most dungeon gear does. For Greed, it also confirms the game's warning about that "
+    .. "roll."
 L.AUTOROLL_RAIDS = "Not in Raids"
 L.AUTOROLL_RAIDS_DESC = "Leave every roll to you while you're in a raid group."
-L.AUTOROLL_KEY_DESC = "Hold this key as a roll appears to leave it to you."
-L.AUTOROLL_CHAT_DESC = "Say in chat what was rolled on each item, and why."
-L.AUTOROLL_GREED_UNUSABLE = "Rolled Greed on %s, which you can't use." -- item link
-L.AUTOROLL_PASS_UNUSABLE = "Passed on %s, which you can't use." -- item link
-L.AUTOROLL_GREED_GREEN = "Rolled Greed on %s, a green item that binds when equipped." -- item link
+L.AUTOROLL_DELAY = "Wait Before Rolling"
+L.AUTOROLL_DELAY_DESC = "How long a roll stays open for you to make yourself before a rule makes "
+    .. "it."
+L.AUTOROLL_NOW = "Right Away" -- the wait at 0
+L.AUTOROLL_KEY_DESC = "Hold this key as a roll appears, or as the wait ends, to leave it to you."
+L.AUTOROLL_CHAT_DESC = "Say in chat what was rolled on each item, and which rule did it."
+L.AUTOROLL_LINE_GREED = "Rolled Greed on %s (%s)." -- item link, the rule's name
+L.AUTOROLL_LINE_PASS = "Passed on %s (%s)." -- item link, the rule's name
+L.AUTOROLL_LINE_TRANSMOG = "Rolled Transmogrification on %s (%s)." -- item link, the rule's name [quotes: TRANSMOGRIFICATION]
+-- [english]
+L.AUTOROLL_LOG = "Print Auto Roll's Decisions"
+L.AUTOROLL_LOG_DESC = "Print in chat what Auto Roll did with each roll, why, and what it read about "
+    .. "the item, the rolls it left to you included."
+L.AUTOROLL_LOG_LINE = "Auto Roll, roll %d: %s. %s" -- the roll's ID, the rule or why not, the facts
+L.AUTOROLL_LOG_FACTS = "%s quality %s, binds on pickup %s, Greed %s, Transmog %s, never usable %s, "
+    .. "lighter %s, worse %s, goods %s" -- item link, then what was read
+L.AUTOROLL_LOG_KEY = "left to you, the Skip Key was held"
+L.AUTOROLL_LOG_RAID = "left to you, in a raid group"
+L.AUTOROLL_LOG_UNKNOWN = "left to you, whether it binds can't be read"
+L.AUTOROLL_LOG_QUEST = "left to you, a quest item"
+L.AUTOROLL_LOG_NORULE = "left to you, no rule that's on covers it"
+L.AUTOROLL_LOG_QUALITY = "left to you, better than the limit"
+L.AUTOROLL_LOG_BOUND = "left to you, Bind on Pickup Up To is Off"
+L.AUTOROLL_LOG_BUTTON = "left to you, the game offers no Greed"
+L.AUTOROLL_LOG_CONFIRM = "left to you, the game's warning can't be answered"
+L.AUTOROLL_LOG_PLAYER = "you rolled, or it closed"
+L.AUTOROLL_LOG_REFUSED = "left to you, the game blocked an earlier roll"
+-- [/english]
 
 -- LootLog
 L.LOOTLOG_TITLE = "Loot Log"

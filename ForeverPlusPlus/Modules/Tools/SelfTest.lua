@@ -723,9 +723,10 @@ local function onEvent(_, event, ...)
         -- What Auto Roll goes by beside them: whether the game says the character can use it.
         if ns.IsText(link) then
             local _, itemID = call("C_Item.GetItemInfoInstant", link)
-            record(format("loot roll %s: can use %s; class, subclass, bind %s", text(rollID),
+            local kind = { select(13, call("C_Item.GetItemInfo", link)) }
+            record(format("loot roll %s: can use %s; never use %s; class, subclass, bind %s", text(rollID),
                 join(call("C_PlayerInfo.CanUseItem", itemID)),
-                join(select(13, call("C_Item.GetItemInfo", link)))))
+                text(ns.Equipment.NeverUse(link, kind[1], kind[2])), join(unpack(kind, 1, 3))))
         end
     elseif event == "CHAT_MSG_SYSTEM" or event == "CHAT_MSG_COMBAT_FACTION_CHANGE" then
         local message = ...

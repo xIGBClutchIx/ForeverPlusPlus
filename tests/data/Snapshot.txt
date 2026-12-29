@@ -629,13 +629,19 @@ option ItemTooltips.shortRegen | checkbox true | part shortStats
 option ItemTooltips.shortSkill | checkbox true | part shortStats
 option ItemTooltips.shortSpell | checkbox true | part shortStats
 option Loot.align | dropdown "left" of left,right | part lootLog
-option Loot.autoRollBound | checkbox false | part autoRoll
+option Loot.autoRollBoundQuality | dropdown 3 of off,2,3,4 | part autoRoll
 option Loot.autoRollChat | dropdown "global" of global,off,addon,game | part autoRoll
-option Loot.autoRollGreens | dropdown "off" of greed,off | part autoRoll
+option Loot.autoRollDelay | slider 0 in 0..15 step 1 | part autoRoll
+option Loot.autoRollGoods | dropdown "off" of greed,pass,off | part autoRoll
+option Loot.autoRollGreens | dropdown "off" of greed,pass,off | part autoRoll
+option Loot.autoRollLighter | dropdown "off" of greed,pass,off | part autoRoll
+option Loot.autoRollLog | checkbox false | part autoRoll | debug
 option Loot.autoRollQuality | dropdown 3 of 2,3,4 | part autoRoll
 option Loot.autoRollRaids | checkbox true | part autoRoll
+option Loot.autoRollRest | dropdown "off" of greed,pass,off | part autoRoll
 option Loot.autoRollSkipKey | dropdown "shift" of shift,ctrl,alt,none | part autoRoll
 option Loot.autoRollUnusable | dropdown "greed" of greed,pass,off | part autoRoll
+option Loot.autoRollWorse | dropdown "off" of greed,pass,off | part autoRoll
 option Loot.background | slider 0 in 0..100 step 5 | part lootLog
 option Loot.border | checkbox false | part lootLog
 option Loot.borderSize | slider 100 in 50..200 step 10 | part lootLog
