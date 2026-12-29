@@ -397,28 +397,6 @@ function Professions.Kind(name)
     return node and LINE_KINDS[node[1]]
 end
 
--- The skill line each kind of recipe is for (Enum.ItemRecipeSubclass), of the professions a character
--- has two of. Cooking's (5), First Aid's (7), and Fishing's (9) are for anyone, and a Book (0) is for
--- a class, not a profession.
-local RECIPE_LINES = {
-    [1] = 165, -- Leatherworking
-    [2] = 197, -- Tailoring
-    [3] = 202, -- Engineering
-    [4] = Professions.BLACKSMITHING,
-    [6] = 171, -- Alchemy
-    [8] = 333, -- Enchanting
-}
-
----Whether a recipe of this kind is only for a profession the character doesn't have. False for one
----of theirs, one anyone can learn (Cooking, First Aid, Fishing), a class's book, and while the client
----can't say.
----@param subclassID number? the recipe item's subclass (Enum.ItemRecipeSubclass)
----@return boolean
-function Professions.IsForeignRecipe(subclassID)
-    local line = RECIPE_LINES[subclassID]
-    return line ~= nil and GetProfessions ~= nil and Professions.Rank(line) == nil
-end
-
 ---Every herb and vein known, seeded and learned: `for name, node in Professions.EachNode()`,
 ---with node as Professions.Node gives it. Don't change the tables.
 ---@return function iterator

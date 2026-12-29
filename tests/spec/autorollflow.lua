@@ -1,9 +1,9 @@
--- Loot's Auto Roll as rolls open, wait, load, and close: which calls it makes to the game and when.
+-- Loot's Auto Roll as rolls open, load, and close: which calls it makes to the game and when.
 -- tests/spec/autoroll.lua has the rules themselves.
 local T = ...
 local eq = T.eq
 
-local clock, timers = 100, {}
+local clock = 100
 local calls = {} -- what was called on the game: "roll 1 2", "confirm 1 2"
 local loaded, rolls = {}, {} -- link -> its data is in; rollID -> { bound, greed, transmog, link }
 local down, inRaid, refuse = false, false, false
@@ -11,12 +11,6 @@ local fire
 
 local ns, env, broken = T.Whole(function(e)
     e.GetTime = function() return clock end
-    e.C_Timer = { NewTimer = function(seconds, fn)
-        local timer = { at = clock + seconds, fn = fn }
-        function timer.Cancel() timer.fn = nil end
-        timers[#timers + 1] = timer
-        return timer
-    end, After = function() end, NewTicker = function() return { Cancel = function() end } end }
     e.RollOnLoot = function(rollID, rollType)
         calls[#calls + 1] = "roll " .. rollID .. " " .. rollType
         if refuse then
@@ -55,7 +49,6 @@ ns.Gamepad.On = function() return false end
 ns.Keys.IsDown = function() return down end
 local never = true
 ns.Equipment.NeverUse = function() return never end
-ns.Equipment.HeaviestArmor = function() return 1 end
 
 local db = setmetatable({}, { __index = parent.defaults })
 module.enabled, module.db = true, db
@@ -64,17 +57,6 @@ module:OnEnable()
 function fire(event, ...)
     if heard[event] then
         heard[event](event, ...)
-    end
-end
--- Moves the clock, running the timers due.
-local function wait(seconds)
-    clock = clock + seconds
-    for _, timer in ipairs(timers) do
-        if timer.fn and timer.at <= clock then
-            local fn = timer.fn
-            timer.fn = nil
-            fn()
-        end
     end
 end
 -- The calls made since the last look, as one string.
@@ -90,7 +72,7 @@ local function open(rollID, fields)
 end
 loaded["item:1"] = true
 
--- Right away, and what the game asks after.
+-- The roll, and what the game asks after.
 open(1)
 eq(made(), "roll 1 2", "rolls as the roll opens")
 eq(#said, 1, "and says so")
@@ -111,36 +93,6 @@ open(4, { bound = true, transmog = true })
 fire("CONFIRM_LOOT_ROLL", 4, 4, "")
 eq(made(), "roll 4 4, confirm 4 4", "Transmog in Greed's place, answered too")
 
--- The wait.
-db.autoRollDelay = 5
-open(5)
-eq(made(), "", "waits first")
-wait(3)
-open(6)
-wait(2)
-eq(made(), "roll 5 2", "rolls as the wait ends, and only that one")
-wait(3)
-eq(made(), "roll 6 2", "then the next, at its own time")
-open(7)
-hooked.RollOnLoot(7, 1)
-wait(6)
-eq(made(), "", "the player's own roll during the wait is the end of it")
-open(8)
-fire("CANCEL_LOOT_ROLL", 8)
-wait(6)
-eq(made(), "", "so is the roll closing")
-open(10)
-down = true
-wait(6)
-down = false
-eq(made(), "", "the Skip Key held as the wait ends")
-down = true
-open(11)
-down = false
-wait(6)
-eq(made(), "", "or as the roll opened")
-db.autoRollDelay = 0
-
 -- Items the client hasn't loaded.
 open(12, { link = "item:2" })
 eq(made(), "", "waits for the item")
@@ -152,6 +104,17 @@ never = true
 fire("GET_ITEM_INFO_RECEIVED", 2, true)
 eq(made(), "roll 12 2", "then rolls")
 eq(heard.GET_ITEM_INFO_RECEIVED, nil, "and stops listening")
+down = true
+open(5, { link = "item:3" })
+down = false
+open(6, { link = "item:3" })
+open(7, { link = "item:3" })
+open(8, { link = "item:3" })
+hooked.RollOnLoot(6, 1)
+fire("CANCEL_LOOT_ROLL", 7)
+loaded["item:3"] = true
+fire("GET_ITEM_INFO_RECEIVED", 3, true)
+eq(made(), "roll 8 2", "meanwhile: not one with the Skip Key held as it opened, rolled on by the player, or closed")
 
 -- Raids.
 inRaid = true
@@ -160,14 +123,12 @@ eq(made(), "", "not in raids")
 inRaid = false
 
 -- The game refuses: one try, then nothing until a reload.
-db.autoRollDelay = 2
-refuse = true
-open(14)
-open(15)
-wait(3)
+open(14, { link = "item:4" })
+open(15, { link = "item:4" })
+refuse, loaded["item:4"] = true, true
+fire("GET_ITEM_INFO_RECEIVED", 4, true)
 eq(#calls, 1, "a refusal stops it, for the roll beside it too")
 eq(module:Problem(), true, "and Settings says so")
-calls, said = {}, {}
-db.autoRollDelay = 0
+calls = {}
 open(16)
 eq(made(), "", "no more rolls after")

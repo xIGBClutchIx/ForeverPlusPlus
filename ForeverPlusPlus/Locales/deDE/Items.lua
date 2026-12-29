@@ -1206,62 +1206,38 @@ L.LOOT_DESC = "Nimmt alles auf einmal, zeigt eure Beute in ein paar Zeilen auf d
 
 -- AutoRoll
 L.AUTOROLL_TITLE = "Automatisch würfeln"
-L.AUTOROLL_DESC = "Würfelt für Euch Gier oder Passen auf Gruppenbeute, nach den Regeln, die Ihr "
-    .. "wählt. Sie werden von oben nach unten geprüft, und die erste, die auf einen Gegenstand "
-    .. "zutrifft, entscheidet."
-L.AUTOROLL_NOTICE = "Würfelt nie Bedarf und überlässt Euch alles, wofür keine Regel gilt."
+L.AUTOROLL_DESC = "Würfelt für Euch Gier oder Passen auf Gruppenbeute. Wählt, was auf jede Art "
+    .. "von Gegenstand gewürfelt wird, und lasst aus, worauf Ihr lieber selbst würfelt."
+L.AUTOROLL_NOTICE = "Würfelt nie Bedarf und überlässt Euch Questgegenstände immer."
 L.AUTOROLL_NOTICE_DESC = "Wo das Spiel statt Gier einen Wurf für Transmogrifikation anbietet, "
-    .. "macht Gier diesen Wurf." -- [quotes: TRANSMOGRIFICATION]
+    .. "macht Gier diesen Wurf. Bei eigenen Würfen wird auch die Warnung des Spiels zu "
+    .. "Gegenständen bestätigt, die beim Aufheben gebunden werden." -- [quotes: TRANSMOGRIFICATION]
 L.AUTOROLL_REFUSED = "Das Spiel hat Automatisch würfeln am Würfeln gehindert."
 L.AUTOROLL_REFUSED_DESC = "Es ruht bis /reload, und bis dahin würfelt Ihr selbst."
 L.AUTOROLL_UNUSABLE = "Unbenutzbare Ausrüstung"
 L.AUTOROLL_UNUSABLE_DESC = "Was auf Rüstung und Waffen gewürfelt wird, die Euer Charakter nie "
     .. "benutzen kann, etwa Platte für einen Magier. Ausrüstung, die Ihr auf einer höheren "
     .. "Stufe oder nach einer Ausbildung benutzen könntet, zählt nicht dazu."
-L.AUTOROLL_LIGHTER = "Leichtere Rüstung"
-L.AUTOROLL_LIGHTER_DESC = "Was auf Rüstung gewürfelt wird, deren Art leichter ist als die "
-    .. "schwerste, die Ihr tragen könnt, etwa Stoff für einen Druiden. Umhänge zählen nicht "
-    .. "dazu."
-L.AUTOROLL_WORSE = "Schlechtere Ausrüstung als Eure"
-L.AUTOROLL_WORSE_DESC = "Was auf Ausrüstung gewürfelt wird, die „Verbesserungspfeile“ "
-    .. "schlechter bewertet als Eure angelegte; das kann auch Ausrüstung für eine andere Rolle "
-    .. "sein. Schmuckstücke und Relikte zählen nicht dazu, da sich ihre Effekte nicht bewerten "
-    .. "lassen."
 L.AUTOROLL_GREENS = "Grüne Gegenstände (beim Anlegen gebunden)"
-L.AUTOROLL_GREENS_DESC = "Was auf grüne Gegenstände gewürfelt wird, die beim Anlegen gebunden "
-    .. "werden, auch auf solche, die Ihr benutzen könntet."
-L.AUTOROLL_GOODS = "Materialien, Rezepte und Taschen"
-L.AUTOROLL_GOODS_DESC = "Was auf Handwerksmaterialien, Verbrauchbares, Taschen, Schließkassetten "
-    .. "und Rezepte für Berufe gewürfelt wird, die Ihr nicht habt. Rezepte, die Ihr lernen "
-    .. "könntet, zählen nicht dazu."
+L.AUTOROLL_GREENS_DESC = "Was auf andere grüne Gegenstände gewürfelt wird, die beim Anlegen "
+    .. "gebunden werden, auch auf solche, die Ihr benutzen könntet."
 L.AUTOROLL_REST = "Alles andere"
-L.AUTOROLL_REST_DESC = "Was auf alles gewürfelt wird, wofür die Regeln darüber nicht gelten, "
-    .. "auch auf Ausrüstung, die Ihr benutzen könntet. Questgegenstände bleiben immer Euch."
+L.AUTOROLL_REST_DESC = "Was auf jeden anderen Gegenstand gewürfelt wird, auch auf Ausrüstung, "
+    .. "die Ihr benutzen könntet."
 L.AUTOROLL_GREED = "Gier" -- a roll
 L.AUTOROLL_PASS = "Passen" -- a roll
 L.AUTOROLL_OFF = "Aus"
-L.AUTOROLL_SECTION_LIMITS = "Grenzen" -- the header over what holds for every rule
-L.AUTOROLL_QUALITY = "Beim Anlegen gebunden bis"
-L.AUTOROLL_QUALITY_DESC = "Die beste Qualität, auf die eine Regel würfelt, wenn ein Gegenstand "
-    .. "beim Anlegen oder gar nicht gebunden wird, Ihr ihn also verkaufen könntet. Alles "
-    .. "Bessere bleibt Euch."
-L.AUTOROLL_BOUND = "Beim Aufheben gebunden bis"
-L.AUTOROLL_BOUND_DESC = "Die beste Qualität, auf die eine Regel würfelt, wenn ein Gegenstand "
-    .. "beim Aufheben gebunden wird, wie die meiste Ausrüstung aus Dungeons. Bei Gier wird auch "
-    .. "die Warnung des Spiels zu diesem Wurf bestätigt."
+L.AUTOROLL_QUALITY = "Höchste Qualität"
+L.AUTOROLL_QUALITY_DESC = "Die beste Qualität, auf die für Euch gewürfelt wird. Alles Bessere "
+    .. "bleibt immer Euch."
 L.AUTOROLL_RAIDS = "Nicht in Schlachtzügen"
 L.AUTOROLL_RAIDS_DESC = "Überlässt Euch jeden Wurf, solange Ihr in einer Schlachtzugsgruppe "
     .. "seid."
-L.AUTOROLL_DELAY = "Vor dem Würfeln warten"
-L.AUTOROLL_DELAY_DESC = "Wie lange Ihr selbst würfeln könnt, bevor eine Regel es tut."
-L.AUTOROLL_NOW = "Sofort" -- the wait at 0
-L.AUTOROLL_KEY_DESC = "Haltet diese Taste, wenn ein Wurf erscheint oder die Wartezeit endet, um "
-    .. "selbst zu würfeln."
-L.AUTOROLL_CHAT_DESC = "Nennt im Chat, was auf welchen Gegenstand gewürfelt wurde, und nach "
-    .. "welcher Regel."
-L.AUTOROLL_LINE_GREED = "Gier gewürfelt auf %s (%s)." -- item link, the rule's name
-L.AUTOROLL_LINE_PASS = "Gepasst bei %s (%s)." -- item link, the rule's name
-L.AUTOROLL_LINE_TRANSMOG = "Transmogrifikation gewürfelt auf %s (%s)." -- item link, the rule's name [quotes: TRANSMOGRIFICATION]
+L.AUTOROLL_KEY_DESC = "Haltet diese Taste, wenn ein Wurf erscheint, um selbst zu würfeln."
+L.AUTOROLL_CHAT_DESC = "Nennt im Chat, was auf welchen Gegenstand gewürfelt wurde, und warum."
+L.AUTOROLL_LINE_GREED = "Gier gewürfelt auf %s (%s)." -- item link, the option's name
+L.AUTOROLL_LINE_PASS = "Gepasst bei %s (%s)." -- item link, the option's name
+L.AUTOROLL_LINE_TRANSMOG = "Transmogrifikation gewürfelt auf %s (%s)." -- item link, the option's name [quotes: TRANSMOGRIFICATION]
 
 -- LootLog
 L.LOOTLOG_TITLE = "Beuteprotokoll"

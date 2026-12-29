@@ -3,8 +3,6 @@
 -- hands them here.
 local _, ns = ...
 
-local ipairs = ipairs
-
 local internal = ns.modules.Loot.internal.autoRoll
 
 -- The roll types RollOnLoot takes, as Blizzard's own roll buttons pass them (GroupLootFrame.xml
@@ -14,126 +12,72 @@ local internal = ns.modules.Loot.internal.autoRoll
 internal.PASS = 0
 internal.GREED = 2
 internal.TRANSMOG = 4
+internal.QUEST = 12 -- Enum.ItemClass.Questitem
 
 local UNCOMMON = 2 -- Enum.ItemQuality.Uncommon, a green item
 
--- The rules in the order they're asked, each under its option's name in `rules`. `covers(item)` says
--- whether the rule is about the item, or nil while that isn't known yet (the item's tooltip, or
--- something it's compared with, isn't loaded).
-internal.RULES = {
-    { key = "unusable", covers = function(item)
-        if not item.gear then
-            return false
-        end
-        return item.never
-    end },
-    { key = "lighter", covers = function(item)
-        return item.gear and item.lighter == true
-    end },
-    { key = "worse", covers = function(item)
-        if not item.gear then
-            return false
-        end
-        return item.worse
-    end },
-    { key = "greens", covers = function(item)
-        return item.bindOnPickUp == false and item.bindsOnEquip == true and item.quality == UNCOMMON
-    end },
-    { key = "goods", covers = function(item)
-        if item.gear then
-            return false
-        end
-        return item.goods
-    end },
-    { key = "rest", covers = function()
-        return true
-    end },
-}
+-- The kinds of items the player picks a roll for, as Settings lists them. Every item is just one.
+internal.KINDS = { "unusable", "greens", "rest" }
 
----Which roll to make and the rule that says so, or nil and why the roll is left to the player:
+---The kind an item is: "unusable" (armor or a weapon the character can never use), "greens" (any other
+---green item that binds when equipped), or "rest". Nil while it isn't known whether the character can
+---use it (the item's tooltip isn't loaded).
+---@param item table as Decide takes it
+---@return string?
+function internal.Kind(item)
+    if item.gear and item.never == nil then
+        return nil
+    elseif item.gear and item.never then
+        return "unusable"
+    elseif item.bindOnPickUp == false and item.bindsOnEquip and item.quality == UNCOMMON then
+        return "greens"
+    end
+    return "rest"
+end
+
+---Which roll to make and the kind of item it's for, or nil and why the roll is left to the player:
 ---"key" (the Skip Key is held), "raid" (Not in Raids), "unknown" (it can't be read whether the item
----binds when picked up), "quest" (a quest item), "norule" (no rule covers it), "quality" (better than
----the limit, or of a quality that can't be read), "bound" (it binds when picked up, and those are off),
----"button" (the game offers neither Greed nor Transmog), "confirm" (the game would ask about it and the
----answer can't be given for the player), or "wait" (something about the item isn't loaded: ask again).
----The first rule that covers the item decides, whatever comes of it. Greed is the button the game
----shows in that place: Transmog where it offers that, else Greed.
+---binds when picked up), "quest" (a quest item), "off" (its kind is off), "quality" (better than
+---Highest Quality, or of a quality that can't be read), "button" (the game offers neither Greed nor
+---Transmog), "confirm" (the game would ask about it and the answer can't be given for the player), or
+---"wait" (something about the item isn't loaded: ask again). Greed is the button the game shows in that
+---place: Transmog where it offers that, else Greed.
 ---`item` is the roll and its item: `bindOnPickUp`, `canGreed`, `canTransmog`, `quality`
----(Enum.ItemQuality), `gear` (armor or a weapon), `never` (the character can never use it), `lighter`
----(armor of a lighter type than they can wear), `worse` (than what they wear), `bindsOnEquip`, `goods`
----(a material, bag, or recipe for others), and `quest`. `rules` are the options: each rule's "greed",
----"pass", or "off" by its key in `internal.RULES`, `quality` and `boundQuality` (the best quality rolled
----on, for an item that binds when picked up `boundQuality`, or "off"), and `notInRaids`. `state` is now:
----`inRaid`, `skip` (the Skip Key is held), and `canConfirm` (the game's question about a bind on pickup
----roll can be answered for the player).
+---(Enum.ItemQuality), `gear` (armor or a weapon), `never` (the character can never use it),
+---`bindsOnEquip`, and `quest`. `rules` are the options: each kind's "greed", "pass", or "off",
+---`quality` (the best quality rolled on), and `notInRaids`. `state` is now: `inRaid`, `skip` (the Skip
+---Key is held), and `canConfirm` (the game's question about a bind on pickup roll can be answered for
+---the player).
 ---@param item table
 ---@param rules table
 ---@param state table
 ---@return number? rollType internal.PASS, internal.GREED, or internal.TRANSMOG
----@return string why the rule's key, or why there's no roll
+---@return string why the item's kind, or why there's no roll
 function internal.Decide(item, rules, state)
-    local bound = item.bindOnPickUp
     if state.skip then
         return nil, "key"
     elseif rules.notInRaids and state.inRaid then
         return nil, "raid"
-    elseif bound == nil then
+    elseif item.bindOnPickUp == nil then
         return nil, "unknown"
     elseif item.quest then
         return nil, "quest"
     end
-    local key
-    for _, rule in ipairs(internal.RULES) do
-        if rules[rule.key] ~= "off" then
-            local covers = rule.covers(item)
-            if covers == nil then
-                return nil, "wait"
-            elseif covers then
-                key = rule.key
-                break
-            end
-        end
-    end
-    if not key then
-        return nil, "norule"
-    end
-    local limit = rules.quality
-    if bound then
-        limit = rules.boundQuality
-    end
-    if limit == "off" then
-        return nil, "bound"
-    elseif not item.quality or item.quality > limit then
+    local kind = internal.Kind(item)
+    if not kind then
+        return nil, "wait"
+    elseif rules[kind] == "off" then
+        return nil, "off"
+    elseif not item.quality or item.quality > rules.quality then
         return nil, "quality"
-    elseif rules[key] == "pass" then
-        return internal.PASS, key
+    elseif rules[kind] == "pass" then
+        return internal.PASS, kind
     end
     local rollType = item.canTransmog and internal.TRANSMOG or item.canGreed and internal.GREED or nil
     if not rollType then
         return nil, "button"
-    elseif bound and not state.canConfirm then
+    elseif item.bindOnPickUp and not state.canConfirm then
         return nil, "confirm"
     end
-    return rollType, key
-end
-
--- Enum.ItemClass of what a player trades or uses up, not wears: Consumable, Container (a bag), Gem,
--- Reagent, Projectile, Tradegoods, Item Enhancement, and Quiver. Not a key, a mount, a pet, or
--- anything else of Miscellaneous (Everything Else's).
-local GOODS = { [0] = true, [1] = true, [3] = true, [5] = true, [6] = true, [7] = true, [8] = true, [11] = true }
-internal.RECIPE = 9 -- Enum.ItemClass.Recipe
-internal.QUEST = 12 -- Enum.ItemClass.Questitem
-
----Whether an item that isn't gear is one Materials, Recipes, and Bags covers. `foreign` is for a
----recipe: true when the character can't learn it for want of the profession or class, nil while that
----isn't known. `lockbox` is true for a box that needs Lockpicking.
----@param classID number? Enum.ItemClass
----@param foreign? boolean
----@param lockbox? boolean
----@return boolean? goods nil while it isn't known yet
-function internal.IsGoods(classID, foreign, lockbox)
-    if classID == internal.RECIPE then
-        return foreign
-    end
-    return lockbox == true or GOODS[classID] == true
+    return rollType, kind
 end

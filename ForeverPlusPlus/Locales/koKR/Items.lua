@@ -1090,54 +1090,35 @@ L.LOOT_DESC = "전리품을 한꺼번에 획득하고, 획득한 전리품을 �
 
 -- AutoRoll
 L.AUTOROLL_TITLE = "자동 주사위"
-L.AUTOROLL_DESC = "고른 규칙에 따라 파티 전리품에 차비나 포기를 대신 고릅니다. 규칙은 위에서부터 "
-    .. "확인하며, 아이템에 처음 해당하는 규칙이 결정합니다."
-L.AUTOROLL_NOTICE = "입찰은 절대 고르지 않으며, 어떤 규칙에도 해당하지 않는 아이템은 직접 "
-    .. "고릅니다."
+L.AUTOROLL_DESC = "파티 전리품에 차비나 포기를 대신 고릅니다. 아이템 종류마다 무엇을 고를지 "
+    .. "정하고, 직접 고르고 싶은 종류는 꺼 두세요."
+L.AUTOROLL_NOTICE = "입찰은 절대 고르지 않으며, 퀘스트 아이템은 항상 직접 고릅니다."
 L.AUTOROLL_NOTICE_DESC = "게임이 차비 대신 형상변환 주사위를 제공하면, 차비는 그 주사위를 "
-    .. "굴립니다." -- [quotes: TRANSMOGRIFICATION]
+    .. "굴립니다. 대신 고른 선택에 한해 획득 시 귀속되는 아이템에 대한 게임의 경고도 "
+    .. "확인합니다." -- [quotes: TRANSMOGRIFICATION]
 L.AUTOROLL_REFUSED = "게임이 '자동 주사위'의 주사위 굴림을 막았습니다."
 L.AUTOROLL_REFUSED_DESC = "/reload 할 때까지 멈추며, 그동안 모든 선택은 직접 합니다."
 L.AUTOROLL_UNUSABLE = "사용할 수 없는 장비"
 L.AUTOROLL_UNUSABLE_DESC = "캐릭터가 절대 사용할 수 없는 방어구와 무기에 고를 선택입니다. 예: "
     .. "마법사에게 판금. 레벨이 오르거나 기술을 배우면 사용할 수 있는 장비는 해당하지 않습니다."
-L.AUTOROLL_LIGHTER = "더 가벼운 방어구"
-L.AUTOROLL_LIGHTER_DESC = "착용할 수 있는 가장 무거운 종류보다 가벼운 방어구에 고를 선택입니다. "
-    .. "예: 드루이드에게 천. 망토는 해당하지 않습니다."
-L.AUTOROLL_WORSE = "내 것보다 못한 장비"
-L.AUTOROLL_WORSE_DESC = "'업그레이드 화살표'에서 착용 중인 장비보다 낮게 평가한 장비에 고를 "
-    .. "선택이며, 다른 역할의 장비도 포함될 수 있습니다. 장신구와 유물은 효과를 평가할 수 "
-    .. "없으므로 해당하지 않습니다."
 L.AUTOROLL_GREENS = "착용 시 귀속 녹색 아이템"
-L.AUTOROLL_GREENS_DESC = "착용 시 귀속되는 녹색 아이템에 고를 선택입니다. 사용할 수 있는 "
+L.AUTOROLL_GREENS_DESC = "착용 시 귀속되는 다른 녹색 아이템에 고를 선택입니다. 사용할 수 있는 "
     .. "아이템도 포함됩니다."
-L.AUTOROLL_GOODS = "재료, 제조법, 가방"
-L.AUTOROLL_GOODS_DESC = "제작 재료, 소비용품, 가방, 금고, 배우지 않은 전문 기술의 제조법에 고를 "
-    .. "선택입니다. 배울 수 있는 제조법은 해당하지 않습니다."
 L.AUTOROLL_REST = "그 밖의 모든 아이템"
-L.AUTOROLL_REST_DESC = "위 규칙에 해당하지 않는 모든 아이템에 고를 선택이며, 사용할 수 있는 "
-    .. "장비도 포함됩니다. 퀘스트 아이템은 항상 직접 고릅니다."
+L.AUTOROLL_REST_DESC = "그 밖의 모든 아이템에 고를 선택입니다. 사용할 수 있는 장비도 포함됩니다."
 L.AUTOROLL_GREED = "차비" -- a roll
 L.AUTOROLL_PASS = "포기" -- a roll
 L.AUTOROLL_OFF = "끄기"
-L.AUTOROLL_SECTION_LIMITS = "제한" -- the header over what holds for every rule
-L.AUTOROLL_QUALITY = "착용 시 귀속 최고 등급"
-L.AUTOROLL_QUALITY_DESC = "착용 시 귀속되거나 귀속되지 않아 팔 수 있는 아이템에 규칙이 주사위를 "
-    .. "굴릴 가장 높은 등급입니다. 그보다 좋은 아이템은 직접 고릅니다."
-L.AUTOROLL_BOUND = "획득 시 귀속 최고 등급"
-L.AUTOROLL_BOUND_DESC = "던전 장비 대부분처럼 획득 시 귀속되는 아이템에 규칙이 주사위를 굴릴 "
-    .. "가장 높은 등급입니다. 차비를 고르면 그 선택에 대한 게임의 경고도 확인합니다."
+L.AUTOROLL_QUALITY = "최고 등급"
+L.AUTOROLL_QUALITY_DESC = "대신 고를 가장 높은 등급입니다. 그보다 좋은 아이템은 항상 직접 "
+    .. "고릅니다."
 L.AUTOROLL_RAIDS = "공격대에서는 안 함"
 L.AUTOROLL_RAIDS_DESC = "공격대에 있는 동안에는 모든 선택을 직접 합니다."
-L.AUTOROLL_DELAY = "굴리기 전 대기"
-L.AUTOROLL_DELAY_DESC = "규칙이 주사위를 굴리기 전에 직접 고를 수 있도록 기다리는 시간입니다."
-L.AUTOROLL_NOW = "즉시" -- the wait at 0
-L.AUTOROLL_KEY_DESC = "주사위 굴림이 나타나거나 대기가 끝날 때 이 키를 누르고 있으면 직접 "
-    .. "고릅니다."
-L.AUTOROLL_CHAT_DESC = "각 아이템에 무엇을 골랐는지와 어떤 규칙에 따랐는지를 대화창에 알립니다."
-L.AUTOROLL_LINE_GREED = "차비 선택: %s (%s)." -- item link, the rule's name
-L.AUTOROLL_LINE_PASS = "포기 선택: %s (%s)." -- item link, the rule's name
-L.AUTOROLL_LINE_TRANSMOG = "형상변환 선택: %s (%s)." -- item link, the rule's name [quotes: TRANSMOGRIFICATION]
+L.AUTOROLL_KEY_DESC = "주사위 굴림이 나타날 때 이 키를 누르고 있으면 직접 고릅니다."
+L.AUTOROLL_CHAT_DESC = "각 아이템에 무엇을 골랐는지와 그 이유를 대화창에 알립니다."
+L.AUTOROLL_LINE_GREED = "차비 선택: %s (%s)." -- item link, the option's name
+L.AUTOROLL_LINE_PASS = "포기 선택: %s (%s)." -- item link, the option's name
+L.AUTOROLL_LINE_TRANSMOG = "형상변환 선택: %s (%s)." -- item link, the option's name [quotes: TRANSMOGRIFICATION]
 
 -- LootLog
 L.LOOTLOG_TITLE = "전리품 기록"
