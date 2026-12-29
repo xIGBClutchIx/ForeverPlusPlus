@@ -913,6 +913,9 @@ ns.changelog = {
                     .. "disenchant, such as the quest item Enchanted Moonstalker Cloak.",
                 { L.TRAINERS_TITLE, "Train All keeps going until it has learned everything you can afford. It could "
                     .. "stop after a few spells and need another click." },
+                { L.AUCTIONHOUSE_TITLE, "With Quick Post and Recipe Shopping both on, Forever Leveling BiS's "
+                    .. "Best Buys tab stays with the auction house's own tabs instead of joining the "
+                    .. "panel's." },
                 { L.TOWNSFOLK_TITLE, "Quest marks are drawn over townsfolk icons on the map." },
                 { L.QUESTPINS_TITLE, "The ! and ? pins are drawn over all other Forever++ icons on the world map, "
                     .. "the ? on top. A flight master's icon could cover them." },
