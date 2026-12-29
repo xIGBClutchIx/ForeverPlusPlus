@@ -4,7 +4,8 @@
 -- client's own format strings (LOOT_ITEM_SELF and the rest, GlobalStrings), so this works in any
 -- language the client is in and never matches English text. A group roll's lines (who picked what,
 -- each roll, and who won) are read too, and `Loot.NewRolls` puts them together. Pure logic: nothing
--- here makes a frame or listens to an event.
+-- here makes a frame or listens to an event, and the one call to the game is `Loot.ConfirmRoll`'s:
+-- the answer to its question about a roll, shared by the two parts that give it.
 local _, ns = ...
 
 local _G, ipairs, tonumber, type = _G, ipairs, tonumber, type
@@ -13,6 +14,24 @@ local sort = table.sort
 
 local Loot = {}
 ns.Loot = Loot
+
+local confirmedID, confirmedType, confirmedAt -- the last roll answered
+
+---Says Okay for the player to the game's question about a roll on a bind on pickup item. Two parts
+---may answer the same question (Auto Confirm Rolls, and Auto Roll for a roll it made): the second
+---within a second does nothing. The caller notes the call first (ns.Errors.Note), and closes the
+---popup after unless the game refused it, so the player can still answer.
+---@param rollID number
+---@param rollType number
+---@return boolean made whether this call made the answer
+function Loot.ConfirmRoll(rollID, rollType)
+    local now = _G.GetTime()
+    if confirmedID == rollID and confirmedType == rollType and now - confirmedAt < 1 then
+        return false
+    end
+    confirmedID, confirmedType, confirmedAt = rollID, rollType, now
+    return (_G.pcall(_G.ConfirmLootRoll, rollID, rollType))
+end
 
 -- What each event's lines are made from: a format string's name and what its arguments are, in
 -- the English string's order (a language that moves them says so with "%2$s"). A string with a

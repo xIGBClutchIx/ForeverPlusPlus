@@ -529,8 +529,10 @@ ns.changelog = {
                     .. "you on group loot: Greed or Pass on gear your character can't use (Greed to "
                     .. "start with), up to the quality you pick under Highest Quality (Rare to start "
                     .. "with, so an epic is left to you), and Greed on green items that bind when "
-                    .. "equipped if you like. It never rolls Need, never on an item that binds when picked up, and by default "
-                    .. "never in a raid group; hold the Skip Key as a roll appears to roll yourself. "
+                    .. "equipped if you like. It never rolls Need, and by default never in a raid "
+                    .. "group. Most rare gear binds when picked up, and those rolls are left to you "
+                    .. "unless you turn on Bind on Pickup Gear Too, which also confirms the game's "
+                    .. "warning about a Greed it made; hold the Skip Key as a roll appears to roll yourself. "
                     .. "Chat says what it rolled on each item, and why." },
                 "For addon authors: the public API knows a module's parts. IsPartEnabled says "
                     .. "whether one is working, GetModuleInfo lists a module's parts and says which "

@@ -1,9 +1,9 @@
 -- Loot's Auto Roll: rolls on group loot by itself where the player set a rule: Greed or Pass on
 -- gear the character can't use up to a quality, and Greed on green items that bind when equipped,
--- and says in chat what it rolled. It never rolls Need, and never on an item that binds when picked up: the game
--- asks the player to confirm that roll (CONFIRM_LOOT_ROLL, answered by Blizzard's popup or Item
--- Popups' Auto Confirm Rolls). AutoRollRules.lua has the rules; this file reads the roll and the item,
--- and rolls.
+-- and says in chat what it rolled. It never rolls Need. Gear that binds when picked up, which most
+-- rare gear is, is left to the player unless Bind on Pickup Gear Too is on: the game asks to confirm
+-- a Greed on it (CONFIRM_LOOT_ROLL), and this answers for the rolls it made itself, and no others.
+-- AutoRollRules.lua has the rules; this file reads the roll and the item, and rolls.
 --
 -- From the `forever` branch of Gethe/wow-ui-source (2026-12-06): START_LOOT_ROLL (rollID, rollTime)
 -- opens a roll (LootDocumentation.lua), GetLootRollItemInfo(rollID) gives the item's quality and
@@ -16,10 +16,10 @@
 -- part until /reload, with a notice saying so, instead of repeating it on every roll.
 local _, ns = ...
 
-local format, pairs, next, huge = string.format, pairs, next, math.huge
+local format, pairs, next, wipe, huge = string.format, pairs, next, wipe, math.huge
 local GetLootRollItemInfo, GetLootRollItemLink = GetLootRollItemInfo, GetLootRollItemLink
 local RollOnLoot = RollOnLoot
-local IsInRaid, C_Item = IsInRaid, C_Item
+local IsInRaid, C_Item, ConfirmLootRoll = IsInRaid, C_Item, ConfirmLootRoll
 
 local L = ns.L
 local Equipment = ns.Equipment
@@ -34,6 +34,7 @@ local module = ns.modules.Loot:NewPart({
     autoRoll = false, -- it rolls in the player's name
     autoRollUnusable = "greed", -- "greed", "pass", or "off": gear the character can't use
     autoRollQuality = 3, -- the best quality of it rolled on (Enum.ItemQuality); better is the player's
+    autoRollBound = false, -- roll on it when it binds when picked up too
     autoRollGreens = "off", -- "greed" or "off": green items that bind when equipped
     autoRollRaids = true, -- Not in Raids: leave every roll alone in a raid group
     autoRollSkipKey = "shift",
@@ -55,7 +56,12 @@ function module:Problem()
     return refused
 end
 
+-- A Greed on bind on pickup gear isn't made with the controller interface on (canConfirm below).
+local limited = ns.Gamepad.LimitedNotice()
+limited.option = "autoRollBound"
+
 module.notice = {
+    limited,
     { text = L.AUTOROLL_NOTICE, description = L.AUTOROLL_NOTICE_DESC },
     {
         text = L.AUTOROLL_REFUSED,
@@ -87,6 +93,12 @@ module:AddOptions({
             { 3, L.LOOTLOG_QUALITY_RARE },
             { EPIC, L.LOOTLOG_QUALITY_EPIC },
         },
+    },
+    {
+        key = "autoRollBound",
+        name = L.AUTOROLL_BOUND,
+        description = L.AUTOROLL_BOUND_DESC,
+        requires = "autoRollUnusable",
     },
     {
         key = "autoRollGreens",
@@ -172,6 +184,17 @@ local function stopWaiting(rollID)
     end
 end
 
+-- Greed rolls of ours on bind on pickup gear, by rollID, whose question the game hasn't asked yet.
+-- Not cleared by CANCEL_LOOT_ROLL, which might come before the question (not known on Forever), but
+-- as a new roll takes the ID.
+local confirming = {}
+
+-- Whether the game's question about such a roll can be answered here. Not with the controller
+-- interface on, where its popup can't be closed for the player (ns.ClosePopup).
+local function canConfirm()
+    return ConfirmLootRoll ~= nil and ns.HasEvent("CONFIRM_LOOT_ROLL") and not ns.Gamepad.On()
+end
+
 -- Rolls on `rollID` as the rules say, with the state it opened in. False while its item isn't
 -- loaded yet.
 local function try(rollID, state)
@@ -186,11 +209,14 @@ local function try(rollID, state)
     local rollType, why = internal.Decide(item, {
         unusable = db.autoRollUnusable,
         unusableQuality = db.autoRollQuality,
+        unusableBound = db.autoRollBound,
         greens = db.autoRollGreens,
         notInRaids = db.autoRollRaids,
     }, state)
     if rollType then
         ns.Errors.Note(NOTE)
+        -- Before the call, in case the game asks inside it.
+        confirming[rollID] = item.bindOnPickUp and rollType == internal.GREED or nil
         RollOnLoot(rollID, rollType)
         if not refused then
             module:Print(rolledText(rollType, why, item.link))
@@ -211,15 +237,32 @@ local function onStart(_, rollID)
     if not ns.IsNumber(rollID) then
         return
     end
+    confirming[rollID] = nil
     local state = {
         inRaid = ns.IsTrue(IsInRaid()),
         skip = ns.Keys.IsDown(module.db.autoRollSkipKey),
+        canConfirm = canConfirm(),
     }
     if state.skip or refused or try(rollID, state) then
         return
     end
     waiting[rollID] = state
     module:On("GET_ITEM_INFO_RECEIVED", onItemInfo)
+end
+
+-- The game's question about a Greed made here. One about any other roll is the player's (or Auto
+-- Confirm Rolls').
+local function onConfirm(_, rollID, rollType)
+    if refused or not ns.IsNumber(rollID) or not confirming[rollID] then
+        return
+    end
+    confirming[rollID] = nil
+    if ns.IsNumber(rollType) and rollType == internal.GREED then
+        ns.Errors.Note(NOTE)
+        if ns.Loot.ConfirmRoll(rollID, rollType) and not refused then
+            ns.ClosePopup("CONFIRM_LOOT_ROLL")
+        end
+    end
 end
 
 local function onCancel(_, rollID)
@@ -248,11 +291,15 @@ function module:OnEnable()
     if ns.HasEvent("CANCEL_ALL_LOOT_ROLLS") then
         self:On("CANCEL_ALL_LOOT_ROLLS", onCancelAll)
     end
+    if ns.HasEvent("CONFIRM_LOOT_ROLL") then
+        self:On("CONFIRM_LOOT_ROLL", onConfirm)
+    end
     self:On("ADDON_ACTION_BLOCKED", onRefused)
     self:On("ADDON_ACTION_FORBIDDEN", onRefused)
 end
 
 function module:OnDisable()
+    wipe(confirming)
     for rollID in pairs(waiting) do
         waiting[rollID] = nil
     end

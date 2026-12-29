@@ -96,7 +96,7 @@ eq(roll(item(unusableGreen), rules({ unusable = "off", greens = "greed" }), NOW)
 eq(roll(item(unusableGreen), rules({ unusable = "greed", greens = "greed" }), NOW), "2 unusable",
     "order: both Greed, named for the first")
 
--- Never on bind on pickup --------------------------------------------------------------------------
+-- Bind on pickup: the player's unless Bind on Pickup Gear Too is on --------------------------------------------------------------------------
 
 eq(roll(item({ usable = false, bindOnPickUp = true }), rules({ unusable = "pass" }), NOW), "nil nil",
     "bind on pickup: never Pass")
@@ -108,6 +108,26 @@ local unknown = item({ usable = false })
 unknown.bindOnPickUp = nil
 eq(roll(unknown, rules({ unusable = "pass" }), NOW), "nil nil",
     "bind on pickup: unknown (unreadable) counts as yes")
+
+local bound = { usable = false, bindOnPickUp = true, quality = 3 }
+local ASKED = { inRaid = false, skip = false, canConfirm = true }
+eq(roll(item(bound), rules(), ASKED), "nil nil", "bound: off, a rare is left to the player")
+eq(roll(item(bound), rules({ unusableBound = true }), ASKED), "2 unusable", "bound: on, Greed")
+eq(roll(item(bound), rules({ unusableBound = true, unusable = "pass" }), NOW), "0 unusable",
+    "bound: Pass needs no confirm")
+eq(roll(item(bound), rules({ unusableBound = true }), NOW), "nil nil",
+    "bound: no Greed where the game's question can't be answered")
+eq(roll(item({ usable = false, bindOnPickUp = true, quality = 4 }), rules({ unusableBound = true }), ASKED),
+    "nil nil", "bound: an epic is still left alone up to Rare")
+eq(roll(item({ bindOnPickUp = true, quality = 3 }), rules({ unusableBound = true }), ASKED), "nil nil",
+    "bound: gear the character can use is left alone")
+eq(roll(item({ bindOnPickUp = true, bindsOnEquip = true, quality = 2 }),
+    rules({ unusableBound = true, greens = "greed" }), ASKED), "nil nil", "bound: never by the greens rule")
+eq(roll(item(bound), rules({ unusableBound = true }), { inRaid = false, skip = true, canConfirm = true }),
+    "nil nil", "bound: the Skip Key leaves it")
+eq(roll(item(bound), rules({ unusableBound = true }), { inRaid = true, skip = false, canConfirm = true }),
+    "nil nil", "bound: Not in Raids leaves it")
+eq(roll(unknown, rules({ unusableBound = true }), ASKED), "nil nil", "bound: unreadable is still left alone")
 
 -- Raids and the Skip Key ---------------------------------------------------------------------------
 

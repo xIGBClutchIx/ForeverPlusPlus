@@ -184,3 +184,16 @@ LOOT_ROLL_GREED = HISTORY .. "%s. %s: Greed."
 same(roll(CLOTH .. ". Billy Strange: Greed."),
     { kind = "roll", step = "picked", choice = "greed", who = "Billy Strange", link = CLOTH },
     "roll: the item before the player, unnumbered")
+
+-- The game's question about a roll, answered once when two parts answer it.
+local now, answers = 100, {}
+GetTime = function() return now end
+ConfirmLootRoll = function(rollID, rollType) answers[#answers + 1] = rollID .. ":" .. rollType end
+eq(Loot.ConfirmRoll(7, 2), true, "confirm: the first answer is made")
+eq(Loot.ConfirmRoll(7, 2), false, "confirm: the second of the same roll isn't")
+eq(Loot.ConfirmRoll(8, 2), true, "confirm: another roll's is")
+now = 102
+eq(Loot.ConfirmRoll(8, 2), true, "confirm: asked again later, answered again")
+same(answers, { "7:2", "8:2", "8:2" }, "confirm: what the game was told")
+ConfirmLootRoll = function() error("refused") end
+eq(Loot.ConfirmRoll(9, 2), false, "confirm: a call that fails says so")

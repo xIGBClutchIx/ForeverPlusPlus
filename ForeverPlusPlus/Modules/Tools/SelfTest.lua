@@ -717,8 +717,16 @@ local function onEvent(_, event, ...)
         record("UI_ERROR_MESSAGE " .. join(...))
     elseif event == "START_LOOT_ROLL" then
         local rollID = ...
+        local _, link = call("GetLootRollItemLink", rollID)
         record(format("START_LOOT_ROLL %s: item info %s; link %s", text(rollID),
-            join(call("GetLootRollItemInfo", rollID)), join(call("GetLootRollItemLink", rollID))))
+            join(call("GetLootRollItemInfo", rollID)), text(link)))
+        -- What Auto Roll goes by beside them: whether the game says the character can use it.
+        if ns.IsText(link) then
+            local _, itemID = call("C_Item.GetItemInfoInstant", link)
+            record(format("loot roll %s: can use %s; class, subclass, bind %s", text(rollID),
+                join(call("C_PlayerInfo.CanUseItem", itemID)),
+                join(select(13, call("C_Item.GetItemInfo", link)))))
+        end
     elseif event == "CHAT_MSG_SYSTEM" or event == "CHAT_MSG_COMBAT_FACTION_CHANGE" then
         local message = ...
         if event == "CHAT_MSG_COMBAT_FACTION_CHANGE" or (ns.IsText(message)

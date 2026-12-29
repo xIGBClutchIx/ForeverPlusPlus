@@ -196,7 +196,7 @@ Rules the Lib files carry, for code anywhere:
 | `Reagents.lua` | `Reagents` | The class reagents this character uses, how many are held, and how many to buy. |
 | `Disenchant.lua` | `Disenchant` | Which items disenchant, into what, and their value. |
 | `NewItems.lua` | `NewItems` | Which items Classic never had. |
-| `Loot.lua` | `Loot` | Chat's loot, money, and reputation lines read back into what they say. |
+| `Loot.lua` | `Loot` | Chat's loot, money, and reputation lines read back into what they say, and the answer to the game's question about a bind on pickup roll. |
 | `Consumables.lua` | `Consumables` | Potions, food and drink, bandages, Well Fed food, elixirs, and stones: what each gives and the best to use. |
 | `AuctionSearch.lua` | `AuctionSearch` | Searches of the auction house for one item, queued across modules. |
 

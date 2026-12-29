@@ -629,6 +629,7 @@ option ItemTooltips.shortRegen | checkbox true | part shortStats
 option ItemTooltips.shortSkill | checkbox true | part shortStats
 option ItemTooltips.shortSpell | checkbox true | part shortStats
 option Loot.align | dropdown "left" of left,right | part lootLog
+option Loot.autoRollBound | checkbox false | part autoRoll
 option Loot.autoRollChat | dropdown "global" of global,off,addon,game | part autoRoll
 option Loot.autoRollGreens | dropdown "off" of greed,off | part autoRoll
 option Loot.autoRollQuality | dropdown 3 of 2,3,4 | part autoRoll
