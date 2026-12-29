@@ -55,7 +55,8 @@ ns.changelog = {
                 { L.BAGS_TITLE, "Auction Value, off by default, shows a recent auction estimate beside your "
                     .. "money in the combined bag, or in a tooltip on your money in separate bags. A "
                     .. "fraction or star marks a partial estimate. Your currency controls stay "
-                    .. "clickable." },
+                    .. "clickable. Leave Out Hidden Items, off by default, doesn't count items you hid "
+                    .. "from Quick Post's list." },
                 { L.GATHERING_TITLE, "Keep Tracking On can pause in battlegrounds. It leaves your "
                     .. "tracking alone until you leave. Off by default." },
                 { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "

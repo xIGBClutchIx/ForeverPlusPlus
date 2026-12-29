@@ -190,6 +190,7 @@ option AutoScreenshot.pvpRank | checkbox false
 option AutoScreenshot.reputation | checkbox false
 option AutoScreenshot.title | checkbox false
 option Bags.autoOpenChat | dropdown "global" of global,off,addon,game | part autoOpen
+option Bags.bagValueSkipHidden | checkbox false | part bagValue
 option Bags.bankButton | dropdown "topright" of topright,topleft,off | part bankSnapshot
 option Bags.color | checkbox true | part bagSlotCounter
 option Bags.controller | checkbox true | part bagSlotCounter
