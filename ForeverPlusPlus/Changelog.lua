@@ -1024,6 +1024,8 @@ ns.changelog = {
                 { L.WORLDMAP_TITLE, "Points of Interest shows Light's Hope Chapel's flight masters "
                     .. "and Eastern Plaguelands' spirit healers where they are. Forever's map of the "
                     .. "zone is bigger than Classic's, and they sat too far to the south-east." },
+                { L.WORLDMAP_TITLE, "Points of Interest's icons for Stratholme's two gates, Naxxramas, and "
+                    .. "Razorfen Kraul sit on their entrances. They were up to about 110 yards off." },
                 { L.QUESTITEMBUTTON_TITLE, "A quest item in your bags that can't be used, such as "
                     .. "Ancient Moonstone Seal, no longer shows on the button. Thanks to xh43k for "
                     .. "the report." },
