@@ -125,14 +125,15 @@ list.TITLE = 16 -- the item's name over a box whose roll has gone
 ---@param roll number? the roll's height, nil once it has gone
 ---@param box number its box's, 0 without one
 ---@param top boolean
+---@param title number the room the item's name takes, `list.TITLE` at the box's scale
 ---@return number[] heights { above, below }
-function list.Heights(roll, box, top)
+function list.Heights(roll, box, top, title)
     if top then
-        local title = roll and 0 or list.TITLE
+        local name = roll and 0 or title
         local below = roll or 0
-        return { box + title, below }
+        return { box + name, below }
     end
-    local above = roll or list.TITLE
+    local above = roll or title
     return { above, box }
 end
 
@@ -168,6 +169,7 @@ end
 -- The box ------------------------------------------------------------------------------------------
 
 local WIDTH, PAD = 265, 7
+list.WIDTH = WIDTH -- one column's
 local ROW, ICON = 15, 14
 
 local function markup(atlas)
@@ -396,7 +398,7 @@ end
 ---Shows a view in a box, and returns the box's height. It lists the first `players` players, or
 ---everyone once its button was clicked (`box.all`), `column` in each column. `compact` leaves only its top line, for when
 ---several rolls are up. `title` is the item's name or link, shown over the box while `alone`, once
----its roll has gone.
+---its roll has gone, after `icon` when given one.
 ---@param box table from NewBox
 ---@param view table from View
 ---@param title string?
@@ -404,9 +406,13 @@ end
 ---@param alone boolean
 ---@param players number
 ---@param column number
+---@param icon number? the item's icon
 ---@return number height
-function list.FillBox(box, view, title, compact, alone, players, column)
+function list.FillBox(box, view, title, compact, alone, players, column, icon)
     box.view, box.title = view, title
+    if icon and ns.IsText(title, true) then
+        title = format("|T%d:%d:%d|t %s", icon, ICON, ICON, title)
+    end
     box.item:SetText(alone and title or "")
     fillTop(box, view)
     local total = #view.rollers

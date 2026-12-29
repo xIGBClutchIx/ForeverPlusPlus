@@ -65,14 +65,17 @@ eq(#list.View(drop({ 9 })).rollers, 0, "view: a choice this client added is left
 
 -- Heights ------------------------------------------------------------------------------------------
 
-local function heights(...)
-    return table.concat(list.Heights(...), " ")
+local function heights(roll, box, top, title)
+    return table.concat(list.Heights(roll, box, top, title or list.TITLE), " ")
 end
 eq(heights(67, 30, false), "67 30", "heights: the box under its roll")
 eq(heights(67, 30, true), "30 67", "heights: the box over its roll")
 eq(heights(nil, 30, false), "16 30", "heights: under where the roll was, the item's name over the box")
 eq(heights(nil, 30, true), "46 0", "heights: over where the roll was, the item's name still over the box")
 eq(heights(67, 0, true), "0 67", "heights: a roll with no box")
+eq(heights(nil, 60, false, 32), "32 60", "heights: a list twice the size has its item's name twice as high")
+eq(heights(nil, 60, true, 32), "92 0", "heights: the same over where the roll was")
+eq(heights(67, 60, true, 32), "60 67", "heights: with its roll up, the box has no name over it")
 
 -- Stack --------------------------------------------------------------------------------------------
 

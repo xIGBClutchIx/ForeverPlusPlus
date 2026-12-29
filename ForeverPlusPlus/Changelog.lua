@@ -664,7 +664,8 @@ ns.changelog = {
                     .. "after. List Position puts it above or below the roll, or follows Grow. "
                     .. "It lists the five leading players, you always among them, with a button for the "
                     .. "rest, so it stays small in a raid; Players Shown and Players in a Column set "
-                    .. "how many. Edit Mode's example rolls now hide while a real roll is up, instead of drawing over it. With more than one roll up, each is a single line, and pointing at it "
+                    .. "how many. List Size, Item Icon, and Box Look, its border and background, "
+                    .. "change how it looks. Edit Mode's example rolls now hide while a real roll is up, instead of drawing over it. With more than one roll up, each is a single line, and pointing at it "
                     .. "lists everyone. Item Tooltip, off by default, shows the item's tooltip when "
                     .. "you point at its name above a list. Thanks to xh43k for the suggestion." },
                 { L.LOOT_TITLE, "Loot Log's Scroll Back, off by default, looks back through the last "

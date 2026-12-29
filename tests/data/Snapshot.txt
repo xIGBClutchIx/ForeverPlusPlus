@@ -676,8 +676,14 @@ option Loot.preview | slider 1 in 1..4 step 1 | part lootRolls
 option Loot.quality | dropdown 0 of 0,1,2,3,4 | part lootLog
 option Loot.reputation | checkbox false | part lootLog
 option Loot.rollList | checkbox false | part lootRolls
+option Loot.rollListBackground | slider 80 in 0..100 step 5 | part lootRolls
+option Loot.rollListBorder | checkbox true | part lootRolls
+option Loot.rollListBorderSize | slider 100 in 50..200 step 10 | part lootRolls
+option Loot.rollListBorderStyle | dropdown "tooltip" of hud,tooltip | part lootRolls
 option Loot.rollListColumn | slider 20 in 10..40 step 5 | part lootRolls
+option Loot.rollListIcon | checkbox false | part lootRolls
 option Loot.rollListPlayers | slider 5 in 3..40 step 1 | part lootRolls
+option Loot.rollListScale | slider 100 in 50..200 step 10 | part lootRolls
 option Loot.rollListSide | dropdown "grow" of grow,top,bottom | part lootRolls
 option Loot.rollListTooltip | checkbox false | part lootRolls
 option Loot.rollsGrow | dropdown "up" of up,down,left,right | part lootRolls

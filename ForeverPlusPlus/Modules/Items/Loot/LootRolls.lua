@@ -44,9 +44,15 @@ local module = ns.modules.Loot:NewPart({
     names = true,
     rollList = false, -- a box at each roll: who picked what, then who won
     rollListSide = "grow", -- the box over the roll ("top"), under it ("bottom"), or as Grow goes
+    rollListScale = 100, -- percent, on top of the rolls' own scale
     rollListPlayers = 5, -- players in the box until its button shows the rest; a whole raid is all
     rollListColumn = 20, -- and in each column, so a raid of 40 is two and fits the screen
-    rollListTooltip = false, -- pointing at the item's name over a box shows the item's tooltip
+    rollListIcon = false, -- the item's icon before its name over a box
+    rollListTooltip = false, -- pointing at that name shows the item's tooltip
+    rollListBorder = true, -- the box's look, as ns.Frames.BoxOptions has it
+    rollListBorderStyle = "tooltip",
+    rollListBorderSize = 100, -- percent
+    rollListBackground = 80, -- percent
     rollsOutline = "global", -- the seconds and counts: ns.Fonts.GLOBAL, Text Style's, else their own
     rollsSmooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
@@ -66,6 +72,8 @@ module:AddOptions(ns.Options({
         choices = { { "grow", L.LOOTROLLS_LIST_SIDE_GROW }, { "top", L.POSITION_TOP },
             { "bottom", L.POSITION_BOTTOM } },
     },
+    ns.Frames.ScaleOption("rollListScale", { name = L.LOOTROLLS_LIST_SCALE,
+        description = L.LOOTROLLS_LIST_SCALE_DESC, requires = "rollList", added = "2.0.0" }),
     {
         key = "rollListPlayers", name = L.LOOTROLLS_LIST_PLAYERS, description = L.LOOTROLLS_LIST_PLAYERS_DESC,
         requires = "rollList", added = "2.0.0", min = 3, max = list.RAID, step = 1,
@@ -78,9 +86,15 @@ module:AddOptions(ns.Options({
         requires = "rollList", added = "2.0.0", min = 10, max = list.RAID, step = 5, format = "%d",
     },
     {
+        key = "rollListIcon", name = L.LOOTROLLS_LIST_ICON, description = L.LOOTROLLS_LIST_ICON_DESC,
+        requires = "rollList", added = "2.0.0",
+    },
+    {
         key = "rollListTooltip", name = L.LOOTROLLS_LIST_TOOLTIP, description = L.LOOTROLLS_LIST_TOOLTIP_DESC,
         requires = "rollList", added = "2.0.0",
     },
+    -- Beside the list's other options, not under Frame: that's the rolls' own, and they have no box.
+    ns.Frames.BoxOptions("rollList", { requires = "rollList", added = "2.0.0" }),
     ns.EditMode.ScaleOption("rollsScale", { section = L.EDITMODE_SECTION }),
     ns.Fonts.TextOptions("rolls", { section = L.EDITMODE_SECTION, added = "2.0.0" }),
     {
@@ -138,37 +152,51 @@ local function listOnTop()
     return side == "top" or (side ~= "bottom" and module.db.rollsGrow == "up")
 end
 
--- Draws a card's box as the options say, and returns its height.
+-- The list's size beside its roll's, 1 as they come.
+local function listScale()
+    return module.db.rollListScale / 100
+end
+
+-- Draws a card's box as the options say, and returns its height as the rolls measure it.
 local function fillBox(card, compact, alone)
-    local height = list.FillBox(card.box, card.view, card.title, compact, alone, module.db.rollListPlayers,
-        module.db.rollListColumn)
-    list.HoverItem(card.box, alone and module.db.rollListTooltip, card.link)
-    return height
+    local db, box, icon = module.db, card.box, nil
+    if db.rollListIcon and alone and ns.IsText(card.link, true) and C_Item and C_Item.GetItemIconByID then
+        icon = C_Item.GetItemIconByID(card.link)
+    end
+    box:SetScale(listScale())
+    ns.Frames.StyleBox(box, db.rollListBorder, db.rollListBackground, db.rollListBorderStyle,
+        db.rollListBorderSize)
+    local height = list.FillBox(box, card.view, card.title, compact, alone, db.rollListPlayers,
+        db.rollListColumn, icon)
+    list.HoverItem(box, alone and db.rollListTooltip, card.link)
+    return height * listScale()
 end
 
 -- Places rolls in order, each { frame, card }: a roll with its box over or under it, or either
 -- alone. With more than one up, each box is only its top line. The first roll sits on our frame,
 -- and a box whose roll has gone stays on its side of where the roll was.
 local function arrange(rolls)
-    local heights, top = {}, listOnTop()
+    local heights, top, size = {}, listOnTop(), listScale()
     for i, roll in ipairs(rolls) do
         local card, box = roll.card, 0
         if card then
             box = fillBox(card, #rolls > 1, not roll.frame) + LIST_GAP
         end
-        heights[i] = list.Heights(roll.frame and ROLL_HEIGHT or nil, box, top)
+        heights[i] = list.Heights(roll.frame and ROLL_HEIGHT or nil, box, top, list.TITLE * size)
     end
     -- The line between a roll and its box: the roll's top edge or its bottom one.
     local edge = top and ROLL_HEIGHT / 2 or -ROLL_HEIGHT / 2
-    for i, place in ipairs(list.Stack(heights, module.db.rollsGrow, module.db.spacing, ROLL_WIDTH)) do
+    local width = max(ROLL_WIDTH, module.db.rollList and list.WIDTH * size or 0)
+    for i, place in ipairs(list.Stack(heights, module.db.rollsGrow, module.db.spacing, width)) do
         local roll, x, y = rolls[i], place[1], place[2] + edge
         if roll.frame then
             put(roll.frame, x, y - edge)
         end
         if roll.card then
             roll.card.box:ClearAllPoints()
-            roll.card.box:SetPoint(top and "BOTTOM" or "TOP", anchor, "CENTER", x,
-                top and y + LIST_GAP or y - LIST_GAP)
+            -- The box measures its offsets at its own scale.
+            roll.card.box:SetPoint(top and "BOTTOM" or "TOP", anchor, "CENTER", x / size,
+                (top and y + LIST_GAP or y - LIST_GAP) / size)
             -- A raid's drops can stack past the screen's edge: a box with no roll left to click goes.
             local box = roll.card.box
             local scale, screen = box:GetEffectiveScale(), UIParent:GetEffectiveScale()
@@ -884,17 +912,18 @@ module.preview = {
         local side, way = top and "BOTTOM" or "TOP", top and 1 or -1
         sample.roll:ClearAllPoints()
         sample.roll:SetPoint(side)
-        local height = ROLL_HEIGHT
+        local width, height, size = ROLL_WIDTH, ROLL_HEIGHT, listScale()
         if module.db.rollList then
+            width = max(width, list.WIDTH * size)
             sample.live = exampleCard(sample.live, sample, EXAMPLES[1], false)
             sample.done = exampleCard(sample.done, sample, EXAMPLES[2], true)
             for _, card in ipairs({ sample.live, sample.done }) do
                 local alone = card == sample.done
                 -- The item's name is over a box whichever way they go.
-                local title = alone and list.TITLE or 0
+                local title = alone and list.TITLE * size or 0
                 height = height + (alone and PAGE_GAP or LIST_GAP) + (top and 0 or title)
                 card.box:ClearAllPoints()
-                card.box:SetPoint(side, sample, side, 0, way * height)
+                card.box:SetPoint(side, sample, side, 0, way * height / size)
                 height = height + fillBox(card, false, alone)
                     + (top and title or 0)
                 for _, text in ipairs(card.box.texts) do
@@ -905,7 +934,7 @@ module.preview = {
             sample.live.box:Hide()
             sample.done.box:Hide()
         end
-        sample:SetSize(ROLL_WIDTH, height)
+        sample:SetSize(width, height)
     end,
 }
 
