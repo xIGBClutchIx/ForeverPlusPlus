@@ -680,8 +680,12 @@ option Loot.rollListBackground | slider 80 in 0..100 step 5 | part lootRolls
 option Loot.rollListBorder | checkbox true | part lootRolls
 option Loot.rollListBorderSize | slider 100 in 50..200 step 10 | part lootRolls
 option Loot.rollListBorderStyle | dropdown "tooltip" of hud,tooltip | part lootRolls
+option Loot.rollListClose | checkbox false | part lootRolls
 option Loot.rollListColumn | slider 20 in 10..40 step 5 | part lootRolls
 option Loot.rollListIcon | checkbox false | part lootRolls
+option Loot.rollListKeep | slider 10 in 5..60 step 5 | part lootRolls
+option Loot.rollListLink | checkbox false | part lootRolls
+option Loot.rollListOwn | checkbox false | part lootRolls
 option Loot.rollListPlayers | slider 5 in 3..40 step 1 | part lootRolls
 option Loot.rollListScale | slider 100 in 50..200 step 10 | part lootRolls
 option Loot.rollListSide | dropdown "grow" of grow,top,bottom | part lootRolls

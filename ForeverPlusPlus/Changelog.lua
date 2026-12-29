@@ -661,13 +661,16 @@ ns.changelog = {
                     .. "and off for yours. Turn on either one to see the option." },
                 { L.LOOT_TITLE, "Loot Rolls' Roll List, off by default, shows with each roll who "
                     .. "picks what as they pick, then who won and everyone's numbers for 10 seconds "
-                    .. "after. List Position puts it above or below the roll, or follows Grow. "
+                    .. "after, or as long as Show Finished For says. List Position puts it above or below the roll, or follows Grow. "
                     .. "It lists the five leading players, you always among them, with a button for the "
                     .. "rest, so it stays small in a raid; Players Shown and Players in a Column set "
                     .. "how many. List Size, Item Icon, and Box Look, its border and background, "
                     .. "change how it looks. Edit Mode's example rolls now hide while a real roll is up, instead of drawing over it. With more than one roll up, each is a single line, and pointing at it "
                     .. "lists everyone. Item Tooltip, off by default, shows the item's tooltip when "
-                    .. "you point at its name above a list. Thanks to xh43k for the suggestion." },
+                    .. "you point at its name above a list. Three more are off by default: Your Roll "
+                    .. "adds what you picked and rolled under each single line, Shift Click to Link "
+                    .. "links the item from that name in chat, and Click to Close closes a finished "
+                    .. "list early. Thanks to xh43k for the suggestion." },
                 { L.LOOT_TITLE, "Loot Log's Scroll Back, off by default, looks back through the last "
                     .. "100 lines with the mouse wheel over the log, faded ones too. It goes back to "
                     .. "the newest lines by itself, 10 seconds after you last scroll unless you pick "

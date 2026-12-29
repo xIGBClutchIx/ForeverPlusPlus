@@ -7,7 +7,7 @@
 -- Roll List puts a box over or under each roll that says who picked what as they pick, then who won and
 -- everyone's numbers (RollList.lua draws it), from the loot history. Blizzard takes a roll's frame
 -- away once the player has picked, so the box stays by itself, after the rolls still waiting for
--- the player, until a few seconds past the roll's end.
+-- the player, until a while past the roll's end (Show Finished For) or a click (Click to Close).
 --
 -- Blizzard stacks the roll frames (GroupLootFrame1 to 4) up from GroupLootContainer's bottom, 100
 -- apart (GroupLootContainer_Update, Blizzard_UIPanels_Game/Mainline/GroupLootFrame.lua, `forever`
@@ -47,8 +47,12 @@ local module = ns.modules.Loot:NewPart({
     rollListScale = 100, -- percent, on top of the rolls' own scale
     rollListPlayers = 5, -- players in the box until its button shows the rest; a whole raid is all
     rollListColumn = 20, -- and in each column, so a raid of 40 is two and fits the screen
+    rollListOwn = false, -- the player's own pick and number under a one-line box
+    rollListKeep = 10, -- seconds a box stays once its roll is over
     rollListIcon = false, -- the item's icon before its name over a box
     rollListTooltip = false, -- pointing at that name shows the item's tooltip
+    rollListLink = false, -- a Shift click on it links the item in chat
+    rollListClose = false, -- a click on a box whose roll is over takes it away
     rollListBorder = true, -- the box's look, as ns.Frames.BoxOptions has it
     rollListBorderStyle = "tooltip",
     rollListBorderSize = 100, -- percent
@@ -86,11 +90,27 @@ module:AddOptions(ns.Options({
         requires = "rollList", added = "2.0.0", min = 10, max = list.RAID, step = 5, format = "%d",
     },
     {
+        key = "rollListOwn", name = L.LOOTROLLS_LIST_OWN, description = L.LOOTROLLS_LIST_OWN_DESC,
+        requires = "rollList", added = "2.0.0",
+    },
+    {
+        key = "rollListKeep", name = L.LOOTROLLS_LIST_KEEP, description = L.LOOTROLLS_LIST_KEEP_DESC,
+        requires = "rollList", added = "2.0.0", min = 5, max = 60, step = 5, format = ns.Text.Seconds,
+    },
+    {
         key = "rollListIcon", name = L.LOOTROLLS_LIST_ICON, description = L.LOOTROLLS_LIST_ICON_DESC,
         requires = "rollList", added = "2.0.0",
     },
     {
         key = "rollListTooltip", name = L.LOOTROLLS_LIST_TOOLTIP, description = L.LOOTROLLS_LIST_TOOLTIP_DESC,
+        requires = "rollList", added = "2.0.0",
+    },
+    {
+        key = "rollListLink", name = L.LOOTROLLS_LIST_LINK, description = L.LOOTROLLS_LIST_LINK_DESC,
+        requires = "rollList", added = "2.0.0",
+    },
+    {
+        key = "rollListClose", name = L.LOOTROLLS_LIST_CLOSE, description = L.LOOTROLLS_LIST_CLOSE_DESC,
         requires = "rollList", added = "2.0.0",
     },
     -- Beside the list's other options, not under Frame: that's the rolls' own, and they have no box.
@@ -166,15 +186,17 @@ local function fillBox(card, compact, alone)
     box:SetScale(listScale())
     ns.Frames.StyleBox(box, db.rollListBorder, db.rollListBackground, db.rollListBorderStyle,
         db.rollListBorderSize)
-    local height = list.FillBox(box, card.view, card.title, compact, alone, db.rollListPlayers,
-        db.rollListColumn, icon)
-    list.HoverItem(box, alone and db.rollListTooltip, card.link)
+    local height = list.FillBox(box, card.view, { title = card.title, icon = icon, compact = compact,
+        alone = alone, players = db.rollListPlayers, column = db.rollListColumn, own = db.rollListOwn })
+    local real = card.id ~= nil -- an example has nothing to link or close
+    list.SetMouse(box, alone and card.link or nil, { tooltip = db.rollListTooltip,
+        link = real and db.rollListLink, close = real and db.rollListClose and card.view.over })
     return height * listScale()
 end
 
 -- Places rolls in order, each { frame, card }: a roll with its box over or under it, or either
--- alone. With more than one up, each box is only its top line. The first roll sits on our frame,
--- and a box whose roll has gone stays on its side of where the roll was.
+-- alone. With more than one up, each box is only its top line (and Your Roll's). The first roll
+-- sits on our frame, and a box whose roll has gone stays on its side of where the roll was.
 local function arrange(rolls)
     local heights, top, size = {}, listOnTop(), listScale()
     for i, roll in ipairs(rolls) do
@@ -579,8 +601,7 @@ end
 
 -- Roll List ----------------------------------------------------------------------------------------
 
-local KEEP = 10 -- seconds a box stays once its roll is over
-local STALE = 120 -- and one whose end was never heard, since it last changed
+local STALE = 120 -- seconds a box whose roll's end was never heard stays, since it last changed
 local MAX_CARDS = 8
 
 local boxes, spare = {}, {} -- every box made for real rolls, and those not in use
@@ -603,7 +624,7 @@ local function dropCards(gone)
 end
 
 local function endOf(card)
-    return card.at + (card.view.over and KEEP or STALE)
+    return card.at + (card.view.over and module.db.rollListKeep or STALE)
 end
 
 local function watchExpiry()
@@ -634,16 +655,36 @@ local function watchExpiry()
     end)
 end
 
--- The slot a drop's new box goes in: its roll frame's, or one of its own, unless too many are up.
+-- Click to Close: the box goes now, as it would have by itself.
+local function closeBox(box)
+    dropCards(function(card)
+        return card.box == box
+    end)
+    placeRolls()
+    watchExpiry()
+end
+
+-- The slot a drop's new box goes in: its roll frame's, or one of its own. With too many up, the list
+-- that finished first makes way for it, and without a finished one it gets none.
 local function slotFor(link)
     local key = ns.IsText(link, true) and ns.Equipment.ItemKey(link) or nil
-    local cards = 0
+    local cards, oldest = 0, nil
     for _, slot in ipairs(slots) do
-        if slot.card then
+        local card = slot.card
+        if card then
             cards = cards + 1
+            if card.view.over and not (oldest and oldest.at <= card.at) then
+                oldest = card
+            end
         elseif key and slot.key == key then
             return slot
         end
+    end
+    if cards >= MAX_CARDS and oldest then
+        dropCards(function(card)
+            return card == oldest
+        end)
+        cards = cards - 1
     end
     if cards < MAX_CARDS then
         local slot = { key = key }
@@ -675,7 +716,7 @@ local function listDrop(encounterID, drop)
         end
         local box = tremove(spare)
         if not box then
-            box = list.NewBox(anchor, style, placeRolls)
+            box = list.NewBox(anchor, style, placeRolls, closeBox)
             -- Behind the Settings windows. Blizzard's rolls are over them (DIALOG), as our frame is
             -- for their sake, but a list has nothing that must be clicked in time.
             box:SetFrameStrata("MEDIUM")
@@ -863,7 +904,8 @@ local function fillExample(frame, example)
 end
 
 -- Made-up rolls for an example's box, from the sample party, as the loot history gives them: the
--- counts on the example's buttons, with the player still choosing, or once it's over.
+-- counts on the example's buttons, with the player still choosing, or once it's over, with the player
+-- second.
 local function exampleDrop(over)
     local rolls = {}
     for i, pick in ipairs({ { 0, 87 }, { 0, 34 }, { 3 }, { 5 } }) do
@@ -872,7 +914,8 @@ local function exampleDrop(over)
             roll = over and pick[2] or nil, isWinner = over and i == 1 }
     end
     local _, class = UnitClass("player")
-    rolls[#rolls + 1] = { playerName = UnitName("player"), playerClass = class, state = over and 5 or 4 }
+    rolls[#rolls + 1] = { playerName = UnitName("player"), playerClass = class, isSelf = true,
+        state = over and 0 or 4, roll = over and 52 or nil }
     return { rollInfos = rolls, winner = over and rolls[1] or nil }
 end
 
@@ -887,8 +930,9 @@ local function exampleCard(card, parent, example, over)
 end
 
 -- The roll on the module's page: one example, with the seconds, counts, and Roll List the options
--- show, at the frame's scale, and with Roll List a second roll's box as it is once that's over.
--- Where the rolls go and how they stack is Edit Mode's to show.
+-- show, at the frame's scale, and with Roll List a second roll's box as it is once that's over, and
+-- with Your Roll a third's as it is while several are up. Where the rolls go and how they stack is
+-- Edit Mode's to show.
 local PAGE_GAP = 10
 
 module.preview = {
@@ -896,7 +940,7 @@ module.preview = {
     side = true, -- a tall stack of rolls: beside the options where the page has the room
     build = function(parent)
         local sample = CreateFrame("Frame", nil, parent)
-        sample.roll = newExample(sample)
+        sample.roll, sample.cards = newExample(sample), {}
         return sample
     end,
     paint = function(stage)
@@ -913,26 +957,26 @@ module.preview = {
         sample.roll:ClearAllPoints()
         sample.roll:SetPoint(side)
         local width, height, size = ROLL_WIDTH, ROLL_HEIGHT, listScale()
+        for _, card in ipairs(sample.cards) do
+            card.box:Hide()
+        end
         if module.db.rollList then
             width = max(width, list.WIDTH * size)
-            sample.live = exampleCard(sample.live, sample, EXAMPLES[1], false)
-            sample.done = exampleCard(sample.done, sample, EXAMPLES[2], true)
-            for _, card in ipairs({ sample.live, sample.done }) do
-                local alone = card == sample.done
+            for i = 1, module.db.rollListOwn and 3 or 2 do
+                local alone, compact = i > 1, i == 3
+                local card = exampleCard(sample.cards[i], sample, EXAMPLES[i], alone)
+                sample.cards[i] = card
                 -- The item's name is over a box whichever way they go.
                 local title = alone and list.TITLE * size or 0
                 height = height + (alone and PAGE_GAP or LIST_GAP) + (top and 0 or title)
                 card.box:ClearAllPoints()
                 card.box:SetPoint(side, sample, side, 0, way * height / size)
-                height = height + fillBox(card, false, alone)
+                height = height + fillBox(card, compact, alone)
                     + (top and title or 0)
                 for _, text in ipairs(card.box.texts) do
                     style(text)
                 end
             end
-        elseif sample.live then
-            sample.live.box:Hide()
-            sample.done.box:Hide()
         end
         sample:SetSize(width, height)
     end,
@@ -1062,6 +1106,10 @@ end
 function module:OnOptionChanged(key)
     if key == "rollsOutline" or key == "rollsSmooth" then
         restyle()
+        return
+    end
+    if key == "rollListKeep" then
+        watchExpiry()
         return
     end
     if key == "rollList" and not module.db.rollList then

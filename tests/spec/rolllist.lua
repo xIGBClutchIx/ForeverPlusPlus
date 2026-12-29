@@ -63,6 +63,26 @@ eq(#list.Shown(view.rollers, 40), 40, "shown: everyone once asked for")
 eq(#list.Shown(view.rollers, 0), 0, "shown: nobody in a one line box")
 eq(#list.View(drop({ 9 })).rollers, 0, "view: a choice this client added is left out")
 
+-- Own ----------------------------------------------------------------------------------------------
+
+local function own(states, mine, fields, won)
+    local of = drop(states, fields)
+    of.rollInfos[mine].isSelf = true
+    if won then
+        of.rollInfos[won].isWinner = true
+    end
+    local roller = list.Own(list.View(of))
+    return roller and roller.info.playerName .. " " .. roller.choice
+end
+local WON = { winner = { playerName = "P1", state = 0, roll = 90 } }
+eq(own({ 0, 0, 5 }, 2, WON, 1), "P2 need", "own: what the player picked when someone else won")
+eq(own({ 0, 0, 5 }, 3, WON, 1), "P3 pass", "own: a pass too")
+eq(own({ 0, 0, 5 }, 1, WON, 1), nil, "own: nothing for the winner, whom the top line names")
+eq(own({ 3, 4 }, 1), "P1 greed", "own: while others still choose")
+eq(own({ 3, 4 }, 2), nil, "own: nothing while the player is choosing")
+eq(own({ 5, 5 }, 1, { allPassed = true }), nil, "own: nothing once everyone passed")
+eq(list.Own(list.View(drop({ 0, 5 }))), nil, "own: nothing for a roll the player isn't in")
+
 -- Heights ------------------------------------------------------------------------------------------
 
 local function heights(roll, box, top, title)
