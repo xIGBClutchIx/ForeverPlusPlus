@@ -65,8 +65,17 @@ ns.changelog = {
                 { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, makes your health bar more than twice as "
                     .. "tall, up to the frame's top edge, and moves your name above it. Target Frame and Focus "
                     .. "Frame, also off by default, do the same for your target and your focus, and "
-                    .. "Reaction Color on Name shows whether they're hostile or friendly on the name. Text "
-                    .. "Padding moves the health and mana texts in from the ends of these bars." },
+                    .. "Reaction Color on Name shows whether they're hostile or friendly on the name." },
+                { L.UNITFRAMES_TITLE, "Bar Text, a new part, off by default, styles the health and power "
+                    .. "numbers on the player, target, and focus frames. Health Text Color and Power Text "
+                    .. "Color are the game's own, gold, a color you pick, or By Amount Left, from white over "
+                    .. "yellow to red as health or mana drops, and Text Padding moves the numbers in from the "
+                    .. "ends of the bars." },
+                { L.UNITFRAMES_TITLE, "Smart Aggro Glow, a new part, off by default, shows the game's red glow "
+                    .. "around the player, target, and focus frames only when it tells you something. Hide "
+                    .. "While Alone hides it while you have no group and no pet, and Warn Tanks makes it glow "
+                    .. "for a tank when another player is close to taking the enemy or has it, instead of while "
+                    .. "you hold it." },
                 { L.TARGETMARKERS_TITLE, "Focus and Mark, off by default, makes a macro that sets your "
                     .. "living target as your focus and marks it when permitted. With no target, it "
                     .. "takes the mark off your focus and clears it. Pick a marker, then put the macro "

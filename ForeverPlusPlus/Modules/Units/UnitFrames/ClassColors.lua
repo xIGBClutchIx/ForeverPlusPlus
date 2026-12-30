@@ -380,6 +380,8 @@ local function colorText(text, on, r, g, b)
     end
 end
 
+internal.ColorText = colorText -- for Bar Text's numbers too
+
 local custom = {} -- "#rrggbb" -> its ColorMixin, made once
 
 -- Name Color's value as a color when it's one of the player's own, else nil.

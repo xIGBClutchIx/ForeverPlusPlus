@@ -40,8 +40,8 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "Also simplify them in battlegrounds an
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "Unit Frames"
-L.UNITFRAMES_DESC = "Add to Blizzard's unit frames: class colors, a druid's mana bar, a taller health bar, portrait dragons, "
-    .. "the size of the party frames' text, and frames left out of click casting."
+L.UNITFRAMES_DESC = "Add to Blizzard's unit frames: class colors, a druid's mana bar, a taller health bar, colored bar text, "
+    .. "a smarter aggro glow, portrait dragons, the size of the party frames' text, and frames left out of click casting."
 
 -- ClickCastExceptions
 L.CLICKCAST_TITLE = "Click Cast Exceptions"
@@ -98,9 +98,29 @@ L.TALLHEALTHBAR_FOCUS_DESC = "The same for the focus frame."
 L.TALLHEALTHBAR_NAME_COLOR = "Reaction Color on Name"
 L.TALLHEALTHBAR_NAME_COLOR_DESC = "Color the target's and focus's name as the strip behind it is colored, such as red "
     .. "for hostile. A taller bar hides the strip."
-L.TALLHEALTHBAR_PADDING = "Text Padding"
-L.TALLHEALTHBAR_PADDING_DESC = "Move the health and mana texts in from the ends of these bars. At 0 they sit where "
-    .. "the game puts them."
+-- Bar Text
+L.BARTEXT_TITLE = "Bar Text"
+L.BARTEXT_DESC = "Color the health and power numbers on the player, target, and focus frames, and move "
+    .. "them in from the ends of the bars."
+L.BARTEXT_HEALTH = "Health Text Color"
+L.BARTEXT_HEALTH_DESC = "Color the health numbers. By Amount Left goes from white over yellow to red as health "
+    .. "drops."
+L.BARTEXT_POWER = "Power Text Color"
+L.BARTEXT_POWER_DESC = "Color the mana, rage, or energy numbers. By Amount Left does this for mana only."
+L.BARTEXT_COLOR_DEFAULT = "Default"
+L.BARTEXT_COLOR_LEFT = "By Amount Left"
+L.BARTEXT_COLOR_GOLD = "Gold"
+L.BARTEXT_PADDING = "Text Padding"
+L.BARTEXT_PADDING_DESC = "Move the numbers in from the ends of the bars. At 0 they sit where the game puts them."
+-- Smart Aggro Glow
+L.AGGROGLOW_TITLE = "Smart Aggro Glow"
+L.AGGROGLOW_DESC = "Show the game's red glow around the player, target, and focus frames only when it tells you "
+    .. "something."
+L.AGGROGLOW_ALONE = "Hide While Alone"
+L.AGGROGLOW_ALONE_DESC = "Hide the glow while you have no group and no pet, when every enemy you fight is on you."
+L.AGGROGLOW_TANK = "Warn Tanks"
+L.AGGROGLOW_TANK_DESC = "While you tank, glow when another player is close to taking the enemy or has it, instead of "
+    .. "while you hold it."
 -- PlayerPortrait (Portrait Dragons)
 L.PORTRAITDRAGONS_TITLE = "Portrait Dragons"
 L.PLAYERPORTRAIT_TITLE = "Player Portrait" -- the module's title up to 1.10.0, for the changelog

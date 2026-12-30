@@ -1,8 +1,9 @@
 -- Unit Frames: what's added to Blizzard's own unit frames, in parts: Class Colors (health bars and
 -- names in class and reaction colors), Druid Mana Bar, Portrait Dragons (a dragon around your
 -- portrait and a smaller level circle), Party Frame Text (the size of the text on the party
--- frames' bars), Click Cast Exceptions (frames left out of Blizzard's click casting), and Taller
--- Health Bar (your name above a taller bar). Each part is a file in this folder.
+-- frames' bars), Click Cast Exceptions (frames left out of Blizzard's click casting), Taller Health
+-- Bar (your name above a taller bar), Bar Text (the colors and places of the numbers on the bars), and
+-- Smart Aggro Glow (Blizzard's red glow only when it's news). Each part is a file in this folder.
 --
 -- Up to 1.10.0 the first four were modules, ClassColors, DruidManaBar, PlayerPortrait, and
 -- PartyFrames. The move below (layout 39) gives each old module's on/off to its part and its
@@ -24,8 +25,8 @@ module.group = "units"
 -- (art with a third bar) and Taller Health Bar (art without the divider), and both can be on. By
 -- container: which of them does, and Druid Mana Bar's art, which is hidden while Taller Health Bar draws.
 -- Taller Health Bar does the same on the target and focus frames' containers.
--- `druidBar` is Druid Mana Bar's bar by the same container, whose text Taller Health Bar pads with the
--- other bars'.
+-- `druidBar` is Druid Mana Bar's bar by the same container, whose text Bar Text styles with the other
+-- bars'.
 local internal = { art = setmetatable({}, { __mode = "k" }), druidBar = setmetatable({}, { __mode = "k" }) }
 module.internal = internal
 

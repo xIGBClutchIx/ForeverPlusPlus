@@ -31,7 +31,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "전장과 투기장에서도 간소화
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "개체창"
-L.UNITFRAMES_DESC = "블리자드의 개체창에 더합니다: 직업 색상, 드루이드 마나 막대, 더 높은 생명력 막대, 초상화 용 장식, 파티 "
+L.UNITFRAMES_DESC = "블리자드의 개체창에 더합니다: 직업 색상, 드루이드 마나 막대, 더 높은 생명력 막대, 막대 글자 색상, 더 똑똑한 위협 반짝임, 초상화 용 장식, 파티 "
     .. "개체창 텍스트 크기, 그리고 클릭 시전에서 뺀 개체창."
 
 -- ClickCastExceptions
@@ -83,8 +83,26 @@ L.TALLHEALTHBAR_FOCUS_DESC = "주시 개체창에도 똑같이 적용합니다."
 L.TALLHEALTHBAR_NAME_COLOR = "이름에 관계 색상 표시"
 L.TALLHEALTHBAR_NAME_COLOR_DESC = "대상과 주시 대상의 이름을 이름 뒤의 띠와 같은 색으로 칠합니다(예: 적대적이면 붉은색). "
     .. "막대를 높이면 띠는 숨겨집니다."
-L.TALLHEALTHBAR_PADDING = "글자 여백"
-L.TALLHEALTHBAR_PADDING_DESC = "이 막대들의 생명력과 마나 글자를 양 끝에서 안쪽으로 옮깁니다. 0이면 게임이 놓은 자리에 그대로 있습니다."
+-- Bar Text
+L.BARTEXT_TITLE = "막대 글자"
+L.BARTEXT_DESC = "플레이어, 대상, 주시 대상 창의 생명력과 자원 숫자에 색을 입히고 막대 양 끝에서 안쪽으로 옮깁니다."
+L.BARTEXT_HEALTH = "생명력 글자 색상"
+L.BARTEXT_HEALTH_DESC = "생명력 숫자의 색상입니다. '남은 양에 따라'는 생명력이 줄수록 흰색에서 노란색, 붉은색으로 바뀝니다."
+L.BARTEXT_POWER = "자원 글자 색상"
+L.BARTEXT_POWER_DESC = "마나, 분노, 기력 숫자의 색상입니다. '남은 양에 따라'는 마나에만 적용됩니다."
+L.BARTEXT_COLOR_DEFAULT = "기본값"
+L.BARTEXT_COLOR_LEFT = "남은 양에 따라"
+L.BARTEXT_COLOR_GOLD = "금색"
+L.BARTEXT_PADDING = "글자 여백"
+L.BARTEXT_PADDING_DESC = "숫자를 막대 양 끝에서 안쪽으로 옮깁니다. 0이면 게임이 놓은 자리에 그대로 있습니다."
+-- Smart Aggro Glow
+L.AGGROGLOW_TITLE = "똑똑한 위협 반짝임"
+L.AGGROGLOW_DESC = "플레이어, 대상, 주시 대상 창 둘레의 붉은 빛을 의미가 있을 때만 표시합니다."
+L.AGGROGLOW_ALONE = "혼자일 때 숨기기"
+L.AGGROGLOW_ALONE_DESC = "파티도 소환수도 없어 싸우는 적이 모두 나를 공격할 때는 빛을 숨깁니다."
+L.AGGROGLOW_TANK = "방어 전담에게 경고"
+L.AGGROGLOW_TANK_DESC = "방어를 전담하는 동안에는 적을 붙잡고 있을 때가 아니라, 다른 플레이어가 적을 빼앗기 직전이거나 "
+    .. "빼앗았을 때 빛납니다."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "초상화 용 장식"
 L.PLAYERPORTRAIT_TITLE = "플레이어 초상화"

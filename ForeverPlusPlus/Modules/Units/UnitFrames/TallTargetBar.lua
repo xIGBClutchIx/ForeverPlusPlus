@@ -50,9 +50,6 @@ local TEXTS = { "HealthBarText", "LeftText", "RightText", "DeadText", "Unconscio
 -- How far up the name goes, over the top border. The strip behind it, with the color of the target's
 -- reaction, goes along but is hidden: out of the frame it's a block of its own beside the portrait.
 local RAISE = 17.5
--- Where Blizzard has the texts at the bars' two ends, in from the health bar's container and from the
--- mana bar.
-local HEALTH_LEFT, HEALTH_RIGHT, MANA_LEFT, MANA_RIGHT = 2, -3, 6, -7
 
 -- What Blizzard's mask cuts, from the container: TargetFrame.xml's list, and the two its OnLoad adds.
 local MASKED = {
@@ -262,8 +259,8 @@ local function relayout(container, main, ours, tall, unit)
     end
 end
 
----Makes a target or focus frame's health bar tall, or puts Blizzard's layout back, and its texts and
----name as the options have them. Out of combat only.
+---Makes a target or focus frame's health bar tall, or puts Blizzard's layout back, and colors its
+---name as the options have it. Out of combat only.
 ---@param frame table? TargetFrame, FocusFrame, or the preview's sample target
 ---@param tall boolean?
 ---@param unit string? whose classification picks the art; nil for the sample
@@ -284,8 +281,6 @@ function Tall.LayoutTarget(frame, tall, unit)
     if ours.tall ~= tall then
         relayout(container, main, ours, tall, unit)
     end
-    Tall.PadTexts(health, HEALTH_LEFT, HEALTH_RIGHT, tall)
-    Tall.PadTexts(main.ManaBar, MANA_LEFT, MANA_RIGHT, tall)
     internal.PaintName(frame)
 end
 
@@ -321,16 +316,11 @@ function Tall.NameColor(frame, class)
     return true, UnitSelectionColor(frame.unit, true)
 end
 
--- A new target, or the same one changed kind. In combat too. Blizzard has just put the text at the
--- health bar's right end back.
+-- A new target, or the same one changed kind. In combat too.
 local function onTarget(frame, classification)
     local ours = drawn[frame.TargetFrameContainer]
     if ours then
         showArt(ours, classification)
-        if ours.tall and Tall.module.db.tallTextPadding > 0 then
-            local health = frame.TargetFrameContent.TargetFrameContentMain.HealthBarsContainer
-            Tall.PadTexts(health, HEALTH_LEFT, HEALTH_RIGHT, true)
-        end
     end
 end
 

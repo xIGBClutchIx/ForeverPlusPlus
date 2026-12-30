@@ -24,3 +24,19 @@ eq(ns.IsTrueOrSecret(false), false, "false is off")
 eq(ns.IsTrueOrSecret(nil), false, "nil is off")
 eq(ns.IsTrueOrSecret("secret"), true, "secret may be true")
 game.secret = nil
+
+-- The curve that gives a color by how full a bar is.
+eq(ns.ColorCurve({ { 0, { 1, 0, 0 } } }), nil, "no color curve on a client without them")
+local points, kind = {}, nil
+C_CurveUtil = { CreateColorCurve = function()
+    return { SetType = function(_, value) kind = value end, AddPoint = function(_, at, color)
+        points[#points + 1] = { at, color }
+    end }
+end }
+UnitHealthPercent = function() end
+CreateColor = function(r, g, b) return r .. " " .. g .. " " .. b end
+Enum = { LuaCurveType = { Linear = "linear" } }
+T.load("Lib/Secret", ns)
+eq(type(ns.ColorCurve({ { 0, { 1, 0, 0 } }, { 1, { 1, 1, 1 } } })), "table", "a color curve")
+eq(kind, "linear", "blended between its points")
+T.same(points, { { 0, "1 0 0" }, { 1, "1 1 1" } }, "its points in order")

@@ -18,7 +18,6 @@ local module = ns.modules.UnitFrames:NewPart({
     tallTarget = false,
     tallFocus = false,
     tallNameColor = true,
-    tallTextPadding = 0,
 })
 module.added = "2.0.0"
 local internal = ns.modules.UnitFrames.internal
@@ -29,8 +28,6 @@ module:AddOptions({
     { key = "tallFocus", name = L.TALLHEALTHBAR_FOCUS, description = L.TALLHEALTHBAR_FOCUS_DESC },
     { key = "tallNameColor", name = L.TALLHEALTHBAR_NAME_COLOR, description = L.TALLHEALTHBAR_NAME_COLOR_DESC,
         shown = function(db) return db.tallTarget or db.tallFocus end },
-    { key = "tallTextPadding", name = L.TALLHEALTHBAR_PADDING, description = L.TALLHEALTHBAR_PADDING_DESC,
-        min = 0, max = 10, step = 1, format = L.ICONMARK_PIXELS },
 })
 
 -- What this file and TallTargetBar.lua share.
@@ -120,23 +117,6 @@ function Tall.Place(piece, container, info, place, artX, artY)
     piece:SetSize(right - left, bottom - top)
     piece:SetPoint("TOPLEFT", container, "TOPLEFT", left, -top)
     crop(piece, info, from, (place[5] or top) - artY, from + right - left, (place[6] or bottom) - artY)
-end
-
--- Puts the texts at a bar's two ends as far in as Text Padding says while the bar is tall, or where
--- Blizzard has them: `left` and `right` in from the edges of `holder`, which has them.
-function Tall.PadTexts(holder, left, right, tall)
-    if not (holder and holder.LeftText and holder.RightText) then
-        return
-    end
-    local padding = tall and module.db.tallTextPadding or 0
-    holder.LeftText:SetPoint("LEFT", holder, "LEFT", left + padding, 0)
-    holder.RightText:SetPoint("RIGHT", holder, "RIGHT", right - padding, 0)
-end
-
--- Druid Mana Bar's bar under the player frame's, when it's made: its texts line up with the others.
-function Tall.PadDruidBar(container)
-    local ours = drawn[container]
-    Tall.PadTexts(internal.druidBar[container], 2, -2, ours and ours.tall)
 end
 
 -- Whether the art with a third power bar is the one to draw: Blizzard's bar, or Druid Mana Bar's.
@@ -239,11 +219,6 @@ local function layout(frame, tall)
     if frame.state ~= "vehicle" then
         cutGlows(container, main, ours.tall)
     end
-
-    local mana = main.ManaBarArea and main.ManaBarArea.ManaBar
-    Tall.PadTexts(health, 2, -2, tall)
-    Tall.PadTexts(mana, 2, -2, tall)
-    Tall.PadDruidBar(container)
 
     -- Vehicle art already reset the points, heights and mask, but not the name width.
     name:SetWidth(tall and 96 or 116)

@@ -30,7 +30,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "在戰場和競技場中也簡化名�
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "單位框架"
-L.UNITFRAMES_DESC = "為暴雪的單位框架加入內容：職業顏色、德魯伊法力條、加高的生命條、頭像巨龍、隊伍框架文字大小，"
+L.UNITFRAMES_DESC = "為暴雪的單位框架加入內容：職業顏色、德魯伊法力條、加高的生命條、狀態條文字顏色、智慧仇恨發光、頭像巨龍、隊伍框架文字大小，"
     .. "以及不使用點擊施放的框架。"
 
 -- ClickCastExceptions
@@ -78,8 +78,25 @@ L.TALLHEALTHBAR_FOCUS = "專注目標框架"
 L.TALLHEALTHBAR_FOCUS_DESC = "對專注目標框架同樣有效。"
 L.TALLHEALTHBAR_NAME_COLOR = "名字顯示關係顏色"
 L.TALLHEALTHBAR_NAME_COLOR_DESC = "將目標和專注目標的名字染成其後方底條的顏色，例如敵對為紅色。加高生命條時底條會被隱藏。"
-L.TALLHEALTHBAR_PADDING = "文字邊距"
-L.TALLHEALTHBAR_PADDING_DESC = "將這些框架上的生命值和法力值文字從兩端向內移動。為0時維持遊戲原本的位置。"
+-- Bar Text
+L.BARTEXT_TITLE = "狀態條文字"
+L.BARTEXT_DESC = "為玩家、目標和專注目標框架上的生命值和能量數字上色，並將其從狀態條兩端向內移動。"
+L.BARTEXT_HEALTH = "生命值文字顏色"
+L.BARTEXT_HEALTH_DESC = "生命值數字的顏色。「依剩餘量」會隨生命值降低從白色經黃色變為紅色。"
+L.BARTEXT_POWER = "能量文字顏色"
+L.BARTEXT_POWER_DESC = "法力、怒氣或能量數字的顏色。「依剩餘量」僅對法力有效。"
+L.BARTEXT_COLOR_DEFAULT = "預設"
+L.BARTEXT_COLOR_LEFT = "依剩餘量"
+L.BARTEXT_COLOR_GOLD = "金色"
+L.BARTEXT_PADDING = "文字邊距"
+L.BARTEXT_PADDING_DESC = "將數字從狀態條兩端向內移動。為0時維持遊戲原本的位置。"
+-- Smart Aggro Glow
+L.AGGROGLOW_TITLE = "智慧仇恨發光"
+L.AGGROGLOW_DESC = "僅在有意義時才顯示遊戲在玩家、目標和專注目標框架周圍的紅色光芒。"
+L.AGGROGLOW_ALONE = "獨自一人時隱藏"
+L.AGGROGLOW_ALONE_DESC = "當你沒有隊伍也沒有寵物、所有敵人都在攻擊你時，隱藏光芒。"
+L.AGGROGLOW_TANK = "提醒坦克"
+L.AGGROGLOW_TANK_DESC = "當你擔任坦克時，在其他玩家即將搶走或已經搶走敵人時發光，而不是在你拉住敵人時發光。"
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "頭像巨龍"
 L.PLAYERPORTRAIT_TITLE = "玩家頭像"

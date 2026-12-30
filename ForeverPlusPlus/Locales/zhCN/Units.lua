@@ -30,7 +30,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "在战场和竞技场中也简化它�
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "单位框体"
-L.UNITFRAMES_DESC = "为暴雪的单位框体添加内容：职业颜色、德鲁伊法力条、加高的生命条、头像巨龙、小队框体文字大小，"
+L.UNITFRAMES_DESC = "为暴雪的单位框体添加内容：职业颜色、德鲁伊法力条、加高的生命条、状态条文字颜色、智能仇恨发光、头像巨龙、小队框体文字大小，"
     .. "以及不使用点击施法的框体。"
 
 -- ClickCastExceptions
@@ -78,8 +78,25 @@ L.TALLHEALTHBAR_FOCUS = "焦点框体"
 L.TALLHEALTHBAR_FOCUS_DESC = "对焦点框体同样生效。"
 L.TALLHEALTHBAR_NAME_COLOR = "名字显示关系颜色"
 L.TALLHEALTHBAR_NAME_COLOR_DESC = "将目标和焦点的名字染成其后方底条的颜色，例如敌对为红色。加高生命条时底条会被隐藏。"
-L.TALLHEALTHBAR_PADDING = "文字边距"
-L.TALLHEALTHBAR_PADDING_DESC = "将这些框体上的生命值和法力值文字从两端向内移动。为0时保持游戏原本的位置。"
+-- Bar Text
+L.BARTEXT_TITLE = "状态条文字"
+L.BARTEXT_DESC = "为玩家、目标和焦点框体上的生命值和能量数字上色，并将其从状态条两端向内移动。"
+L.BARTEXT_HEALTH = "生命值文字颜色"
+L.BARTEXT_HEALTH_DESC = "生命值数字的颜色。“按剩余量”会随生命值降低从白色经黄色变为红色。"
+L.BARTEXT_POWER = "能量文字颜色"
+L.BARTEXT_POWER_DESC = "法力、怒气或能量数字的颜色。“按剩余量”仅对法力有效。"
+L.BARTEXT_COLOR_DEFAULT = "默认"
+L.BARTEXT_COLOR_LEFT = "按剩余量"
+L.BARTEXT_COLOR_GOLD = "金色"
+L.BARTEXT_PADDING = "文字边距"
+L.BARTEXT_PADDING_DESC = "将数字从状态条两端向内移动。为0时保持游戏原本的位置。"
+-- Smart Aggro Glow
+L.AGGROGLOW_TITLE = "智能仇恨发光"
+L.AGGROGLOW_DESC = "仅在有意义时才显示游戏在玩家、目标和焦点框体周围的红色光芒。"
+L.AGGROGLOW_ALONE = "独自一人时隐藏"
+L.AGGROGLOW_ALONE_DESC = "当你没有队伍也没有宠物、所有敌人都在攻击你时，隐藏光芒。"
+L.AGGROGLOW_TANK = "提醒坦克"
+L.AGGROGLOW_TANK_DESC = "当你担任坦克时，在其他玩家即将抢走或已经抢走敌人时发光，而不是在你拉住敌人时发光。"
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "头像巨龙"
 L.PLAYERPORTRAIT_TITLE = "玩家头像"
