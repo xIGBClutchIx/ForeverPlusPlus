@@ -465,6 +465,7 @@ Modules\Units\UnitFrames\TallTargetBar.lua
 Modules\Units\UnitFrames\BarText.lua
 Modules\Units\UnitFrames\AggroGlow.lua
 Modules\Units\UnitFrames\LowHealthGlow.lua
+Modules\Units\UnitFrames\MouseoverHighlight.lua
 Modules\Units\UnitFrames\AuraSize.lua
 Modules\Units\UnitFrames\LevelSize.lua
 Modules\Units\UnitFrames\PortraitDragons.lua

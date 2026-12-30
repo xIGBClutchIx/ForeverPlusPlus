@@ -277,8 +277,8 @@ Previews.NewStage("nameplate", {
 --   * `stage.target`: `TargetFrameContainer` (`Portrait`, `FrameTexture`) and
 --     `TargetFrameContent.TargetFrameContentMain` (`ReputationColor`, `Name`,
 --     `LevelBackgroundCircle`, `LevelText`, `HealthBarsContainer`, `ManaBar`).
---   * `stage.party`, a member: `Portrait`, `Texture`, `Name`, `HealthBarContainer` and `ManaBar`,
---     each with `CenterText`, `LeftText`, and `RightText`.
+--   * `stage.party`, a member: `Portrait` with its `PortraitMask`, `Texture`, `Flash` (hidden),
+--     `Name`, `HealthBarContainer` and `ManaBar`, each with `CenterText`, `LeftText`, and `RightText`.
 --   * `stage.pet`: `manabar`, and on it and `healthbar` `TextString`, `LeftText`, and `RightText`.
 --   * `stage.tot`, which has no text on its bars.
 -- Each also has what UnitFrame_Initialize gives a real one (`name`, `healthbar`, with the bar's
@@ -390,7 +390,7 @@ local function newUnitPortrait(owner, size, point, x, y)
     end
     mask:SetAllPoints(portrait)
     portrait:AddMaskTexture(mask)
-    return portrait
+    return portrait, mask
 end
 
 -- The character's own portrait, a made-up player's class icon, or the silhouette for an NPC.
@@ -536,10 +536,14 @@ end
 -- PartyMemberFrameMixin.ArtLayoutInfo.Player's numbers.
 local function buildPartyFrame(stage, parent, sample)
     local frame = newUnitFrame(stage, parent, PARTY_WIDTH, PARTY_HEIGHT, sample)
-    frame.Portrait = newUnitPortrait(frame, 37, "TOPLEFT", 7, -6)
+    frame.Portrait, frame.PortraitMask = newUnitPortrait(frame, 37, "TOPLEFT", 7, -6)
     frame.Texture = frame:CreateTexture(nil, "ARTWORK")
     frame.Texture:SetPoint("TOPLEFT", 1, -2)
     unitArt(frame.Texture, "Party-PortraitOn")
+    frame.Flash = frame:CreateTexture(nil, "ARTWORK")
+    frame.Flash:SetPoint("TOPLEFT", 1, -2)
+    unitArt(frame.Flash, "Party-PortraitOn-InCombat")
+    frame.Flash:Hide()
     frame.Name = frame:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
     frame.Name:SetSize(57, 12)
     frame.Name:SetJustifyH("LEFT")
@@ -552,7 +556,7 @@ local function buildPartyFrame(stage, parent, sample)
     health:SetPoint("TOPLEFT", 45, -19)
     local bar = newUnitBar(health, 70, 10, "Party-PortraitOn-Bar-Health", 0, 1, 0)
     bar:SetPoint("TOPLEFT")
-    maskUnitBar(bar, health, "Party-PortraitOn-Bar-Health-Mask", health, -29, 3)
+    health.HealthBarMask = maskUnitBar(bar, health, "Party-PortraitOn-Bar-Health-Mask", health, -29, 3)
     health.HealthBar, frame.HealthBarContainer = bar, health
     frame.healthbar, bar.unitFrame, bar.unit = bar, frame, frame.unit
     unitTexts(frame, bar, health,{ "CenterText", "LeftText", "RightText" },
@@ -772,3 +776,98 @@ Previews.NewStage("unitframes", {
     reset = resetUnits,
     events = { "CVAR_UPDATE" }, -- Status Text turned on or off
 })
+
+-- A raid-style group ------------------------------------------------------------------------------
+-- For a part's own preview (the `frame` stage): five of Blizzard's raid-style party frames in a row, at
+-- the smallest size Edit Mode has, which is what they start at, from CompactUnitFrame.xml and
+-- DefaultCompactUnitFrameSetup (Gethe's `forever` branch, build 1.60.1.71619). Each is shaped as a real
+-- one is where a module looks: `healthBar`, `background`, `name`, `selectionHighlight`.
+
+local RAID_WIDTH, RAID_HEIGHT = 72, 36 -- NATIVE_UNIT_FRAME_WIDTH and _HEIGHT
+local RAID_HEALTH = { 1, 0.6, 0.85, 0.3, 1 }
+local RAID_FIRST, RAID_TARGET = 4, 2 -- the one under the mouse until it's on another, and the target
+
+-- Blizzard's art for one of them, or a plain color on a client without it.
+local function raidArt(texture, atlas, r, g, b)
+    if Frames.HasAtlas(atlas) then
+        texture:SetAtlas(atlas)
+    else
+        texture:SetColorTexture(r, g, b)
+    end
+end
+
+local function newRaidMember(group, index, sample)
+    ---@type table
+    local frame = CreateFrame("Frame", nil, group)
+    frame:SetSize(RAID_WIDTH, RAID_HEIGHT)
+    frame:SetPoint("LEFT", (index - 1) * RAID_WIDTH, 0)
+    frame.sample = sample
+    frame.background = frame:CreateTexture(nil, "BACKGROUND")
+    frame.background:SetAllPoints()
+    raidArt(frame.background, "raidframe-hp-bg-white", 1, 1, 1)
+    local bar = CreateFrame("StatusBar", nil, frame)
+    bar:SetFrameLevel(frame:GetFrameLevel())
+    bar:SetPoint("TOPLEFT", 1, -1)
+    bar:SetPoint("BOTTOMRIGHT", -1, 1)
+    bar:SetStatusBarTexture(Frames.FirstAtlas("RaidFrame-Hp-Fill") or UNIT_FILL)
+    bar:GetStatusBarTexture():SetDrawLayer("BORDER")
+    bar:SetMinMaxValues(0, 1)
+    bar:SetValue(RAID_HEALTH[index])
+    frame.healthBar = bar
+    frame.name = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    frame.name:SetPoint("TOPLEFT", 4, -4)
+    frame.name:SetPoint("TOPRIGHT", -3, -4)
+    frame.name:SetJustifyH("LEFT")
+    frame.name:SetWordWrap(false)
+    frame.selectionHighlight = frame:CreateTexture(nil, "OVERLAY")
+    frame.selectionHighlight:SetAllPoints()
+    frame.selectionHighlight:SetShown(index == RAID_TARGET and Frames.HasAtlas("RaidFrame-TargetFrame"))
+    if Frames.HasAtlas("RaidFrame-TargetFrame") then
+        frame.selectionHighlight:SetAtlas("RaidFrame-TargetFrame")
+    end
+    return frame
+end
+
+---A raid-style group of five, the character and four made-up players, one of them the target.
+---`group.members` lists them, `group.hovered` is the one under the mouse, or nil, and `group.first` the
+---number of the one to show as if it were until then. `onHover()` runs as the mouse comes and goes.
+---`group.Reset()` draws them as Blizzard would, in the colors the game's own options say.
+---@param parent table
+---@param onHover fun(group: table)
+---@return table group a frame
+function Previews.NewRaidGroup(parent, onHover)
+    ---@type table
+    local group = CreateFrame("Frame", nil, parent)
+    group:SetSize(RAID_WIDTH * #RAID_HEALTH, RAID_HEIGHT)
+    group.members, group.first = {}, RAID_FIRST
+    for index = 1, #RAID_HEALTH do
+        local sample = index == 1 and playerSample() or SPEAKERS[index - 1]
+        local member = newRaidMember(group, index, sample)
+        member:EnableMouse(true)
+        member:SetScript("OnEnter", function(self)
+            group.hovered = self
+            onHover(group)
+        end)
+        member:SetScript("OnLeave", function(self)
+            if group.hovered == self then
+                group.hovered = nil
+                onHover(group)
+            end
+        end)
+        group.members[index] = member
+    end
+
+    function group.Reset()
+        local byClass = C_CVar.GetCVar("raidFramesDisplayClassColor") == "1"
+        local plain = _G.COMPACT_UNIT_FRAME_FRIENDLY_HEALTH_COLOR
+        local back = _G.COMPACT_UNIT_FRAME_FRIENDLY_HEALTH_COLOR_BG
+        for _, member in ipairs(group.members) do
+            local color = byClass and ns.Colors.ClassToken(member.sample.class) or plain
+            member.name:SetText(member.sample.name)
+            member.healthBar:SetStatusBarColor(color and color.r or 0, color and color.g or 0.6, color and color.b or 0)
+            member.background:SetVertexColor(back and back.r or 0.08, back and back.g or 0.08, back and back.b or 0.08)
+        end
+    end
+    group.Reset()
+    return group
+end

@@ -1,9 +1,10 @@
 -- Unit Frames: what's added to Blizzard's own unit frames, in parts, the ones for every frame first:
 -- Class Colors (health bars and names in class and reaction colors, and the strips behind the names),
 -- Taller Health Bar (the name above a taller bar), Bar Text (the look and places of the numbers on
--- the bars), Smart Aggro Glow (Blizzard's red glow only when it's news), Low Health Glow, Buff and
--- Debuff Size, Level Size (the level circles), Portrait Dragons, Druid Mana Bar, and Click Cast
--- Exceptions (frames left out of Blizzard's click casting). Each part is a file in this folder, and
+-- the bars), Smart Aggro Glow (Blizzard's red glow only when it's news), Low Health Glow, Mouseover
+-- Highlight (the party or raid frame under the mouse lit, and the only part for raid-style frames),
+-- Buff and Debuff Size, Level Size (the level circles), Portrait Dragons, Druid Mana Bar, and Click
+-- Cast Exceptions (frames left out of Blizzard's click casting). Each part is a file in this folder, and
 -- what isn't about a part's own subject goes in the part it is about, so it works with every other
 -- part off.
 --
@@ -32,7 +33,8 @@ module.hasBaseFeature = true -- the game's two settings below, with every part o
 
 module.frames = {
     { "player", L.UNITFRAMES_PLAYER }, { "target", L.UNITFRAMES_TARGET }, { "focus", L.UNITFRAMES_FOCUS },
-    { "tot", L.UNITFRAMES_TOT }, { "party", L.UNITFRAMES_PARTY }, { "pet", L.UNITFRAMES_PET },
+    { "tot", L.UNITFRAMES_TOT }, { "party", L.UNITFRAMES_PARTY }, { "raid", L.UNITFRAMES_RAID },
+    { "pet", L.UNITFRAMES_PET },
 }
 module.notice = { { text = L.UNITFRAMES_RAID_STYLE, description = L.UNITFRAMES_RAID_STYLE_DESC } }
 

@@ -64,9 +64,9 @@ ns.changelog = {
                     .. "creatures that use those sounds lose them too." },
                 { L.UNITFRAMES_TITLE, "Every part has one setting for all your frames, and any "
                     .. "frame can have its own. The Unit Frames page has a tab for All Frames and "
-                    .. "one each for the player, target, focus, target of target, party, and pet "
-                    .. "frames. All Frames sets every frame at once, and Frames under each part "
-                    .. "picks which it's on for. Change something on a frame's tab and only that "
+                    .. "one each for the player, target, focus, target of target, party, raid, and "
+                    .. "pet frames. All Frames sets every frame at once, and Frames under each "
+                    .. "part picks which it's on for. Change something on a frame's tab and only that "
                     .. "frame has it; its undo arrow has the frame follow the rest again. Your "
                     .. "frames look as they did." },
                 { L.UNITFRAMES_TITLE, "Taller Health Bar, a new part, off by default, makes the "
@@ -100,6 +100,12 @@ ns.changelog = {
                     .. "player, target, or focus frame while whoever is on it has little health "
                     .. "left. Glow Below sets how little, 20% to start with, and Glow Color its "
                     .. "color." },
+                { L.UNITFRAMES_TITLE, "Mouseover Highlight, a new part, off by default, lights up "
+                    .. "the party or raid frame under the mouse, so you can see who a mouseover "
+                    .. "heal will go to. It works on raid-style party and raid frames and on the "
+                    .. "regular party frames. Style brightens the health bar, puts a border "
+                    .. "around the frame, or both, and you can pick its color and how strong it "
+                    .. "is." },
                 { L.UNITFRAMES_TITLE, "Buff and Debuff Size, a new part, off by default, makes "
                     .. "the buffs and debuffs under the target and focus frames bigger or "
                     .. "smaller, your own apart from everyone else's." },

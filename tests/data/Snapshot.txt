@@ -1218,6 +1218,15 @@ option UnitFrames.healthTextColor_target | dropdown "left" of default,left,gold,
 option UnitFrames.hideNameBackgrounds | checkbox false | part classColors
 option UnitFrames.hideNameBackgrounds_focus | checkbox false | part classColors
 option UnitFrames.hideNameBackgrounds_target | checkbox false | part classColors
+option UnitFrames.highlightColor | dropdown "white" of white,blue,green,#rrggbb | part mouseoverHighlight
+option UnitFrames.highlightColor_party | dropdown "white" of white,blue,green,#rrggbb | part mouseoverHighlight
+option UnitFrames.highlightColor_raid | dropdown "white" of white,blue,green,#rrggbb | part mouseoverHighlight
+option UnitFrames.highlightStrength | slider 25 in 10..60 step 5 | part mouseoverHighlight
+option UnitFrames.highlightStrength_party | slider 25 in 10..60 step 5 | part mouseoverHighlight
+option UnitFrames.highlightStrength_raid | slider 25 in 10..60 step 5 | part mouseoverHighlight
+option UnitFrames.highlightStyle | dropdown "both" of both,bright,border | part mouseoverHighlight
+option UnitFrames.highlightStyle_party | dropdown "both" of both,bright,border | part mouseoverHighlight
+option UnitFrames.highlightStyle_raid | dropdown "both" of both,bright,border | part mouseoverHighlight
 option UnitFrames.levelCircle_focus | checkbox true | part levelCircle
 option UnitFrames.levelCircle_player | checkbox true | part levelCircle
 option UnitFrames.levelCircle_target | checkbox true | part levelCircle
@@ -1237,6 +1246,8 @@ option UnitFrames.liftColors_tot | checkbox false | part classColors
 option UnitFrames.lowHealthGlow_focus | checkbox true | part lowHealthGlow
 option UnitFrames.lowHealthGlow_player | checkbox true | part lowHealthGlow
 option UnitFrames.lowHealthGlow_target | checkbox true | part lowHealthGlow
+option UnitFrames.mouseoverHighlight_party | checkbox true | part mouseoverHighlight
+option UnitFrames.mouseoverHighlight_raid | checkbox true | part mouseoverHighlight
 option UnitFrames.nameBackgrounds | checkbox true | part classColors
 option UnitFrames.nameBackgrounds_focus | checkbox true | part classColors
 option UnitFrames.nameBackgrounds_target | checkbox true | part classColors
@@ -1616,6 +1627,7 @@ part UnitFrames.clickCastExceptions | checkbox false
 part UnitFrames.druidManaBar | checkbox true
 part UnitFrames.levelCircle | checkbox false
 part UnitFrames.lowHealthGlow | checkbox false
+part UnitFrames.mouseoverHighlight | checkbox false
 part UnitFrames.portraitDragons | checkbox false
 part UnitFrames.tallHealthBar | checkbox false
 part Vendors.bulkBuy | checkbox true

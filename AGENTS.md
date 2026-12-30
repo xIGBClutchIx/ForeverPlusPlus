@@ -166,7 +166,7 @@ Rules the Lib files carry, for code anywhere:
 | `IconStyle.lua` | `IconStyle` | How a module's own icon button is drawn, with the Icon Style and Glow dropdowns. |
 | `Previews.lua` | `Previews` | A module's preview on its Settings page: stages of Blizzard look-alikes our code draws on. |
 | `PreviewBars.lua` | | The `bag`, `actionbar`, and `buffs` stages. |
-| `PreviewUnits.lua` | | The `nameplate` and `unitframes` stages. |
+| `PreviewUnits.lua` | | The `nameplate` and `unitframes` stages, and a sample raid-style group. |
 | `PreviewChat.lua` | | The `chat` stage. |
 | `PreviewStatus.lua` | | The `statusbar` stage. |
 | `PreviewTracker.lua` | | The `questtracker` stage. |
