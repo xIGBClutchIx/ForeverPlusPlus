@@ -40,8 +40,9 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "Also simplify them in battlegrounds an
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "Unit Frames"
-L.UNITFRAMES_DESC = "Add to Blizzard's unit frames: class colors, a druid's mana bar, a taller health bar, colored bar text, "
-    .. "a smarter aggro glow, portrait dragons, the size of the party frames' text, and frames left out of click casting."
+L.UNITFRAMES_DESC = "Add to Blizzard's unit frames: class colors, a taller health bar, colored bar text, a smarter aggro "
+    .. "glow, the level circle's size, portrait dragons, the party frames' text size, a druid's mana bar, and "
+    .. "frames left out of click casting."
 
 -- ClickCastExceptions
 L.CLICKCAST_TITLE = "Click Cast Exceptions"
@@ -92,12 +93,10 @@ L.TALLHEALTHBAR_DESC = "Double the height of the health bar on the frames you pi
 L.TALLHEALTHBAR_PLAYER = "Player Frame"
 L.TALLHEALTHBAR_PLAYER_DESC = "Make your own health bar taller."
 L.TALLHEALTHBAR_TARGET = "Target Frame"
-L.TALLHEALTHBAR_TARGET_DESC = "Make your target's health bar taller. The colored strip behind the name is hidden."
+L.TALLHEALTHBAR_TARGET_DESC = "Make your target's health bar taller. The colored strip behind the name is hidden, "
+    .. "and the name takes its color."
 L.TALLHEALTHBAR_FOCUS = "Focus Frame"
 L.TALLHEALTHBAR_FOCUS_DESC = "The same for the focus frame."
-L.TALLHEALTHBAR_NAME_COLOR = "Reaction Color on Name"
-L.TALLHEALTHBAR_NAME_COLOR_DESC = "Color the target's and focus's name as the strip behind it is colored, such as red "
-    .. "for hostile. A taller bar hides the strip."
 -- Bar Text
 L.BARTEXT_TITLE = "Bar Text"
 L.BARTEXT_DESC = "Color the health and power numbers on the player, target, and focus frames, and move "
@@ -125,8 +124,7 @@ L.AGGROGLOW_TANK_DESC = "While you tank, glow when another player is close to ta
 L.PORTRAITDRAGONS_TITLE = "Portrait Dragons"
 L.PLAYERPORTRAIT_TITLE = "Player Portrait" -- the module's title up to 1.10.0, for the changelog
 L.PLAYERPORTRAIT_DESC = "Put the dragon the target frame shows around an elite or rare enemy "
-    .. "around your own portrait, and around a player you target, and draw the level circle on the "
-    .. "player or target frame smaller."
+    .. "around your own portrait, and around a player you target."
 L.PLAYERPORTRAIT_CHAIN = "Dragon"
 L.PLAYERPORTRAIT_CHAIN_DESC = "Which of the target frame's dragons to show around your portrait. "
     .. "It isn't shown while you're in a vehicle."
@@ -134,12 +132,15 @@ L.PLAYERPORTRAIT_CHAIN_OFF = "None"
 L.PLAYERPORTRAIT_CHAIN_ELITE = "Elite" -- [game: ELITE]
 L.PLAYERPORTRAIT_CHAIN_RARE = "Rare" -- [game: MAP_LEGEND_RARE]
 L.PLAYERPORTRAIT_CHAIN_RAREELITE = "Rare Elite" -- [game: MAP_LEGEND_RAREELITE]
-L.PLAYERPORTRAIT_LEVEL_SIZE = "Level Size"
-L.PLAYERPORTRAIT_LEVEL_SIZE_DESC = "How big the level circle and number on the player frame are, "
-    .. "compared with the game's own size."
 L.PLAYERPORTRAIT_TARGET_CHAIN = "Target Dragon"
 L.PLAYERPORTRAIT_TARGET_CHAIN_DESC = "Which of the dragons to show around the portrait of a player "
     .. "you target. A creature keeps the dragon the game gives it."
+-- Level Size
+L.LEVELSIZE_TITLE = "Level Size"
+L.LEVELSIZE_DESC = "Resize the level circle and its number on the player and target frames."
+L.PLAYERPORTRAIT_LEVEL_SIZE = "Player Level Size"
+L.PLAYERPORTRAIT_LEVEL_SIZE_DESC = "How big the level circle and number on the player frame are, "
+    .. "compared with the game's own size."
 L.PLAYERPORTRAIT_TARGET_LEVEL_SIZE = "Target Level Size"
 L.PLAYERPORTRAIT_TARGET_LEVEL_SIZE_DESC = "How big the level circle and number on the target frame "
     .. "are, compared with the game's own size."
@@ -227,6 +228,9 @@ L.CLASSCOLORS_NAMES_CLASS = "Class Color"
 L.CLASSCOLORS_NAME_BG = "Name Backgrounds"
 L.CLASSCOLORS_NAME_BG_DESC = "Color the bar behind a player's name by their class instead of "
     .. "Blizzard's faction color. Target and focus frames only."
+L.CLASSCOLORS_HIDE_NAME_BG = "Hide Name Backgrounds"
+L.CLASSCOLORS_HIDE_NAME_BG_DESC = "Hide the colored strip behind the target's and focus's name. The name "
+    .. "takes its color, such as red for hostile, unless Name Color sets another."
 L.CLASSCOLORS_PLAYER = "Player"
 L.CLASSCOLORS_PLAYER_DESC = "Your own frame."
 L.CLASSCOLORS_TARGET = "Target"

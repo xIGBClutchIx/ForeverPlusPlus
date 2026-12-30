@@ -12,9 +12,7 @@
 local _, ns = ...
 
 local ipairs, pairs, select, setmetatable = ipairs, pairs, select, setmetatable
-local InCombatLockdown, UnitClassification, UnitExists = InCombatLockdown, UnitClassification, UnitExists
-local UnitIsTapDenied, UnitPlayerControlled = UnitIsTapDenied, UnitPlayerControlled
-local UnitSelectionColor = UnitSelectionColor
+local InCombatLockdown, UnitClassification = InCombatLockdown, UnitClassification
 
 local internal = ns.modules.UnitFrames.internal
 local Tall = internal.Tall
@@ -241,9 +239,8 @@ local function relayout(container, main, ours, tall, unit)
     dropTexts(health, tall)
 
     -- The name moves over the border with its strip, both as Camelot's OnLoad places them otherwise.
-    -- The threat percentage hangs from the strip. Hidden, not faded: Blizzard's color for it comes
-    -- with an alpha. The name leaves the right end for the leader icon and the dragons.
-    strip:SetShown(not tall)
+    -- The threat percentage hangs from the strip, which Class Colors' internal.PaintName hides. The name
+    -- leaves the right end for the leader icon and the dragons.
     strip:SetPoint("TOPRIGHT", main, "TOPRIGHT", -82, (tall and RAISE or 0) - 26)
     name:SetWidth(tall and 96 or 117)
     name:SetPoint("TOPLEFT", strip, "TOPRIGHT", tall and -121 or -126, -4)
@@ -259,8 +256,8 @@ local function relayout(container, main, ours, tall, unit)
     end
 end
 
----Makes a target or focus frame's health bar tall, or puts Blizzard's layout back, and colors its
----name as the options have it. Out of combat only.
+---Makes a target or focus frame's health bar tall, or puts Blizzard's layout back, with its name and
+---the strip behind it. Out of combat only.
 ---@param frame table? TargetFrame, FocusFrame, or the preview's sample target
 ---@param tall boolean?
 ---@param unit string? whose classification picks the art; nil for the sample
@@ -284,36 +281,13 @@ function Tall.LayoutTarget(frame, tall, unit)
     internal.PaintName(frame)
 end
 
----The color a target's or focus's name takes while its bar is tall and the strip behind it is hidden:
----what the strip has, but for a friendly player's dark blue, which is hard to read as text and which
----Blizzard's other names have a lighter one for.
----@param frame table a unit frame
----@param class table? the color Class Colors gives the strip
----@return boolean? colored nil for the name's own color; the color may be secret, so test this
----@return number? r
----@return number? g
----@return number? b
-function Tall.NameColor(frame, class)
-    local ours = drawn[frame.TargetFrameContainer]
-    if not (ours and ours.tall and Tall.module.db.tallNameColor) then
-        return nil
-    elseif class then
-        return true, class:GetRGB()
-    elseif frame.sample then
-        if frame.sample.class then
-            return true, 0.376, 0.376, 1 -- the lighter blue
-        end
-        local r, g, b = frame.TargetFrameContent.TargetFrameContentMain.ReputationColor:GetVertexColor()
-        return true, r, g, b
-    elseif not UnitExists(frame.unit) then
-        return nil
-    end
-    -- Someone else's kill, as TargetFrameMixin:CheckFaction has it.
-    local controlled, tapped = UnitPlayerControlled(frame.unit), UnitIsTapDenied(frame.unit)
-    if ns.IsReadable(controlled) and not controlled and ns.IsTrue(tapped) then
-        return true, 0.5, 0.5, 0.5
-    end
-    return true, UnitSelectionColor(frame.unit, true)
+---Whether a unit frame's health bar is tall now, over the strip behind its name.
+---@param frame table a unit frame; one with no such strip never is
+---@return boolean
+function Tall.IsTall(frame)
+    local container = frame.TargetFrameContainer
+    local ours = container and drawn[container]
+    return ours ~= nil and ours.tall
 end
 
 -- A new target, or the same one changed kind. In combat too.

@@ -4,6 +4,9 @@
 -- tapped by someone else. Friendly NPCs, and units whose class or reaction can't be read, keep
 -- Blizzard's green. Idea from MiniClassColors; none of its code.
 --
+-- The names and the colored strips behind the target's and focus's are its too, a taller health bar
+-- (Taller Health Bar) or not: a hidden strip leaves its color to the name.
+--
 -- Blizzard's health bars are a green texture with lockColor set, so Blizzard never colors them
 -- except party frames, which desaturate the bar for a disconnected member. The bar is
 -- desaturated and tinted to show a class color. Every call Blizzard makes to a bar's color or
@@ -21,6 +24,7 @@ local _G, setmetatable = _G, setmetatable
 local ipairs, unpack = ipairs, unpack
 local UnitIsPlayer, UnitIsConnected, UnitReaction = UnitIsPlayer, UnitIsConnected, UnitReaction
 local UnitIsTapDenied, UnitPlayerControlled, CreateColor = UnitIsTapDenied, UnitPlayerControlled, CreateColor
+local UnitExists, UnitSelectionColor = UnitExists, UnitSelectionColor
 
 local L = ns.L
 local readable = ns.IsReadable
@@ -38,6 +42,7 @@ local module = ns.modules.UnitFrames:NewPart({
     liftColors = false,
     nameColor = "default",
     nameBackgrounds = true,
+    hideNameBackgrounds = false,
     -- The frames it colors, named apart from Click Cast Exceptions' checkboxes of the same frames.
     colorPlayer = true,
     colorTarget = true,
@@ -62,6 +67,8 @@ module:AddOptions({
         { "class", L.CLASSCOLORS_NAMES_CLASS, rule = ns.Colors.RULE_CLASS },
     }, { name = L.CLASSCOLORS_NAMES, description = L.CLASSCOLORS_NAMES_DESC, section = PARTS }),
     { key = "nameBackgrounds", name = L.CLASSCOLORS_NAME_BG, description = L.CLASSCOLORS_NAME_BG_DESC, section = PARTS },
+    { key = "hideNameBackgrounds", name = L.CLASSCOLORS_HIDE_NAME_BG, description = L.CLASSCOLORS_HIDE_NAME_BG_DESC,
+        section = PARTS, added = "2.0.0" },
     { key = "colorPlayer", name = L.CLASSCOLORS_PLAYER, description = L.CLASSCOLORS_PLAYER_DESC, section = FRAMES },
     { key = "colorTarget", name = L.CLASSCOLORS_TARGET, description = L.CLASSCOLORS_TARGET_DESC, section = FRAMES },
     { key = "colorFocus", name = L.CLASSCOLORS_FOCUS, description = L.CLASSCOLORS_FOCUS_DESC, section = FRAMES },
@@ -106,6 +113,7 @@ local backgroundFrame = setmetatable({}, weak) -- Texture -> the unit frame it's
 local blizzardBackground = setmetatable({}, weak) -- Texture -> { r, g, b, a } Blizzard last set
 local blizzardFill = setmetatable({}, weak) -- fill Texture -> its atlas from Blizzard, while ours shows
 local fillBar = setmetatable({}, weak) -- fill Texture -> its StatusBar
+local stripHidden = setmetatable({}, weak) -- name background Texture -> true while we hide it
 
 -- The plain fill for each frame, best first. Forever's own art sheet has one for the player and
 -- party bars; its target-of-target one is green by mistake and the target has none, so those
@@ -396,13 +404,66 @@ local function customColor(value)
     return custom[value] or nil
 end
 
--- Taller Health Bar calls this too (internal.PaintName), with this part on or off: over a tall bar
--- a target's name shows the color of the strip behind it, which is hidden there.
+-- The bar behind a target or focus name that Blizzard tints by faction. The field name differs
+-- between builds, so probe both; frames without one (player, party) return nil.
+local function backgroundOf(frame)
+    if frame.nameBackground then
+        return frame.nameBackground
+    end
+    local content = frame.TargetFrameContent
+    local main = content and content.TargetFrameContentMain
+    return main and main.ReputationColor
+end
+
+-- Hides or shows the strip behind a target's or focus's name, and says whether it's hidden: with Hide
+-- Name Backgrounds, and always over a taller health bar, which takes its place. Hidden, not faded:
+-- Blizzard's color for it comes with an alpha. Blizzard never shows or hides it. Safe in combat, as a
+-- texture isn't protected.
+local function hideStrip(frame)
+    local strip = backgroundOf(frame)
+    if not strip then
+        return false
+    end
+    local hidden = internal.Tall.IsTall(frame) or module.db.hideNameBackgrounds and frameOn(frame, frame.unit)
+    if hidden ~= (stripHidden[strip] or false) then
+        stripHidden[strip] = hidden
+        strip:SetShown(not hidden)
+    end
+    return hidden
+end
+
+-- The color a target's or focus's name takes from the hidden strip behind it: what the strip has, but
+-- for a friendly player's dark blue, which is hard to read as text and which Blizzard's other names
+-- have a lighter one for. Whether there is one comes first, as the color itself may be secret.
+local function stripColor(frame)
+    local class = wanted(frame, frame.unit, "nameBackgrounds")
+    if class then
+        return true, class:GetRGB()
+    elseif frame.sample then
+        if frame.sample.class then
+            return true, 0.376, 0.376, 1 -- the lighter blue
+        end
+        local r, g, b = backgroundOf(frame):GetVertexColor()
+        return true, r, g, b
+    elseif not UnitExists(frame.unit) then
+        return false
+    end
+    -- Someone else's kill, as TargetFrameMixin:CheckFaction has it.
+    local controlled, tapped = UnitPlayerControlled(frame.unit), UnitIsTapDenied(frame.unit)
+    if readable(controlled) and not controlled and ns.IsTrue(tapped) then
+        return true, 0.5, 0.5, 0.5
+    end
+    return true, UnitSelectionColor(frame.unit, true)
+end
+
+-- The strip behind the name, then the name's color. Taller Health Bar calls this too
+-- (internal.PaintName), with this part on or off.
 local function paintName(frame)
     local text = frame.name
     if not text then
         return
     end
+    local hidden = hideStrip(frame)
     local color
     local choice = module.db.nameColor
     if choice == "white" then
@@ -414,22 +475,13 @@ local function paintName(frame)
     end
     if color then
         colorText(text, true, color:GetRGB())
+    elseif hidden then
+        colorText(text, stripColor(frame))
     else
-        colorText(text, internal.Tall.NameColor(frame, wanted(frame, frame.unit, "nameBackgrounds")))
+        colorText(text, false)
     end
 end
 internal.PaintName = paintName
-
--- The bar behind a target or focus name that Blizzard tints by faction. The field name differs
--- between builds, so probe both; frames without one (player, party) return nil.
-local function backgroundOf(frame)
-    if frame.nameBackground then
-        return frame.nameBackground
-    end
-    local content = frame.TargetFrameContent
-    local main = content and content.TargetFrameContentMain
-    return main and main.ReputationColor
-end
 
 local function restoreBackground(texture)
     local color = blizzardBackground[texture]
@@ -469,6 +521,9 @@ local function onBackgroundColor(texture, r, g, b, a)
     end
     blizzardBackground[texture] = { r, g, b, a }
     paintBackground(texture, backgroundFrame[texture])
+    if stripHidden[texture] then
+        paintName(backgroundFrame[texture]) -- which has the strip's color
+    end
 end
 
 local function hookBackground(texture, frame)

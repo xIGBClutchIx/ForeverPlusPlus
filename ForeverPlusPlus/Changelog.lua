@@ -64,13 +64,19 @@ ns.changelog = {
                     .. "creatures that use those sounds lose them too." },
                 { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, makes your health bar more than twice as "
                     .. "tall, up to the frame's top edge, and moves your name above it. Target Frame and Focus "
-                    .. "Frame, also off by default, do the same for your target and your focus, and "
-                    .. "Reaction Color on Name shows whether they're hostile or friendly on the name." },
+                    .. "Frame, also off by default, do the same for your target and your focus, whose "
+                    .. "names take the color of the strip the taller bar hides." },
                 { L.UNITFRAMES_TITLE, "Bar Text, a new part, off by default, styles the health and power "
                     .. "numbers on the player, target, and focus frames. Health Text Color and Power Text "
                     .. "Color are the game's own, gold, a color you pick, or By Amount Left, from white over "
                     .. "yellow to red as health or mana drops, and Text Padding moves the numbers in from the "
                     .. "ends of the bars." },
+                { L.UNITFRAMES_TITLE, "Hide Name Backgrounds, a new option of Class Colors, off by default, "
+                    .. "hides the colored strip behind the target's and focus's name and puts its color on the "
+                    .. "name, with or without a taller health bar." },
+                { L.UNITFRAMES_TITLE, "Level Size is a part of its own. Its sizes were options of Portrait "
+                    .. "Dragons and worked only while that was on. If you changed them, they stay as you "
+                    .. "had them." },
                 { L.UNITFRAMES_TITLE, "Smart Aggro Glow, a new part, off by default, shows the game's red glow "
                     .. "around the player, target, and focus frames only when it tells you something. Hide "
                     .. "While Alone hides it while you have no group and no pet, and Warn Tanks makes it glow "

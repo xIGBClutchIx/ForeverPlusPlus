@@ -1102,6 +1102,18 @@ do
         { partyFrameText = true, textSize = 80, colorFocus = false },
         "unit frames: an old export imports as it was")
 
+    -- Layout 56: Portrait Dragons' level sizes are a part of their own, on where they did something.
+    local function level(settings)
+        local u = read(file({ PlayerPortrait = settings }), "UnitFrames")
+        return { u.portraitDragons, u.levelCircle, u.levelSize, u.targetLevelSize }
+    end
+    same(level({ enabled = true }), { true, true, 80, 100 }, "level size: on with the dragons, at the size it was")
+    same(level({ enabled = true, levelSize = 100 }), { true, false, 100, 100 },
+        "level size: off where both were the game's own")
+    same(level({ enabled = true, levelSize = 100, targetLevelSize = 120 }), { true, true, 100, 120 },
+        "level size: on for the target's alone")
+    same(level({ enabled = false, levelSize = 60 }), { false, false, 60, 100 }, "level size: off with the dragons")
+
     local to = Store.MovedModule("ClassColors")
     eq(to.module .. "." .. to.options.targetOfTarget, "UnitFrames.colorTargetOfTarget",
         "unit frames: Class Colors' Target of Target answers its old name")

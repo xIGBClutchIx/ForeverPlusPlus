@@ -1160,7 +1160,8 @@ option UnitFrames.glowAlone | checkbox true | part aggroGlow
 option UnitFrames.glowTank | checkbox true | part aggroGlow
 option UnitFrames.healthBars | checkbox true | part classColors
 option UnitFrames.healthTextColor | dropdown "left" of default,left,gold,#rrggbb | part barText
-option UnitFrames.levelSize | slider 80 in 50..200 step 10 | part portraitDragons
+option UnitFrames.hideNameBackgrounds | checkbox false | part classColors
+option UnitFrames.levelSize | slider 80 in 50..200 step 10 | part levelCircle
 option UnitFrames.liftColors | checkbox false | part classColors
 option UnitFrames.nameBackgrounds | checkbox true | part classColors
 option UnitFrames.nameColor | dropdown "default" of default,white,class,#rrggbb | part classColors
@@ -1169,12 +1170,11 @@ option UnitFrames.outline | dropdown "global" of global,default,,OUTLINE,THICKOU
 option UnitFrames.powerTextColor | dropdown "default" of default,left,gold,#rrggbb | part barText
 option UnitFrames.smooth | dropdown "global" of global,on,off | part druidManaBar
 option UnitFrames.tallFocus | checkbox false | part tallHealthBar
-option UnitFrames.tallNameColor | checkbox true | part tallHealthBar
 option UnitFrames.tallPlayer | checkbox true | part tallHealthBar
 option UnitFrames.tallTarget | checkbox false | part tallHealthBar
 option UnitFrames.targetChain | dropdown "off" of off,elite,rare,rareelite | part portraitDragons
-option UnitFrames.targetLevelPlayers | checkbox false | part portraitDragons
-option UnitFrames.targetLevelSize | slider 100 in 50..200 step 10 | part portraitDragons
+option UnitFrames.targetLevelPlayers | checkbox false | part levelCircle
+option UnitFrames.targetLevelSize | slider 100 in 50..200 step 10 | part levelCircle
 option UnitFrames.text | checkbox true | part druidManaBar
 option UnitFrames.textPadding | slider 3 in 0..10 step 1 | part barText
 option UnitFrames.textSize | slider 100 in 50..200 step 10 | part partyFrameText
@@ -1507,6 +1507,7 @@ part UnitFrames.barText | checkbox false
 part UnitFrames.classColors | checkbox true
 part UnitFrames.clickCastExceptions | checkbox false
 part UnitFrames.druidManaBar | checkbox true
+part UnitFrames.levelCircle | checkbox false
 part UnitFrames.partyFrameText | checkbox false
 part UnitFrames.portraitDragons | checkbox false
 part UnitFrames.tallHealthBar | checkbox false

@@ -1,14 +1,16 @@
--- Unit Frames: what's added to Blizzard's own unit frames, in parts: Class Colors (health bars and
--- names in class and reaction colors), Druid Mana Bar, Portrait Dragons (a dragon around your
--- portrait and a smaller level circle), Party Frame Text (the size of the text on the party
--- frames' bars), Click Cast Exceptions (frames left out of Blizzard's click casting), Taller Health
--- Bar (your name above a taller bar), Bar Text (the colors and places of the numbers on the bars), and
--- Smart Aggro Glow (Blizzard's red glow only when it's news). Each part is a file in this folder.
+-- Unit Frames: what's added to Blizzard's own unit frames, in parts, the ones for every frame first:
+-- Class Colors (health bars and names in class and reaction colors, and the strips behind the names),
+-- Taller Health Bar (the name above a taller bar), Bar Text (the colors and places of the numbers on
+-- the bars), Smart Aggro Glow (Blizzard's red glow only when it's news), Level Size (the level
+-- circles), Portrait Dragons (a dragon around your portrait), Party Frame Text (the size of the text on
+-- the party frames' bars), Druid Mana Bar, and Click Cast Exceptions (frames left out of Blizzard's
+-- click casting). Each part is a file in this folder, and what isn't about a part's own subject goes
+-- in the part it is about, so it works with every other part off.
 --
--- Up to 1.10.0 the first four were modules, ClassColors, DruidManaBar, PlayerPortrait, and
--- PartyFrames. The move below (layout 39) gives each old module's on/off to its part and its
--- settings to this module. Click Cast Exceptions is new in 2.0.0 and was never a module in a
--- release, so nothing of it moves.
+-- Up to 1.10.0 four were modules, ClassColors, DruidManaBar, PlayerPortrait, and PartyFrames. The
+-- move below (layout 39) gives each old module's on/off to its part and its settings to this module;
+-- PlayerPortrait's level sizes then go to Level Size (layout 56, in its file). The rest are new in
+-- 2.0.0 and were never modules in a release, so nothing of them moves.
 local _, ns = ...
 
 local L = ns.L

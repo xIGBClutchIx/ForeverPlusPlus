@@ -120,7 +120,7 @@ ns.Store = Store
 -- new ones (Store.Keep: the bar text, tooltips, waypoint arrow, and more).
 -- Version 55 moves parts between the modules 2.0.0's merges made, and makes parts of options that
 -- needed another part on (Store.MovePart).
-Store.VERSION = 55
+Store.VERSION = 56
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?

@@ -17,7 +17,6 @@ local module = ns.modules.UnitFrames:NewPart({
     tallPlayer = true,
     tallTarget = false,
     tallFocus = false,
-    tallNameColor = true,
 })
 module.added = "2.0.0"
 local internal = ns.modules.UnitFrames.internal
@@ -26,8 +25,6 @@ module:AddOptions({
     { key = "tallPlayer", name = L.TALLHEALTHBAR_PLAYER, description = L.TALLHEALTHBAR_PLAYER_DESC },
     { key = "tallTarget", name = L.TALLHEALTHBAR_TARGET, description = L.TALLHEALTHBAR_TARGET_DESC },
     { key = "tallFocus", name = L.TALLHEALTHBAR_FOCUS, description = L.TALLHEALTHBAR_FOCUS_DESC },
-    { key = "tallNameColor", name = L.TALLHEALTHBAR_NAME_COLOR, description = L.TALLHEALTHBAR_NAME_COLOR_DESC,
-        shown = function(db) return db.tallTarget or db.tallFocus end },
 })
 
 -- What this file and TallTargetBar.lua share.
