@@ -27,6 +27,7 @@ local function newGlow()
     function glow:Show() self.shown = true end
     function glow:Hide() self.shown = false end
     function glow:SetVertexColor(r) self.level = r end
+    function glow:SetPoint(_, frame) self.on = frame end
     return glow
 end
 local own, target, focus = newGlow(), newGlow(), newGlow()
@@ -73,6 +74,7 @@ ns.SetOption("UnitFrames", "aggroGlow", true)
 eq(look(own) + look(target), 0, "turned on alone: both glows hide at once")
 blizzard()
 eq(look(own) + look(target), 0, "alone: they stay hidden after Blizzard's update")
+eq(focus.on, FocusFrame.TargetFrameContainer, "the focus's glow is on the focus frame")
 world.pet = true
 c.fire("UNIT_PET", "player")
 c.wait(1)
@@ -125,6 +127,7 @@ eq(look(own) + look(target) + look(focus), 0, "the game's own setting off: no gl
 world.warn = true
 ns.SetOption("UnitFrames", "aggroGlow", false)
 eq(look(own) + look(target), 6, "turned off: Blizzard's rule at once")
+eq(focus.on, TargetFrame.TargetFrameContainer, "and Blizzard's place for the focus's")
 world.lead.target = 1
 blizzard()
 eq(look(target), 3, "and the part leaves it alone")

@@ -75,7 +75,8 @@ ns.changelog = {
                     .. "around the player, target, and focus frames only when it tells you something. Hide "
                     .. "While Alone hides it while you have no group and no pet, and Warn Tanks makes it glow "
                     .. "for a tank when another player is close to taking the enemy or has it, instead of while "
-                    .. "you hold it." },
+                    .. "you hold it. The focus's glow is around the focus frame, where the game puts it on "
+                    .. "the target frame." },
                 { L.TARGETMARKERS_TITLE, "Focus and Mark, off by default, makes a macro that sets your "
                     .. "living target as your focus and marks it when permitted. With no target, it "
                     .. "takes the mark off your focus and clears it. Pick a marker, then put the macro "

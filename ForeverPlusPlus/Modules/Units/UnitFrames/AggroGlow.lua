@@ -132,6 +132,17 @@ local function onThreatList(_, unit)
     end
 end
 
+-- Blizzard hangs the focus frame's glow on the target frame (Camelot's TargetFrame.lua names
+-- TargetFrame where it means the frame itself), so it lights the wrong one. While the part is on it's
+-- around the focus frame, in the same place.
+local function placeFocusGlow(on)
+    local target, focus = _G.TargetFrame, _G.FocusFrame
+    local own, blizzards = focus and focus.TargetFrameContainer, target and target.TargetFrameContainer
+    if own and own.Flash and blizzards then
+        own.Flash:SetPoint("CENTER", on and own or blizzards, "CENTER", -1, 1)
+    end
+end
+
 local EVENTS = { "GROUP_ROSTER_UPDATE", "PLAYER_ROLES_ASSIGNED", "UPDATE_SHAPESHIFT_FORM" }
 
 function module:OnEnable()
@@ -143,6 +154,7 @@ function module:OnEnable()
     }) do
         unitOf[glow] = unit
     end
+    placeFocusGlow(true)
     self:Hook("UnitFrame_UpdateThreatIndicator", onThreat)
     for _, event in ipairs(EVENTS) do
         if ns.HasEvent(event) then
@@ -161,5 +173,6 @@ end
 -- module.enabled is already false here, so each glow goes back to Blizzard's rule.
 function module:OnDisable()
     cancelUpdate()
+    placeFocusGlow(false)
     update()
 end
