@@ -15,7 +15,6 @@ local _, ns = ...
 local C_Container = C_Container
 local CreateFrame, InCombatLockdown, IsModifierKeyDown = CreateFrame, InCombatLockdown, IsModifierKeyDown
 local IsModifiedClick = IsModifiedClick
-local SpellCanTargetItem, SpellCanTargetItemID = SpellCanTargetItem, SpellCanTargetItemID
 local GameTooltip, UIParent = GameTooltip, UIParent
 local pairs, setmetatable, _G = pairs, setmetatable, _G
 local tremove = table.remove
@@ -50,17 +49,12 @@ local function usesItem(bag, slot)
     return itemID ~= nil and not (C_Item and C_Item.IsEquippableItem and C_Item.IsEquippableItem(itemID))
 end
 
--- Whether a spell waits for an item (Comprehend Scroll or Pick Lock cast from an action bar, an
--- enchant), as Blizzard's bag button asks.
-local function spellWaits()
-    return SpellCanTargetItem() or SpellCanTargetItemID()
-end
-
--- Whether the click gives the slot's item to a waiting spell, as an unmodified one on Blizzard's
--- bag button does. That is C_Container.UseContainerItem, which the game refuses from a click an
--- addon passed on (ADDON_ACTION_FORBIDDEN, issue 121), so the overlay has to do it itself.
+-- Whether the click gives the slot's item to a waiting spell (Comprehend Scroll or Pick Lock cast
+-- from an action bar, an enchant), as an unmodified one on Blizzard's bag button does. That is
+-- C_Container.UseContainerItem, which the game refuses from a click an addon passed on
+-- (ADDON_ACTION_FORBIDDEN, issue 121), so the overlay has to do it itself.
 local function answersSpell(mouseButton)
-    return spellWaits() and not IsModifiedClick()
+    return ns.Units.SpellWaits() and not IsModifiedClick()
         and (mouseButton == "LeftButton" or mouseButton == "RightButton" and not busy())
 end
 
@@ -133,7 +127,7 @@ end
 -- the item up then. Only a secure click may give it to the spell, so a template that acts on
 -- release leaves the spell waiting for another click.
 local function onDragStart(self)
-    if not info[self].answered and not spellWaits() then
+    if not info[self].answered and not ns.Units.SpellWaits() then
         onDrag(self)
     end
 end

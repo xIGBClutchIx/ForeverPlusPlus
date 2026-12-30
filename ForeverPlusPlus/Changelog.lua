@@ -1046,6 +1046,9 @@ ns.changelog = {
                     .. "clicking the item in your bags works when Comprehend Scrolls, Pick Locks on "
                     .. "Right Click, or Quick Disenchant has that item marked for its own use. The "
                     .. "game refused it with an error. Thanks to loboduck for the report.",
+                "Auto Open Containers, Auto Sell Junk, Mount Speed Gear, and Fishing Mode leave your "
+                    .. "bags and gear alone while a spell waits for you to pick an item, such as Pick "
+                    .. "Lock cast from your action bar. The game could refuse them with an error.",
                 "A box with the Player Frame border style (Smart Buff's Reminder Button by default, "
                     .. "and any box you set to it) has a black background, as the player frame's bars "
                     .. "do, so at Background Opacity 100% it matches the player frame. It was the "
