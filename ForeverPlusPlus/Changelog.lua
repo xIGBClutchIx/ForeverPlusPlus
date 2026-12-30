@@ -1042,6 +1042,10 @@ ns.changelog = {
                     .. "Buff, Quick Disenchant, Comprehend Scrolls, or Auto Open Containers' lock "
                     .. "picking has that item marked for its own right-click. The game could refuse "
                     .. "the use with an error.",
+                "Casting Comprehend Scroll, Pick Lock, or an enchant from your action bar and then "
+                    .. "clicking the item in your bags works when Comprehend Scrolls, Pick Locks on "
+                    .. "Right Click, or Quick Disenchant has that item marked for its own use. The "
+                    .. "game refused it with an error. Thanks to loboduck for the report.",
                 "A box with the Player Frame border style (Smart Buff's Reminder Button by default, "
                     .. "and any box you set to it) has a black background, as the player frame's bars "
                     .. "do, so at Background Opacity 100% it matches the player frame. It was the "
