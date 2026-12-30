@@ -6,12 +6,15 @@
 -- and BOTTOMRIGHT, the bar's TOPLEFT, and the mask's size and TOPLEFT, and TargetFrameMixin's
 -- CheckClassification the size of the frame art and of the aggro glow. So the tall layout is made
 -- once, out of combat, from what none of that touches: a region held by its top and its bottom
--- keeps its height whatever size it's given, and the bar's own height is never set again. After
--- that a new target only shows and hides textures of ours, which works in combat.
+-- keeps its height whatever size it's given, the bar's own height is never set again, and a mask of
+-- ours stands in for Blizzard's. After that a new target only changes textures and text of ours and
+-- Blizzard's, which aren't protected, so it works in combat.
 local _, ns = ...
 
 local ipairs, pairs, select, setmetatable = ipairs, pairs, select, setmetatable
-local InCombatLockdown, UnitClassification = InCombatLockdown, UnitClassification
+local InCombatLockdown, UnitClassification, UnitExists = InCombatLockdown, UnitClassification, UnitExists
+local UnitIsTapDenied, UnitPlayerControlled = UnitIsTapDenied, UnitPlayerControlled
+local UnitSelectionColor = UnitSelectionColor
 
 local internal = ns.modules.UnitFrames.internal
 local Tall = internal.Tall
@@ -27,25 +30,44 @@ Tall.TARGETS = {
 -- art, in the frame's units down and right from its top left corner.
 --
 -- The art is open from 26.5, under the top border, to 57.5, over the line above the mana bar. The
--- mask lets rows 9.5 to 22.5 of its 32 through, and the fill's art is solid from 3.5 to 16.5 of 20.
+-- mask lets 13 rows of its 32 through from 9.5 down, and the fill's art is solid for the same 13 of
+-- its 20 from 3.5 down, with its shading on the first and the last of them. Both are stretched
+-- until those rows are the opening, as TallHealthBar.lua's are, so the two frames' bars look alike.
 local OPEN_TOP, OPEN_BOTTOM = 26.5, 57.5
-local MASK_FIRST, MASK_LAST, MASK_ROWS = 9.5, 22.5, 32
-local FILL_LAST, FILL_ROWS = 16.5, 20
--- Where Blizzard puts these every time: the container's bottom (and its right), the mask's top over
--- the container's, and the bar's. They say where the container's top has to be for the mask, which
--- hangs from it, to open at OPEN_TOP.
-local BOTTOM, RIGHT, MASK_OVER, BAR_OVER = 59, 147, 9, 3
-local MASK_SCALE = (OPEN_BOTTOM - OPEN_TOP) / (MASK_LAST - MASK_FIRST)
-local MASK_TOP = OPEN_TOP - MASK_FIRST * MASK_SCALE
-local TOP = MASK_TOP + MASK_OVER
--- The fill's last solid row on OPEN_BOTTOM. Its first is then over OPEN_TOP, where the mask cuts it.
-local BAR_HEIGHT = (OPEN_BOTTOM - TOP + BAR_OVER) * FILL_ROWS / FILL_LAST
+local SCALE = (OPEN_BOTTOM - OPEN_TOP) / 13
+local MASK, MASK_FIRST, MASK_WIDTH, MASK_ROWS = "UI-HUD-UnitFrame-Target-PortraitOn-Bar-Health-Mask", 9.5, 128, 32
+local FILL_FIRST, FILL_ROWS = 3.5, 20
+-- Where Blizzard puts these every time: the container's bottom and its right, the bar's top over the
+-- container's, and the mask's left. They say where the container's top has to be for the bar. Blizzard
+-- hangs its mask from the container too, but higher than the bar, so it can't open in the right
+-- place for both, and it's ours that cuts the bar while it's tall.
+local BOTTOM, RIGHT, BAR_OVER, MASK_LEFT = 59, 147, 3, 20
+local TOP = OPEN_TOP - FILL_FIRST * SCALE + BAR_OVER
 -- The texts are centered in the container, half a unit under the middle of what shows. The tall
 -- container reaches far over the opening, so they hang this much lower in it.
 local TEXT_DROP = (OPEN_TOP + OPEN_BOTTOM) / 2 + 0.5 - (TOP + BOTTOM) / 2
 local TEXTS = { "HealthBarText", "LeftText", "RightText", "DeadText", "UnconsciousText" }
--- How far up the reaction color goes, onto the top border, with the name on it.
+-- How far up the name goes, over the top border. The strip behind it, with the color of the target's
+-- reaction, goes along but is hidden: out of the frame it's a block of its own beside the portrait.
 local RAISE = 17.5
+-- Where Blizzard has the texts at the bars' two ends, in from the health bar's container and from the
+-- mana bar.
+local HEALTH_LEFT, HEALTH_RIGHT, MANA_LEFT, MANA_RIGHT = 2, -3, 6, -7
+
+-- What Blizzard's mask cuts, from the container: TargetFrame.xml's list, and the two its OnLoad adds.
+local MASKED = {
+    { "HealthBar", "HealthBarTexture" },
+    { "TempMaxHealthLoss", "TempMaxHealthLossTexture" },
+    { "HealthBar", "MyHealPredictionBar", "Fill" },
+    { "HealthBar", "OtherHealPredictionBar", "Fill" },
+    { "HealthBar", "TotalAbsorbBar", "Fill" },
+    { "HealthBar", "TotalAbsorbBar", "TiledFillOverlay" },
+    { "HealthBar", "OverAbsorbGlow" },
+    { "HealthBar", "OverHealAbsorbGlow" },
+    { "HealthBar", "HealAbsorbBar", "Fill" },
+    { "HealthBar", "HealAbsorbBar", "LeftShadow" },
+    { "HealthBar", "HealAbsorbBar", "RightShadow" },
+}
 
 -- The art without the divider over the health bar, in pieces as TallHealthBar.lua's are. A minus mob's
 -- art is the same as any other's. A rare's is silver and flatter: it has no top border, so the
@@ -95,10 +117,11 @@ local GLOW = {
     { 19, 15.5, 144.5, 27.5 },
 }
 
--- By container: our pieces of the art, by kind, and of the glow, the mask that hides Blizzard's
--- glow, whether the bar is tall, and whether the glow shows.
+-- By container: our pieces of the art, by kind, and of the glow, the bar's mask, the mask that hides
+-- Blizzard's glow, whether the bar is tall, and whether the glow shows.
 local drawn = setmetatable({}, { __mode = "k" })
 local byGlow = setmetatable({}, { __mode = "k" }) -- the same, by Blizzard's glow
+local byStrip = setmetatable({}, { __mode = "k" }) -- Blizzard's frame, by the strip behind its name
 
 local function newPieces(container, art, layer, level)
     local info = Tall.AtlasInfo(art.atlas)
@@ -114,7 +137,7 @@ local function newPieces(container, art, layer, level)
 end
 
 -- What we draw on a container, made the first time its bar is tall. Nil on a client without the art.
-local function build(container)
+local function build(container, health)
     local normal = newPieces(container, ARTS.normal, "BACKGROUND", 2) -- Blizzard's frame art's layer
     if not normal then
         return nil
@@ -122,6 +145,10 @@ local function build(container)
     local ours = { tall = false, aggro = false, art = { normal = normal } }
     ours.art.rare = newPieces(container, ARTS.rare, "BACKGROUND", 2)
     ours.glow = newPieces(container, GLOW, "ARTWORK", 1) or {} -- the glow's, under the dragons
+    ours.mask = health:CreateMaskTexture()
+    ours.mask:SetAtlas(MASK)
+    ours.mask:SetSize(MASK_WIDTH, MASK_ROWS * SCALE)
+    ours.mask:SetPoint("TOPLEFT", container, "TOPLEFT", MASK_LEFT, MASK_FIRST * SCALE - OPEN_TOP)
     local flash = container.Flash
     if flash then
         byGlow[flash] = ours
@@ -153,6 +180,26 @@ local function showGlow(ours)
     end
 end
 
+-- Cuts everything on the health bar that `from` cuts with `to` instead.
+local function swapMask(health, from, to)
+    for _, path in ipairs(MASKED) do
+        local texture = health
+        for _, key in ipairs(path) do
+            texture = texture and texture[key]
+        end
+        if not texture and path[2] == "HealthBarTexture" then
+            texture = health.HealthBar:GetStatusBarTexture() -- the preview's
+        end
+        for i = 1, texture and texture:GetNumMaskTextures() or 0 do
+            if texture:GetMaskTexture(i) == from then
+                texture:RemoveMaskTexture(from)
+                texture:AddMaskTexture(to)
+                break
+            end
+        end
+    end
+end
+
 -- Hangs the bar's texts lower in the container, or puts them back, by their height and not their
 -- place: Blizzard sets RightText's point again on every new target.
 local function dropTexts(health, tall)
@@ -166,26 +213,10 @@ local function dropTexts(health, tall)
     end
 end
 
----Makes a target or focus frame's health bar tall, or puts Blizzard's layout back. Out of combat only.
----@param frame table? TargetFrame, FocusFrame, or the preview's sample target
----@param tall boolean?
----@param unit string? whose classification picks the art; nil for the sample
-function Tall.LayoutTarget(frame, tall, unit)
-    local container = frame and frame.TargetFrameContainer
-    local content = frame and frame.TargetFrameContent
-    local main = content and content.TargetFrameContentMain
-    local health = main and main.HealthBarsContainer
-    local bar, mask = health and health.HealthBar, health and health.HealthBarMask
-    local strip, name = main and main.ReputationColor, main and main.Name
-    local art = container and container.FrameTexture
-    if not (bar and mask and strip and name and art) then
-        return
-    end
-    tall = tall and true or false
-    local ours = drawn[container] or (tall and build(container)) or nil
-    if not ours or ours.tall == tall then
-        return
-    end
+-- Makes the bar tall, or puts Blizzard's layout back.
+local function relayout(container, main, ours, tall, unit)
+    local health, strip, name = main.HealthBarsContainer, main.ReputationColor, main.Name
+    local art = container.FrameTexture
     ours.tall = tall
     internal.SetArt(container, "tall", tall)
     showArt(ours, unit and UnitClassification(unit))
@@ -204,17 +235,18 @@ function Tall.LayoutTarget(frame, tall, unit)
     if tall then
         health:SetPoint("TOPRIGHT", container, "TOPLEFT", RIGHT, -TOP)
     end
-    mask:ClearAllPoints()
-    mask:SetPoint("TOPLEFT", health, "TOPLEFT", -1, MASK_OVER)
+    health.HealthBar:SetHeight(tall and FILL_ROWS * SCALE or FILL_ROWS)
     if tall then
-        mask:SetPoint("BOTTOMLEFT", health, "BOTTOMLEFT", -1, BOTTOM - MASK_TOP - MASK_ROWS * MASK_SCALE)
+        swapMask(health, health.HealthBarMask, ours.mask)
+    else
+        swapMask(health, ours.mask, health.HealthBarMask)
     end
-    bar:SetHeight(tall and BAR_HEIGHT or FILL_ROWS)
     dropTexts(health, tall)
 
-    -- The reaction color moves over the border with the name on it, both as Camelot's OnLoad places
-    -- them otherwise. The threat percentage hangs from it. The name leaves the right end for the
-    -- leader icon and the dragons.
+    -- The name moves over the border with its strip, both as Camelot's OnLoad places them otherwise.
+    -- The threat percentage hangs from the strip. Hidden, not faded: Blizzard's color for it comes
+    -- with an alpha. The name leaves the right end for the leader icon and the dragons.
+    strip:SetShown(not tall)
     strip:SetPoint("TOPRIGHT", main, "TOPRIGHT", -82, (tall and RAISE or 0) - 26)
     name:SetWidth(tall and 96 or 117)
     name:SetPoint("TOPLEFT", strip, "TOPRIGHT", tall and -121 or -126, -4)
@@ -230,11 +262,83 @@ function Tall.LayoutTarget(frame, tall, unit)
     end
 end
 
--- A new target, or the same one changed kind. In combat too.
+---Makes a target or focus frame's health bar tall, or puts Blizzard's layout back, and its texts and
+---name as the options have them. Out of combat only.
+---@param frame table? TargetFrame, FocusFrame, or the preview's sample target
+---@param tall boolean?
+---@param unit string? whose classification picks the art; nil for the sample
+function Tall.LayoutTarget(frame, tall, unit)
+    local container = frame and frame.TargetFrameContainer
+    local content = frame and frame.TargetFrameContent
+    local main = content and content.TargetFrameContentMain
+    local health = main and main.HealthBarsContainer
+    if not (health and health.HealthBar and health.HealthBarMask and main.ReputationColor and main.Name
+        and container and container.FrameTexture) then
+        return
+    end
+    tall = tall and true or false
+    local ours = drawn[container] or (tall and build(container, health)) or nil
+    if not ours then
+        return
+    end
+    if ours.tall ~= tall then
+        relayout(container, main, ours, tall, unit)
+    end
+    Tall.PadTexts(health, HEALTH_LEFT, HEALTH_RIGHT, tall)
+    Tall.PadTexts(main.ManaBar, MANA_LEFT, MANA_RIGHT, tall)
+    internal.PaintName(frame)
+end
+
+---The color a target's or focus's name takes while its bar is tall and the strip behind it is hidden:
+---what the strip has, but for a friendly player's dark blue, which is hard to read as text and which
+---Blizzard's other names have a lighter one for.
+---@param frame table a unit frame
+---@param class table? the color Class Colors gives the strip
+---@return boolean? colored nil for the name's own color; the color may be secret, so test this
+---@return number? r
+---@return number? g
+---@return number? b
+function Tall.NameColor(frame, class)
+    local ours = drawn[frame.TargetFrameContainer]
+    if not (ours and ours.tall and Tall.module.db.tallNameColor) then
+        return nil
+    elseif class then
+        return true, class:GetRGB()
+    elseif frame.sample then
+        if frame.sample.class then
+            return true, 0.376, 0.376, 1 -- the lighter blue
+        end
+        local r, g, b = frame.TargetFrameContent.TargetFrameContentMain.ReputationColor:GetVertexColor()
+        return true, r, g, b
+    elseif not UnitExists(frame.unit) then
+        return nil
+    end
+    -- Someone else's kill, as TargetFrameMixin:CheckFaction has it.
+    local controlled, tapped = UnitPlayerControlled(frame.unit), UnitIsTapDenied(frame.unit)
+    if ns.IsReadable(controlled) and not controlled and ns.IsTrue(tapped) then
+        return true, 0.5, 0.5, 0.5
+    end
+    return true, UnitSelectionColor(frame.unit, true)
+end
+
+-- A new target, or the same one changed kind. In combat too. Blizzard has just put the text at the
+-- health bar's right end back.
 local function onTarget(frame, classification)
     local ours = drawn[frame.TargetFrameContainer]
     if ours then
         showArt(ours, classification)
+        if ours.tall and Tall.module.db.tallTextPadding > 0 then
+            local health = frame.TargetFrameContent.TargetFrameContentMain.HealthBarsContainer
+            Tall.PadTexts(health, HEALTH_LEFT, HEALTH_RIGHT, true)
+        end
+    end
+end
+
+-- Blizzard, or Class Colors, has given the strip a color: a new target, or its reaction changed.
+local function onStripColor(strip)
+    local frame = byStrip[strip]
+    if frame then
+        internal.PaintName(frame)
     end
 end
 
@@ -272,7 +376,7 @@ local function onGlowColor(flash, ...)
     end
 end
 
----Follows Blizzard's new targets and its aggro glows while the part is on.
+---Follows Blizzard's new targets, their colors, and its aggro glows while the part is on.
 ---@param module table the part
 function Tall.HookTargets(module)
     for _, target in ipairs(Tall.TARGETS) do
@@ -280,6 +384,12 @@ function Tall.HookTargets(module)
         local flash = frame and frame.TargetFrameContainer and frame.TargetFrameContainer.Flash
         module:Hook(frame, "UpdateHealthBarVisuals", onTarget)
         module:Hook(frame, "SetSmallSize", onFocusSize)
+        local content = frame and frame.TargetFrameContent
+        local strip = content and content.TargetFrameContentMain and content.TargetFrameContentMain.ReputationColor
+        if strip then
+            byStrip[strip] = frame
+            module:Hook(strip, "SetVertexColor", onStripColor)
+        end
         module:Hook(flash, "Show", onGlowShow)
         module:Hook(flash, "Hide", onGlowHide)
         module:Hook(flash, "SetVertexColor", onGlowColor)

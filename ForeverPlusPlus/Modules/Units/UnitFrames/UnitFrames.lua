@@ -24,7 +24,9 @@ module.group = "units"
 -- (art with a third bar) and Taller Health Bar (art without the divider), and both can be on. By
 -- container: which of them does, and Druid Mana Bar's art, which is hidden while Taller Health Bar draws.
 -- Taller Health Bar does the same on the target and focus frames' containers.
-local internal = { art = setmetatable({}, { __mode = "k" }) }
+-- `druidBar` is Druid Mana Bar's bar by the same container, whose text Taller Health Bar pads with the
+-- other bars'.
+local internal = { art = setmetatable({}, { __mode = "k" }), druidBar = setmetatable({}, { __mode = "k" }) }
 module.internal = internal
 
 -- Says whether `part` ("druid" or "tall") draws the art of `container` now, and hides what's under

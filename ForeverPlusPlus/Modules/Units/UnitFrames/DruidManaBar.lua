@@ -299,6 +299,8 @@ local function newBar(container, main)
     end
     new.Text, new.LeftText, new.RightText = newText(new, "CENTER", 0), newText(new, "LEFT", 2),
         newText(new, "RIGHT", -2)
+    internal.druidBar[container] = new
+    internal.Tall.PadDruidBar(container)
     new:Hide()
     return new, newArt
 end

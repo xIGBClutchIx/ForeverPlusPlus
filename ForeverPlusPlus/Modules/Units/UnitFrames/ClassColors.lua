@@ -24,6 +24,7 @@ local UnitIsTapDenied, UnitPlayerControlled, CreateColor = UnitIsTapDenied, Unit
 
 local L = ns.L
 local readable = ns.IsReadable
+local internal = ns.modules.UnitFrames.internal
 local classColor = ns.Colors.Class
 local classColorOf = ns.Colors.ClassToken
 
@@ -363,13 +364,14 @@ local function hookBar(bar)
     module:Hook(bar, "SetStatusBarDesaturated", onBarDesaturated)
 end
 
--- Puts a font string in `color`, or back in the color it had before we first colored it.
-local function colorText(text, color)
-    if color then
+-- Puts a font string in the color `r`, `g`, `b` while `on`, or back in the color it had before we
+-- first colored it. The color may be secret, so it isn't what says which.
+local function colorText(text, on, r, g, b)
+    if on then
         if not nameColor[text] then
             nameColor[text] = { text:GetTextColor() }
         end
-        text:SetTextColor(color:GetRGB())
+        text:SetTextColor(r, g, b)
         painted[text] = true
     elseif painted[text] then
         local old = nameColor[text]
@@ -392,6 +394,8 @@ local function customColor(value)
     return custom[value] or nil
 end
 
+-- Taller Health Bar calls this too (internal.PaintName), with this part on or off: over a tall bar
+-- a target's name shows the color of the strip behind it, which is hidden there.
 local function paintName(frame)
     local text = frame.name
     if not text then
@@ -406,8 +410,13 @@ local function paintName(frame)
     elseif frameOn(frame, frame.unit) then
         color = customColor(choice) -- a color of the player's own, or nil
     end
-    colorText(text, color)
+    if color then
+        colorText(text, true, color:GetRGB())
+    else
+        colorText(text, internal.Tall.NameColor(frame, wanted(frame, frame.unit, "nameBackgrounds")))
+    end
 end
+internal.PaintName = paintName
 
 -- The bar behind a target or focus name that Blizzard tints by faction. The field name differs
 -- between builds, so probe both; frames without one (player, party) return nil.

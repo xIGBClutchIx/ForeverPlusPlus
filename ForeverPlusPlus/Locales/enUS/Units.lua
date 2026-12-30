@@ -92,9 +92,15 @@ L.TALLHEALTHBAR_DESC = "Double the height of the health bar on the frames you pi
 L.TALLHEALTHBAR_PLAYER = "Player Frame"
 L.TALLHEALTHBAR_PLAYER_DESC = "Make your own health bar taller."
 L.TALLHEALTHBAR_TARGET = "Target Frame"
-L.TALLHEALTHBAR_TARGET_DESC = "Make your target's health bar taller. The color behind the name moves up with it."
+L.TALLHEALTHBAR_TARGET_DESC = "Make your target's health bar taller. The colored strip behind the name is hidden."
 L.TALLHEALTHBAR_FOCUS = "Focus Frame"
 L.TALLHEALTHBAR_FOCUS_DESC = "The same for the focus frame."
+L.TALLHEALTHBAR_NAME_COLOR = "Reaction Color on Name"
+L.TALLHEALTHBAR_NAME_COLOR_DESC = "Color the target's and focus's name as the strip behind it is colored, such as red "
+    .. "for hostile. A taller bar hides the strip."
+L.TALLHEALTHBAR_PADDING = "Text Padding"
+L.TALLHEALTHBAR_PADDING_DESC = "Move the health and mana texts in from the ends of these bars. At 0 they sit where "
+    .. "the game puts them."
 -- PlayerPortrait (Portrait Dragons)
 L.PORTRAITDRAGONS_TITLE = "Portrait Dragons"
 L.PLAYERPORTRAIT_TITLE = "Player Portrait" -- the module's title up to 1.10.0, for the changelog
