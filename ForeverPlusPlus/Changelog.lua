@@ -63,7 +63,8 @@ ns.changelog = {
                     .. "Mechanostrider's engine loop, the Succubus's idle sound, or both. Other "
                     .. "creatures that use those sounds lose them too." },
                 { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, makes your health bar more than twice as "
-                    .. "tall, up to the frame's top edge, and moves your name above it." },
+                    .. "tall, up to the frame's top edge, and moves your name above it. Target Frame and Focus "
+                    .. "Frame, also off by default, do the same for your target and your focus." },
                 { L.TARGETMARKERS_TITLE, "Focus and Mark, off by default, makes a macro that sets your "
                     .. "living target as your focus and marks it when permitted. With no target, it "
                     .. "takes the mark off your focus and clears it. Pick a marker, then put the macro "

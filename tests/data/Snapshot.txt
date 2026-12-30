@@ -1164,6 +1164,9 @@ option UnitFrames.nameColor | dropdown "default" of default,white,class,#rrggbb 
 option UnitFrames.npcBars | checkbox true | part classColors
 option UnitFrames.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part druidManaBar
 option UnitFrames.smooth | dropdown "global" of global,on,off | part druidManaBar
+option UnitFrames.tallFocus | checkbox false | part tallHealthBar
+option UnitFrames.tallPlayer | checkbox true | part tallHealthBar
+option UnitFrames.tallTarget | checkbox false | part tallHealthBar
 option UnitFrames.targetChain | dropdown "off" of off,elite,rare,rareelite | part portraitDragons
 option UnitFrames.targetLevelPlayers | checkbox false | part portraitDragons
 option UnitFrames.targetLevelSize | slider 100 in 50..200 step 10 | part portraitDragons
