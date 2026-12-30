@@ -1,5 +1,5 @@
--- Unit Frames' Level Size: the level circle and its number on the player and target frames, smaller or
--- bigger than Blizzard's. Up to 1.10.0 its options were the module PlayerPortrait's, beside the
+-- Unit Frames' Level Size: the level circle and its number on the player, target, and focus frames,
+-- smaller or bigger than Blizzard's. Up to 1.10.0 its options were the module PlayerPortrait's, beside the
 -- dragons that are Portrait Dragons now.
 --
 -- Forever's player frame is Mainline's (Blizzard_UnitFrame/Mainline/PlayerFrame.xml) with Camelot's
@@ -9,7 +9,7 @@
 -- Camelot/TargetFrame.lua): the level is TargetFrameContentMain.LevelText centered on its
 -- LevelBackgroundCircle (BOTTOMRIGHT -13, 7), and the skull of a target too high to tell,
 -- TargetFrameContentContextual's HighLevelTexture, is centered on the same circle (Gethe `forever`
--- branch, checked 2026-11-27).
+-- branch, checked 2026-11-27). The focus frame is made from the same template by the same code.
 --
 -- Everything shown is ours: a circle, a number, and on the target a skull, while Blizzard's are faded
 -- with SetAlpha(0). Nothing of Blizzard's is moved, sized, shown, hidden, or reparented, so the secure
@@ -17,7 +17,7 @@
 -- they only change text, color, and alpha, which is all a new target needs.
 local _, ns = ...
 
-local ipairs = ipairs
+local _G, ipairs, pairs = _G, ipairs, pairs
 local C_Texture, UnitIsPlayer = C_Texture, UnitIsPlayer
 
 local L = ns.L
@@ -26,16 +26,17 @@ local Store = ns.Store
 local module = ns.modules.UnitFrames:NewPart({
     key = "levelCircle", name = L.LEVELSIZE_TITLE, description = L.LEVELSIZE_DESC,
     section = L.LEVELSIZE_TITLE,
+    frames = { player = true, target = true, focus = true },
 }, {
     levelCircle = false,
     levelSize = 80, -- percent of Blizzard's level circle and number; 100 leaves Blizzard's alone
-    targetLevelSize = 100, -- the target frame's
-    targetLevelPlayers = false, -- that size only while the target is a player
+    levelPlayers = false, -- only while a player is on the frame
 })
 module.added = "2.0.0"
 
 -- Layout 56: these were Portrait Dragons' options, and did nothing while it was off. The part is on
--- where that one was on and either size wasn't Blizzard's own.
+-- where that one was on and either size wasn't Blizzard's own. Layout 57 (UnitFrames.lua) then makes
+-- the target's size its frame's own.
 Store.Move(56, function(root)
     local name = "UnitFrames"
     local sized = Store.Was(root, name, "levelSize", 80) ~= 100 or Store.Was(root, name, "targetLevelSize", 100) ~= 100
@@ -45,15 +46,15 @@ end)
 local CIRCLE = "UI-HUD-UnitFrame-SmallCircle"
 local SKULL = "UI-HUD-UnitFrame-Target-HighLevelTarget_Icon"
 
--- The two frames. Each holds its option's key, what's ours on it once laid out (circle, level,
--- skull), the size ours were last laid out at (levelSize), so a change made in combat shows only once
--- it's laid out, and what Blizzard last did to its own level (textShown, circleShown, skullShown),
--- mirrored onto ours.
-local player = { sizeKey = "levelSize", textShown = true, circleShown = true, skullShown = false, follows = {} }
-local target = { sizeKey = "targetLevelSize", textShown = true, circleShown = true, skullShown = false, follows = {} }
-
--- Whether the target is a player: with Target Level Size Only on Players, only then is its level ours.
-local targetPlayer = false
+-- One of the frames, by its key. Each holds what's ours on it once laid out (circle, level, skull),
+-- the size ours were last laid out at (levelSize), so a change made in combat shows only once it's
+-- laid out, what Blizzard last did to its own level (textShown, circleShown, skullShown), mirrored
+-- onto ours, and whether a player is on it (isPlayer), which Only on Players asks.
+local function newSide(key)
+    return { key = key, textShown = true, circleShown = true, skullShown = false, follows = {}, isPlayer = false }
+end
+local player, target, focus = newSide("player"), newSide("target"), newSide("focus")
+local SIDES = { player, target, focus }
 
 -- The parts of Blizzard's player frame we stand in for, or nil on a client without them: the
 -- content frame, its level circle, and its level text.
@@ -65,9 +66,9 @@ function player.parts()
     end
 end
 
--- The same of the target frame, and its skull.
-function target.parts()
-    local content = _G.TargetFrame and _G.TargetFrame.TargetFrameContent
+-- The same of the target or focus frame, and its skull.
+local function targetParts(frame)
+    local content = frame and frame.TargetFrameContent
     local main = content and content.TargetFrameContentMain
     local contextual = content and content.TargetFrameContentContextual
     if main and main.LevelBackgroundCircle and main.LevelText then
@@ -75,33 +76,22 @@ function target.parts()
     end
 end
 
--- Whether the frame's level is ours to draw now. Asked only while the part is on.
-function player.wanted()
-    return true
+function target.parts()
+    return targetParts(_G.TargetFrame)
 end
 
-function target.wanted()
-    return targetPlayer or not module.db.targetLevelPlayers
+function focus.parts()
+    return targetParts(_G.FocusFrame)
 end
 
 function module:IsAvailable()
     return player.parts() ~= nil
 end
 
-local function hasTargetFrame()
-    return target.parts() ~= nil
-end
-
 module:AddOptions({
-    ns.Frames.ScaleOption("levelSize", { name = L.PLAYERPORTRAIT_LEVEL_SIZE, description = L.PLAYERPORTRAIT_LEVEL_SIZE_DESC }),
-    ns.Frames.ScaleOption("targetLevelSize", { name = L.PLAYERPORTRAIT_TARGET_LEVEL_SIZE,
-        description = L.PLAYERPORTRAIT_TARGET_LEVEL_SIZE_DESC, available = hasTargetFrame, needs = L.SETTINGS_NEEDS_CLIENT }),
-    {
-        key = "targetLevelPlayers",
-        name = L.PLAYERPORTRAIT_TARGET_LEVEL_PLAYERS,
-        description = L.PLAYERPORTRAIT_TARGET_LEVEL_PLAYERS_DESC,
-        available = hasTargetFrame, needs = L.SETTINGS_NEEDS_CLIENT,
-    },
+    ns.Frames.ScaleOption("levelSize", { name = L.LEVELSIZE_SIZE, description = L.LEVELSIZE_SIZE_DESC }),
+    { key = "levelPlayers", name = L.LEVELSIZE_PLAYERS, description = L.LEVELSIZE_PLAYERS_DESC,
+        frames = { target = true, focus = true } }, -- your own frame always has one
 })
 
 local function atlasInfo(atlas)
@@ -109,15 +99,16 @@ local function atlasInfo(atlas)
 end
 
 -- The module's page draws on two sample frames (ns.Previews' unit frames stage), each a side
--- like the two above with `sample` set. They show while `sampleOn`, whether or not the part is
--- on, and the real ones while it is.
+-- like the ones above with `sample` set. They show only while `sampleOn`, which the page's Hold to
+-- Compare turns off.
 local sampleOn = false
 
 local function sideOn(side)
-    if side.sample then
-        return sampleOn
-    end
-    return module.enabled
+    return (sampleOn or not side.sample) and module:Covers(side.key)
+end
+
+local function sizeOf(side)
+    return module:For(side.key).levelSize
 end
 
 -- Alpha only, so this is safe in combat.
@@ -126,8 +117,9 @@ local function updateShown(side)
     if not blizzCircle then
         return
     end
-    local on = sideOn(side) and side.circle ~= nil and module.db[side.sizeKey] ~= 100
-        and side.levelSize == module.db[side.sizeKey] and side.wanted()
+    local size = sizeOf(side)
+    local on = sideOn(side) and side.circle ~= nil and size ~= 100 and side.levelSize == size
+        and (side.key == "player" or side.isPlayer or not module:For(side.key).levelPlayers)
     if side.circle then
         side.circle:SetAlpha(on and side.circleShown and 1 or 0)
         side.level:SetAlpha(on and side.textShown and 1 or 0)
@@ -197,7 +189,7 @@ local function layout(side)
         return
     end
     build(side, main, blizzCircle, blizzSkull)
-    local size = module.db[side.sizeKey]
+    local size = sizeOf(side)
     if side.circle and size ~= 100 then
         local scale = size / 100
         side.circle:SetSize(side.circleWidth * scale, side.circleHeight * scale)
@@ -211,13 +203,15 @@ local function layout(side)
 end
 
 local function layoutAll()
-    layout(player)
-    layout(target)
+    for _, side in ipairs(SIDES) do
+        layout(side)
+    end
 end
 
 local function updateAll()
-    updateShown(player)
-    updateShown(target)
+    for _, side in ipairs(SIDES) do
+        updateShown(side)
+    end
 end
 
 -- Follows one of Blizzard's regions as it's shown and hidden, into side[field]. The hooks are
@@ -279,13 +273,13 @@ local function watch(side)
 end
 
 -- The module's page: the level circles on the sample player and target frames, laid out by the same
--- code as the real ones. Each is a side as `player` and `target` are, with the sample's parts for
--- Blizzard's; nothing here is secure, so they're laid out at once.
+-- code as the real ones. Each is a side as the real ones are, with the sample's parts for Blizzard's;
+-- nothing here is secure, so they're laid out at once.
 local samplePlayer, sampleTarget
 
-local function sampleSide(base, frame, contentKey, mainKey)
-    local side = { sample = true, sizeKey = base.sizeKey, follows = {}, textShown = true, circleShown = true,
-        skullShown = false }
+local function sampleSide(frame, contentKey, mainKey)
+    local side = newSide()
+    side.sample = true
     function side.parts()
         local main = frame[contentKey][mainKey]
         return main, main.LevelBackgroundCircle, main.LevelText
@@ -298,15 +292,12 @@ module.preview = {
     situations = { "target" },
     paint = function(stage, on)
         if not samplePlayer then
-            samplePlayer = sampleSide(player, stage.player, "PlayerFrameContent", "PlayerFrameContentMain")
-            sampleTarget = sampleSide(target, stage.target, "TargetFrameContent", "TargetFrameContentMain")
-            samplePlayer.wanted = player.wanted
-            -- A sample with a class is a player.
-            function sampleTarget.wanted()
-                return stage.target.sample.class ~= nil or not module.db.targetLevelPlayers
-            end
+            samplePlayer = sampleSide(stage.player, "PlayerFrameContent", "PlayerFrameContentMain")
+            sampleTarget = sampleSide(stage.target, "TargetFrameContent", "TargetFrameContentMain")
         end
         sampleOn = on
+        samplePlayer.key, sampleTarget.key = stage.player.sample.part, stage.target.sample.part
+        sampleTarget.isPlayer = stage.target.sample.class ~= nil -- a sample with a class is one
         for _, side in ipairs({ samplePlayer, sampleTarget }) do
             layout(side)
             copyLevel(side) -- the stage wrote the level again, with no hook of ours to hear it
@@ -315,16 +306,22 @@ module.preview = {
     end,
 }
 
-local function onTarget()
-    targetPlayer = ns.IsTrue(UnitIsPlayer("target"))
-    updateShown(target)
+-- Someone else on the target or focus frame.
+local EVENTS = { PLAYER_TARGET_CHANGED = target, PLAYER_FOCUS_CHANGED = focus }
+local function onUnit(event)
+    local side = EVENTS[event]
+    side.isPlayer = ns.IsTrue(UnitIsPlayer(side.key))
+    updateShown(side)
 end
 
 function module:OnEnable()
-    watch(player)
-    watch(target)
-    self:On("PLAYER_TARGET_CHANGED", onTarget)
-    targetPlayer = ns.IsTrue(UnitIsPlayer("target"))
+    for _, side in ipairs(SIDES) do
+        watch(side)
+    end
+    for event in pairs(EVENTS) do
+        self:On(event, onUnit)
+        onUnit(event)
+    end
     ns.AfterCombat(layoutAll)
 end
 

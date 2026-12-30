@@ -19,6 +19,7 @@ local L = ns.L
 
 local module = ns.modules.UnitFrames:NewPart({
     key = "aggroGlow", name = L.AGGROGLOW_TITLE, description = L.AGGROGLOW_DESC, section = L.AGGROGLOW_TITLE,
+    frames = { player = true, target = true, focus = true },
 }, {
     aggroGlow = false,
     glowAlone = true,
@@ -67,12 +68,14 @@ end
 -- Changes what Blizzard has just made of the glow, if there's anything to change. True when it did.
 local function change(glow, unit)
     -- The game's own setting can turn the glow off (its threatWarning CVar), and off it stays.
-    if not (module.enabled and IsThreatWarningEnabled()) then
+    if not (module:Covers(unit) and IsThreatWarningEnabled()) then
         return false
-    elseif module.db.glowAlone and isAlone() then
+    end
+    local settings = module:For(unit)
+    if settings.glowAlone and isAlone() then
         glow:Hide()
         return true
-    elseif module.db.glowTank and UnitThreatLeadSituation and ns.Units.PlayerTanks() then
+    elseif settings.glowTank and UnitThreatLeadSituation and ns.Units.PlayerTanks() then
         -- Your own frame's glow says an enemy is on you, whichever that is: no news to a tank.
         local level = unit == "player" and 0 or losing(unit)
         if level then
@@ -123,23 +126,24 @@ local updateSoon, cancelUpdate = ns.Frames.Coalesce(update, nil, module)
 -- The next player catching up changes nothing about the tank's own threat, so Blizzard doesn't update
 -- the glow for it.
 local function onThreatList(_, unit)
-    if module.db.glowTank then
-        for glow, on in pairs(unitOf) do
-            if on == unit then
-                refresh(glow, unit)
-            end
+    if not (module:Covers(unit) and module:For(unit).glowTank) then
+        return
+    end
+    for glow, on in pairs(unitOf) do
+        if on == unit then
+            refresh(glow, unit)
         end
     end
 end
 
 -- Blizzard hangs the focus frame's glow on the target frame (Camelot's TargetFrame.lua names
--- TargetFrame where it means the frame itself), so it lights the wrong one. While the part is on it's
--- around the focus frame, in the same place.
-local function placeFocusGlow(on)
+-- TargetFrame where it means the frame itself), so it lights the wrong one. While the part is on for
+-- the focus, it's around the focus frame, in the same place.
+local function placeFocusGlow()
     local target, focus = _G.TargetFrame, _G.FocusFrame
     local own, blizzards = focus and focus.TargetFrameContainer, target and target.TargetFrameContainer
     if own and own.Flash and blizzards then
-        own.Flash:SetPoint("CENTER", on and own or blizzards, "CENTER", -1, 1)
+        own.Flash:SetPoint("CENTER", module:Covers("focus") and own or blizzards, "CENTER", -1, 1)
     end
 end
 
@@ -154,7 +158,7 @@ function module:OnEnable()
     }) do
         unitOf[glow] = unit
     end
-    placeFocusGlow(true)
+    placeFocusGlow()
     self:Hook("UnitFrame_UpdateThreatIndicator", onThreat)
     for _, event in ipairs(EVENTS) do
         if ns.HasEvent(event) then
@@ -167,12 +171,13 @@ function module:OnEnable()
 end
 
 function module:OnOptionChanged()
+    placeFocusGlow()
     update()
 end
 
 -- module.enabled is already false here, so each glow goes back to Blizzard's rule.
 function module:OnDisable()
     cancelUpdate()
-    placeFocusGlow(false)
+    placeFocusGlow()
     update()
 end

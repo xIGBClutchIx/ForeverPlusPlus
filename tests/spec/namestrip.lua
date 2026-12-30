@@ -77,7 +77,7 @@ ns.SetOption("UnitFrames", "nameColor", "white")
 shows(false, 1, 1, 1, "hidden, Name Color picks")
 ns.SetOption("UnitFrames", "nameColor", "default")
 
-ns.SetOption("UnitFrames", "colorTarget", false)
+ns.SetOption("UnitFrames", "classColors_target", false)
 shows(true, 1, 0.82, 0, "the target's frame left out")
 tall = true
 internal.PaintName(TargetFrame)

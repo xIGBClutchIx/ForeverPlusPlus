@@ -1,5 +1,5 @@
--- Unit Frames' Taller Health Bar on the target and focus frames (TallHealthBar.lua has the part and
--- its options). Both are the player frame's mirror, made from one template.
+-- Unit Frames' Taller Health Bar on the target and focus frames (TallHealthBar.lua has the part).
+-- Both are the player frame's mirror, made from one template.
 --
 -- Blizzard lays these bars out again on every new target, in combat too, when nothing of ours may
 -- move them. Camelot's TargetFrameMixin:UpdateHealthBarVisuals sets the bars' container's height
@@ -12,16 +12,13 @@
 local _, ns = ...
 
 local ipairs, pairs, select, setmetatable = ipairs, pairs, select, setmetatable
-local InCombatLockdown, UnitClassification = InCombatLockdown, UnitClassification
+local UnitClassification = UnitClassification
 
 local internal = ns.modules.UnitFrames.internal
 local Tall = internal.Tall
 
--- Blizzard's frames, each with its checkbox and its unit.
-Tall.TARGETS = {
-    { key = "tallTarget", frame = "TargetFrame", unit = "target" },
-    { key = "tallFocus", frame = "FocusFrame", unit = "focus" },
-}
+-- Blizzard's frames, by their unit, which is their key in the module's frames too.
+Tall.TARGETS = { target = "TargetFrame", focus = "FocusFrame" }
 
 -- Every number below is from build 1.60.1.71619: Camelot's TargetFrame.lua and Mainline's
 -- TargetFrame.xml and TargetFrame.lua (Gethe's `forever` branch), and the pixels of the client's own
@@ -111,6 +108,8 @@ local GLOW = {
     { 144.5, 15.5, 211 },
     { 19, 15.5, 144.5, 27.5 },
 }
+-- A minus mob's, from the same corner, only while the bar isn't tall: then its art is the others'.
+local MINUS_GLOW = "UI-HUD-UnitFrame-Target-MinusMob-PortraitOn-InCombat"
 
 -- By container: our pieces of the art, by kind, and of the glow, the bar's mask, the mask that hides
 -- Blizzard's glow, whether the bar is tall, and whether the glow shows.
@@ -139,7 +138,7 @@ local function build(container, health)
     end
     local ours = { tall = false, aggro = false, art = { normal = normal } }
     ours.art.rare = newPieces(container, ARTS.rare, "BACKGROUND", 2)
-    ours.glow = newPieces(container, GLOW, "ARTWORK", 1) or {} -- the glow's, under the dragons
+    ours.glow = newPieces(container, GLOW, "ARTWORK", 0) or {} -- under Low Health Glow's and the dragons
     ours.mask = health:CreateMaskTexture()
     ours.mask:SetAtlas(MASK)
     ours.mask:SetSize(MASK_WIDTH, MASK_ROWS * SCALE)
@@ -147,6 +146,10 @@ local function build(container, health)
     local flash = container.Flash
     if flash then
         byGlow[flash] = ours
+        ours.aggro = ns.IsTrue(flash:IsShown())
+        for _, piece in ipairs(ours.glow) do
+            piece:SetVertexColor(flash:GetVertexColor())
+        end
         -- Lets one corner of the glow through, where its art is empty. A mask stays through
         -- Blizzard's SetAtlas on every new target, where a cut or a size of ours wouldn't.
         ours.cover = container:CreateMaskTexture()
@@ -196,12 +199,13 @@ local function swapMask(health, from, to)
 end
 
 -- Hangs the bar's texts lower in the container, or puts them back, by their height and not their
--- place: Blizzard sets RightText's point again on every new target.
+-- place: Blizzard sets RightText's point again on every new target. A text's height isn't scaled with
+-- its letters (Bar Text's Text Size), so the scale is in it.
 local function dropTexts(health, tall)
     for _, key in ipairs(TEXTS) do
         local text = health[key]
         if text then
-            local size = tall and select(2, text:GetFont()) or 0
+            local size = tall and select(2, text:GetFont()) * text:GetTextScale() or 0
             text:SetJustifyV(tall and "BOTTOM" or "MIDDLE")
             text:SetHeight(tall and size + 2 * TEXT_DROP or 0) -- 0 is as high as its text
         end
@@ -290,6 +294,28 @@ function Tall.IsTall(frame)
     return ours ~= nil and ours.tall
 end
 
+---The shape of a glow around a target or focus frame as it is now: Blizzard's own, or cut for the tall
+---bar.
+---@param frame table TargetFrame, FocusFrame, or the preview's sample target
+---@param minus boolean whether the target is of the weakest kind, whose art is its own
+---@return table? info the atlas's, or nil on a client without it
+---@return table shape pieces for Tall.Place, with `x` and `y`, the art's own corner
+function Tall.TargetGlow(frame, minus)
+    if Tall.IsTall(frame) then
+        return Tall.AtlasInfo(GLOW.atlas), GLOW
+    end
+    local info = Tall.AtlasInfo(minus and MINUS_GLOW or GLOW.atlas)
+    return info, { x = GLOW.x, y = GLOW.y, { GLOW.x, GLOW.y, GLOW.x + (info and info.width or 0) } }
+end
+
+---Hangs a tall bar's texts in their place again, for Bar Text once it has changed their size.
+---@param frame table any unit frame
+function Tall.PlaceTexts(frame)
+    if Tall.IsTall(frame) then
+        dropTexts(frame.TargetFrameContent.TargetFrameContentMain.HealthBarsContainer, true)
+    end
+end
+
 -- A new target, or the same one changed kind. In combat too.
 local function onTarget(frame, classification)
     local ours = drawn[frame.TargetFrameContainer]
@@ -308,10 +334,7 @@ end
 
 -- The focus frame's two sizes have texts of two sizes.
 local function onFocusSize(frame)
-    local ours = drawn[frame.TargetFrameContainer]
-    if ours and ours.tall and not InCombatLockdown() then
-        dropTexts(frame.TargetFrameContent.TargetFrameContentMain.HealthBarsContainer, true)
-    end
+    Tall.PlaceTexts(frame)
 end
 
 local function followGlow(flash, aggro)
@@ -343,8 +366,8 @@ end
 ---Follows Blizzard's new targets, their colors, and its aggro glows while the part is on.
 ---@param module table the part
 function Tall.HookTargets(module)
-    for _, target in ipairs(Tall.TARGETS) do
-        local frame = _G[target.frame]
+    for _, name in pairs(Tall.TARGETS) do
+        local frame = _G[name]
         local flash = frame and frame.TargetFrameContainer and frame.TargetFrameContainer.Flash
         module:Hook(frame, "UpdateHealthBarVisuals", onTarget)
         module:Hook(frame, "SetSmallSize", onFocusSize)

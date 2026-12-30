@@ -1,5 +1,5 @@
 -- The nameplate and unit frames stages of Lib/Previews.lua: sample nameplates, and sample
--- player, target, and party frames, for the Settings pages of the modules that draw on them.
+-- player, target, party, pet, and target of target frames, for the Settings pages of the modules that draw on them.
 -- Their own file, since Previews.lua was at Lua's limit of 200 locals.
 local _, ns = ...
 
@@ -265,10 +265,11 @@ Previews.NewStage("nameplate", {
 })
 
 -- The unit frames stage ---------------------------------------------------------------------------
--- Blizzard's player and target frames and two party members, at the sizes and places of
--- Blizzard_UnitFrame's Mainline/PlayerFrame.xml, TargetFrame.xml, and PartyFrameTemplates.xml with
--- Camelot's PlayerFrame.lua and TargetFrame.lua over them (wow-ui-source's `forever` branch, read
--- 2026-12-02), and with the parts our modules reach into under the names the real frames have:
+-- Blizzard's player and target frames, and under them the pet's, a party member's, and the target's
+-- target's, at the sizes and places of Blizzard_UnitFrame's Mainline/PlayerFrame.xml, TargetFrame.xml,
+-- PetFrame.xml, and PartyFrameTemplates.xml with Camelot's PlayerFrame.lua, TargetFrame.lua, and
+-- PetFrame.lua over them (wow-ui-source's `forever` branch, read 2026-12-02, the small two
+-- 2026-12-30), and with the parts our modules reach into under the names the real frames have:
 --   * `stage.player`: `PlayerFrameContainer` (`PlayerPortrait`, `FrameTexture`) and
 --     `PlayerFrameContent.PlayerFrameContentMain` (`LevelBackgroundCircle`, `LevelText`, which
 --     the real frame has as the global PlayerLevelText, `HealthBarsContainer`, and
@@ -276,21 +277,27 @@ Previews.NewStage("nameplate", {
 --   * `stage.target`: `TargetFrameContainer` (`Portrait`, `FrameTexture`) and
 --     `TargetFrameContent.TargetFrameContentMain` (`ReputationColor`, `Name`,
 --     `LevelBackgroundCircle`, `LevelText`, `HealthBarsContainer`, `ManaBar`).
---   * `stage.party`, two members: `Portrait`, `Texture`, `Name`, `HealthBarContainer` and
---     `ManaBar`, each with `CenterText`, `LeftText`, and `RightText`.
+--   * `stage.party`, a member: `Portrait`, `Texture`, `Name`, `HealthBarContainer` and `ManaBar`,
+--     each with `CenterText`, `LeftText`, and `RightText`.
+--   * `stage.pet`: `manabar`, and on it and `healthbar` `TextString`, `LeftText`, and `RightText`.
+--   * `stage.tot`, which has no text on its bars.
 -- Each also has what UnitFrame_Initialize gives a real one (`name`, `healthbar`, with the bar's
 -- `unitFrame`), a `unit` that is nobody's, and `sample`: `part` (the frame it stands for:
--- "player", "target", "party"), `name`, `level`, and `class`, or for an NPC `reaction` ("hostile",
--- or none for a friendly one). `stage.frames` lists all four. The player is the character, and a
--- druid is in Cat Form, with `mana` and `manaMax` to show; the others are made up, the target
--- whichever the one situation picks: a player, an enemy, or a friendly NPC.
+-- "player", "target", "party", "pet", "tot"), `name`, `level`, and `class`, or for an NPC `reaction`
+-- ("hostile", or none for a friendly one). `stage.frames` lists all five. The player is the character,
+-- and a druid is in Cat Form, with `mana` and `manaMax` to show; the others are made up, the target
+-- whichever the one situation picks: a player, an enemy, or a friendly NPC. The focus frame is the
+-- target frame's twin, so the sample target stands for it while the page shows the focus frame's own
+-- settings (`stage.pageFrame`).
 -- The bars' text follows the game's Status Text settings as Blizzard's does: always with it on,
 -- else under the mouse (`stage.TextShown(frame)`).
 
 local UNIT_SCALE = 0.85 -- of Blizzard's own size, so the player and target fit side by side
 local UNIT_WIDTH, UNIT_HEIGHT = 232, 100 -- PlayerFrame's and TargetFrame's
-local PARTY_WIDTH, PARTY_HEIGHT, PARTY_GAP = 120, 53, 12 -- a PartyMemberFrameTemplate's
-local UNIT_ROW = 92 -- how far down the party members start: under the big frames' art
+local PARTY_WIDTH, PARTY_HEIGHT = 120, 53 -- a PartyMemberFrameTemplate's
+local SMALL_WIDTH, SMALL_HEIGHT = 120, 49 -- PetFrame's and TargetofTargetFrameTemplate's
+local UNIT_ROW = 92 -- how far down the small frames start: under the big frames' art
+local LOW_HEALTH = 0.15 -- of the player's and the target's, in the situation Low Health
 local UNIT_FILL = "Interface\\TargetingFrame\\UI-StatusBar" -- a bar's fill without its atlas
 local UNIT_ART = "UI-HUD-UnitFrame-"
 local UNIT_CIRCLE = "UI-HUD-UnitFrame-SmallCircle"
@@ -560,6 +567,43 @@ local function buildPartyFrame(stage, parent, sample)
     return frame
 end
 
+-- The pet's frame, or the target's target's, which is the same but for a few pixels and has no text on
+-- its bars: Camelot's PetFrame.lua and TargetFrame.lua (TargetOfTargetMixin) over Mainline's.
+local function buildSmallFrame(stage, parent, sample)
+    local frame = newUnitFrame(stage, parent, SMALL_WIDTH, SMALL_HEIGHT, sample)
+    local pet = sample.part == "pet"
+    frame.Portrait = newUnitPortrait(frame, 37, "TOPLEFT", 5, -5)
+    frame.Texture = frame:CreateTexture(nil, "BORDER")
+    frame.Texture:SetPoint("CENTER")
+    unitArt(frame.Texture, "TargetofTarget-PortraitOn")
+    frame.name = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    frame.name:SetSize(68, 10)
+    frame.name:SetJustifyH("CENTER")
+    frame.name:SetPoint("TOPLEFT", frame.Portrait, "TOPRIGHT", 2, -1)
+
+    local health = newUnitBar(frame, 70, 11, "TargetofTarget-PortraitOn-Bar-Health", 0, 1, 0)
+    if pet then
+        health:SetPoint("BOTTOMLEFT", frame.Portrait, "RIGHT", 3, -5)
+    else
+        health:SetPoint("BOTTOMRIGHT", frame, "RIGHT", -5, -4)
+    end
+    maskUnitBar(health, health, "Party-PortraitOn-Bar-Health-Mask", health, -28, 3)
+    frame.healthbar, health.unitFrame, health.unit = health, frame, frame.unit
+    local mana = newPowerBar(frame, pet and 77 or 78, 7, "TargetofTarget-PortraitOn", sample.power)
+    mana:SetPoint("TOPLEFT", health, "BOTTOMLEFT", -3, -1)
+    maskUnitBar(mana, mana, "Party-PortraitOn-Bar-Mana-Mask", mana, -27, 4)
+    frame.manabar = mana
+    if pet then
+        local keys = { "TextString", "LeftText", "RightText" }
+        unitTexts(frame, health, health, keys, sample.health, sample.healthMax, 0, 0)
+        unitTexts(frame, mana, mana, keys, sample.powerValue, sample.powerMax, 4, 0, 2)
+    else
+        health:SetValue(sample.health / sample.healthMax)
+        mana:SetValue(sample.powerValue / sample.powerMax)
+    end
+    return frame
+end
+
 -- The character as the player frame shows it, with made-up health and power.
 local function playerSample()
     local name = _G.UnitName("player")
@@ -610,13 +654,15 @@ local function buildUnits(stage, frame)
     stage.player:SetPoint("TOPLEFT")
     stage.target = buildTargetFrame(stage, holder, stage.targets.player)
     stage.target:SetPoint("TOPRIGHT")
-    stage.party = {
-        buildPartyFrame(stage, holder, speakerSample(2, "party", 2480)),
-        buildPartyFrame(stage, holder, speakerSample(4, "party", 1350)),
-    }
-    stage.party[1]:SetPoint("TOPRIGHT", holder, "TOP", -PARTY_GAP / 2, -UNIT_ROW)
-    stage.party[2]:SetPoint("TOPLEFT", holder, "TOP", PARTY_GAP / 2, -UNIT_ROW)
-    stage.frames = { stage.player, stage.target, stage.party[1], stage.party[2] }
+    -- The three small ones side by side in the middle, clear of the level circles over them.
+    stage.party = buildPartyFrame(stage, holder, speakerSample(2, "party", 1850))
+    stage.party:SetPoint("TOP", 0, -UNIT_ROW)
+    stage.pet = buildSmallFrame(stage, holder, { part = "pet", name = L.UNITFRAMES_PET, level = level,
+        health = 1240, healthMax = 1800, power = "MANA", powerValue = 620, powerMax = 1100 })
+    stage.pet:SetPoint("TOPRIGHT", stage.party, "TOPLEFT")
+    stage.tot = buildSmallFrame(stage, holder, speakerSample(4, "tot", 2350))
+    stage.tot:SetPoint("TOPLEFT", stage.party, "TOPRIGHT")
+    stage.frames = { stage.player, stage.target, stage.party, stage.pet, stage.tot }
     ---Whether a sample frame's bars show their text now, as Blizzard's Status Text decides.
     ---@param unitFrame table one of `stage.frames`
     ---@return boolean
@@ -644,18 +690,24 @@ end
 -- selection color, and the bars' text by the game's Status Text settings.
 local function resetUnits(stage)
     local target = stage.targets[stage.situation.target] or stage.targets.player
+    target.part = stage.pageFrame == "focus" and "focus" or "target"
     stage.target.sample = target
+    -- Both nearly dead, for what warns of it.
+    local low = stage.situation.low
     for index, bar in ipairs(stage.target.bars) do
         bar.value = index == 1 and target.health or target.powerValue
         bar.max = index == 1 and target.healthMax or target.powerMax
+        if low and index == 1 then
+            bar.value = floor(bar.max * LOW_HEALTH)
+        end
         bar.bar:SetValue(bar.value / bar.max)
     end
     -- The player hurt and short of mana, or with both full (`stage.full`, for a module that
     -- draws by it).
     stage.full = stage.situation.full and true or false
-    for _, bar in ipairs(stage.player.bars) do
+    for index, bar in ipairs(stage.player.bars) do
         bar.base = bar.base or bar.value
-        bar.value = stage.full and bar.max or bar.base
+        bar.value = stage.full and bar.max or low and index == 1 and floor(bar.max * LOW_HEALTH) or bar.base
         bar.bar:SetValue(bar.value / bar.max)
     end
     for _, frame in ipairs(stage.frames) do
@@ -714,6 +766,7 @@ Previews.NewStage("unitframes", {
         { "target", choices = unitTargets, default = "player", width = 160 },
         { "combat", L.PREVIEW_COMBAT, false },
         { "full", L.PREVIEW_FULL },
+        { "low", L.PREVIEW_LOW, false },
     },
     build = buildUnits,
     reset = resetUnits,

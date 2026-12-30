@@ -164,6 +164,29 @@ function ns.EmptyStepCurve(empty, some, from)
     return curve
 end
 
+---A curve for `UnitHealthPercent(unit, true, curve)` that gives 1 from any health at all up to `below`
+---(a share of the most, 0 to 1), and 0 above that and with none: whether someone is low, as an alpha,
+---while health is secret. Nil on a client without curves.
+---@param below number
+---@return table?
+function ns.LowStepCurve(below)
+    if not (C_CurveUtil and C_CurveUtil.CreateCurve and UnitHealthPercent) then
+        return nil
+    end
+    local curve = C_CurveUtil.CreateCurve()
+    if Enum.LuaCurveType and Enum.LuaCurveType.Step and curve.SetType then
+        curve:SetType(Enum.LuaCurveType.Step)
+    end
+    -- A step holds its value up to the next point, so each is just past the edge it's for; ramps that
+    -- short on a client without step curves.
+    curve:AddPoint(0, 0)
+    curve:AddPoint(0.0005, 1)
+    curve:AddPoint(below, 1)
+    curve:AddPoint(below + 0.0005, 0)
+    curve:AddPoint(1, 0)
+    return curve
+end
+
 ---A curve for `UnitHealthPercent(unit, true, curve)` and `UnitPowerPercent(unit, type, false, curve)`
 ---that gives a color (a ColorMixin) by how full the bar is, blended between `points`
 ---(`ns.Colors.Along`'s, places from 0 to 1). The color may be secret: pass it on to a widget. Nil on

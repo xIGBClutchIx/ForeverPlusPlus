@@ -35,6 +35,7 @@ local classColorOf = ns.Colors.ClassToken
 local module = ns.modules.UnitFrames:NewPart({
     key = "classColors", name = L.CLASSCOLORS_TITLE, description = L.CLASSCOLORS_DESC,
     section = L.CLASSCOLORS_TITLE,
+    frames = { player = true, target = true, focus = true, tot = true, party = true },
 }, {
     healthBars = true,
     npcBars = true,
@@ -43,38 +44,27 @@ local module = ns.modules.UnitFrames:NewPart({
     nameColor = "default",
     nameBackgrounds = true,
     hideNameBackgrounds = false,
-    -- The frames it colors, named apart from Click Cast Exceptions' checkboxes of the same frames.
-    colorPlayer = true,
-    colorTarget = true,
-    colorFocus = true,
-    colorParty = true,
-    colorTargetOfTarget = true,
 })
 
-local PARTS = L.CLASSCOLORS_SECTION_PARTS
-local FRAMES = L.CLASSCOLORS_SECTION_FRAMES
+local STRIPS = { target = true, focus = true } -- the frames with a strip behind the name
 module:AddOptions({
-    { key = "healthBars", name = L.CLASSCOLORS_BARS, description = L.CLASSCOLORS_BARS_DESC, section = PARTS },
-    { key = "npcBars", name = L.CLASSCOLORS_NPC_BARS, description = L.CLASSCOLORS_NPC_BARS_DESC, section = PARTS },
+    { key = "healthBars", name = L.CLASSCOLORS_BARS, description = L.CLASSCOLORS_BARS_DESC },
+    { key = "npcBars", name = L.CLASSCOLORS_NPC_BARS, description = L.CLASSCOLORS_NPC_BARS_DESC,
+        frames = { target = true, focus = true, tot = true } }, -- the ones an NPC can be on
     { key = "brightFill", name = L.CLASSCOLORS_BRIGHT_FILL, description = L.CLASSCOLORS_BRIGHT_FILL_DESC,
-        section = PARTS, added = "1.10.0" },
+        added = "1.10.0" },
     { key = "liftColors", name = L.CLASSCOLORS_LIFT, description = L.CLASSCOLORS_LIFT_DESC,
-        section = PARTS, requires = "healthBars", added = "1.10.0" },
+        requires = "healthBars", added = "1.10.0" },
     -- A color option (ns.Colors.Option): Blizzard's own has no square, the class is a rule.
     ns.Colors.Option("nameColor", {
         { "default", L.CLASSCOLORS_NAMES_DEFAULT },
         { "white", L.CLASSCOLORS_NAMES_WHITE, 1, 1, 1 },
         { "class", L.CLASSCOLORS_NAMES_CLASS, rule = ns.Colors.RULE_CLASS },
-    }, { name = L.CLASSCOLORS_NAMES, description = L.CLASSCOLORS_NAMES_DESC, section = PARTS }),
-    { key = "nameBackgrounds", name = L.CLASSCOLORS_NAME_BG, description = L.CLASSCOLORS_NAME_BG_DESC, section = PARTS },
+    }, { name = L.CLASSCOLORS_NAMES, description = L.CLASSCOLORS_NAMES_DESC }),
+    { key = "nameBackgrounds", name = L.CLASSCOLORS_NAME_BG, description = L.CLASSCOLORS_NAME_BG_DESC,
+        frames = STRIPS },
     { key = "hideNameBackgrounds", name = L.CLASSCOLORS_HIDE_NAME_BG, description = L.CLASSCOLORS_HIDE_NAME_BG_DESC,
-        section = PARTS, added = "2.0.0" },
-    { key = "colorPlayer", name = L.CLASSCOLORS_PLAYER, description = L.CLASSCOLORS_PLAYER_DESC, section = FRAMES },
-    { key = "colorTarget", name = L.CLASSCOLORS_TARGET, description = L.CLASSCOLORS_TARGET_DESC, section = FRAMES },
-    { key = "colorFocus", name = L.CLASSCOLORS_FOCUS, description = L.CLASSCOLORS_FOCUS_DESC, section = FRAMES },
-    { key = "colorParty", name = L.CLASSCOLORS_PARTY, description = L.CLASSCOLORS_PARTY_DESC, section = FRAMES },
-    { key = "colorTargetOfTarget", name = L.CLASSCOLORS_TOT, description = L.CLASSCOLORS_TOT_DESC,
-        section = FRAMES },
+        frames = STRIPS, added = "2.0.0" },
 })
 
 -- Nameplates are Blizzard's to color, so this module leaves them alone, but players' health bars
@@ -97,6 +87,9 @@ plateNames.shown = function()
     return plateNamesOff() and not ns.FriendlyPlates.DrawsPlayers()
 end
 module.notice = { friendlyBars, enemyBars, plateNames }
+for _, notice in ipairs(module.notice) do
+    notice.frames = false -- nothing one frame's tab has to say
+end
 
 local MAX_PARTY = 4
 -- Blizzard's own hostile, neutral, and tapped colors (UnitSelectionColor, Classic's tapped bar).
@@ -125,11 +118,8 @@ local PLAIN_LARGE = { "ui-hud-unitframe-player-portraiton-bar-health-status-c60"
 local PLAIN_SMALL = { "ui-hud-unitframe-party-portraiton-bar-health-status-c60",
     "UI-HUD-UnitFrame-Party-PortraitOn-Bar-Health-Status" }
 local PLAIN_FILLS = { player = PLAIN_LARGE, target = PLAIN_LARGE, focus = PLAIN_LARGE,
-    targetOfTarget = PLAIN_SMALL, party = PLAIN_SMALL }
-local plainFill = {} -- part -> the atlas this client has, or false
--- Each kind of frame's checkbox.
-local FRAME_OPTION = { player = "colorPlayer", target = "colorTarget", focus = "colorFocus",
-    targetOfTarget = "colorTargetOfTarget", party = "colorParty" }
+    tot = PLAIN_SMALL, party = PLAIN_SMALL }
+local plainFill = {} -- frame's key -> the atlas this client has, or false
 
 -- How bright Brighten Dark Colors lifts a class color: a luminance of 0.5 moves the Warrior's,
 -- Shaman's, Warlock's, and a little the Paladin's and Mage's; lighter ones stay Blizzard's.
@@ -138,13 +128,13 @@ local REACTION = { [HOSTILE] = true, [NEUTRAL] = true, [TAPPED] = true }
 
 -- The sample frames of the module's page (ns.Previews' unit frames stage): frame -> its `sample`,
 -- which says what the frame stands for and who is on it, in place of a unit. They're colored
--- while `sampleOn`, whether or not the module is on.
+-- only while `sampleOn`, which a page's Hold to Compare turns off.
 local samples = setmetatable({}, weak)
 local sampleOn = false
 local SAMPLE_REACTION = { hostile = HOSTILE, neutral = NEUTRAL, tapped = TAPPED }
 
--- Which of the module's frame settings a Blizzard unit frame falls under, or nil.
-local function partOf(frame)
+-- Which of the module's frames (`module.frames`) one of Blizzard's is, or nil.
+local function keyOf(frame)
     if not frame then
         return nil
     end
@@ -160,20 +150,19 @@ local function partOf(frame)
     elseif frame == focus then
         return "focus"
     elseif (target and frame == target.totFrame) or (focus and frame == focus.totFrame) then
-        return "targetOfTarget"
+        return "tot"
     elseif _G.PartyFrame and frame:GetParent() == _G.PartyFrame then
         return "party"
     end
 end
 
--- Whether the module colors this frame at all.
-local function frameOn(frame, unit)
-    local part = partOf(frame)
-    local on = module.enabled
-    if samples[frame] then
-        on = sampleOn
+-- The settings this frame is colored by, or nil while it's left alone.
+local function settingsOf(frame, unit)
+    local key = unit and keyOf(frame)
+    if not key or samples[frame] and not sampleOn or not module:Covers(key) then
+        return nil
     end
-    return on and part and module.db[FRAME_OPTION[part]] and unit and true or false
+    return module:For(key)
 end
 
 -- The NPC's reaction color, or nil for friendly NPCs and ones we can't read.
@@ -199,14 +188,15 @@ end
 -- nameBackgrounds) on `frame`, else nil for Blizzard's. Players get their class color; NPCs' bars
 -- get their reaction color with npcBars on. Disconnected players keep Blizzard's gray.
 local function wanted(frame, unit, setting)
-    if not frameOn(frame, unit) then
+    local db = settingsOf(frame, unit)
+    if not db then
         return nil
     end
     local sample = samples[frame]
     if sample then
         if not sample.class then
-            return setting == "healthBars" and module.db.npcBars and SAMPLE_REACTION[sample.reaction] or nil
-        elseif setting ~= "names" and not module.db[setting] then
+            return setting == "healthBars" and db.npcBars and SAMPLE_REACTION[sample.reaction] or nil
+        elseif setting ~= "names" and not db[setting] then
             return nil
         end
         return classColorOf(sample.class)
@@ -215,8 +205,8 @@ local function wanted(frame, unit, setting)
     if not readable(player) then
         return nil
     elseif not player then
-        return setting == "healthBars" and module.db.npcBars and reactionColor(unit) or nil
-    elseif setting ~= "names" and not module.db[setting] then
+        return setting == "healthBars" and db.npcBars and reactionColor(unit) or nil
+    elseif setting ~= "names" and not db[setting] then
         return nil
     end
     local connected = UnitIsConnected(unit)
@@ -230,15 +220,15 @@ local paintBar -- below; a change to the fill's atlas paints the bar again
 
 -- The plain fill atlas for the frame `bar` is on, or nil when this client has none.
 local function plainFillOf(bar)
-    local part = partOf(bar.unitFrame)
-    local list = part and PLAIN_FILLS[part]
+    local key = keyOf(bar.unitFrame)
+    local list = key and PLAIN_FILLS[key]
     if not list then
         return nil
     end
-    if plainFill[part] == nil then
-        plainFill[part] = ns.Frames.FirstAtlas(unpack(list)) or false
+    if plainFill[key] == nil then
+        plainFill[key] = ns.Frames.FirstAtlas(unpack(list)) or false
     end
-    return plainFill[part] or nil
+    return plainFill[key] or nil
 end
 
 -- Puts Blizzard's atlas back on a fill showing ours. Never its size (false): Blizzard's own
@@ -327,13 +317,14 @@ function paintBar(bar)
     if not painted[bar] then
         keepBlizzardBar(bar)
     end
+    local db = settingsOf(bar.unitFrame, bar.unit)
     local r, g, b = color:GetRGB()
-    if module.db.liftColors and not REACTION[color] then
+    if db.liftColors and not REACTION[color] then
         r, g, b = ns.Colors.Lift(r, g, b, LIFT)
     end
     -- On the plain fill the color shows as it is; on Blizzard's green it needs graying first.
     local texture = bar:GetStatusBarTexture()
-    local plain = module.db.brightFill and texture and plainFillOf(bar)
+    local plain = db.brightFill and texture and plainFillOf(bar)
     if texture then
         if plain then
             fillBar[texture] = bar
@@ -424,7 +415,8 @@ local function hideStrip(frame)
     if not strip then
         return false
     end
-    local hidden = internal.Tall.IsTall(frame) or module.db.hideNameBackgrounds and frameOn(frame, frame.unit)
+    local db = settingsOf(frame, frame.unit)
+    local hidden = internal.Tall.IsTall(frame) or db ~= nil and db.hideNameBackgrounds
     if hidden ~= (stripHidden[strip] or false) then
         stripHidden[strip] = hidden
         strip:SetShown(not hidden)
@@ -465,12 +457,13 @@ local function paintName(frame)
     end
     local hidden = hideStrip(frame)
     local color
-    local choice = module.db.nameColor
+    local db = settingsOf(frame, frame.unit)
+    local choice = db and db.nameColor
     if choice == "white" then
-        color = frameOn(frame, frame.unit) and WHITE or nil
+        color = WHITE
     elseif choice == "class" then
         color = wanted(frame, frame.unit, "names")
-    elseif frameOn(frame, frame.unit) then
+    elseif choice then
         color = customColor(choice) -- a color of the player's own, or nil
     end
     if color then
@@ -532,7 +525,7 @@ local function hookBackground(texture, frame)
 end
 
 local function update(frame)
-    if not partOf(frame) then
+    if not keyOf(frame) then
         return
     end
     local bar = frame.healthbar
